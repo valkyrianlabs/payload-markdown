@@ -54,6 +54,25 @@ export function PostBody({ content }: { content?: null | string }) {
 Pass `collectionSlug` when collection-level `code`, `themes`, or `config` should apply.
 :::
 
+## Props
+
+:::docs-table[MarkdownRenderer props]{kind="params"}
+
+| Prop | Type | Required | Summary |
+| --- | --- | --- | --- |
+| `markdown` | `string\|null` | yes | Markdown to render; empty input renders `emptyFallback`. |
+| `variant` | `blog\|docs\|compact\|unstyled` | no | Typography preset. |
+| `collectionSlug` | `string` | no | Applies the collection's `code`, `themes` and `config`. |
+| `scope` | `field\|block` | no | Which scoped settings apply. |
+
+:::entry[collectionSlug]
+Applies the collection's `code`, `themes` and `config`.
+
+Use the slug the content is stored in, so per-collection settings match the admin preview.
+:::
+
+:::
+
 ## Block Rendering
 
 ```tsx

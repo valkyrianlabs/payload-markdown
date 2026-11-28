@@ -52,6 +52,7 @@ Quick setup when the tools are missing: the app registers `@payloadcms/plugin-mc
 - Use `:::steps` for setup, tutorials, and workflows.
 - Use `:::cards` and `:::card` for page maps, feature groups, related links, and summary grids.
 - Use `::badge` and `:::badges` for Shields badges when package, build, release, license, or status metadata helps orient the page.
+- Use `:::docs-table` (or `::docs-table` above a pipe table) for reference material: options, config keys, commands, parameters, env vars, paths, codes, support matrices and glossaries. Write each table where it belongs in the page, keep only the rows readers need, and bind rows to source facts (`from`, `fact`) only where the source knows the value. See `reference/payload-markdown-directives.md`.
 - Use `:::tabs` only for truly parallel alternatives such as package managers or framework variants.
 - Use `:::details` for optional caveats, migration notes, or advanced branches.
 - Use `:::section`, `:::2col`, `:::3col`, and `:::cell` sparingly for dense landing-style docs sections.
@@ -72,6 +73,6 @@ Run the helper on changed Markdown files:
 python3 .agents/skills/payload-markdown/scripts/check_payload_markdown_doc.py docs/**/*.md
 ```
 
-The checker reads `reference/directive-spec.json` (falling back to built-in tables when it is missing) and reports unknown directives, attributes and values, text after a container marker that is not `[label]` or `{…}`, markers inside list items or blockquotes, stray closers, and unclosed containers.
+The checker reads `reference/directive-spec.json` (falling back to built-in tables when it is missing) and reports unknown directives, attributes and values, text after a container marker that is not `[label]` or `{…}`, markers inside list items, blockquotes or table cells, stray closers, unclosed containers, and reference-table problems it can see line by line (`::docs-table` without a table, unknown kinds, malformed bindings and ids). `--json` prints each finding with the renderer's diagnostic code. Row-level checks (duplicate or unmatched rows, columns) need the renderer: use `markdownValidate` when it is available.
 
 If the downstream project uses `@valkyrianlabs/payload-markdown-docs`, also run its docs validation command when available.

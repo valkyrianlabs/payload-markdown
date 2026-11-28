@@ -100,25 +100,25 @@
         "to": 4973
       },
       {
-        "from": 5334,
+        "from": 5349,
         "kind": "widget",
         "label": "endtab",
         "line": 161,
-        "to": 5334
+        "to": 5349
       },
       {
-        "from": 5627,
+        "from": 5657,
         "kind": "widget",
         "label": "endtab",
         "line": 169,
-        "to": 5627
+        "to": 5657
       },
       {
-        "from": 5632,
+        "from": 5662,
         "kind": "widget",
         "label": "endtabs",
         "line": 171,
-        "to": 5632
+        "to": 5662
       }
     ],
     "lint": [],

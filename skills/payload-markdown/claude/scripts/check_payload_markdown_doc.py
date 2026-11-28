@@ -8,16 +8,33 @@ missing or unreadable, the embedded fallback tables below are used. Pass
 ``--spec PATH`` to use another spec (for example ``dist/directive-spec.json``).
 
 The checker is line based. It mirrors the renderer's rules that can be
-derived from a single line or a simple open/close stack:
+derived from a single line, a simple open/close stack and the shape of pipe
+tables:
 
 - markers only open directives at the start of a top-level line (markers in
-  list items and blockquotes render as text);
+  list items, blockquotes and table cells render as text);
+- a whole-line container marker at column 0 directly after a table row, or
+  as a lazy continuation of a list item or blockquote line, ends that block
+  and is a directive line (the renderer's grammar does the same);
 - text after a container marker must be ``[label]``, ``{attributes}`` or
   ``key=value`` tokens, otherwise the line renders as text;
 - ``:::`` closes the innermost container, ``:::endcol`` the nearest grid,
   ``:::end``/``:::endsection`` the nearest section; stray closers and
   containers left open are reported;
-- unknown directives, unknown attributes and invalid enum values.
+- unknown directives, unknown attributes (except on directives with open
+  attribute sets, such as ``entry``) and invalid enum values;
+- directive presets (``presets`` in the spec) expand to their directive;
+- reference tables: the one-line ``::docs-table`` form needs a pipe table
+  next, ``kind`` must name a known kind, binding attributes and ``fact``
+  cells must be well formed, ``#id`` overrides are slugged, a container
+  ``docs-table`` holds one pipe table, and child entries need a table.
+
+Row-level checks of reference tables (duplicates, joins, columns, keys) need
+the table model: validate with the renderer (``markdownValidate``) for those.
+
+Findings carry the renderer's stable diagnostic code where one exists
+(``--json`` prints them); ``dist/docs-table-vectors.json`` is the parity
+contract (dev/spec.int.spec.ts runs this checker against every vector).
 """
 
 from __future__ import annotations
@@ -45,8 +62,12 @@ FALLBACK_CONTAINER_DIRECTIVES = {
     "2col",
     "3col",
     "cell",
+    "docs-table",
+    "entry",
 }
 FALLBACK_LEAF_DIRECTIVES = {"button", "badge"}
+FALLBACK_WRAPPER_LEAVES = {"docs-table"}
+FALLBACK_OPEN_ATTRIBUTES = {"entry"}
 FALLBACK_BADGE_TYPES = {"static", "npm", "github", "debian", "apt"}
 FALLBACK_BADGE_TARGETS = {
     "npm": {"version", "downloads", "license"},
@@ -73,6 +94,11 @@ class Spec:
             self.badge_targets = {key: set(value) for key, value in FALLBACK_BADGE_TARGETS.items()}
             self.attributes: dict[str, dict[str, dict]] = {}
             self.grids = {"2col", "3col"}
+            self.wrapper_leaves = set(FALLBACK_WRAPPER_LEAVES)
+            self.open_attributes = set(FALLBACK_OPEN_ATTRIBUTES)
+            self.presets: dict[str, dict] = {}
+            self.kinds: set[str] | None = None
+            self.full_fact_id = FULL_FACT_ID_RE
             return
 
         directives = data.get("directives", [])
@@ -90,6 +116,27 @@ class Spec:
         self.grids = {
             d["name"] for d in directives if ":::endcol" in d.get("closeMarkers", [])
         }
+        # A directive may have both forms (`forms`); its `leaf.wraps` names the block it wraps.
+        self.wrapper_leaves = {
+            d["name"]
+            for d in directives
+            if "leaf" in d.get("forms", []) and (d.get("leaf") or {}).get("wraps") == "table"
+        }
+        self.leaves |= {d["name"] for d in directives if "leaf" in d.get("forms", [])}
+        self.open_attributes = {d["name"] for d in directives if d.get("openAttributes")}
+        self.presets = {
+            name: preset
+            for name, preset in (data.get("presets") or {}).items()
+            if isinstance(preset, dict) and preset.get("use") in self.containers | self.leaves
+        }
+        docs_table = data.get("docsTable") or {}
+        kinds = docs_table.get("kinds")
+        self.kinds = set(kinds) if isinstance(kinds, dict) else None
+        full = ((docs_table.get("bindings") or {}).get("id") or {}).get("full")
+        try:
+            self.full_fact_id = re.compile(full) if isinstance(full, str) else FULL_FACT_ID_RE
+        except re.error:
+            self.full_fact_id = FULL_FACT_ID_RE
 
     @property
     def all_directives(self) -> set[str]:
@@ -107,6 +154,14 @@ def load_spec(path: Path | None) -> Spec:
         return Spec(None)
 
 
+FULL_FACT_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*:\S(.*\S)?$")
+FROM_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*:(?:\S(?:.*\S)?)?$")
+BOOLEAN_VALUES = {"", "true", "yes", "on", "false", "no", "off"}
+TABLE_DELIMITER_RE = re.compile(r"^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$")
+LIST_ITEM_RE = re.compile(r"^ {0,3}(?:[-*+]|\d{1,9}[.)])(?:\s+|$)")
+QUOTE_RE = re.compile(r"^ {0,3}>")
+BLOCK_START_RE = re.compile(r"^ {0,3}(?:#{1,6}(?:\s|$)|>|```|~~~|(?:[-*+]|\d{1,9}[.)])\s|(?:\*\s*){3,}$|(?:-\s*){3,}$|(?:_\s*){3,}$|<)")
+CELL_MARKER_RE = re.compile(r"^(:::[A-Za-z0-9_-]*|::[A-Za-z0-9_-]+)")
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 DIRECTIVE_RE = re.compile(r"^\s*::(?P<colons>:?)(?P<name>[A-Za-z0-9_-]+)\b(?P<rest>.*)$")
 CLOSER_RE = re.compile(r"^\s*(?P<marker>:::(?:end|endcol|endsection)?)\s*$")
@@ -153,6 +208,47 @@ def parse_attrs(rest: str) -> dict[str, str]:
     for match in ATTR_RE.finditer(rest):
         attrs[match.group(1)] = next(value for value in match.groups()[1:] if value is not None)
     return attrs
+
+
+def attribute_block(rest: str) -> str:
+    """The text inside the first {…} after an optional [label] (empty when there is none)."""
+    after_label = strip_label(rest) or ""
+    if not after_label.startswith("{"):
+        return ""
+    end = after_label.rfind("}")
+    return after_label[1:end] if end > 0 else after_label[1:]
+
+
+def parse_extra_attrs(rest: str) -> dict[str, str]:
+    """`#id` and bare boolean keys of a {…} block (values: id, "true")."""
+    block = attribute_block(rest)
+    without_values = re.sub(r"""=(?:"[^"]*"|'[^']*'|[^\s}]+)""", "=", block)
+    attrs: dict[str, str] = {}
+    for token in without_values.split():
+        if token.startswith("#") and len(token) > 1:
+            attrs["id"] = token[1:]
+        elif re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", token):
+            attrs[token] = "true"
+    return attrs
+
+
+def slug_part(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", re.sub(r"[\'\"]", "", value.strip().lower())).strip("-")
+
+
+def split_cells(line: str) -> list[str]:
+    """Cells of a pipe-table row (a backslash-escaped pipe stays in its cell)."""
+    text = line.strip()
+    if text.startswith("|"):
+        text = text[1:]
+    if text.endswith("|") and not text.endswith("\\|"):
+        text = text[:-1]
+    return [cell.strip() for cell in re.split(r"(?<!\\)\|", text)]
+
+
+def cell_text(cell: str) -> str:
+    """A cell's comparable text, roughly: code marks and escapes removed, whitespace collapsed."""
+    return re.sub(r"\s+", " ", cell.replace("`", "").replace("\\", "")).strip()
 
 
 def collect_attr_text(lines: list[tuple[int, str, bool]], start_index: int, rest: str) -> str:
@@ -211,14 +307,16 @@ def check_attributes(
     for attr, value in attrs.items():
         definition = known.get(attr)
         if definition is None:
-            warnings.append(f"{where}: unknown attribute on {name}: {attr}")
+            if name not in spec.open_attributes:
+                warnings.append(f"{where}: unknown attribute on {name}: {attr}")
             continue
         values = definition.get("values")
-        if definition.get("type") in {"enum", "boolean"} and values and value not in values:
+        # Booleans are not checked: the renderer reads any other value as false without a warning.
+        if definition.get("type") == "enum" and values and value not in values:
             warnings.append(f"{where}: unsupported {attr} value for {name}: {value}")
 
 
-def close_frames(stack: list[tuple[str, int]], marker: str, spec: Spec) -> bool:
+def close_frames(stack: list[dict], marker: str, spec: Spec) -> bool:
     closes = spec.close_markers.get(marker)
     if closes == "innermost":
         if not stack:
@@ -227,26 +325,202 @@ def close_frames(stack: list[tuple[str, int]], marker: str, spec: Spec) -> bool:
         return True
     wanted = spec.grids if closes == "grid" else {"section"}
     for index in range(len(stack) - 1, -1, -1):
-        if stack[index][0] in wanted:
+        if stack[index]["name"] in wanted:
             del stack[index:]
             return True
     return False
 
 
-def check_file(path: Path, spec: Spec | None = None) -> list[str]:
+class Finding:
+    def __init__(self, path: Path, line: int | None, message: str, code: str | None = None):
+        self.path = path
+        self.line = line
+        self.message = message
+        self.code = code
+
+    def __str__(self) -> str:
+        return f"{self.path}:{self.line}: {self.message}" if self.line else f"{self.path}: {self.message}"
+
+    def to_json(self) -> dict:
+        return {"path": str(self.path), "line": self.line, "code": self.code, "message": self.message}
+
+
+def expand_preset(spec: Spec, name: str, attrs: dict[str, str]) -> tuple[str, dict[str, str]]:
+    preset = spec.presets.get(name)
+    if not preset:
+        return name, attrs
+    merged = {key: str(value).lower() if isinstance(value, bool) else str(value) for key, value in (preset.get("attributes") or {}).items()}
+    merged.update(attrs)
+    return preset["use"], merged
+
+
+def is_valid_container_line(spec: Spec, line: str) -> bool:
+    """A whole line the layout compiler accepts as a container marker (open or close)."""
+    if CLOSER_RE.match(line) and line.strip() in spec.close_markers:
+        return True
+    match = DIRECTIVE_RE.match(line)
+    if not match or not match.group("colons"):
+        return False
+    name, _ = expand_preset(spec, match.group("name"), {})
+    return name in spec.containers and unexpected_text(match.group("rest")) is None
+
+
+def is_table_start(lines: list[tuple[int, str, bool]], index: int) -> bool:
+    if index + 1 >= len(lines):
+        return False
+    _, line, in_fence = lines[index]
+    _, following, following_fence = lines[index + 1]
+    return (
+        not in_fence
+        and not following_fence
+        and "|" in line
+        and not line.startswith("    ")
+        and bool(TABLE_DELIMITER_RE.match(following))
+        and "-" in following
+    )
+
+
+def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> list[Finding]:
     spec = spec or load_spec(None)
     text = path.read_text(encoding="utf-8")
     body = strip_frontmatter(text)
+    offset = len(text[: len(text) - len(body)].splitlines()) if body is not text else 0
     lines = list(iter_content_lines(body))
-    warnings: list[str] = []
+    findings: list[Finding] = []
     h1_count = 0
-    stack: list[tuple[str, int]] = []
+    # (name, line, attributes, state)
+    stack: list[dict] = []
+    in_table = False
+    table: dict | None = None
+    list_open = False  # inside a list item (its content or a lazy paragraph)
+    list_paragraph = False  # a list item's paragraph is open (lazy lines continue it)
+    quote_paragraph = False
+    previous_blank = True
+    entries_with_children: set[int] = set()
+    skip_until = -1
+
+    def report(line_no: int | None, message: str, code: str | None = None) -> None:
+        findings.append(Finding(path, line_no + offset if line_no else None, message, code))
+
+    def nearest(name: str) -> dict | None:
+        for frame in reversed(stack):
+            if frame["name"] == name:
+                return frame
+        return None
+
+    def check_bindings(attrs: dict[str, str], line_no: int) -> str | None:
+        """from/keep/omit/complete of a docs-table; returns the valid from."""
+        source = attrs.get("from")
+        valid_from = None
+        if source is not None:
+            if FROM_RE.match(source.strip()):
+                valid_from = source.strip()
+            else:
+                report(line_no, f'invalid binding: from="{source}" must be "<source>:" or "<source>:<prefix>"', "invalid-binding")
+        keep = attrs.get("keep")
+        if keep is not None:
+            for item in (part.strip() for part in keep.split(",")):
+                colon = item.rfind(":")
+                if colon <= 0 or colon == len(item) - 1 or not item[:colon].strip() or not item[colon + 1 :].strip():
+                    report(line_no, f'invalid binding: keep item "{item}" must be "<row key>:<field>"', "invalid-binding")
+        omit = attrs.get("omit")
+        if omit is not None:
+            if any(not part.strip() for part in omit.split(",")):
+                report(line_no, f'invalid binding: omit="{omit}" has an empty item', "invalid-binding")
+            if source is None:
+                report(line_no, "invalid binding: omit needs from on the same table", "invalid-binding")
+        complete = attrs.get("complete")
+        if complete is not None:
+            value = complete.strip().lower()
+            if value not in BOOLEAN_VALUES:
+                report(line_no, f'invalid binding: complete="{complete}" must be true or false', "invalid-binding")
+            elif value in {"", "true", "yes", "on"} and source is None:
+                report(line_no, "invalid binding: complete needs from on the same table", "invalid-binding")
+        return valid_from
+
+    def check_fact(value: str, valid_from: str | None, inside_table: bool, line_no: int, what: str) -> None:
+        trimmed = value.strip()
+        if not trimmed:
+            report(line_no, f"invalid binding: fact of {what} is empty", "invalid-binding")
+        elif ":" in trimmed:
+            if not spec.full_fact_id.match(trimmed):
+                report(line_no, f'invalid binding: fact "{trimmed}" of {what} must be "<source>:<id>" or relative to from', "invalid-binding")
+        elif not valid_from:
+            detail = "the table has no valid from" if inside_table else "a standalone entry needs a full <source>:<id>"
+            report(line_no, f'invalid binding: fact "{trimmed}" of {what} is relative but {detail}', "invalid-binding")
+
+    def check_id(attrs: dict[str, str], name: str, line_no: int) -> None:
+        value = attrs.get("id")
+        if value is None or not value.strip():
+            return
+        slug = slug_part(value)
+        if not slug:
+            report(line_no, f'id "{value}" on {name} has no letters or digits; a generated id is used', "invalid-id")
+            return
+        final = slug if re.match(r"[a-z]", slug) else f"id-{slug}"
+        if final != value.strip():
+            report(line_no, f'id "{value}" on {name} is used as "{final}" (lowercase letters, digits and "-", starting with a letter)', "invalid-id")
+
+    def open_table(line_no: int, header: str) -> None:
+        nonlocal table
+        frame = stack[-1] if stack else None
+        owner = None
+        if pending_leaf is not None:
+            owner = pending_leaf
+        elif frame and frame["name"] == "docs-table":
+            frame["tables"] += 1
+            if frame["tables"] == 2:
+                report(line_no, "docs-table holds more than one pipe table; rows come from the first", "docs-table-multiple-tables")
+            if frame["tables"] == 1:
+                owner = frame
+        cells = [cell_text(cell).lower() for cell in split_cells(header)]
+        table = {
+            "owner": owner,
+            "fact": [i for i, cell in enumerate(cells) if i > 0 and cell == "fact"],
+        }
+
+    pending_leaf: dict | None = None
 
     for index, (line_no, line, in_fence) in enumerate(lines):
-        if in_fence:
+        if index <= skip_until:
             continue
 
-        where = f"{path}:{line_no}"
+        blank = not line.strip()
+
+        if in_fence:
+            in_table = False
+            previous_blank = blank
+            continue
+
+        where = f"{path}:{line_no + offset}"
+        column0_marker = line.startswith(":::") and is_valid_container_line(spec, line)
+
+        # Tables: rows continue until a blank line, another block, or a swallowed marker.
+        if in_table:
+            if blank or column0_marker or (BLOCK_START_RE.match(line) and not line.lstrip().startswith("|")):
+                in_table = False
+                table = None
+                pending_leaf = None
+            else:
+                cells = split_cells(line)
+                for cell in cells:
+                    marker = CELL_MARKER_RE.match(cell)
+                    if marker:
+                        report(line_no, f"directive marker {marker.group(1)} inside a table renders as text; directives must start a top-level line", "nested-directive-marker")
+                if table and table["owner"] is not None:
+                    owner = table["owner"]
+                    for column in table["fact"]:
+                        value = cell_text(cells[column]) if column < len(cells) else ""
+                        if value:
+                            check_fact(value, owner.get("from"), True, line_no, f'"{cell_text(cells[0])}"')
+                previous_blank = False
+                continue
+
+        if blank:
+            list_paragraph = False
+            quote_paragraph = False
+            previous_blank = True
+            continue
 
         if re.match(r"^# ", line):
             h1_count += 1
@@ -255,102 +529,188 @@ def check_file(path: Path, spec: Spec | None = None) -> list[str]:
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
             if target.endswith(".md") or ".md#" in target:
-                warnings.append(f"{where}: internal docs link should not target .md source: {target}")
+                report(line_no, f"internal docs link should not target .md source: {target}")
             elif not target.startswith("/"):
-                warnings.append(f"{where}: internal docs link should be root-relative: {target}")
+                report(line_no, f"internal docs link should be root-relative: {target}")
+
+        # List and blockquote context (markers there render as text).
+        indented = len(line) - len(line.lstrip(" ")) >= 1
+        if LIST_ITEM_RE.match(line):
+            list_open = True
+            list_paragraph = True
+            quote_paragraph = False
+        elif QUOTE_RE.match(line):
+            quote_paragraph = True
+            list_paragraph = False
+        elif list_open and (indented and not previous_blank or len(line) - len(line.lstrip(" ")) >= 2):
+            list_paragraph = not previous_blank or list_paragraph
+            nested_marker = re.match(r"^\s*(:{2,3}[A-Za-z0-9_-]*)", line)
+            if nested_marker and (line.lstrip().startswith(":::") or re.match(r"^\s*::[A-Za-z0-9_-]", line)):
+                report(line_no, f"directive marker {nested_marker.group(1)} inside a list item renders as text; directives must start a top-level line", "nested-directive-marker")
+                previous_blank = False
+                continue
+        elif (list_paragraph or quote_paragraph) and not column0_marker:
+            # A lazy continuation line: a marker here that is not a valid container line stays text.
+            container = "list item" if list_paragraph else "blockquote"
+            marker = re.match(r"^(:{2,3}[A-Za-z0-9_-]*)", line)
+            if marker and (line.startswith(":::") or re.match(r"^::[A-Za-z0-9_-]", line)):
+                report(line_no, f"directive marker {marker.group(1)} inside a {container} renders as text; directives must start a top-level line", "nested-directive-marker")
+            previous_blank = False
+            continue
+        else:
+            list_open = False
+            list_paragraph = False
+            quote_paragraph = False
+
+        previous_blank = False
 
         nested = NESTED_MARKER_RE.match(line)
         if nested:
             container = "blockquote" if nested.group("quote") else "list item"
-            warnings.append(
-                f"{where}: directive marker {nested.group('marker')} inside a {container} "
-                "renders as text; directives must start a top-level line"
+            report(
+                line_no,
+                f"directive marker {nested.group('marker')} inside a {container} "
+                "renders as text; directives must start a top-level line",
+                "nested-directive-marker",
             )
+            continue
+
+        if is_table_start(lines, index):
+            open_table(line_no, line)
+            in_table = True
+            skip_until = index + 1
+            continue
+
+        if LIST_ITEM_RE.match(line) or QUOTE_RE.match(line):
             continue
 
         closer = CLOSER_RE.match(line)
         if closer:
             marker = closer.group("marker")
             if not close_frames(stack, marker, spec):
-                warnings.append(f"{where}: closing marker {marker} has no open directive to close")
+                report(line_no, f"closing marker {marker} has no open directive to close", "stray-directive-close")
             continue
 
         match = DIRECTIVE_RE.match(line)
         if not match:
             continue
 
-        name = match.group("name")
+        written = match.group("name")
         is_container = bool(match.group("colons"))
         rest = match.group("rest")
+        attr_text = collect_attr_text(lines, index, rest)
+        raw_attrs = {**parse_extra_attrs(attr_text), **parse_attrs(attr_text)}
+        name, attrs = expand_preset(spec, written, raw_attrs)
 
         if name not in spec.all_directives:
-            warnings.append(f"{where}: unsupported Payload Markdown directive: {name}")
+            report(line_no, f"unsupported Payload Markdown directive: {written}")
             continue
 
-        if name in spec.leaves and is_container:
-            warnings.append(f"{where}: leaf directive should use two colons: {name}")
-        if name in spec.containers and not is_container:
-            warnings.append(f"{where}: container directive should use three colons: {name}")
+        is_wrapper_leaf = not is_container and name in spec.wrapper_leaves
+        if name in spec.leaves and is_container and name not in spec.containers:
+            report(line_no, f"leaf directive should use two colons: {written}")
+        if name in spec.containers and not is_container and not is_wrapper_leaf:
+            report(line_no, f"container directive should use three colons: {written}")
 
         if is_container and name in spec.containers:
             extra = unexpected_text(rest)
             if extra is not None:
                 preview = extra if len(extra) <= 40 else f"{extra[:40]}…"
-                warnings.append(
-                    f"{where}: unexpected text after :::{name}: {preview!r}; attributes must be "
-                    "wrapped in {…} (the line renders as text)"
+                report(
+                    line_no,
+                    f"unexpected text after :::{written}: {preview!r}; attributes must be "
+                    "wrapped in {…} (the line renders as text)",
                 )
                 continue
 
-        attrs = parse_attrs(collect_attr_text(lines, index, rest))
-        check_attributes(spec, name, attrs, where, warnings)
+        attribute_warnings: list[str] = []
+        check_attributes(spec, name, parse_attrs(attr_text), where, attribute_warnings)
+        for warning in attribute_warnings:
+            report(line_no, warning[len(where) + 2 :])
+
+        attr_end = index
+        if "{" in rest and "}" not in rest:
+            for later in range(index + 1, len(lines)):
+                attr_end = later
+                if "}" in lines[later][1]:
+                    break
 
         if name == "button" and "href" not in attrs:
-            warnings.append(f"{where}: button directive should include href")
+            report(line_no, "button directive should include href")
         if name == "badge":
             badge_type = attrs.get("type")
             target = attrs.get("target")
             src = attrs.get("src", "")
             if "src" in attrs and not src.startswith("https://img.shields.io/"):
-                warnings.append(f"{where}: badge src must use https://img.shields.io")
+                report(line_no, "badge src must use https://img.shields.io")
             if not badge_type and "path" not in attrs and "src" not in attrs:
-                warnings.append(f"{where}: badge directive should include type, path, or Shields src")
+                report(line_no, "badge directive should include type, path, or Shields src")
             if badge_type and badge_type not in spec.badge_types:
-                warnings.append(f"{where}: unsupported badge type: {badge_type}")
+                report(line_no, f"unsupported badge type: {badge_type}")
             if badge_type in spec.badge_targets and target not in spec.badge_targets[badge_type]:
-                warnings.append(f"{where}: unsupported badge target for {badge_type}: {target}")
+                report(line_no, f"unsupported badge target for {badge_type}: {target}")
             if badge_type in {"npm", "debian", "apt"} and "package" not in attrs:
-                warnings.append(f"{where}: {badge_type} badge should include package")
+                report(line_no, f"{badge_type} badge should include package")
             if badge_type == "github" and "repo" not in attrs:
-                warnings.append(f"{where}: github badge should include repo")
+                report(line_no, "github badge should include repo")
             if badge_type == "github" and target == "workflow" and "workflow" not in attrs:
-                warnings.append(f"{where}: github workflow badge should include workflow")
+                report(line_no, "github workflow badge should include workflow")
             if badge_type == "static":
                 for required in ("label", "message", "color"):
                     if required not in attrs:
-                        warnings.append(f"{where}: static badge should include {required}")
+                        report(line_no, f"static badge should include {required}")
         if name == "tab" and "value" not in attrs:
-            warnings.append(f"{where}: tab directive should include a stable value")
+            report(line_no, "tab directive should include a stable value")
         if name == "card" and attrs.get("linkScope") == "full":
-            warnings.append(f"{where}: use card linkScope=\"title\" when the body may contain links")
+            report(line_no, 'use card linkScope="title" when the body may contain links')
+
+        frame_state: dict = {"name": name, "line": line_no, "tables": 0}
+
+        if name == "docs-table":
+            kind = attrs.get("kind")
+            if kind is not None and kind.strip() and spec.kinds is not None and kind.strip() not in spec.kinds:
+                report(line_no, f'unknown kind "{kind.strip()}" on docs-table', "unknown-kind")
+            check_id(attrs, "docs-table", line_no)
+            frame_state["from"] = check_bindings(attrs, line_no)
+
+        if name == "entry" and is_container:
+            table_frame = nearest("docs-table")
+            parent = stack[-1] if stack else None
+            if not table_frame and parent and parent["name"] == "entry" and parent["line"] not in entries_with_children:
+                entries_with_children.add(parent["line"])
+                report(parent["line"], "entry has child entries but is not inside a docs-table; they render as separate blocks", "entry-outside-table-with-children")
+            check_id(attrs, "entry", line_no)
+            if "fact" in attrs:
+                check_fact(attrs["fact"], table_frame.get("from") if table_frame else None, bool(table_frame), line_no, "an entry")
+
+        if is_wrapper_leaf:
+            # The one-line form applies to the pipe table that comes next (a blank line between is fine).
+            following = attr_end + 1
+            while following < len(lines) and not lines[following][1].strip() and not lines[following][2]:
+                following += 1
+            if following < len(lines) and is_table_start(lines, following):
+                pending_leaf = frame_state
+            else:
+                report(line_no, '"::docs-table" must be directly above a pipe table; the line is rendered as text', "docs-table-no-table")
+            continue
 
         if is_container and name in spec.containers:
             if name in spec.grids:
                 # Opening a grid closes a grid that is open inside the nearest section.
-                names = [frame[0] for frame in stack]
+                names = [frame["name"] for frame in stack]
                 sections = [i for i, frame_name in enumerate(names) if frame_name == "section"]
                 grids = [i for i, frame_name in enumerate(names) if frame_name in spec.grids]
                 if sections and grids and grids[-1] > sections[-1]:
                     del stack[grids[-1] :]
-            stack.append((name, line_no))
+            stack.append(frame_state)
 
-    for name, line_no in stack:
-        warnings.append(f"{path}:{line_no}: unclosed directive :::{name} (closed automatically at the end)")
+    for frame in stack:
+        report(frame["line"], f"unclosed directive :::{frame['name']} (closed automatically at the end)", "unclosed-directive")
 
-    if h1_count != 1:
-        warnings.append(f"{path}: expected exactly one H1, found {h1_count}")
+    if h1_count != 1 and not fragment:
+        report(None, f"expected exactly one H1, found {h1_count}")
 
-    return warnings
+    return findings
 
 
 def main(argv: list[str]) -> int:
@@ -363,25 +723,33 @@ def main(argv: list[str]) -> int:
             return 2
         spec_path = Path(args[position + 1])
         del args[position : position + 2]
+    as_json = "--json" in args
+    fragment = "--fragment" in args
+    args = [arg for arg in args if arg not in {"--json", "--fragment"}]
 
     paths = [Path(arg) for arg in args]
     if not paths:
         print(
-            "Usage: check_payload_markdown_doc.py [--spec directive-spec.json] <markdown-file> [...]",
+            "Usage: check_payload_markdown_doc.py [--spec directive-spec.json] [--json] [--fragment] <markdown-file> [...]\n"
+            "  --json      print findings as JSON (path, line, code, message)\n"
+            "  --fragment  the files are fragments: skip the one-H1 check",
             file=sys.stderr,
         )
         return 2
 
     spec = load_spec(spec_path)
-    warnings: list[str] = []
+    findings: list[Finding] = []
     for path in paths:
         if path.is_file() and path.suffix == ".md":
-            warnings.extend(check_file(path, spec))
+            findings.extend(check_file(path, spec, fragment))
 
-    for warning in warnings:
-        print(warning)
+    if as_json:
+        print(json.dumps([finding.to_json() for finding in findings], ensure_ascii=False))
+    else:
+        for finding in findings:
+            print(finding)
 
-    return 1 if warnings else 0
+    return 1 if findings else 0
 
 
 if __name__ == "__main__":

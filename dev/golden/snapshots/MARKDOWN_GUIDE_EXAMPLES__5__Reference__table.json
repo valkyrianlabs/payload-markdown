@@ -1,0 +1,65 @@
+{
+  "default": {
+    "closeLabels": [],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-push-format",
+          "fields": {
+            "type": "`table\\|json`",
+            "default": "`table`"
+          },
+          "key": "--format",
+          "kind": "option",
+          "line": 4,
+          "name": "--format",
+          "path": [
+            "--format"
+          ],
+          "summary": "Output format.",
+          "values": {
+            "type": "table|json",
+            "default": "table"
+          },
+          "table": {
+            "caption": "orbit push",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-push-dry-run",
+          "fields": {
+            "type": "`flag`",
+            "default": ""
+          },
+          "key": "--dry-run",
+          "kind": "option",
+          "line": 5,
+          "name": "--dry-run",
+          "path": [
+            "--dry-run"
+          ],
+          "summary": "Print what would be sent.",
+          "values": {
+            "type": "flag",
+            "default": ""
+          },
+          "table": {
+            "caption": "orbit push",
+            "kind": "options"
+          }
+        }
+      ],
+      "errors": [],
+      "headings": [],
+      "links": [],
+      "text": "orbit push\n\nOption\tType\tDefault\tSummary\n\n--format\ttable|json\ttable\tOutput format.\n\n--dry-run\tflag\t\tPrint what would be sent.",
+      "warnings": []
+    }
+  },
+  "source": "MARKDOWN_GUIDE_EXAMPLES[5] Reference table"
+}

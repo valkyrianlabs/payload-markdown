@@ -151,7 +151,7 @@ account; the two are not distinguished.
 
 :::tabs
 
-:::tab[Linux]
+:::tab[Linux]{value="linux"}
 ::docs-table[Linux paths]{kind="paths"}
 | Path | Owner | Mode | Purpose |
 | --- | --- | --- | --- |
@@ -160,7 +160,7 @@ account; the two are not distinguished.
 | `/var/lib/orbit/index` | `orbit` | `0700` | File index. |
 :::
 
-:::tab[macOS]
+:::tab[macOS]{value="macos"}
 ::docs-table[macOS paths]{kind="paths"}
 | Path | Owner | Mode | Purpose |
 | --- | --- | --- | --- |

@@ -4,7 +4,10 @@ import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
+import type { DocsTableVectors } from '../src/directives/docs/vectors'
+
 import { compileMarkdown } from '../src/core/renderMarkdown'
+import { buildDocsTableVectors } from '../src/directives/docs/vectors'
 import { layoutDirectiveRegistry } from '../src/directives/registry'
 import { resolveShieldsBadge, SHIELDS_BADGE_TARGETS } from '../src/directives/shields'
 import { getDirectiveSpec } from '../src/directives/spec'
@@ -249,6 +252,63 @@ describe.skipIf(!python)('Python doc checker', () => {
     // Enum and attribute checks need the spec.
     expect(runChecker(script, [files['bad-enum']]).status).toBe(0)
     expect(runChecker(script, [files['bad-enum']], ['--spec', SKILL_SPEC_PATHS[0]]).status).toBe(1)
+  })
+
+  /**
+   * Parity with the renderer (invariant 9): the checker runs on every input
+   * of the shared docs-table vectors (dist/docs-table-vectors.json, the file
+   * the native pmdocs tool is tested against too). For the codes the checker
+   * implements, it must report exactly what the renderer reports, on the
+   * same lines; on inputs the renderer finds clean it must report nothing.
+   * Row-level codes (joins, duplicates, columns, keys, depth) need the table
+   * model and are left to the renderer.
+   */
+  const CHECKER_CODES = new Set([
+    'docs-table-multiple-tables',
+    'docs-table-no-table',
+    'entry-outside-table-with-children',
+    'invalid-binding',
+    'invalid-id',
+    'nested-directive-marker',
+    'stray-directive-close',
+    'unclosed-directive',
+    'unknown-kind',
+  ])
+
+  it('agrees with the renderer on every docs-table vector', async () => {
+    const vectors: DocsTableVectors = fs.existsSync('dist/docs-table-vectors.json')
+      ? JSON.parse(fs.readFileSync('dist/docs-table-vectors.json', 'utf8'))
+      : await buildDocsTableVectors()
+    const vectorDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pmd-vectors-'))
+
+    expect(vectors.vectors.length).toBeGreaterThan(30)
+
+    for (const vector of vectors.vectors) {
+      const file = path.join(vectorDir, `${vector.name}.md`)
+      const spec = path.join(vectorDir, `${vector.name}.spec.json`)
+
+      fs.writeFileSync(file, vector.markdown)
+      // A vector with site settings is checked against the site's spec (its kinds and presets).
+      fs.writeFileSync(spec, JSON.stringify(getDirectiveSpec(vector.config ?? {})))
+
+      for (const script of CHECKER_PATHS) {
+        const result = spawnSync('python3', [script, '--spec', spec, '--json', '--fragment', file], { encoding: 'utf8' })
+        const findings = JSON.parse(result.stdout || '[]') as Array<{ code: null | string; line: number; message: string }>
+        const checker = findings
+          .filter((finding) => finding.code && CHECKER_CODES.has(finding.code))
+          .map((finding) => `${finding.line}:${finding.code}`)
+          .sort()
+        const renderer = vector.diagnostics
+          .filter((diagnostic) => diagnostic.code && CHECKER_CODES.has(diagnostic.code))
+          .map((diagnostic) => `${diagnostic.line}:${diagnostic.code}`)
+          .sort()
+
+        expect({ name: vector.name, script, stderr: result.stderr }).toEqual({ name: vector.name, script, stderr: '' })
+        expect({ name: vector.name, checker }).toEqual({ name: vector.name, checker: renderer })
+        if (vector.diagnostics.length === 0)
+          expect({ name: vector.name, findings: findings.map((finding) => finding.message) }).toEqual({ name: vector.name, findings: [] })
+      }
+    }
   })
 
   it('reports nothing for the repository docs and skill examples', () => {
