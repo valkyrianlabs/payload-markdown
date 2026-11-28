@@ -1,29 +1,29 @@
 # Reference tables: docs-table and entry
 
-Reference documentation (options, config keys, commands, exit codes, paths, support matrices, glossaries) gets a structured primitive. The new syntax is additive: existing content renders as before, except Markdown where a closing `:::` sat directly under a table row or a list item, which now closes its directive instead of being swallowed (see [A friendlier grammar](#a-friendlier-grammar)).
+Reference documentation (options, config keys, commands, exit codes, paths, support matrices, glossaries) gets a structured primitive. The new syntax is additive: existing content renders as before, except Markdown where a closing `:::` sat directly under a table row or a list item, which now closes its directive instead of being swallowed (see “A friendlier grammar” below).
 
 #### `docs-table`: an ordinary pipe table, upgraded
 
 Put `::docs-table[Caption]{…}` on the line above an existing pipe table (a blank line between is fine). The table still reads as a table on GitHub; the rendered version gets a caption, a stable anchor per row, typed columns and, for dotted names, a tree:
 
 ```md
-::docs-table[Preview settings]{kind="fields"}
+::docs-table[Sync settings]{kind="fields"}
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `preview.max_render_pixels` | `64000000` | Largest image the server renders. |
-| `preview.media.remote` | `hydrate` | How HTTP lanes read a remote file. |
+| `sync.interval` | `30s` | How often a remote is polled. |
+| `sync.conflicts.strategy` | `keep-both` | What happens when both sides changed a file. |
 ```
 
 The container form `:::docs-table … :::` holds the table plus `:::entry` blocks. An entry with the same name as a row joins it: its attributes add fields and its body (lists, code, callouts, anything) becomes the row's expandable detail. Entries can also be the only source of rows, and nest for command trees:
 
 ```md
-:::docs-table[vh vault recovery]{kind="commands" expand="1"}
+:::docs-table[orbit commands]{kind="commands" expand="1"}
 
-:::entry[recovery set]{args="<vault>" perm="vault.manage"}
-Change a vault's file-recovery settings.
+:::entry[remote add]{args="<name> <url>"}
+Add a remote and fetch its index.
 
-:::entry[--mode]{type="off|local-snapshots|provider-versioning"}
-Recovery mode.
+:::entry[--mode]{type="mirror|two-way|read-only"}
+How this replica syncs with the remote.
 :::
 
 :::
@@ -34,8 +34,8 @@ Recovery mode.
 - **Layouts:** `table` (default), `tree` (indented rows with depth guides and disclosure buttons, `expand="all|none|N"`) and `list` (stacked blocks). A container narrower than 36rem stacks rows into blocks with each value beside its label (`stack="never"` keeps the table).
 - **Details:** an entry's body is a detail row under its row, collapsed by default; `details="open"` on the table, or `open` / `open="false"` on an entry, changes that. `summary="…"` on an entry is its summary when the body has no first paragraph.
 - **Interactive, and readable without JavaScript:** `MarkdownRenderer`'s client component toggles rows and details, adds expand all / collapse all, a filter box (`filter`, or `filter="Placeholder…"`) that matches names and summaries, keeps ancestors visible and announces the count, a copy-link button on every row, and opens, scrolls to and focuses the row named in the URL fragment (also inside a tab). Everything is a real `<table>` with row and column headers, explicit table roles (so the stacked layout keeps its semantics) and `<button aria-expanded aria-controls>` controls. Without scripting and in print every row and detail is shown and the controls are hidden. Pages that render with `renderMarkdown()` and mount neither the stylesheet nor `MarkdownRendererClient` should use `details="open"` and the default `expand` for fully static output.
-- **Typed fields:** names as code with their anchor, types as chips (alternatives split on `|`; a type cannot contain a literal `|`), defaults as code, `since`, `deprecated` and `required` as badges, `args` after the name, `yes`/`no`/`partial` as marks in `matrix` tables; other fields become a column when listed in `columns`, otherwise a labelled line in the detail. A `<placeholder>` written without code in a name cell stays literal, so `set <vault>` joins `:::entry[set <vault>]`.
-- **Ids:** `<caption>-<path>`, for example `preview-settings-preview-media-remote`, unique per page and never dependent on row order. `#id` on a table or an entry is slugged the same way and starts with a letter, so an id cannot clobber page globals such as `__next_f`.
+- **Typed fields:** names as code with their anchor, types as chips (alternatives split on `|`; a type cannot contain a literal `|`), defaults as code, `since`, `deprecated` and `required` as badges, `args` after the name, `yes`/`no`/`partial` as marks in `matrix` tables; other fields become a column when listed in `columns`, otherwise a labelled line in the detail. A `<placeholder>` written without code in a name cell stays literal, so `remote add <name>` joins `:::entry[remote add <name>]`.
+- **Ids:** `<caption>-<path>`, for example `sync-settings-sync-conflicts-strategy`, unique per page and never dependent on row order. `#id` on a table or an entry is slugged the same way and starts with a letter, so an id cannot clobber page globals such as `__next_f`.
 - **`:::entry` on its own** is a single reference block (one endpoint, one function).
 - **Design, themes and palettes:** a framed table with a caption bar, a sticky header when `--pmd-docs-max-height` makes it a scroll context, hover, target and focus states, in both colour schemes. Theme groups `docsTable` (`default`, `panel`, `muted`, `glass`, `plain`) and `entry` (`default`, `muted`, `glass`, `plain`), exported from the root as `DEFAULT_DOCS_TABLE_THEMES` and `DEFAULT_ENTRY_THEMES`; `dense`, `striped`, `palette="…"`; optional tokens `--pmd-docs-rule`, `--pmd-docs-head-bg`, `--pmd-docs-hover`, `--pmd-docs-stripe`, `--pmd-docs-guide`, `--pmd-docs-indent`, `--pmd-docs-max-height` and `--pmd-docs-scroll-margin`; hooks `data-directive="docs-table"`, `vl-md-docs-table`, `vl-md-entry`.
 
