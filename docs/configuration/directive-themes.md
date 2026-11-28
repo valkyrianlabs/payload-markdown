@@ -114,6 +114,8 @@ Collection themes merge after plugin-level themes. If a collection theme has the
 - `cell`
 - `columns`
 - `details`
+- `docsTable` (`:::docs-table` wrappers)
+- `entry` (standalone `:::entry` blocks and the blocks of a `layout="list"` table)
 - `section`
 - `steps`
 - `tab`
@@ -201,6 +203,8 @@ import {
   DEFAULT_CELL_THEMES,
   DEFAULT_COLUMNS_THEMES,
   DEFAULT_DETAILS_THEMES,
+  DEFAULT_DOCS_TABLE_THEMES,
+  DEFAULT_ENTRY_THEMES,
   DEFAULT_SECTION_THEMES,
   DEFAULT_STEPS_THEMES,
   DEFAULT_TAB_THEMES,

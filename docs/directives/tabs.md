@@ -36,24 +36,26 @@ npm install payload-markdown
 
 ## `:::tabs`
 
-Attributes:
-
-- `default`: selected tab value on first render
-- `theme`: tabs container theme
-- `palette`: colour palette for the surface, border and links (see [Palettes](/configuration/palettes))
-- `tabTheme`: default child tab panel theme
+::docs-table[tabs attributes]{kind="options" #tabs-attributes}
+| Attribute | Type | Default | Summary |
+| --- | --- | --- | --- |
+| `default` | `string` | first tab | Selected tab value on first render. |
+| `theme` | `string` | `default` | Tabs container theme. |
+| `palette` | `palette` | | Colour palette for the surface, border and links (see [Palettes](/configuration/palettes)). |
+| `tabTheme` | `string` | | Default child tab panel theme. |
 
 When `default` is missing or does not match a child tab value, the first tab is selected.
 
 ## `:::tab`
 
-Attributes:
-
-- `[Label]`: visible tab label, preferred for new Markdown
-- `label`: visible tab label retained for existing Markdown
-- `value`: stable tab identity
-- `theme`: tab panel theme
-- `disabled`: optional disabled trigger state
+::docs-table[tab attributes]{kind="options" #tab-attributes}
+| Attribute | Type | Default | Summary |
+| --- | --- | --- | --- |
+| `[Label]` | `text` | | Visible tab label, preferred for new Markdown. |
+| `label` | `text` | | Visible tab label retained for existing Markdown. |
+| `value` | `string` | from the label | Stable tab identity. |
+| `theme` | `string` | | Tab panel theme. |
+| `disabled` | `flag` | | Optional disabled trigger state. |
 
 If `value` is missing, the renderer derives one from `[Label]` or `label`. If both are missing, it generates a safe fallback.
 

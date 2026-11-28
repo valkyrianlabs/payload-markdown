@@ -27,6 +27,8 @@ import {
   DEFAULT_CODE_LANGS,
   DEFAULT_COLUMNS_THEMES,
   DEFAULT_DETAILS_THEMES,
+  DEFAULT_DOCS_TABLE_THEMES,
+  DEFAULT_ENTRY_THEMES,
   DEFAULT_SECTION_THEMES,
   DEFAULT_STEPS_THEMES,
   DEFAULT_TAB_THEMES,
@@ -57,7 +59,7 @@ import {
 } from 'payload-markdown/client'
 ```
 
-`PayloadMarkdownField` is the same component as the server export's `PayloadMarkdownField`. Fields created by `markdownField()` use the admin component path `<package>/server#PayloadMarkdownField`, where `<package>` is the name you installed (`payload-markdown` or `@valkyrianlabs/payload-markdown`), so existing import maps for the scoped package do not change; `<package>/client#PayloadMarkdownField` resolves to the same component. `MarkdownRendererClient` adds tab and code-copy behavior to HTML rendered with `renderMarkdown()`: render it with `containerId` set to the id of the element that contains the HTML.
+`PayloadMarkdownField` is the same component as the server export's `PayloadMarkdownField`. Fields created by `markdownField()` use the admin component path `<package>/server#PayloadMarkdownField`, where `<package>` is the name you installed (`payload-markdown` or `@valkyrianlabs/payload-markdown`), so existing import maps for the scoped package do not change; `<package>/client#PayloadMarkdownField` resolves to the same component. `MarkdownRendererClient` adds tab, code-copy and reference-table behavior (disclosure, expand and collapse all, filter, deep links, copy-link buttons) to HTML rendered with `renderMarkdown()`: render it with `containerId` set to the id of the element that contains the HTML. Reference tables with collapsed rows need it and the stylesheet, as tabs do; see [Reference Tables](/directives/reference-tables#collapsed-rows-need-the-client-component).
 
 MCP export (server-only, for `@payloadcms/plugin-mcp` and custom agents):
 
@@ -93,13 +95,19 @@ import {
 } from 'payload-markdown/render'
 ```
 
-Directive spec (generated from the directive registry at build time; the same data `getDirectiveSpec()` returns):
+Directive spec (generated from the directive registry at build time; the same data `getDirectiveSpec()` returns; `getDirectiveSpec({ docs, directives })` adds a site's kinds and presets):
 
 ```ts
 import spec from 'payload-markdown/directive-spec.json' with { type: 'json' }
 ```
 
-The spec lists every directive (`kind`, open and close markers, `[label]` attribute), its attributes with a `type` (`url`, `enum`, `string`, `boolean` or `number`), allowed values and theme group, the built-in theme names, badge types and targets, tab-value and heading-slug rules, and parser constraints. `specVersion` changes only when the JSON shape changes.
+The spec lists every directive (`kind`, open and close markers, `[label]` attribute; `forms` and `leaf` for a directive that also has a one-line form, `openAttributes` when any attribute is accepted), its attributes with a `type` (`url`, `enum`, `string`, `boolean` or `number`) and an optional `format` (`icon`, `palette`, `kind`), allowed values and theme group, the built-in theme names, badge types and targets, tab-value and heading-slug rules, parser constraints, and `docsTable` (reference-table kinds, row and id rules, the binding grammar and diagnostics). `specVersion` changes only when the JSON shape changes; readers must ignore keys, `format` values and optional fields they do not know (`notes` in the spec says so too).
+
+Reference-table vectors (Markdown inputs with the tables, rows, bindings, entries and diagnostics the renderer extracts; the native `pmdocs` tool and the skills' checker are tested against them):
+
+```ts
+import vectors from 'payload-markdown/docs-table-vectors.json' with { type: 'json' }
+```
 
 Stylesheet export:
 
@@ -136,6 +144,7 @@ type RenderMarkdownConfig = MarkdownRenderConfig & {
 
 type RenderedMarkdown = {
   diagnostics: RenderDiagnostic[]
+  entries: DocEntry[]
   errors: string[]
   headings: Array<{ depth: number; id: string; text: string }>
   html: string
@@ -150,13 +159,39 @@ type RenderDiagnostic = {
   line?: number
   message: string
   severity: 'error' | 'info' | 'warning'
-  source: 'code' | 'directive' | 'icon' | 'render' | 'theme'
+  // config: a problem with the render configuration (e.g. a directive preset), repeated on every render
+  source: 'code' | 'config' | 'directive' | 'icon' | 'render' | 'theme'
 }
 ```
 
 Like `MarkdownRenderer`, `renderMarkdown` applies the plugin defaults for `scope` (default `field`) and `collectionSlug` from `settings`, or from the process-wide settings registry when `settings` is omitted. `readPayloadMarkdownSettings(source)` returns the settings stored on a Payload config or instance.
 
 `links` lists authored URLs before sanitization; unsafe directive links are removed from `html` and reported in `diagnostics`.
+
+## Reference Entries
+
+`entries` lists the rows of every `docs-table` and every standalone `:::entry`: tables in the order they start in the source, each table's rows in tree order. `id` is the exact row id in `html`, so it is safe to link to.
+
+```ts
+type DocEntry = {
+  id: string
+  name: string
+  path: string[]
+  depth: number
+  kind: string
+  key: string // the binding key: path with <…> positionals removed
+  fields: Record<string, string> // as authored; absent fields are left out
+  values: Record<string, string> // comparable values of the fields
+  summary?: string
+  fact?: string // explicit binding, resolved against the table's from
+  parent?: string // the parent row's id
+  line?: number
+  synthetic?: true // a tree parent the table did not write
+  table?: { caption?: string; from?: string; id?: string; kind: string }
+}
+```
+
+Diagnostics of reference tables have stable codes (listed in [Reference Tables](/directives/reference-tables#diagnostics)); `entry-unmatched` and `entry-attribute-typo` are `info`, which never fail a strict check.
 
 ## `PayloadMarkdownConfig`
 
@@ -247,10 +282,40 @@ type MarkdownConfig = {
 ```ts
 type MarkdownRenderConfig = {
   code?: MarkdownCodeConfig
+  directives?: { presets?: Record<string, MarkdownDirectivePreset> }
+  docs?: MarkdownDocsConfig
   icons?: PayloadMarkdownIconsConfig
   themes?: MarkdownDirectiveThemes
 } & MarkdownConfig
+
+// A short directive name: `:::flags` reads as `:::docs-table{kind="options"}`.
+type MarkdownDirectivePreset = { attributes?: Record<string, boolean | string>; use: string }
+
+// Reference-table kinds to add, or to change field by field.
+type MarkdownDocsConfig = { kinds?: Record<string, MarkdownDocsKind> }
+
+type MarkdownDocsKind = {
+  columns?: string[] // default columns of an entries-only table
+  description?: string
+  empty?: string[] // values that mean "no value" for fact checks
+  entry?: string // row kind (data-kind)
+  entryKinds?: Array<{ kind: string; prefix: string }> // row kinds chosen by name prefix
+  extends?: string // default 'generic'
+  fields?: Record<string, MarkdownDocsKindField>
+  layout?: 'list' | 'table' | 'tree'
+  tree?: string // default tree separator
+}
+
+type MarkdownDocsKindField = {
+  aliases?: string[] // header texts that map to the field, case-insensitive
+  inline?: boolean // shown after the name when not a column
+  label?: string
+  prose?: boolean // never compared by pmdocs facts check
+  render?: 'badge' | 'boolean' | 'code' | 'markdown' | 'type'
+}
 ```
+
+`docs` and `directives` layer like `themes`: plugin, collection, then render config.
 
 ## `ConfigOptions`
 
@@ -316,6 +381,11 @@ Static directives:
 - `tabs`
 - `tab`
 
+Reference directives:
+
+- `docs-table` (also `::docs-table` directly above a pipe table)
+- `entry`
+
 Close markers:
 
 - `:::`
@@ -333,6 +403,8 @@ type MarkdownDirectiveThemes = {
   cell?: MarkdownDirectiveThemeGroup
   columns?: MarkdownDirectiveThemeGroup
   details?: MarkdownDirectiveThemeGroup
+  docsTable?: MarkdownDirectiveThemeGroup
+  entry?: MarkdownDirectiveThemeGroup
   section?: MarkdownDirectiveThemeGroup
   steps?: MarkdownDirectiveThemeGroup
   tab?: MarkdownDirectiveThemeGroup
@@ -403,6 +475,21 @@ Details:
 - `default`
 - `muted`
 - `glass`
+
+Docs table:
+
+- `default`
+- `panel`
+- `muted`
+- `glass`
+- `plain`
+
+Entry:
+
+- `default`
+- `muted`
+- `glass`
+- `plain`
 
 TOC:
 

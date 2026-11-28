@@ -12,6 +12,183 @@
           "column": 1
         }
       ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "callout-attributes-label",
+          "fields": {
+            "type": "`text`",
+            "default": ""
+          },
+          "key": "[Label]",
+          "kind": "option",
+          "line": 30,
+          "name": "[Label]",
+          "path": [
+            "[Label]"
+          ],
+          "summary": "Optional title displayed above the body, preferred for new Markdown.",
+          "values": {
+            "type": "text",
+            "default": ""
+          },
+          "table": {
+            "caption": "callout attributes",
+            "id": "callout-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "callout-attributes-variant",
+          "fields": {
+            "type": "`note\\|info\\|tip\\|warning\\|danger\\|success`",
+            "default": "`note`"
+          },
+          "key": "variant",
+          "kind": "option",
+          "line": 31,
+          "name": "variant",
+          "path": [
+            "variant"
+          ],
+          "summary": "Meaning of the callout, which sets its colour and default icon.",
+          "values": {
+            "type": "note|info|tip|warning|danger|success",
+            "default": "note"
+          },
+          "table": {
+            "caption": "callout attributes",
+            "id": "callout-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "callout-attributes-theme",
+          "fields": {
+            "type": "`string`",
+            "default": "`soft`"
+          },
+          "key": "theme",
+          "kind": "option",
+          "line": 32,
+          "name": "theme",
+          "path": [
+            "theme"
+          ],
+          "summary": "Callout theme name.",
+          "values": {
+            "type": "string",
+            "default": "soft"
+          },
+          "table": {
+            "caption": "callout attributes",
+            "id": "callout-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "callout-attributes-title",
+          "fields": {
+            "type": "`text`",
+            "default": ""
+          },
+          "key": "title",
+          "kind": "option",
+          "line": 33,
+          "name": "title",
+          "path": [
+            "title"
+          ],
+          "summary": "Optional title retained for existing Markdown.",
+          "values": {
+            "type": "text",
+            "default": ""
+          },
+          "table": {
+            "caption": "callout attributes",
+            "id": "callout-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "callout-attributes-icon",
+          "fields": {
+            "type": "`icon`",
+            "default": ""
+          },
+          "key": "icon",
+          "kind": "option",
+          "line": 34,
+          "name": "icon",
+          "path": [
+            "icon"
+          ],
+          "summary": "Local icon reference such as `@fa-duotone/triangle-exclamation`, optionally with its own palette: `@fa-duotone/triangle-exclamation palette=amber`.",
+          "values": {
+            "type": "icon",
+            "default": ""
+          },
+          "table": {
+            "caption": "callout attributes",
+            "id": "callout-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "callout-attributes-palette",
+          "fields": {
+            "type": "`palette`",
+            "default": ""
+          },
+          "key": "palette",
+          "kind": "option",
+          "line": 35,
+          "name": "palette",
+          "path": [
+            "palette"
+          ],
+          "summary": "Colour palette for the callout's surface, border, links and icon (see [Palettes](/configuration/palettes)).",
+          "values": {
+            "type": "palette",
+            "default": ""
+          },
+          "table": {
+            "caption": "callout attributes",
+            "id": "callout-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "callout-attributes-iconpalette",
+          "fields": {
+            "type": "`palette`",
+            "default": ""
+          },
+          "key": "iconPalette",
+          "kind": "option",
+          "line": 36,
+          "name": "iconPalette",
+          "path": [
+            "iconPalette"
+          ],
+          "summary": "Palette for the icon when it sets none.",
+          "values": {
+            "type": "palette",
+            "default": ""
+          },
+          "table": {
+            "caption": "callout attributes",
+            "id": "callout-attributes",
+            "kind": "options"
+          }
+        }
+      ],
       "errors": [],
       "headings": [
         {
@@ -46,7 +223,7 @@
           "url": "/configuration/palettes"
         }
       ],
-      "text": "title: Callout\nnavTitle: Callout\ndescription: Use callouts for emphasized notes, warnings, tips, and status messages.\norder: 210\nstatus: published\ntags:\n\ndirectives\n\ncallout\n\nCallout\n\nUse :::callout for emphasized notes, warnings, tips, and status messages.\n\n:::callout[Read this first]{\n  variant=\"warning\"\n  theme=\"soft\"\n}\nContent stays Markdown.\n:::\n\nAttributes\n\nvariant: note, info, tip, warning, danger, or success\n\ntheme: callout theme name\n\n[Label]: optional title displayed above the body, preferred for new Markdown\n\ntitle: optional title retained for existing Markdown\n\nicon: local icon reference such as @fa-duotone/triangle-exclamation, optionally with its own palette: @fa-duotone/triangle-exclamation palette=amber\n\npalette: colour palette for the callout's surface, border, links and icon (see Palettes)\n\niconPalette: palette for the icon when it sets none\n\nDefaults:\n\nvariant=\"note\"\n\ntheme=\"soft\"\n\nUnknown variants fall back to note and produce a non-fatal diagnostic where diagnostics are available.\n\nExisting title=\"\" content remains valid. If [Label] and title are both present, [Label] is used. Differing values produce a non-fatal diagnostic.\n\nMarkdown Content\n\nCallouts support nested Markdown:\n\n:::callout[Use the server renderer]{variant=\"tip\"}\nRender fields with:\n\n```tsx\n<MarkdownRenderer markdown={post.content} />\n```\n:::\n\nVariants\n\nUse variants semantically:\n\nnote: neutral supporting context\n\ninfo: explanatory context\n\ntip: recommended usage or helpful shortcut\n\nwarning: important caveat\n\ndanger: destructive or breaking behavior\n\nsuccess: confirmation or completed state\n\nThemes\n\nBuilt-in callout themes:\n\nsoft\n\nsolid\n\nglass\n\nRegister custom callout themes in config:\n\npayloadMarkdown({\n  themes: {\n    callout: {\n      items: [\n        {\n          name: 'blueprint',\n          classes: 'rounded-xl border border-cyan-400/40 bg-cyan-950/30 px-4 py-3',\n        },\n      ],\n    },\n  },\n})\n\nThen select it in Markdown:\n\n:::callout[Blueprint]{\n  variant=\"info\"\n  theme=\"blueprint\"\n}\nThis callout uses a source-defined theme.\n:::",
+      "text": "title: Callout\nnavTitle: Callout\ndescription: Use callouts for emphasized notes, warnings, tips, and status messages.\norder: 210\nstatus: published\ntags:\n\ndirectives\n\ncallout\n\nCallout\n\nUse :::callout for emphasized notes, warnings, tips, and status messages.\n\n:::callout[Read this first]{\n  variant=\"warning\"\n  theme=\"soft\"\n}\nContent stays Markdown.\n:::\n\nAttributes\n\ncallout attributes\n\nAttribute\tType\tDefault\tSummary\n\n[Label]\ttext\t\tOptional title displayed above the body, preferred for new Markdown.\n\nvariant\tnote|info|tip|warning|danger|success\tnote\tMeaning of the callout, which sets its colour and default icon.\n\ntheme\tstring\tsoft\tCallout theme name.\n\ntitle\ttext\t\tOptional title retained for existing Markdown.\n\nicon\ticon\t\tLocal icon reference such as @fa-duotone/triangle-exclamation, optionally with its own palette: @fa-duotone/triangle-exclamation palette=amber.\n\npalette\tpalette\t\tColour palette for the callout's surface, border, links and icon (see Palettes).\n\niconPalette\tpalette\t\tPalette for the icon when it sets none.\n\nUnknown variants fall back to note and produce a non-fatal diagnostic where diagnostics are available.\n\nExisting title=\"\" content remains valid. If [Label] and title are both present, [Label] is used. Differing values produce a non-fatal diagnostic.\n\nMarkdown Content\n\nCallouts support nested Markdown:\n\n:::callout[Use the server renderer]{variant=\"tip\"}\nRender fields with:\n\n```tsx\n<MarkdownRenderer markdown={post.content} />\n```\n:::\n\nVariants\n\nUse variants semantically:\n\nnote: neutral supporting context\n\ninfo: explanatory context\n\ntip: recommended usage or helpful shortcut\n\nwarning: important caveat\n\ndanger: destructive or breaking behavior\n\nsuccess: confirmation or completed state\n\nThemes\n\nBuilt-in callout themes:\n\nsoft\n\nsolid\n\nglass\n\nRegister custom callout themes in config:\n\npayloadMarkdown({\n  themes: {\n    callout: {\n      items: [\n        {\n          name: 'blueprint',\n          classes: 'rounded-xl border border-cyan-400/40 bg-cyan-950/30 px-4 py-3',\n        },\n      ],\n    },\n  },\n})\n\nThen select it in Markdown:\n\n:::callout[Blueprint]{\n  variant=\"info\"\n  theme=\"blueprint\"\n}\nThis callout uses a source-defined theme.\n:::",
       "warnings": [
         "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
       ]

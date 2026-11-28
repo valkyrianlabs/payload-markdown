@@ -1,0 +1,1037 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 756,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 19,
+        "to": 756
+      },
+      {
+        "from": 3273,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 82,
+        "to": 3273
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 27,
+          "column": 1
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "docs-table-attributes-caption",
+          "fields": {
+            "type": "`text`",
+            "default": ""
+          },
+          "key": "[Caption]",
+          "kind": "option",
+          "line": 89,
+          "name": "[Caption]",
+          "path": [
+            "[Caption]"
+          ],
+          "summary": "Shown above the table; also the prefix of the row ids.",
+          "values": {
+            "type": "text",
+            "default": ""
+          },
+          "table": {
+            "caption": "docs-table attributes",
+            "id": "docs-table-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "docs-table-attributes-kind",
+          "fields": {
+            "type": "`string`",
+            "default": "`generic`"
+          },
+          "key": "kind",
+          "kind": "option",
+          "line": 90,
+          "name": "kind",
+          "path": [
+            "kind"
+          ],
+          "summary": "Preset of columns, header aliases and field rendering (see below).",
+          "values": {
+            "type": "string",
+            "default": "generic"
+          },
+          "table": {
+            "caption": "docs-table attributes",
+            "id": "docs-table-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "docs-table-attributes-layout",
+          "fields": {
+            "type": "`table\\|tree\\|list`",
+            "default": "the kind's"
+          },
+          "key": "layout",
+          "kind": "option",
+          "line": 91,
+          "name": "layout",
+          "path": [
+            "layout"
+          ],
+          "summary": "How rows are laid out.",
+          "values": {
+            "type": "table|tree|list",
+            "default": "the kind's"
+          },
+          "table": {
+            "caption": "docs-table attributes",
+            "id": "docs-table-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "docs-table-attributes-columns",
+          "fields": {
+            "type": "`string`",
+            "default": ""
+          },
+          "key": "columns",
+          "kind": "option",
+          "line": 92,
+          "name": "columns",
+          "path": [
+            "columns"
+          ],
+          "summary": "Comma-separated field keys to show, in order; `name` always comes first.",
+          "values": {
+            "type": "string",
+            "default": ""
+          },
+          "table": {
+            "caption": "docs-table attributes",
+            "id": "docs-table-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "docs-table-attributes-tree",
+          "fields": {
+            "type": "`string`",
+            "default": "the kind's"
+          },
+          "key": "tree",
+          "kind": "option",
+          "line": 93,
+          "name": "tree",
+          "path": [
+            "tree"
+          ],
+          "summary": "Separator that builds a hierarchy from names (`.` or `/`); missing parents are created.",
+          "values": {
+            "type": "string",
+            "default": "the kind's"
+          },
+          "table": {
+            "caption": "docs-table attributes",
+            "id": "docs-table-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "docs-table-attributes-expand",
+          "fields": {
+            "type": "`all\\|none\\|N`",
+            "default": "`all`"
+          },
+          "key": "expand",
+          "kind": "option",
+          "line": 94,
+          "name": "expand",
+          "path": [
+            "expand"
+          ],
+          "summary": "In the `tree` layout, rows deeper than N start collapsed.",
+          "values": {
+            "type": "all|none|N",
+            "default": "all"
+          },
+          "table": {
+            "caption": "docs-table attributes",
+            "id": "docs-table-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "docs-table-attributes-details",
+          "fields": {
+            "type": "`closed\\|open`",
+            "default": "`closed`"
+          },
+          "key": "details",
+          "kind": "option",
+          "line": 95,
+          "name": "details",
+          "path": [
+            "details"
+          ],
+          "summary": "Whether detail rows start collapsed or expanded.",
+          "values": {
+            "type": "closed|open",
+            "default": "closed"
+          },
+          "table": {
+            "caption": "docs-table attributes",
+            "id": "docs-table-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "docs-table-attributes-filter",
+          "fields": {
+            "type": "`flag\\|text`",
+            "default": ""
+          },
+          "key": "filter",
+          "kind": "option",
+          "line": 96,
+          "name": "filter",
+          "path": [
+            "filter"
+          ],
+          "summary": "Adds a filter box; a value is its placeholder.",
+          "values": {
+            "type": "flag|text",
+            "default": ""
+          },
+          "table": {
+            "caption": "docs-table attributes",
+            "id": "docs-table-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "docs-table-attributes-stack",
+          "fields": {
+            "type": "`auto\\|never`",
+            "default": "`auto`"
+          },
+          "key": "stack",
+          "kind": "option",
+          "line": 97,
+          "name": "stack",
+          "path": [
+            "stack"
+          ],
+          "summary": "`auto` stacks rows into blocks in a narrow container.",
+          "values": {
+            "type": "auto|never",
+            "default": "auto"
+          },
+          "table": {
+            "caption": "docs-table attributes",
+            "id": "docs-table-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "docs-table-attributes-dense",
+          "fields": {
+            "type": "`flag`",
+            "default": ""
+          },
+          "key": "dense",
+          "kind": "option",
+          "line": 98,
+          "name": "dense",
+          "path": [
+            "dense"
+          ],
+          "summary": "Tighter rows.",
+          "values": {
+            "type": "flag",
+            "default": ""
+          },
+          "table": {
+            "caption": "docs-table attributes",
+            "id": "docs-table-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "docs-table-attributes-striped",
+          "fields": {
+            "type": "`flag`",
+            "default": ""
+          },
+          "key": "striped",
+          "kind": "option",
+          "line": 99,
+          "name": "striped",
+          "path": [
+            "striped"
+          ],
+          "summary": "Alternate row backgrounds.",
+          "values": {
+            "type": "flag",
+            "default": ""
+          },
+          "table": {
+            "caption": "docs-table attributes",
+            "id": "docs-table-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "docs-table-attributes-theme",
+          "fields": {
+            "type": "`string`",
+            "default": "`default`"
+          },
+          "key": "theme",
+          "kind": "option",
+          "line": 100,
+          "name": "theme",
+          "path": [
+            "theme"
+          ],
+          "summary": "`default`, `panel`, `muted`, `glass` or `plain`.",
+          "values": {
+            "type": "string",
+            "default": "default"
+          },
+          "table": {
+            "caption": "docs-table attributes",
+            "id": "docs-table-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "docs-table-attributes-palette",
+          "fields": {
+            "type": "`string`",
+            "default": ""
+          },
+          "key": "palette",
+          "kind": "option",
+          "line": 101,
+          "name": "palette",
+          "path": [
+            "palette"
+          ],
+          "summary": "Colour palette, as on other directives.",
+          "values": {
+            "type": "string",
+            "default": ""
+          },
+          "table": {
+            "caption": "docs-table attributes",
+            "id": "docs-table-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "docs-table-attributes-id",
+          "fields": {
+            "type": "`id`",
+            "default": ""
+          },
+          "key": "#id",
+          "kind": "option",
+          "line": 102,
+          "name": "#id",
+          "path": [
+            "#id"
+          ],
+          "summary": "Wrapper id and row-id prefix.",
+          "values": {
+            "type": "id",
+            "default": ""
+          },
+          "table": {
+            "caption": "docs-table attributes",
+            "id": "docs-table-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "docs-table-attributes-from-keep-omit-complete",
+          "fields": {
+            "type": "`string`",
+            "default": ""
+          },
+          "key": "from, keep, omit, complete",
+          "kind": "option",
+          "line": 103,
+          "name": "from, keep, omit, complete",
+          "path": [
+            "from, keep, omit, complete"
+          ],
+          "summary": "Source bindings (see [Source bindings](#source-bindings)).",
+          "values": {
+            "type": "string",
+            "default": ""
+          },
+          "table": {
+            "caption": "docs-table attributes",
+            "id": "docs-table-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "entry-attributes-name",
+          "fields": {
+            "type": "`text`"
+          },
+          "key": "[Name]",
+          "kind": "option",
+          "line": 108,
+          "name": "[Name]",
+          "path": [
+            "[Name]"
+          ],
+          "summary": "The entry's name. `<…>` is kept literally (`[set <vault>]`).",
+          "values": {
+            "type": "text"
+          },
+          "table": {
+            "caption": "entry attributes",
+            "id": "entry-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "entry-attributes-kind",
+          "fields": {
+            "type": "`string`"
+          },
+          "key": "kind",
+          "kind": "option",
+          "line": 109,
+          "name": "kind",
+          "path": [
+            "kind"
+          ],
+          "summary": "The row's kind (`data-kind`); on a standalone entry, the kind whose fields it uses.",
+          "values": {
+            "type": "string"
+          },
+          "table": {
+            "caption": "entry attributes",
+            "id": "entry-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "entry-attributes-open",
+          "fields": {
+            "type": "`flag`"
+          },
+          "key": "open",
+          "kind": "option",
+          "line": 110,
+          "name": "open",
+          "path": [
+            "open"
+          ],
+          "summary": "Starts this row's detail expanded (`open=\"false\"` collapses it under `details=\"open\"`).",
+          "values": {
+            "type": "flag"
+          },
+          "table": {
+            "caption": "entry attributes",
+            "id": "entry-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "entry-attributes-summary",
+          "fields": {
+            "type": "`text`"
+          },
+          "key": "summary",
+          "kind": "option",
+          "line": 111,
+          "name": "summary",
+          "path": [
+            "summary"
+          ],
+          "summary": "The summary when the body does not start with a paragraph.",
+          "values": {
+            "type": "text"
+          },
+          "table": {
+            "caption": "entry attributes",
+            "id": "entry-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "entry-attributes-id",
+          "fields": {
+            "type": "`id`"
+          },
+          "key": "#id",
+          "kind": "option",
+          "line": 112,
+          "name": "#id",
+          "path": [
+            "#id"
+          ],
+          "summary": "Overrides the row id.",
+          "values": {
+            "type": "id"
+          },
+          "table": {
+            "caption": "entry attributes",
+            "id": "entry-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "entry-attributes-fact",
+          "fields": {
+            "type": "`string`"
+          },
+          "key": "fact",
+          "kind": "option",
+          "line": 113,
+          "name": "fact",
+          "path": [
+            "fact"
+          ],
+          "summary": "Explicit source binding.",
+          "values": {
+            "type": "string"
+          },
+          "table": {
+            "caption": "entry attributes",
+            "id": "entry-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "entry-attributes-theme-palette",
+          "fields": {
+            "type": "`string`"
+          },
+          "key": "theme, palette",
+          "kind": "option",
+          "line": 114,
+          "name": "theme, palette",
+          "path": [
+            "theme, palette"
+          ],
+          "summary": "Standalone entries and list blocks.",
+          "values": {
+            "type": "string"
+          },
+          "table": {
+            "caption": "entry attributes",
+            "id": "entry-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "entry-attributes-anything-else",
+          "fields": {
+            "type": "`text`"
+          },
+          "key": "anything else",
+          "kind": "option",
+          "line": 115,
+          "name": "anything else",
+          "path": [
+            "anything else"
+          ],
+          "summary": "A field: `type`, `default`, `required`, `since`, `deprecated`, `aliases`, `args`, or your own (`perm`, `env`, …).",
+          "values": {
+            "type": "text"
+          },
+          "table": {
+            "caption": "entry attributes",
+            "id": "entry-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "built-in-kinds-options",
+          "fields": {
+            "default-columns": "name, type, default, summary",
+            "layout": "table",
+            "notes": "Command-line options and flags."
+          },
+          "key": "options",
+          "kind": "entry",
+          "line": 134,
+          "name": "options",
+          "path": [
+            "options"
+          ],
+          "values": {
+            "default-columns": "name, type, default, summary",
+            "layout": "table",
+            "notes": "Command-line options and flags."
+          },
+          "table": {
+            "caption": "Built-in kinds",
+            "id": "built-in-kinds",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "built-in-kinds-params",
+          "fields": {
+            "default-columns": "name, type, required, summary",
+            "layout": "table",
+            "notes": "Positional and API parameters."
+          },
+          "key": "params",
+          "kind": "entry",
+          "line": 135,
+          "name": "params",
+          "path": [
+            "params"
+          ],
+          "values": {
+            "default-columns": "name, type, required, summary",
+            "layout": "table",
+            "notes": "Positional and API parameters."
+          },
+          "table": {
+            "caption": "Built-in kinds",
+            "id": "built-in-kinds",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "built-in-kinds-fields",
+          "fields": {
+            "default-columns": "name, type, default, summary",
+            "layout": "tree",
+            "notes": "Configuration keys, nested by `.`."
+          },
+          "key": "fields",
+          "kind": "entry",
+          "line": 136,
+          "name": "fields",
+          "path": [
+            "fields"
+          ],
+          "values": {
+            "default-columns": "name, type, default, summary",
+            "layout": "tree",
+            "notes": "Configuration keys, nested by .."
+          },
+          "table": {
+            "caption": "Built-in kinds",
+            "id": "built-in-kinds",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "built-in-kinds-commands",
+          "fields": {
+            "default-columns": "name, summary",
+            "layout": "tree",
+            "notes": "`args` shows after the name; names starting with `-` are options."
+          },
+          "key": "commands",
+          "kind": "entry",
+          "line": 137,
+          "name": "commands",
+          "path": [
+            "commands"
+          ],
+          "values": {
+            "default-columns": "name, summary",
+            "layout": "tree",
+            "notes": "args shows after the name; names starting with - are options."
+          },
+          "table": {
+            "caption": "Built-in kinds",
+            "id": "built-in-kinds",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "built-in-kinds-returns",
+          "fields": {
+            "default-columns": "name, summary",
+            "layout": "table",
+            "notes": "Return values."
+          },
+          "key": "returns",
+          "kind": "entry",
+          "line": 138,
+          "name": "returns",
+          "path": [
+            "returns"
+          ],
+          "values": {
+            "default-columns": "name, summary",
+            "layout": "table",
+            "notes": "Return values."
+          },
+          "table": {
+            "caption": "Built-in kinds",
+            "id": "built-in-kinds",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "built-in-kinds-errors",
+          "fields": {
+            "default-columns": "name, summary",
+            "layout": "table",
+            "notes": "Error codes."
+          },
+          "key": "errors",
+          "kind": "entry",
+          "line": 139,
+          "name": "errors",
+          "path": [
+            "errors"
+          ],
+          "values": {
+            "default-columns": "name, summary",
+            "layout": "table",
+            "notes": "Error codes."
+          },
+          "table": {
+            "caption": "Built-in kinds",
+            "id": "built-in-kinds",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "built-in-kinds-exit-codes",
+          "fields": {
+            "default-columns": "name, summary",
+            "layout": "table",
+            "notes": "Process exit codes."
+          },
+          "key": "exit-codes",
+          "kind": "entry",
+          "line": 140,
+          "name": "exit-codes",
+          "path": [
+            "exit-codes"
+          ],
+          "values": {
+            "default-columns": "name, summary",
+            "layout": "table",
+            "notes": "Process exit codes."
+          },
+          "table": {
+            "caption": "Built-in kinds",
+            "id": "built-in-kinds",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "built-in-kinds-env",
+          "fields": {
+            "default-columns": "name, default, summary",
+            "layout": "table",
+            "notes": "Environment variables."
+          },
+          "key": "env",
+          "kind": "entry",
+          "line": 141,
+          "name": "env",
+          "path": [
+            "env"
+          ],
+          "values": {
+            "default-columns": "name, default, summary",
+            "layout": "table",
+            "notes": "Environment variables."
+          },
+          "table": {
+            "caption": "Built-in kinds",
+            "id": "built-in-kinds",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "built-in-kinds-paths",
+          "fields": {
+            "default-columns": "name, owner, mode, summary",
+            "layout": "tree",
+            "notes": "Files and directories, nested by `/`."
+          },
+          "key": "paths",
+          "kind": "entry",
+          "line": 142,
+          "name": "paths",
+          "path": [
+            "paths"
+          ],
+          "values": {
+            "default-columns": "name, owner, mode, summary",
+            "layout": "tree",
+            "notes": "Files and directories, nested by /."
+          },
+          "table": {
+            "caption": "Built-in kinds",
+            "id": "built-in-kinds",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "built-in-kinds-matrix",
+          "fields": {
+            "default-columns": "name, then the headers",
+            "layout": "table",
+            "notes": "`yes`, `no` and `partial` become labelled marks."
+          },
+          "key": "matrix",
+          "kind": "entry",
+          "line": 143,
+          "name": "matrix",
+          "path": [
+            "matrix"
+          ],
+          "values": {
+            "default-columns": "name, then the headers",
+            "layout": "table",
+            "notes": "yes, no and partial become labelled marks."
+          },
+          "table": {
+            "caption": "Built-in kinds",
+            "id": "built-in-kinds",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "built-in-kinds-problems",
+          "fields": {
+            "default-columns": "name, cause, fix",
+            "layout": "list",
+            "notes": "Symptoms with their cause and fix."
+          },
+          "key": "problems",
+          "kind": "entry",
+          "line": 144,
+          "name": "problems",
+          "path": [
+            "problems"
+          ],
+          "values": {
+            "default-columns": "name, cause, fix",
+            "layout": "list",
+            "notes": "Symptoms with their cause and fix."
+          },
+          "table": {
+            "caption": "Built-in kinds",
+            "id": "built-in-kinds",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "built-in-kinds-terms",
+          "fields": {
+            "default-columns": "name, summary",
+            "layout": "list",
+            "notes": "Glossary terms."
+          },
+          "key": "terms",
+          "kind": "entry",
+          "line": 145,
+          "name": "terms",
+          "path": [
+            "terms"
+          ],
+          "values": {
+            "default-columns": "name, summary",
+            "layout": "list",
+            "notes": "Glossary terms."
+          },
+          "table": {
+            "caption": "Built-in kinds",
+            "id": "built-in-kinds",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "built-in-kinds-generic",
+          "fields": {
+            "default-columns": "as authored",
+            "layout": "table",
+            "notes": "The default."
+          },
+          "key": "generic",
+          "kind": "entry",
+          "line": 146,
+          "name": "generic",
+          "path": [
+            "generic"
+          ],
+          "values": {
+            "default-columns": "as authored",
+            "layout": "table",
+            "notes": "The default."
+          },
+          "table": {
+            "caption": "Built-in kinds",
+            "id": "built-in-kinds",
+            "kind": "generic"
+          }
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "reference-tables",
+          "depth": 1,
+          "text": "Reference Tables"
+        },
+        {
+          "id": "three-ways-to-write-rows",
+          "depth": 2,
+          "text": "Three Ways to Write Rows"
+        },
+        {
+          "id": "a-pipe-table-with-the-one-line-form",
+          "depth": 3,
+          "text": "A pipe table with the one-line form"
+        },
+        {
+          "id": "entry-blocks",
+          "depth": 3,
+          "text": "Entry blocks"
+        },
+        {
+          "id": "both-joined-by-name",
+          "depth": 3,
+          "text": "Both, joined by name"
+        },
+        {
+          "id": "attributes",
+          "depth": 2,
+          "text": "Attributes"
+        },
+        {
+          "id": "layouts",
+          "depth": 2,
+          "text": "Layouts"
+        },
+        {
+          "id": "kinds",
+          "depth": 2,
+          "text": "Kinds"
+        },
+        {
+          "id": "typed-fields",
+          "depth": 2,
+          "text": "Typed Fields"
+        },
+        {
+          "id": "anchors-and-deep-links",
+          "depth": 2,
+          "text": "Anchors and Deep Links"
+        },
+        {
+          "id": "collapsed-rows-need-the-client-component",
+          "depth": 2,
+          "text": "Collapsed Rows Need the Client Component"
+        },
+        {
+          "id": "standalone-entries",
+          "depth": 2,
+          "text": "Standalone Entries"
+        },
+        {
+          "id": "kinds-and-presets-in-config",
+          "depth": 2,
+          "text": "Kinds and Presets in Config"
+        },
+        {
+          "id": "theming",
+          "depth": 2,
+          "text": "Theming"
+        },
+        {
+          "id": "source-bindings",
+          "depth": 2,
+          "text": "Source Bindings"
+        },
+        {
+          "id": "diagnostics",
+          "depth": 2,
+          "text": "Diagnostics"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "#source-bindings"
+        },
+        {
+          "kind": "link",
+          "url": "/reference/api#reference-entries"
+        },
+        {
+          "kind": "link",
+          "url": "/configuration/plugin-config#reference-tables"
+        },
+        {
+          "kind": "link",
+          "url": "/configuration/directive-themes"
+        }
+      ],
+      "text": "title: Reference Tables\nnavTitle: Reference Tables\ndescription: Document options, config keys, commands, fields, errors and terms with docs-table and entry, with stable anchors, typed values and three layouts.\norder: 265\nstatus: published\ntags:\n\ndirectives\n\nreference\n\ndocs-table\n\nentry\n\nReference Tables\n\n:::docs-table and :::entry turn reference material (command-line options, configuration keys, commands, API parameters, error codes, paths, support matrices, glossaries) into tables with a stable anchor per row, typed values, collapsible details and nested rows. The source stays ordinary Markdown: a wrapped pipe table still reads as a table on GitHub and in plain text.\n\nOn this page\n\nThree Ways to Write Rows\n\nA pipe table with the one-line form\n\nPut ::docs-table on the line above an existing pipe table. Nothing closes it: it applies to the next table, with or without a blank line between them.\n\n::docs-table[orbit push]{kind=\"options\"}\n| Option | Type | Default | Summary |\n| --- | --- | --- | --- |\n| `--remote` | `string` | `origin` | Remote to push to. |\n| `--format` | `table\\|json\\|yaml` | `table` | Output format of the summary. |\n| `--dry-run` | `flag` | | Print what would be sent without sending it. |\n\nThe first column is the entry's name. The other headers map to fields through the kind (Meaning, Description and Summary are all the summary), case-insensitively; any other header becomes a field named after it.\n\nEntry blocks\n\nWrite :::entry blocks inside :::docs-table when a row needs more than one line. The first paragraph is the summary; everything after it (lists, code, callouts) is the row's detail, shown under the row. Nested entries are child rows.\n\n:::docs-table[orbit commands]{kind=\"commands\"}\n\n:::entry[remote add]{args=\"<name> <url>\"}\nAdd a remote and fetch its index.\n\n:::entry[--mirror]{type=\"flag\" since=\"2.1\"}\nMake this replica an exact copy of the remote.\n\nFiles that exist only here are deleted on the next sync.\n:::\n\n:::\n\n:::\n\nBoth, joined by name\n\nKeep the pipe table as the brief list and add an :::entry with the same name for the detail. Its attributes add fields and its body becomes the row's detail. Names compare as plain text, so `69` in a cell and [69] on an entry are the same row, and so are set <vault> in a cell and :::entry[set <vault>].\n\n:::docs-table[orbit exit codes]{kind=\"exit-codes\"}\n\n| Code | Meaning |\n| --- | --- |\n| `65` | A damaged or incomplete transfer. |\n| `69` | The remote is read-only. |\n\n:::entry[69]\nApplies to `push` and `rm`. Pulling from a read-only remote still works.\n:::\n\n:::\n\nAn entry that matches no row is still added as a new row, with an entry-unmatched hint (info) so a typo in the name is visible. A field stated in both places with different values is entry-field-conflict, and the table cell wins.\n\nClosing markers\n\nA ::: or :::entry[…] written directly after the last table row, or directly after a list item, closes the table or opens the entry as you would expect. Strict CommonMark would read it as another row or as part of the list item; payload-markdown ends the table or list there instead.\n\nAttributes\n\ndocs-table attributes\n\nAttribute\tType\tDefault\tSummary\n\n[Caption]\ttext\t\tShown above the table; also the prefix of the row ids.\n\nkind\tstring\tgeneric\tPreset of columns, header aliases and field rendering (see below).\n\nlayout\ttable|tree|list\tthe kind's\tHow rows are laid out.\n\ncolumns\tstring\t\tComma-separated field keys to show, in order; name always comes first.\n\ntree\tstring\tthe kind's\tSeparator that builds a hierarchy from names (. or /); missing parents are created.\n\nexpand\tall|none|N\tall\tIn the tree layout, rows deeper than N start collapsed.\n\ndetails\tclosed|open\tclosed\tWhether detail rows start collapsed or expanded.\n\nfilter\tflag|text\t\tAdds a filter box; a value is its placeholder.\n\nstack\tauto|never\tauto\tauto stacks rows into blocks in a narrow container.\n\ndense\tflag\t\tTighter rows.\n\nstriped\tflag\t\tAlternate row backgrounds.\n\ntheme\tstring\tdefault\tdefault, panel, muted, glass or plain.\n\npalette\tstring\t\tColour palette, as on other directives.\n\n#id\tid\t\tWrapper id and row-id prefix.\n\nfrom, keep, omit, complete\tstring\t\tSource bindings (see Source bindings).\n\nentry attributes\n\nAttribute\tType\tSummary\n\n[Name]\ttext\tThe entry's name. <…> is kept literally ([set <vault>]).\n\nkind\tstring\tThe row's kind (data-kind); on a standalone entry, the kind whose fields it uses.\n\nopen\tflag\tStarts this row's detail expanded (open=\"false\" collapses it under details=\"open\").\n\nsummary\ttext\tThe summary when the body does not start with a paragraph.\n\n#id\tid\tOverrides the row id.\n\nfact\tstring\tExplicit source binding.\n\ntheme, palette\tstring\tStandalone entries and list blocks.\n\nanything else\ttext\tA field: type, default, required, since, deprecated, aliases, args, or your own (perm, env, …).\n\nUnknown attributes on entry are fields, never warnings. An attribute one edit away from a reserved one (kidn, fcat) gets an entry-attribute-typo hint.\n\nLayouts\n\ntable (the default of most kinds): one row per entry, details expand under their row.\n\ntree: indented rows with a disclosure button per parent and guides for depth. expand=\"1\" shows the first two levels.\n\nlist: one block per entry, with the name and badges on a line, typed fields as labelled lines and the body below. Used by problems and terms.\n\nEvery layout stacks when its container is narrower than 36rem: each row becomes a block with its values under their column labels, so nothing scrolls sideways. stack=\"never\" keeps the table.\n\nKinds\n\nA kind is data: default columns, header aliases, how each field renders and the default layout. generic keeps the columns exactly as authored.\n\nBuilt-in kinds\n\nKind\tDefault columns\tLayout\tNotes\n\noptions\tname, type, default, summary\ttable\tCommand-line options and flags.\n\nparams\tname, type, required, summary\ttable\tPositional and API parameters.\n\nfields\tname, type, default, summary\ttree\tConfiguration keys, nested by ..\n\ncommands\tname, summary\ttree\targs shows after the name; names starting with - are options.\n\nreturns\tname, summary\ttable\tReturn values.\n\nerrors\tname, summary\ttable\tError codes.\n\nexit-codes\tname, summary\ttable\tProcess exit codes.\n\nenv\tname, default, summary\ttable\tEnvironment variables.\n\npaths\tname, owner, mode, summary\ttree\tFiles and directories, nested by /.\n\nmatrix\tname, then the headers\ttable\tyes, no and partial become labelled marks.\n\nproblems\tname, cause, fix\tlist\tSymptoms with their cause and fix.\n\nterms\tname, summary\tlist\tGlossary terms.\n\ngeneric\tas authored\ttable\tThe default.\n\nDefault columns apply to tables made only of entries; a pipe table's own headers always win.\n\nTyped Fields\n\nField\tRenders as\n\ntype\tChips, one per alternative split on |; a chip that names another row links to it\n\ndefault, shipped, aliases, args\tCode\n\nrequired\tA Yes/No mark in a column, a badge beside the name otherwise\n\nsince, deprecated\tBadges beside the name (a deprecated name is struck through)\n\nanything else\tMarkdown; a labelled line in the detail when it is not a column\n\nA type cannot contain a literal |: in a cell, GFM consumes \\|, so every | separates alternatives.\n\nAnchors and Deep Links\n\nEvery row gets an id from its caption and its path, never from its position: orbit push → --format is #orbit-push-format. Reordering rows never breaks a link. #id on the table changes the prefix, and #id on an entry replaces the row's id; both are slugged (lowercase letters, digits and -, starting with a letter) so an id can never clash with a page global. An override that had to change is reported as invalid-id.\n\nOpening a URL with a row's fragment expands its ancestors, opens its detail (and the tab or <details> around it), scrolls to it and focuses it. The row name is a permalink, and a copy-link button appears beside it.\n\nrenderMarkdownDocument returns every row in entries (id, name, path, depth, kind, fields, summary, table), the contract tools such as pmdocs build on. See API Reference.\n\nCollapsed Rows Need the Client Component\n\nWith expand below all, or with detail rows (collapsed by default), some rows are server-rendered hidden. Like tabs, toggling them needs the stylesheet and MarkdownRendererClient, which MarkdownRenderer mounts for you. Without scripting, and when printing, the stylesheet shows every row and drops the buttons, so the content is always readable.\n\nIf you render with renderMarkdown() or renderMarkdownDocument() and do not load the stylesheet or mount the client component, use details=\"open\" and the default expand: the output is then fully static, with nothing hidden.\n\nStandalone Entries\n\nAn :::entry outside a table is a reference block of its own: name, badges, typed fields and body. It covers the one-endpoint or one-function case.\n\n:::entry[GET /v1/replicas/{id}]{kind=\"endpoint\" perm=\"replicas.read\" since=\"2.0\"}\nReturns one replica with its remotes and quota.\n\nResponds with `404` when the replica does not exist.\n:::\n\nChild entries need a table: an entry with nested entries outside :::docs-table is reported (entry-outside-table-with-children).\n\nKinds and Presets in Config\n\nSites add kinds, or change built-in ones field by field, with docs.kinds, and define short directive names with directives.presets:\n\npayloadMarkdown({\n  docs: {\n    kinds: {\n      permissions: {\n        columns: ['name', 'scope', 'summary'],\n        description: 'Permissions and what they allow.',\n        entry: 'permission',\n        fields: { scope: { aliases: ['applies to'], label: 'Scope', render: 'code' } },\n      },\n    },\n  },\n  directives: {\n    presets: {\n      flags: { use: 'docs-table', attributes: { kind: 'options' } },\n    },\n  },\n})\n\n:::flags[…] then reads as :::docs-table[…]{kind=\"options\"} in the renderer, the editor and the linter. Row kinds can follow names with entryKinds: [{ kind: 'option', prefix: '-' }]. See Plugin Configuration.\n\nTheming\n\nThe wrapper carries data-directive=\"docs-table\", data-kind, data-layout and the class vl-md-docs-table; rows carry data-entry, data-depth, data-kind and data-parent. Theme groups are docsTable and entry, configured like every other group (see Directive Themes). The stylesheet reads these optional tokens:\n\nToken\tPurpose\n\n--pmd-docs-rule\tFrame and row rules\n\n--pmd-docs-head-bg\tHeader row background\n\n--pmd-docs-hover, --pmd-docs-stripe\tRow hover and stripe backgrounds\n\n--pmd-docs-guide, --pmd-docs-indent\tTree guides and indentation step\n\n--pmd-docs-max-height\tMakes the table a scroll context; the header then sticks\n\n--pmd-docs-scroll-margin\tSpace kept above a row scrolled to from a link\n\nThe accent follows --pmd-accent, like links.\n\nSource Bindings\n\nfrom, keep, omit and complete on docs-table, a column headed fact, and fact on an entry are optional source bindings: they name the facts in your code (a CLI registry, a config struct) a row documents. The renderer only validates their syntax (invalid-binding), hides the fact column and passes the ids on in entries; the page content stays exactly what you wrote. The pmdocs facts tool (coming in a later pmdocs release) checks bound rows against a fresh extraction from the source.\n\n::docs-table[orbit push]{kind=\"options\" from=\"cli:push\"}\n| Option | Type | Default | Summary |\n| --- | --- | --- | --- |\n| `--parallel` | `integer` | `4` | Concurrent uploads. |\n\nWrite the table where it belongs in the page and bind only what the source knows: unbound rows and blank cells are fine. Rows without a fact that share a key are duplicate-key; give one an explicit fact.\n\nDiagnostics\n\ndocs-table-no-table, docs-table-multiple-tables, duplicate-entry, entry-field-conflict, unknown-kind, unknown-column, invalid-binding, entry-outside-table-with-children, docs-table-too-deep (more than 16 levels), duplicate-key and invalid-id are warnings; entry-unmatched and entry-attribute-typo are info hints. The editor linter reports the same codes on the same lines.",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/directives/reference-tables.md"
+}

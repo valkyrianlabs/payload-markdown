@@ -29,6 +29,8 @@ Directives are Markdown primitives powered by the plugin directive registry. The
 - `:::badges`
 - `:::tabs`
 - `:::tab`
+- `:::docs-table` (and `::docs-table` above a pipe table)
+- `:::entry`
 - `:::section`
 - `:::2col`
 - `:::3col`
@@ -60,7 +62,7 @@ Quoted values are supported. Boolean-style attributes are supported where a dire
 ## Rendering Guarantees
 
 - Directives render server-side.
-- Directives do not require client hydration except for progressive tab and copy-button behavior.
+- Directives do not require client hydration except for progressive tab, copy-button and reference-table behavior; without it every row and panel stays readable.
 - Nested Markdown remains Markdown.
 - Unknown or malformed attributes warn where possible and fall back safely.
 - Stable selectors are emitted for testing and styling, such as `data-directive`, `data-theme`, and `vl-md-*` classes.
@@ -150,6 +152,10 @@ img.shields.io badges with curated resolvers and strict Shields escape hatches.
 
 :::card[Tabs]{href="/directives/tabs"}
 Accessible tabbed content with server-rendered panels.
+:::
+
+:::card[Reference Tables]{href="/directives/reference-tables"}
+Options, config keys, commands and other reference material with anchors, typed values and details.
 :::
 
 :::card[Layout]{href="/directives/layout"}
