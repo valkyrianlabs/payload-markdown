@@ -1,0 +1,34 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 81,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 11,
+        "to": 81
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "install",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure",
+          "depth": 3,
+          "text": "Configure"
+        }
+      ],
+      "links": [],
+      "text": "Install\n\nAdd the package.\n\nConfigure\n\nRegister the plugin.",
+      "warnings": []
+    }
+  },
+  "source": "MARKDOWN_GUIDE_EXAMPLES[2] Steps"
+}

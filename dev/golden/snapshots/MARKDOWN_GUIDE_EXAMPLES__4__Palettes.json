@@ -1,0 +1,37 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 91,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 5,
+        "to": 91
+      },
+      {
+        "from": 163,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 9,
+        "to": 163
+      },
+      {
+        "from": 168,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 11,
+        "to": 168
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [],
+      "links": [],
+      "text": "Linux\n\nPackages for Debian and Ubuntu.\n\nmacOS\n\nApple Silicon, macOS 14 and later.",
+      "warnings": []
+    }
+  },
+  "source": "MARKDOWN_GUIDE_EXAMPLES[4] Palettes"
+}

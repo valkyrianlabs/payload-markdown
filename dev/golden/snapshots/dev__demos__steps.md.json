@@ -1,0 +1,1172 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 544,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 23,
+        "to": 544
+      },
+      {
+        "from": 780,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 41,
+        "to": 780
+      },
+      {
+        "from": 1490,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 72,
+        "to": 1490
+      },
+      {
+        "from": 1527,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 76,
+        "to": 1527
+      },
+      {
+        "from": 1973,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 122,
+        "to": 1973
+      },
+      {
+        "from": 2149,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 136,
+        "to": 2149
+      },
+      {
+        "from": 2425,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 156,
+        "to": 2425
+      },
+      {
+        "from": 2661,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 174,
+        "to": 2661
+      },
+      {
+        "from": 2897,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 192,
+        "to": 2897
+      },
+      {
+        "from": 3131,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 210,
+        "to": 3131
+      },
+      {
+        "from": 3410,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 230,
+        "to": 3410
+      },
+      {
+        "from": 3698,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 252,
+        "to": 3698
+      },
+      {
+        "from": 3985,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 274,
+        "to": 3985
+      },
+      {
+        "from": 4221,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 294,
+        "to": 4221
+      },
+      {
+        "from": 4543,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 320,
+        "to": 4543
+      },
+      {
+        "from": 4975,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 354,
+        "to": 4975
+      },
+      {
+        "from": 5517,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 396,
+        "to": 5517
+      },
+      {
+        "from": 5915,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 426,
+        "to": 5915
+      },
+      {
+        "from": 6206,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 451,
+        "to": 6206
+      },
+      {
+        "from": 6468,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 470,
+        "to": 6468
+      },
+      {
+        "from": 6812,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 492,
+        "to": 6812
+      },
+      {
+        "from": 7104,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 515,
+        "to": 7104
+      },
+      {
+        "from": 7358,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 536,
+        "to": 7358
+      },
+      {
+        "from": 7612,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 557,
+        "to": 7612
+      },
+      {
+        "from": 7864,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 578,
+        "to": 7864
+      },
+      {
+        "from": 8190,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 603,
+        "to": 8190
+      },
+      {
+        "from": 8481,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 626,
+        "to": 8481
+      },
+      {
+        "from": 8772,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 649,
+        "to": 8772
+      },
+      {
+        "from": 9061,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 672,
+        "to": 9061
+      },
+      {
+        "from": 9354,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 695,
+        "to": 9354
+      },
+      {
+        "from": 9649,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 718,
+        "to": 9649
+      },
+      {
+        "from": 9940,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 741,
+        "to": 9940
+      },
+      {
+        "from": 10233,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 764,
+        "to": 10233
+      },
+      {
+        "from": 10552,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 789,
+        "to": 10552
+      },
+      {
+        "from": 10897,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 817,
+        "to": 10897
+      },
+      {
+        "from": 11181,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 839,
+        "to": 11181
+      },
+      {
+        "from": 11620,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 871,
+        "to": 11620
+      },
+      {
+        "from": 11729,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 877,
+        "to": 11729
+      },
+      {
+        "from": 11829,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 888,
+        "to": 11829
+      },
+      {
+        "from": 12130,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 910,
+        "to": 12130
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "steps",
+          "depth": 1,
+          "text": "Steps"
+        },
+        {
+          "id": "default-variant",
+          "depth": 2,
+          "text": "Default Variant"
+        },
+        {
+          "id": "steps-default-variant-no-attributes",
+          "depth": 3,
+          "text": "Steps: default variant, no attributes"
+        },
+        {
+          "id": "install",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-explicit-variant-default",
+          "depth": 3,
+          "text": "Steps: explicit variant=\"default\""
+        },
+        {
+          "id": "install-1",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-1",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-1",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-default-variant-with-long-content-and-code",
+          "depth": 3,
+          "text": "Steps: default variant with long content and code"
+        },
+        {
+          "id": "install-the-package",
+          "depth": 3,
+          "text": "Install the package"
+        },
+        {
+          "id": "register-the-plugin",
+          "depth": 3,
+          "text": "Register the plugin"
+        },
+        {
+          "id": "render-the-field",
+          "depth": 3,
+          "text": "Render the field"
+        },
+        {
+          "id": "a-step-with-only-a-heading",
+          "depth": 3,
+          "text": "A step with only a heading"
+        },
+        {
+          "id": "steps-default-variant-ten-steps-two-digit-markers",
+          "depth": 3,
+          "text": "Steps: default variant, ten steps (two-digit markers)"
+        },
+        {
+          "id": "step-number-1",
+          "depth": 3,
+          "text": "Step number 1"
+        },
+        {
+          "id": "step-number-2",
+          "depth": 3,
+          "text": "Step number 2"
+        },
+        {
+          "id": "step-number-3",
+          "depth": 3,
+          "text": "Step number 3"
+        },
+        {
+          "id": "step-number-4",
+          "depth": 3,
+          "text": "Step number 4"
+        },
+        {
+          "id": "step-number-5",
+          "depth": 3,
+          "text": "Step number 5"
+        },
+        {
+          "id": "step-number-6",
+          "depth": 3,
+          "text": "Step number 6"
+        },
+        {
+          "id": "step-number-7",
+          "depth": 3,
+          "text": "Step number 7"
+        },
+        {
+          "id": "step-number-8",
+          "depth": 3,
+          "text": "Step number 8"
+        },
+        {
+          "id": "step-number-9",
+          "depth": 3,
+          "text": "Step number 9"
+        },
+        {
+          "id": "step-number-10",
+          "depth": 3,
+          "text": "Step number 10"
+        },
+        {
+          "id": "steps-default-variant-split-on-h2-and-h4-headings",
+          "depth": 3,
+          "text": "Steps: default variant split on h2 and h4 headings"
+        },
+        {
+          "id": "a-step-from-an-h2",
+          "depth": 2,
+          "text": "A step from an h2"
+        },
+        {
+          "id": "a-step-from-an-h4",
+          "depth": 4,
+          "text": "A step from an h4"
+        },
+        {
+          "id": "default-variant-wrapper-themes",
+          "depth": 2,
+          "text": "Default Variant: Wrapper Themes"
+        },
+        {
+          "id": "steps-default-variant-theme-default",
+          "depth": 3,
+          "text": "Steps: default variant, theme=\"default\""
+        },
+        {
+          "id": "install-2",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-2",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-2",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-default-variant-theme-muted",
+          "depth": 3,
+          "text": "Steps: default variant, theme=\"muted\""
+        },
+        {
+          "id": "install-3",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-3",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-3",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-default-variant-theme-glass",
+          "depth": 3,
+          "text": "Steps: default variant, theme=\"glass\""
+        },
+        {
+          "id": "install-4",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-4",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-4",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-default-variant-theme-cyan",
+          "depth": 3,
+          "text": "Steps: default variant, theme=\"cyan\""
+        },
+        {
+          "id": "install-5",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-5",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-5",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "cards-variant-stack",
+          "depth": 2,
+          "text": "Cards Variant: Stack"
+        },
+        {
+          "id": "steps-cards-no-layout-defaults-to-stack-numbered",
+          "depth": 3,
+          "text": "Steps: cards, no layout (defaults to stack, numbered)"
+        },
+        {
+          "id": "install-6",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-6",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-6",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-cards-layout-stack-numbered-bare-attribute",
+          "depth": 3,
+          "text": "Steps: cards, layout=\"stack\", numbered (bare attribute)"
+        },
+        {
+          "id": "install-7",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-7",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-7",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-cards-layout-stack-numbered-false",
+          "depth": 3,
+          "text": "Steps: cards, layout=\"stack\", numbered=\"false\""
+        },
+        {
+          "id": "install-8",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-8",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-8",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "cards-variant-grid",
+          "depth": 2,
+          "text": "Cards Variant: Grid"
+        },
+        {
+          "id": "steps-cards-grid-columns-1",
+          "depth": 3,
+          "text": "Steps: cards grid, columns=\"1\""
+        },
+        {
+          "id": "grid-step-1",
+          "depth": 3,
+          "text": "Grid step 1"
+        },
+        {
+          "id": "grid-step-2",
+          "depth": 3,
+          "text": "Grid step 2"
+        },
+        {
+          "id": "steps-cards-grid-columns-2",
+          "depth": 3,
+          "text": "Steps: cards grid, columns=\"2\""
+        },
+        {
+          "id": "grid-step-1-1",
+          "depth": 3,
+          "text": "Grid step 1"
+        },
+        {
+          "id": "grid-step-2-1",
+          "depth": 3,
+          "text": "Grid step 2"
+        },
+        {
+          "id": "grid-step-3",
+          "depth": 3,
+          "text": "Grid step 3"
+        },
+        {
+          "id": "grid-step-4",
+          "depth": 3,
+          "text": "Grid step 4"
+        },
+        {
+          "id": "steps-cards-grid-columns-3",
+          "depth": 3,
+          "text": "Steps: cards grid, columns=\"3\""
+        },
+        {
+          "id": "grid-step-1-2",
+          "depth": 3,
+          "text": "Grid step 1"
+        },
+        {
+          "id": "grid-step-2-2",
+          "depth": 3,
+          "text": "Grid step 2"
+        },
+        {
+          "id": "grid-step-3-1",
+          "depth": 3,
+          "text": "Grid step 3"
+        },
+        {
+          "id": "grid-step-4-1",
+          "depth": 3,
+          "text": "Grid step 4"
+        },
+        {
+          "id": "grid-step-5",
+          "depth": 3,
+          "text": "Grid step 5"
+        },
+        {
+          "id": "grid-step-6",
+          "depth": 3,
+          "text": "Grid step 6"
+        },
+        {
+          "id": "steps-cards-grid-columns-4",
+          "depth": 3,
+          "text": "Steps: cards grid, columns=\"4\""
+        },
+        {
+          "id": "grid-step-1-3",
+          "depth": 3,
+          "text": "Grid step 1"
+        },
+        {
+          "id": "grid-step-2-3",
+          "depth": 3,
+          "text": "Grid step 2"
+        },
+        {
+          "id": "grid-step-3-2",
+          "depth": 3,
+          "text": "Grid step 3"
+        },
+        {
+          "id": "grid-step-4-2",
+          "depth": 3,
+          "text": "Grid step 4"
+        },
+        {
+          "id": "grid-step-5-1",
+          "depth": 3,
+          "text": "Grid step 5"
+        },
+        {
+          "id": "grid-step-6-1",
+          "depth": 3,
+          "text": "Grid step 6"
+        },
+        {
+          "id": "grid-step-7",
+          "depth": 3,
+          "text": "Grid step 7"
+        },
+        {
+          "id": "grid-step-8",
+          "depth": 3,
+          "text": "Grid step 8"
+        },
+        {
+          "id": "steps-cards-grid-columns-auto",
+          "depth": 3,
+          "text": "Steps: cards grid, columns=\"auto\""
+        },
+        {
+          "id": "grid-step-1-4",
+          "depth": 3,
+          "text": "Grid step 1"
+        },
+        {
+          "id": "grid-step-2-4",
+          "depth": 3,
+          "text": "Grid step 2"
+        },
+        {
+          "id": "grid-step-3-3",
+          "depth": 3,
+          "text": "Grid step 3"
+        },
+        {
+          "id": "grid-step-4-3",
+          "depth": 3,
+          "text": "Grid step 4"
+        },
+        {
+          "id": "grid-step-5-2",
+          "depth": 3,
+          "text": "Grid step 5"
+        },
+        {
+          "id": "steps-cards-grid-default-columns-2",
+          "depth": 3,
+          "text": "Steps: cards grid, default columns (2)"
+        },
+        {
+          "id": "install-9",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-9",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-9",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "publish",
+          "depth": 3,
+          "text": "Publish"
+        },
+        {
+          "id": "steps-cards-grid-numbered-false",
+          "depth": 3,
+          "text": "Steps: cards grid, numbered=\"false\""
+        },
+        {
+          "id": "optional-first-step",
+          "depth": 3,
+          "text": "Optional first step"
+        },
+        {
+          "id": "optional-second-step",
+          "depth": 3,
+          "text": "Optional second step"
+        },
+        {
+          "id": "steps-cards-grid-with-unequal-content",
+          "depth": 3,
+          "text": "Steps: cards grid with unequal content"
+        },
+        {
+          "id": "short",
+          "depth": 3,
+          "text": "Short"
+        },
+        {
+          "id": "long",
+          "depth": 3,
+          "text": "Long"
+        },
+        {
+          "id": "medium",
+          "depth": 3,
+          "text": "Medium"
+        },
+        {
+          "id": "cards-variant-wrapper-themes",
+          "depth": 2,
+          "text": "Cards Variant: Wrapper Themes"
+        },
+        {
+          "id": "steps-cards-stack-theme-default",
+          "depth": 3,
+          "text": "Steps: cards stack, theme=\"default\""
+        },
+        {
+          "id": "install-10",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-10",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-10",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-cards-stack-theme-muted",
+          "depth": 3,
+          "text": "Steps: cards stack, theme=\"muted\""
+        },
+        {
+          "id": "install-11",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-11",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-11",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-cards-stack-theme-glass",
+          "depth": 3,
+          "text": "Steps: cards stack, theme=\"glass\""
+        },
+        {
+          "id": "install-12",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-12",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-12",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-cards-stack-theme-cyan",
+          "depth": 3,
+          "text": "Steps: cards stack, theme=\"cyan\""
+        },
+        {
+          "id": "install-13",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-13",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-13",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "cards-variant-step-themes",
+          "depth": 2,
+          "text": "Cards Variant: Step Themes"
+        },
+        {
+          "id": "steps-cards-grid-steptheme-default",
+          "depth": 3,
+          "text": "Steps: cards grid, stepTheme=\"default\""
+        },
+        {
+          "id": "install-14",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-14",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-14",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-cards-grid-steptheme-muted",
+          "depth": 3,
+          "text": "Steps: cards grid, stepTheme=\"muted\""
+        },
+        {
+          "id": "install-15",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-15",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-15",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-cards-grid-steptheme-glass",
+          "depth": 3,
+          "text": "Steps: cards grid, stepTheme=\"glass\""
+        },
+        {
+          "id": "install-16",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-16",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-16",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-cards-grid-steptheme-cyan",
+          "depth": 3,
+          "text": "Steps: cards grid, stepTheme=\"cyan\""
+        },
+        {
+          "id": "install-17",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-17",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-17",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-cards-grid-steptheme-violet",
+          "depth": 3,
+          "text": "Steps: cards grid, stepTheme=\"violet\""
+        },
+        {
+          "id": "install-18",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-18",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-18",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-cards-grid-steptheme-emerald",
+          "depth": 3,
+          "text": "Steps: cards grid, stepTheme=\"emerald\""
+        },
+        {
+          "id": "install-19",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-19",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-19",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-cards-grid-steptheme-amber",
+          "depth": 3,
+          "text": "Steps: cards grid, stepTheme=\"amber\""
+        },
+        {
+          "id": "install-20",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-20",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-20",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-cards-grid-steptheme-danger",
+          "depth": 3,
+          "text": "Steps: cards grid, stepTheme=\"danger\""
+        },
+        {
+          "id": "install-21",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-21",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-21",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "combined-themes",
+          "depth": 2,
+          "text": "Combined Themes"
+        },
+        {
+          "id": "steps-theme-glass-with-steptheme-cyan",
+          "depth": 3,
+          "text": "Steps: theme=\"glass\" with stepTheme=\"cyan\""
+        },
+        {
+          "id": "install-22",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-22",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-22",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "steps-theme-cyan-with-steptheme-glass-grid",
+          "depth": 3,
+          "text": "Steps: theme=\"cyan\" with stepTheme=\"glass\" grid"
+        },
+        {
+          "id": "install-23",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-23",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-23",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "ship",
+          "depth": 3,
+          "text": "Ship"
+        },
+        {
+          "id": "steps-theme-muted-with-steptheme-muted",
+          "depth": 3,
+          "text": "Steps: theme=\"muted\" with stepTheme=\"muted\""
+        },
+        {
+          "id": "install-24",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-24",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render-24",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "nested-content",
+          "depth": 2,
+          "text": "Nested Content"
+        },
+        {
+          "id": "steps-cards-stack-with-code-blocks-and-directives",
+          "depth": 3,
+          "text": "Steps: cards stack with code blocks and directives"
+        },
+        {
+          "id": "install-25",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure-25",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "verify",
+          "depth": 3,
+          "text": "Verify"
+        },
+        {
+          "id": "ship-1",
+          "depth": 3,
+          "text": "Ship"
+        },
+        {
+          "id": "steps-cards-grid-with-code-that-scrolls-horizontally",
+          "depth": 3,
+          "text": "Steps: cards grid with code that scrolls horizontally"
+        },
+        {
+          "id": "long-command",
+          "depth": 3,
+          "text": "Long command"
+        },
+        {
+          "id": "short-command",
+          "depth": 3,
+          "text": "Short command"
+        }
+      ],
+      "links": [],
+      "text": "Steps\n\nSteps in the default ordered-list variant and the cards variant (stack and grid layouts), numbered and unnumbered, in every steps wrapper theme and every stepTheme (card themes), with nested code blocks and directives. Steps are grouped by h2, h3, or h4 headings inside the directive.\n\nDefault Variant\n\nSteps: default variant, no attributes\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: explicit variant=\"default\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: default variant with long content and code\n\nInstall the package\n\nInstall the plugin with your package manager. This paragraph is long enough to wrap so the alignment of wrapped lines with the step heading can be checked against the list marker.\n\npnpm add @valkyrianlabs/payload-markdown\n\nRegister the plugin\n\nimport { payloadMarkdown } from '@valkyrianlabs/payload-markdown'\n\nexport default buildConfig({\n  plugins: [payloadMarkdown({ collections: { posts: true } })],\n})\n\nA list inside a step\n\nSecond item\n\nRender the field\n\nRemember collectionSlug\n\nPass collectionSlug when collection-scoped config should apply.\n\nA step with only a heading\n\nSteps: default variant, ten steps (two-digit markers)\n\nStep number 1\n\nBody for step 1.\n\nStep number 2\n\nBody for step 2.\n\nStep number 3\n\nBody for step 3.\n\nStep number 4\n\nBody for step 4.\n\nStep number 5\n\nBody for step 5.\n\nStep number 6\n\nBody for step 6.\n\nStep number 7\n\nBody for step 7.\n\nStep number 8\n\nBody for step 8.\n\nStep number 9\n\nBody for step 9.\n\nStep number 10\n\nBody for step 10.\n\nSteps: default variant split on h2 and h4 headings\n\nA step from an h2\n\nSteps also split on h2 headings.\n\nA step from an h4\n\nAnd on h4 headings.\n\nDefault Variant: Wrapper Themes\n\nSteps: default variant, theme=\"default\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: default variant, theme=\"muted\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: default variant, theme=\"glass\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: default variant, theme=\"cyan\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nCards Variant: Stack\n\nSteps: cards, no layout (defaults to stack, numbered)\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: cards, layout=\"stack\", numbered (bare attribute)\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: cards, layout=\"stack\", numbered=\"false\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nCards Variant: Grid\n\nSteps: cards grid, columns=\"1\"\n\nGrid step 1\n\nStep 1 of 2 in a columns=\"1\" grid.\n\nGrid step 2\n\nStep 2 of 2 in a columns=\"1\" grid.\n\nSteps: cards grid, columns=\"2\"\n\nGrid step 1\n\nStep 1 of 4 in a columns=\"2\" grid.\n\nGrid step 2\n\nStep 2 of 4 in a columns=\"2\" grid.\n\nGrid step 3\n\nStep 3 of 4 in a columns=\"2\" grid.\n\nGrid step 4\n\nStep 4 of 4 in a columns=\"2\" grid.\n\nSteps: cards grid, columns=\"3\"\n\nGrid step 1\n\nStep 1 of 6 in a columns=\"3\" grid.\n\nGrid step 2\n\nStep 2 of 6 in a columns=\"3\" grid.\n\nGrid step 3\n\nStep 3 of 6 in a columns=\"3\" grid.\n\nGrid step 4\n\nStep 4 of 6 in a columns=\"3\" grid.\n\nGrid step 5\n\nStep 5 of 6 in a columns=\"3\" grid.\n\nGrid step 6\n\nStep 6 of 6 in a columns=\"3\" grid.\n\nSteps: cards grid, columns=\"4\"\n\nGrid step 1\n\nStep 1 of 8 in a columns=\"4\" grid.\n\nGrid step 2\n\nStep 2 of 8 in a columns=\"4\" grid.\n\nGrid step 3\n\nStep 3 of 8 in a columns=\"4\" grid.\n\nGrid step 4\n\nStep 4 of 8 in a columns=\"4\" grid.\n\nGrid step 5\n\nStep 5 of 8 in a columns=\"4\" grid.\n\nGrid step 6\n\nStep 6 of 8 in a columns=\"4\" grid.\n\nGrid step 7\n\nStep 7 of 8 in a columns=\"4\" grid.\n\nGrid step 8\n\nStep 8 of 8 in a columns=\"4\" grid.\n\nSteps: cards grid, columns=\"auto\"\n\nGrid step 1\n\nStep 1 of 5 in a columns=\"auto\" grid.\n\nGrid step 2\n\nStep 2 of 5 in a columns=\"auto\" grid.\n\nGrid step 3\n\nStep 3 of 5 in a columns=\"auto\" grid.\n\nGrid step 4\n\nStep 4 of 5 in a columns=\"auto\" grid.\n\nGrid step 5\n\nStep 5 of 5 in a columns=\"auto\" grid.\n\nSteps: cards grid, default columns (2)\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nPublish\n\nPublish the post.\n\nSteps: cards grid, numbered=\"false\"\n\nOptional first step\n\nNumber markers can be suppressed.\n\nOptional second step\n\nGrid layout still works without visible numbers.\n\nSteps: cards grid with unequal content\n\nShort\n\nOne line.\n\nLong\n\nA much longer step body that wraps over several lines so this card is taller than the others. Check how the shorter cards in the same row stretch.\n\nMedium\n\nTwo sentences here. Enough to wrap once.\n\nCards Variant: Wrapper Themes\n\nSteps: cards stack, theme=\"default\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: cards stack, theme=\"muted\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: cards stack, theme=\"glass\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: cards stack, theme=\"cyan\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nCards Variant: Step Themes\n\nSteps: cards grid, stepTheme=\"default\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: cards grid, stepTheme=\"muted\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: cards grid, stepTheme=\"glass\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: cards grid, stepTheme=\"cyan\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: cards grid, stepTheme=\"violet\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: cards grid, stepTheme=\"emerald\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: cards grid, stepTheme=\"amber\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: cards grid, stepTheme=\"danger\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nCombined Themes\n\nSteps: theme=\"glass\" with stepTheme=\"cyan\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nSteps: theme=\"cyan\" with stepTheme=\"glass\" grid\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nShip\n\nDeploy the site.\n\nSteps: theme=\"muted\" with stepTheme=\"muted\"\n\nInstall\n\nAdd the package to your project.\n\nConfigure\n\nRegister the plugin in your Payload config.\n\nRender\n\nRender Markdown with the server component.\n\nNested Content\n\nSteps: cards stack with code blocks and directives\n\nInstall\n\npnpm add @valkyrianlabs/payload-markdown\n\nConfigure\n\npayloadMarkdown({\n  collections: {\n    posts: {\n      config: { options: { lineNumbers: true } },\n    },\n  },\n})\n\nUse scoped config\n\nUse collection-scoped config for posts.\n\nVerify\n\nWhat should I see?\n\nA rendered post with highlighted code and themed directives.\n\nOpen /posts\n\nPick a post\n\nShip\n\n{ \"scripts\": { \"build\": \"next build\" } }\n\nSteps: cards grid with code that scrolls horizontally\n\nLong command\n\npnpm dlx some-long-cli-name --with-a-flag --and-another-flag=value --and-yet-another-flag=another-value\n\nShort command\n\npnpm dev",
+      "warnings": []
+    }
+  },
+  "source": "dev/demos/steps.md"
+}

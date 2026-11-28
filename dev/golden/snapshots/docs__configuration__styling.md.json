@@ -1,0 +1,89 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 529,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 21,
+        "to": 529
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 102,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "styling",
+          "depth": 1,
+          "text": "Styling"
+        },
+        {
+          "id": "tailwind-typography",
+          "depth": 2,
+          "text": "Tailwind Typography"
+        },
+        {
+          "id": "renderer-config",
+          "depth": 2,
+          "text": "Renderer Config"
+        },
+        {
+          "id": "variants-and-sizes",
+          "depth": 2,
+          "text": "Variants And Sizes"
+        },
+        {
+          "id": "directive-themes",
+          "depth": 2,
+          "text": "Directive Themes"
+        },
+        {
+          "id": "light-and-dark",
+          "depth": 2,
+          "text": "Light And Dark"
+        },
+        {
+          "id": "design-tokens",
+          "depth": 3,
+          "text": "Design tokens"
+        },
+        {
+          "id": "directive-content",
+          "depth": 2,
+          "text": "Directive Content"
+        },
+        {
+          "id": "deprecated-class-aliases",
+          "depth": 2,
+          "text": "Deprecated Class Aliases"
+        },
+        {
+          "id": "override-order",
+          "depth": 2,
+          "text": "Override Order"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "#light-and-dark"
+        }
+      ],
+      "text": "title: Styling\nnavTitle: Styling\ndescription: Style Markdown output with renderer config, Tailwind Typography, directive themes, and stable hooks.\norder: 140\nstatus: published\ntags:\n\nconfiguration\n\nstyling\n\nStyling\n\nThe renderer ships with practical defaults and supports customization through three separate surfaces:\n\nconfig for Markdown wrapper and typography presentation\n\nthemes for named directive themes\n\ncode for code fence rendering behavior\n\nOn this page\n\nTailwind Typography\n\nFor best defaults, enable Tailwind Typography and scan the package output:\n\npnpm add @tailwindcss/typography\n\n@import \"tailwindcss\";\n@plugin \"@tailwindcss/typography\";\n\n@source \"../node_modules/payload-markdown/dist\";\n\nInstalled the scoped package? Point @source at ../node_modules/@valkyrianlabs/payload-markdown/dist instead.\n\nIf your site switches between light and dark with a class or attribute, tell Tailwind, so the Markdown output switches with it (see Light And Dark):\n\n@custom-variant dark (&:where(.dark, .dark *));\n/* or, for an attribute: (&:where([data-theme=dark], [data-theme=dark] *)) */\n\nIf you define custom directive themes with Tailwind classes, keep those class strings in source/config so Tailwind can scan them.\n\nRenderer Config\n\npayloadMarkdown({\n  config: {\n    className: '[&_li::marker]:text-cyan-200/90',\n    enableGutter: true,\n    mutedHeadings: true,\n    size: 'lg',\n    variant: 'blog',\n    wrapperClassName: 'max-w-4xl',\n  },\n})\n\nconfig controls the Markdown wrapper and typography preset. It is not the directive theme registry and it is not code block configuration.\n\nVariants And Sizes\n\nVariants:\n\nblog: larger article-style headings and prose\n\ndocs: denser documentation typography\n\ncompact: smaller vertical rhythm for panels and previews\n\nunstyled: omits the plugin typography classes and uses your className\n\nSizes:\n\nlg\n\nmd\n\nsm\n\nDirective Themes\n\nUse themes for directive styling:\n\npayloadMarkdown({\n  themes: {\n    card: {\n      items: [\n        {\n          name: 'forge',\n          classes: 'rounded-2xl border border-cyan-400/40 bg-cyan-950/30 p-5',\n        },\n      ],\n    },\n  },\n})\n\nThen authors select the theme in Markdown:\n\n:::card[Custom Card]{theme=\"forge\"}\nPortable Markdown content.\n:::\n\nThe renderer emits stable hooks such as:\n\ndata-directive=\"card\"\n\ndata-theme=\"forge\"\n\nvl-md-card\n\nvl-md-card--theme-forge\n\nLight And Dark\n\nDirective defaults (cards, callouts, tabs, steps, details, the table of contents, buttons) come in a light and a dark palette, and the typography follows the same switch. colorScheme picks how:\n\nauto (default) follows Tailwind's dark: variant, which you compile, so it tracks whatever your app uses: a .dark class, a data-theme attribute, or the OS preference if you haven't declared a variant. Declare one with @custom-variant dark as shown above if your site has a theme switcher.\n\nlight or dark pins the palette regardless of the page theme: use dark for a site that is always dark.\n\npayloadMarkdown({\n  config: {\n    colorScheme: 'dark',\n  },\n})\n\nIt can also be set per collection, per block scope, or on MarkdownRenderer directly. Code blocks keep their Shiki theme's surface in both schemes.\n\nDesign tokens\n\nEvery directive colour reads a public CSS custom property first. The plugin never sets these, so a value you set on any ancestor (:root, a layout wrapper, config.className) always wins:\n\nToken\tUsed for\n\n--pmd-surface\tCard, panel, and callout surfaces\n\n--pmd-surface-muted\tmuted themes\n\n--pmd-border\tPanel borders and dividers\n\n--pmd-accent\tLinks, hovered titles, focus rings\n\n--pmd-accent-hover\tHovered links and titles\n\n--pmd-code-bg\tCode block background, including code inside directives\n\nWhen a token is unset, surfaces and borders use your Tailwind theme's --color-card and --color-border if it defines them (as shadcn-style themes do), so directives match your app's cards. Otherwise they use the plugin palette for the active scheme.\n\nTokens apply to both schemes, so set them per scheme:\n\n:root {\n  --pmd-surface: #fdf2f8;\n  --pmd-accent: #be185d;\n}\n\n.dark {\n  --pmd-surface: #2a0f1d;\n  --pmd-accent: #f9a8d4;\n}\n\nrenderMarkdown output without MarkdownRenderer uses the dark palette unless a container sets the scheme. Apply PMD_COLOR_SCHEME_CLASS_NAMES.auto (or .light, .dark) from payload-markdown/render to that container.\n\nCustom directive themes replace the default classes for their name, so they keep full control: add dark: variants to a custom theme's classes when it should differ between schemes.\n\nDirective Content\n\nMarkdown inside a card, callout, details block, tab panel, or step renders with the same Tailwind Typography styles as the rest of the document, so lists, links, inline code, tables, and quotes look the same everywhere. Typography overrides in config.className (for example prose-a:text-pink-400) apply inside directives too. Directive chrome such as card titles, eyebrows, tab triggers, and the table of contents is marked not-prose, and directive bodies carry data-directive-body.\n\nCode blocks read their background from the --pmd-code-bg custom property (default #18191c). Code inside a directive body uses a slightly darker inset well unless you set the token. Set it on any element to change the code background everywhere inside it, nested code included:\n\npayloadMarkdown({\n  config: {\n    className: '[--pmd-code-bg:#0d1117]',\n  },\n})\n\nDeprecated Class Aliases\n\nThese still work but should not be the preferred customization path:\n\nsectionClassName\n\ncolumnClassName\n\nPrefer directive themes:\n\npayloadMarkdown({\n  themes: {\n    columns: {\n      items: [\n        {\n          name: 'panel',\n          classes: 'grid grid-cols-1 gap-8 rounded-2xl border border-border/60 p-4',\n        },\n      ],\n    },\n    section: {\n      items: [\n        {\n          name: 'panel',\n          classes: 'my-12 rounded-2xl border border-border bg-card/70 p-6 shadow-sm',\n        },\n      ],\n    },\n  },\n})\n\nLegacy aliases remain available for older projects:\n\npayloadMarkdown({\n  config: {\n    columnClassName: 'gap-8 md:gap-12',\n    sectionClassName: 'rounded-2xl border border-white/10 bg-white/5 p-6',\n  },\n})\n\nOverride Order\n\nplugin -> collection -> field/block scope -> direct renderer props\n\nLater layers win for scalar config values. Class name values are joined.\n\nclassName and wrapperClassName are merged over the renderer defaults: a class that sets the same utility as a default replaces it. For example, prose-a:font-bold replaces the default prose-a:font-medium, and prose-a:text-pink-600 replaces the default link colour. Without this, two classes of equal specificity resolve by their order in the stylesheet, not in the class list, so the override could silently lose.",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/configuration/styling.md"
+}

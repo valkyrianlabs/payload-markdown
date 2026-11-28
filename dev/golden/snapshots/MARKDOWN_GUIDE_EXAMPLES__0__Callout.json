@@ -1,0 +1,23 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 86,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 3,
+        "to": 86
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [],
+      "links": [],
+      "text": "Before you start\n\nBack up the database before migrating.",
+      "warnings": []
+    }
+  },
+  "source": "MARKDOWN_GUIDE_EXAMPLES[0] Callout"
+}

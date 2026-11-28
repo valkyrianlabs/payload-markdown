@@ -1,0 +1,104 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 316,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 15,
+        "to": 316
+      },
+      {
+        "from": 2595,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 97,
+        "to": 2595
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 149,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "plugin-config",
+          "depth": 1,
+          "text": "Plugin Config"
+        },
+        {
+          "id": "full-example",
+          "depth": 2,
+          "text": "Full Example"
+        },
+        {
+          "id": "top-level-options",
+          "depth": 2,
+          "text": "Top-Level Options"
+        },
+        {
+          "id": "where-settings-live",
+          "depth": 2,
+          "text": "Where Settings Live"
+        },
+        {
+          "id": "icons",
+          "depth": 2,
+          "text": "Icons"
+        },
+        {
+          "id": "collection-options",
+          "depth": 2,
+          "text": "Collection Options"
+        },
+        {
+          "id": "field-options",
+          "depth": 2,
+          "text": "Field Options"
+        },
+        {
+          "id": "config-namespace",
+          "depth": 2,
+          "text": "Config Namespace"
+        },
+        {
+          "id": "split-field-and-block-config",
+          "depth": 2,
+          "text": "Split Field And Block Config"
+        },
+        {
+          "id": "deprecated-aliases",
+          "depth": 2,
+          "text": "Deprecated Aliases"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/configuration/palettes"
+        },
+        {
+          "kind": "link",
+          "url": "/configuration/palettes"
+        },
+        {
+          "kind": "link",
+          "url": "/configuration/styling#light-and-dark"
+        }
+      ],
+      "text": "title: Plugin Config\nnavTitle: Plugin Config\ndescription: Use the public Payload Markdown config model for fields, blocks, code rendering, themes, and presentation defaults.\norder: 110\nstatus: published\ntags:\n\nconfiguration\n\npayload\n\nPlugin Config\n\nOn this page\n\nFull Example\n\nimport { DEFAULT_CODE_LANGS, payloadMarkdown } from 'payload-markdown'\n\npayloadMarkdown({\n  enabled: true,\n  code: {\n    enhanced: true,\n    fullBleed: false,\n    langs: [...DEFAULT_CODE_LANGS, 'latex', 'r'],\n    lineNumbers: true,\n    shikiTheme: 'github-dark',\n  },\n  icons: {\n    baseDir: '../public/icons',\n    packs: [\n      { alias: 'fa-duotone', path: 'fa/duotone' },\n      { alias: 'brand', path: 'brand' },\n    ],\n  },\n  collections: {\n    pages: true,\n    posts: {\n      fieldName: 'body',\n      field: {\n        label: 'Body Markdown',\n        localized: true,\n        required: true,\n      },\n      installField: true,\n      installIntoBlocks: false,\n      code: {\n        lineNumbers: false,\n      },\n      config: {\n        variant: 'docs',\n      },\n      themes: {\n        card: {\n          items: [\n            {\n              name: 'postHeroCard',\n              classes: 'rounded-2xl border border-white/10 bg-cyan-950/30 p-5',\n            },\n          ],\n        },\n      },\n    },\n  },\n  config: {\n    size: 'lg',\n    variant: 'blog',\n  },\n  themes: {\n    card: {\n      items: [\n        {\n          name: 'feature',\n          classes: 'rounded-2xl border border-cyan-400/40 bg-cyan-950/30 p-5',\n        },\n      ],\n    },\n  },\n})\n\nTop-Level Options\n\nenabled: defaults to enabled behavior; set to false to return the incoming Payload config unchanged\n\ncollections: map of collection slugs to true, an options object, or a falsey value to skip\n\ncode: Shiki and fenced code rendering defaults\n\nicons: local SVG icon packs available to Markdown directives\n\npalettes: named colour palettes for icons and directives (see Palettes)\n\nappearance: true adds the Markdown Appearance global, where editors and MCP agents manage palettes at runtime (see Palettes)\n\nthemes: directive theme registry extensions\n\nconfig: Markdown wrapper and typography defaults\n\nRuntime settings initialization\n\nRuntime helpers read plugin settings from payloadMarkdown(...). If you use renderer helpers before the plugin initializes, getPayloadMarkdownSettings() throws. In normal Payload usage, include the plugin in the config before rendering Markdown.\n\nWhere Settings Live\n\npayloadMarkdown(...) resolves its render settings (code, config, icons, themes and each collection's code, config and themes) into a frozen, serialisable object and stores it in two places:\n\non the Payload config it returns, as config.custom.payloadMarkdown (server-only);\n\nin a process-wide registry that every installed copy of the plugin shares (under either package name), so a second copy (for example one installed by another plugin) renders with the same settings.\n\nMarkdownRenderer, MarkdownBlockComponent and renderMarkdown use, in order:\n\nthe settings you pass: the settings object, a Payload config, or a Payload instance;\n\notherwise the registry, which holds the settings of the most recently built config;\n\notherwise no plugin defaults.\n\n<MarkdownRenderer markdown={doc.content} settings={payload} />\n\nIf one process builds several Payload configs with different Markdown settings (for example multi-tenant setups), pass settings explicitly; without it, every renderer uses the last built config. enabled: false clears the registry.\n\nWhen copies with different versions are loaded, the plugin logs one console.warn naming the versions. Install a single version to keep rendering consistent.\n\nIcons\n\nConfigure local SVG icon packs with icons:\n\npayloadMarkdown({\n  icons: {\n    baseDir: '../public/icons',\n    packs: [\n      { alias: 'fa-duotone', path: 'fa/duotone' },\n      { alias: 'brand', path: 'brand' },\n    ],\n  },\n})\n\nExpected folder layout:\n\npublic/icons/\n  fa/duotone/\n    home.svg\n    rocket.svg\n  brand/\n    github.svg\n\nMarkdown references use @pack/name:\n\n::button[Home]{\n  href=\"/home\"\n  icon=\"@fa-duotone/home\"\n}\n\n::button[GitHub]{\n  href=\"https://github.com/valkyrianlabs\"\n  icon=\"@brand/github\"\n  newTab=true\n}\n\nOnly local SVG packs are supported. The plugin does not integrate FortAwesome packages, fetch remote icons, or accept arbitrary icon URLs.\n\nPaid or pro icon files should stay local and gitignored. CI-safe tests and fixtures should use tiny committed SVG fixtures outside public/icons, and local paid-icon checks should be opt-in only.\n\nThe server renderer emits sanitized inline SVG in the rendered HTML. Icon files are parsed with an HTML parser and filtered through a strict SVG allowlist: only the first top-level <svg> is kept; <script>, <style>, <foreignObject>, animation elements, images, event-handler attributes, and non-#fragment hrefs are removed. Icons that rely on an embedded <style> block (for example duotone class rules) should express those styles as SVG presentation attributes or in your site CSS. If your app needs a bundler-backed static import registry for SVG component workflows, use the advanced icon registry helper to generate static imports from your local pack layout. Those imports rely on your host app's SVG support, such as Next, SVGR, Webpack, Turbopack, or an equivalent loader. Keep generated files that import paid icons out of source control.\n\nCollection Options\n\nCollection entries can be true or an object:\n\npayloadMarkdown({\n  collections: {\n    posts: true,\n    pages: {\n      fieldName: 'content',\n      installField: false,\n      installIntoBlocks: true,\n    },\n  },\n})\n\nCollection object options:\n\nfieldName: name for the auto-installed Markdown field, defaulting to content\n\nfield: field options passed to markdownField() except name\n\ninstallField: explicitly add or skip a standalone Markdown field\n\ninstallIntoBlocks: explicitly add or skip MarkdownBlock inside collection blocks fields\n\ncode: collection-scoped code rendering overrides\n\nthemes: collection-scoped directive themes\n\npalettes: collection-scoped colour palettes\n\nconfig: collection-scoped wrapper and typography config\n\nField Options\n\nAuto-installed fields support:\n\nadmin\n\ndefaultValue\n\nlabel\n\nlocalized\n\nrequired\n\npayloadMarkdown({\n  collections: {\n    posts: {\n      fieldName: 'body',\n      field: {\n        admin: {\n          description: 'Use Markdown and supported directives.',\n        },\n        defaultValue: '# Draft',\n        label: 'Body Markdown',\n        localized: true,\n        required: true,\n      },\n      installField: true,\n    },\n  },\n})\n\nConfig Namespace\n\nconfig controls presentation around the rendered Markdown:\n\npayloadMarkdown({\n  config: {\n    className: '[&_li::marker]:text-cyan-200/90',\n    colorScheme: 'auto',\n    enableGutter: true,\n    mutedHeadings: true,\n    size: 'lg',\n    variant: 'blog',\n    wrapperClassName: 'max-w-4xl',\n  },\n})\n\nSupported variants are blog, docs, compact, and unstyled. Supported sizes are lg, md, and sm. colorScheme is auto (default), light, or dark; see Light And Dark.\n\nSplit Field And Block Config\n\nconfig can also be split by scope:\n\npayloadMarkdown({\n  config: {\n    blocks: {\n      size: 'md',\n      variant: 'docs',\n    },\n    field: {\n      size: 'lg',\n      variant: 'blog',\n    },\n  },\n})\n\nUse the split shape when block layouts need denser typography while standalone fields use article-style typography.\n\nDeprecated Aliases\n\nThese remain supported but are not preferred:\n\nconfig.options.langs to code.langs\n\nconfig.options.lineNumbers to code.lineNumbers\n\nconfig.options.theme to code.shikiTheme\n\nconfig.options.enhancedCodeBlocks to code.enhanced\n\nconfig.fullBleedCode to code.fullBleed\n\nconfig.sectionClassName to directive themes\n\nconfig.columnClassName to directive themes\n\nNew code values win over legacy aliases at the same scope.",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/configuration/plugin-config.md"
+}

@@ -1,9 +1,8 @@
-import type { LayoutDirectiveDefinition } from '../types.js'
-
 import { applyDirectivePalette, getPaletteRenderProperties } from '../palette.js'
 import { resolveDirectiveTheme } from '../themes.js'
+import { defineDirective } from '../types.js'
 
-export const sectionDirective: LayoutDirectiveDefinition = {
+export const sectionDirective = defineDirective({
   name: 'section',
   allowedAttributes: ['palette', 'theme'],
   applyHast(node, config, { mergeClassNames }) {
@@ -23,6 +22,12 @@ export const sectionDirective: LayoutDirectiveDefinition = {
       config.sectionClassName,
     )
   },
+  attributeTypes: {
+    palette: { type: 'palette' },
+  },
+  container: {
+    closeMarkers: [':::', ':::end', ':::endsection'],
+  },
   editor: {
     detail: 'Layout directive',
     label: 'Layout section',
@@ -35,11 +40,13 @@ export const sectionDirective: LayoutDirectiveDefinition = {
     }
   },
   kind: 'section',
-  openMarker: ':::section',
   public: true,
+  sanitize: {
+    section: ['dataIconPalette', 'dataPalette', 'dataTheme'],
+  },
   supportsAttributes: true,
   tagName: 'section',
   themeAttributes: {
     theme: 'section',
   },
-}
+})

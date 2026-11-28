@@ -1,0 +1,69 @@
+<hr>
+<p>title: Tabs
+navTitle: Tabs
+description: Use tabs for package-manager examples, comparisons, and compact server-rendered content groups.
+order: 260
+status: published
+tags:</p>
+<ul>
+<li>directives</li>
+<li>tabs</li>
+</ul>
+<hr>
+<h1 id="tabs" data-heading-anchor="tabs">Tabs</h1>
+<p>Use <code>:::tabs</code> with child <code>:::tab</code> directives for package-manager examples, feature comparisons, and compact docs sections.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::tabs{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span>  default="pnpm"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>  theme="glass"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span>:::tab[pnpm]{value="pnpm"}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span>```bash</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span>pnpm add payload-markdown</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span>```</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span>:::tab[npm]{value="npm"}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span>```bash</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span>npm install payload-markdown</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span>```</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">16</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">17</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">18</span><span>:::</span></span></code></pre>
+<h2 id="tabs-1" data-heading-anchor="tabs-1"><code>:::tabs</code></h2>
+<p>Attributes:</p>
+<ul>
+<li><code>default</code>: selected tab value on first render</li>
+<li><code>theme</code>: tabs container theme</li>
+<li><code>palette</code>: colour palette for the surface, border and links (see <a href="/configuration/palettes">Palettes</a>)</li>
+<li><code>tabTheme</code>: default child tab panel theme</li>
+</ul>
+<p>When <code>default</code> is missing or does not match a child tab value, the first tab is selected.</p>
+<h2 id="tab" data-heading-anchor="tab"><code>:::tab</code></h2>
+<p>Attributes:</p>
+<ul>
+<li><code>[Label]</code>: visible tab label, preferred for new Markdown</li>
+<li><code>label</code>: visible tab label retained for existing Markdown</li>
+<li><code>value</code>: stable tab identity</li>
+<li><code>theme</code>: tab panel theme</li>
+<li><code>disabled</code>: optional disabled trigger state</li>
+</ul>
+<p>If <code>value</code> is missing, the renderer derives one from <code>[Label]</code> or <code>label</code>. If both are missing, it generates a safe fallback.</p>
+<h2 id="nested-markdown" data-heading-anchor="nested-markdown">Nested Markdown</h2>
+<p>Tab panels support normal Markdown, code fences, and nested directives:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::tabs{default="install"}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>:::tab[Install]{value="install"}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span>```bash</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span>pnpm add payload-markdown</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span>```</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span>:::tab[Notes]{value="notes"}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span>:::callout[Portable content]{variant="tip"}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span>Tabs still store as plain Markdown directives.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span>:::</span></span></code></pre>
+<h2 id="duplicate-values" data-heading-anchor="duplicate-values">Duplicate Values</h2>
+<p>Duplicate tab values are slugged and made unique in rendered output, but diagnostics warn when duplicates are found. Use stable explicit values when tabs appear in long-lived docs:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::tab[pnpm]{value="pnpm"}</span></span></code></pre>
+<h2 id="disabled-tabs" data-heading-anchor="disabled-tabs">Disabled Tabs</h2>
+<p>Use <code>disabled</code> when a tab should render but not be selectable:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::tab[Coming soon]{value="soon" disabled}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>Content can stay in source while the trigger is disabled.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>:::</span></span></code></pre>
+<p><code>disabled="false"</code> keeps the tab enabled.</p>
+<h2 id="interactivity-and-accessibility" data-heading-anchor="interactivity-and-accessibility">Interactivity And Accessibility</h2>
+<p>Tabs render accessible server HTML with <code>role="tablist"</code>, <code>role="tab"</code>, and <code>role="tabpanel"</code>.</p>
+<p>The renderer progressively enhances tabs on the client:</p>
+<ul>
+<li>clicking a trigger switches panels</li>
+<li>arrow keys move between triggers</li>
+<li>Home and End jump to the first and last triggers</li>
+<li>Enter and Space activate a focused trigger</li>
+</ul>
+<p>There is no URL hash or cross-page tab sync.</p>
+<h2 id="themes" data-heading-anchor="themes">Themes</h2>
+<p>Built-in tabs container themes:</p>
+<ul>
+<li><code>default</code></li>
+<li><code>muted</code></li>
+<li><code>glass</code></li>
+<li><code>underline</code></li>
+<li><code>pills</code></li>
+</ul>
+<p>Built-in tab panel themes:</p>
+<ul>
+<li><code>default</code></li>
+<li><code>muted</code></li>
+<li><code>glass</code></li>
+</ul>

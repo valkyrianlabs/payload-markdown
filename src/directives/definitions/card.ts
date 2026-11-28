@@ -1,12 +1,11 @@
 import type { Element, ElementContent } from 'hast'
 import type { ContainerDirective } from 'mdast-util-directive'
 
-import type { LayoutDirectiveDefinition } from '../types.js'
-
 import { type IconEntry, parseIconEntries } from '../../icons/entries.js'
 import { DIRECTIVE_BODY_CLASS } from '../../styles/directiveSurface.js'
 import { makeDirectiveIconPlaceholder } from '../iconPlaceholder.js'
 import { getDirectiveLabelOrAttribute } from '../labels.js'
+import { findNearestLintFrame } from '../lint.js'
 import {
   applyDirectivePalette,
   getPaletteRenderProperties,
@@ -14,6 +13,7 @@ import {
   resolveIconPaletteName,
 } from '../palette.js'
 import { resolveDirectiveTheme } from '../themes.js'
+import { defineDirective } from '../types.js'
 import { getSafeHref, getUnsafeHrefWarnings } from '../urls.js'
 
 export const CARD_BODY_CLASS_NAMES = DIRECTIVE_BODY_CLASS
@@ -25,6 +25,14 @@ export const CARD_LINK_SCOPES = ['full', 'title'] as const
 export const DEFAULT_CARD_LINK_SCOPE = 'full'
 
 export type CardLinkScope = (typeof CARD_LINK_SCOPES)[number]
+
+/** Editor-linter state of an open `cards` frame (set by the `cards` lint hook). */
+export type CardsLintState = {
+  hasHref: boolean
+  linkScope?: string
+}
+
+const CARD_LINK_OVERRIDE_ATTRIBUTES = ['href', 'linkScope', 'newTab'] as const
 
 export function isCardLinkScope(value: unknown): value is CardLinkScope {
   return typeof value === 'string' && CARD_LINK_SCOPES.includes(value as CardLinkScope)
@@ -147,7 +155,7 @@ function makeEyebrow(eyebrow: string): Element {
   }
 }
 
-export const cardDirective: LayoutDirectiveDefinition = {
+export const cardDirective = defineDirective({
   name: 'card',
   allowedAttributes: ['eyebrow', 'href', 'icon', 'linkScope', 'newTab', ...PALETTE_ATTRIBUTES, 'theme', 'title'],
   applyHast(node, config, { mergeClassNames }) {
@@ -204,9 +212,18 @@ export const cardDirective: LayoutDirectiveDefinition = {
       },
     ]
   },
+  attributeTypes: {
+    href: { type: 'url' },
+    icon: { type: 'icon' },
+    iconPalette: { type: 'palette' },
+    palette: { type: 'palette' },
+  },
   attributeValues: {
     linkScope: CARD_LINK_SCOPES,
     newTab: ['true', 'false'],
+  },
+  container: {
+    labelAttribute: 'title',
   },
   defaultAttributes: {
     linkScope: DEFAULT_CARD_LINK_SCOPE,
@@ -234,8 +251,35 @@ export const cardDirective: LayoutDirectiveDefinition = {
     }
   },
   kind: 'card',
-  openMarker: ':::card',
+  lint: {
+    // Mirrors cards' validateMdast: a section-linked grid ignores card link overrides.
+    open({ attributes, stack }) {
+      const cards = findNearestLintFrame(stack, 'cards')?.state as CardsLintState | undefined
+      const sectionLink = cards?.hasHref && (cards.linkScope === undefined || cards.linkScope === 'section')
+      const overrides = CARD_LINK_OVERRIDE_ATTRIBUTES.some((name) =>
+        Object.prototype.hasOwnProperty.call(attributes, name),
+      )
+
+      return sectionLink && overrides
+        ? ['Directive "cards" with linkScope="section" ignores child "card" link overrides.']
+        : []
+    },
+  },
   public: true,
+  sanitize: {
+    article: [
+      'dataDirective',
+      'dataEyebrow',
+      'dataHref',
+      'dataIcon',
+      'dataIconPalette',
+      'dataLinkScope',
+      'dataNewTab',
+      'dataPalette',
+      'dataTheme',
+      'dataTitle',
+    ],
+  },
   supportsAttributes: true,
   tagName: 'article',
   themeAttributes: {
@@ -251,4 +295,4 @@ export const cardDirective: LayoutDirectiveDefinition = {
 
     return warnings
   },
-}
+})

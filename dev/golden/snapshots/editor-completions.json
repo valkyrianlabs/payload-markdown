@@ -1,0 +1,3108 @@
+{
+  "attributes": {
+    "section": [
+      {
+        "type": "property",
+        "detail": ":::section attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": ":::section attribute",
+        "label": "theme"
+      }
+    ],
+    "2col": [
+      {
+        "type": "property",
+        "detail": ":::2col attribute",
+        "label": "cellTheme"
+      },
+      {
+        "type": "property",
+        "detail": ":::2col attribute",
+        "label": "theme"
+      }
+    ],
+    "3col": [
+      {
+        "type": "property",
+        "detail": ":::3col attribute",
+        "label": "cellTheme"
+      },
+      {
+        "type": "property",
+        "detail": ":::3col attribute",
+        "label": "theme"
+      }
+    ],
+    "cell": [
+      {
+        "type": "property",
+        "detail": ":::cell attribute",
+        "label": "theme"
+      }
+    ],
+    "button": [
+      {
+        "type": "property",
+        "detail": "::button attribute",
+        "label": "ariaLabel"
+      },
+      {
+        "type": "property",
+        "detail": "::button attribute",
+        "label": "href"
+      },
+      {
+        "type": "property",
+        "detail": "::button attribute",
+        "label": "icon"
+      },
+      {
+        "type": "property",
+        "detail": "::button attribute",
+        "label": "iconPalette"
+      },
+      {
+        "type": "property",
+        "detail": "::button attribute",
+        "label": "iconPosition"
+      },
+      {
+        "type": "property",
+        "detail": "::button attribute",
+        "label": "newTab"
+      },
+      {
+        "type": "property",
+        "detail": "::button attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": "::button attribute",
+        "label": "size"
+      },
+      {
+        "type": "property",
+        "detail": "::button attribute",
+        "label": "variant"
+      }
+    ],
+    "buttons": [
+      {
+        "type": "property",
+        "detail": ":::buttons attribute",
+        "label": "align"
+      },
+      {
+        "type": "property",
+        "detail": ":::buttons attribute",
+        "label": "gap"
+      },
+      {
+        "type": "property",
+        "detail": ":::buttons attribute",
+        "label": "stack"
+      }
+    ],
+    "badge": [
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "alt"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "href"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "interval"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "message"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "newTab"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "package"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "path"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "repo"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "src"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "target"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "type"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "workflow"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "style"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "logo"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "logoColor"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "logoSize"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "label"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "labelColor"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "color"
+      },
+      {
+        "type": "property",
+        "detail": "::badge attribute",
+        "label": "cacheSeconds"
+      }
+    ],
+    "badges": [
+      {
+        "type": "property",
+        "detail": ":::badges attribute",
+        "label": "align"
+      },
+      {
+        "type": "property",
+        "detail": ":::badges attribute",
+        "label": "gap"
+      },
+      {
+        "type": "property",
+        "detail": ":::badges attribute",
+        "label": "wrap"
+      }
+    ],
+    "callout": [
+      {
+        "type": "property",
+        "detail": ":::callout attribute",
+        "label": "icon"
+      },
+      {
+        "type": "property",
+        "detail": ":::callout attribute",
+        "label": "iconPalette"
+      },
+      {
+        "type": "property",
+        "detail": ":::callout attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": ":::callout attribute",
+        "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::callout attribute",
+        "label": "title"
+      },
+      {
+        "type": "property",
+        "detail": ":::callout attribute",
+        "label": "variant"
+      }
+    ],
+    "details": [
+      {
+        "type": "property",
+        "detail": ":::details attribute",
+        "label": "open"
+      },
+      {
+        "type": "property",
+        "detail": ":::details attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": ":::details attribute",
+        "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::details attribute",
+        "label": "title"
+      }
+    ],
+    "toc": [
+      {
+        "type": "property",
+        "detail": ":::toc attribute",
+        "label": "depth"
+      },
+      {
+        "type": "property",
+        "detail": ":::toc attribute",
+        "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::toc attribute",
+        "label": "title"
+      }
+    ],
+    "steps": [
+      {
+        "type": "property",
+        "detail": ":::steps attribute",
+        "label": "columns"
+      },
+      {
+        "type": "property",
+        "detail": ":::steps attribute",
+        "label": "layout"
+      },
+      {
+        "type": "property",
+        "detail": ":::steps attribute",
+        "label": "numbered"
+      },
+      {
+        "type": "property",
+        "detail": ":::steps attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": ":::steps attribute",
+        "label": "stepTheme"
+      },
+      {
+        "type": "property",
+        "detail": ":::steps attribute",
+        "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::steps attribute",
+        "label": "variant"
+      }
+    ],
+    "cards": [
+      {
+        "type": "property",
+        "detail": ":::cards attribute",
+        "label": "cardTheme"
+      },
+      {
+        "type": "property",
+        "detail": ":::cards attribute",
+        "label": "columns"
+      },
+      {
+        "type": "property",
+        "detail": ":::cards attribute",
+        "label": "href"
+      },
+      {
+        "type": "property",
+        "detail": ":::cards attribute",
+        "label": "iconPalette"
+      },
+      {
+        "type": "property",
+        "detail": ":::cards attribute",
+        "label": "linkScope"
+      },
+      {
+        "type": "property",
+        "detail": ":::cards attribute",
+        "label": "newTab"
+      },
+      {
+        "type": "property",
+        "detail": ":::cards attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": ":::cards attribute",
+        "label": "theme"
+      }
+    ],
+    "card": [
+      {
+        "type": "property",
+        "detail": ":::card attribute",
+        "label": "eyebrow"
+      },
+      {
+        "type": "property",
+        "detail": ":::card attribute",
+        "label": "href"
+      },
+      {
+        "type": "property",
+        "detail": ":::card attribute",
+        "label": "icon"
+      },
+      {
+        "type": "property",
+        "detail": ":::card attribute",
+        "label": "linkScope"
+      },
+      {
+        "type": "property",
+        "detail": ":::card attribute",
+        "label": "newTab"
+      },
+      {
+        "type": "property",
+        "detail": ":::card attribute",
+        "label": "iconPalette"
+      },
+      {
+        "type": "property",
+        "detail": ":::card attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": ":::card attribute",
+        "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::card attribute",
+        "label": "title"
+      }
+    ],
+    "tabs": [
+      {
+        "type": "property",
+        "detail": ":::tabs attribute",
+        "label": "default"
+      },
+      {
+        "type": "property",
+        "detail": ":::tabs attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": ":::tabs attribute",
+        "label": "tabTheme"
+      },
+      {
+        "type": "property",
+        "detail": ":::tabs attribute",
+        "label": "theme"
+      }
+    ],
+    "tab": [
+      {
+        "type": "property",
+        "detail": ":::tab attribute",
+        "label": "disabled"
+      },
+      {
+        "type": "property",
+        "detail": ":::tab attribute",
+        "label": "label"
+      },
+      {
+        "type": "property",
+        "detail": ":::tab attribute",
+        "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::tab attribute",
+        "label": "value"
+      }
+    ]
+  },
+  "directives": [
+    {
+      "type": "keyword",
+      "detail": "Layout directive",
+      "label": ":::section"
+    },
+    {
+      "type": "keyword",
+      "detail": "Layout directive",
+      "label": ":::2col"
+    },
+    {
+      "type": "keyword",
+      "detail": "Layout directive",
+      "label": ":::3col"
+    },
+    {
+      "type": "keyword",
+      "detail": "Layout directive",
+      "label": ":::cell"
+    },
+    {
+      "type": "keyword",
+      "detail": "Button leaf directive",
+      "info": "Link button with optional icon, variant, size, and new-tab behavior.",
+      "label": "::button"
+    },
+    {
+      "type": "keyword",
+      "detail": "Button snippet variant; inserts canonical ::button",
+      "info": "Link button with optional icon, variant, size, and new-tab behavior.",
+      "label": "::button_icon"
+    },
+    {
+      "type": "keyword",
+      "detail": "Button snippet variant; inserts canonical ::button",
+      "info": "Link button with optional icon, variant, size, and new-tab behavior.",
+      "label": "::button_full"
+    },
+    {
+      "type": "keyword",
+      "detail": "Button group directive",
+      "info": "Button group wrapper for one or more button directives.",
+      "label": ":::buttons"
+    },
+    {
+      "type": "keyword",
+      "detail": "Shields badge leaf directive",
+      "info": "img.shields.io badge with curated resolvers and strict Shields escape hatches.",
+      "label": "::badge"
+    },
+    {
+      "type": "keyword",
+      "detail": "Badge group directive",
+      "info": "Badge group wrapper for one or more Shields badge directives.",
+      "label": ":::badges"
+    },
+    {
+      "type": "keyword",
+      "detail": "Static directive",
+      "info": "Emphasized content block with note, info, tip, warning, danger, or success variants.",
+      "label": ":::callout"
+    },
+    {
+      "type": "keyword",
+      "detail": "Static directive",
+      "info": "Native disclosure block for optional details.",
+      "label": ":::details"
+    },
+    {
+      "type": "keyword",
+      "detail": "Docs directive",
+      "info": "Table of contents generated from document headings.",
+      "label": ":::toc"
+    },
+    {
+      "type": "keyword",
+      "detail": "Docs directive",
+      "info": "Structured ordered flow for tutorials and install steps.",
+      "label": ":::steps"
+    },
+    {
+      "type": "keyword",
+      "detail": "Docs directive",
+      "info": "Structured ordered flow for tutorials and install steps.",
+      "label": "Steps cards stack"
+    },
+    {
+      "type": "keyword",
+      "detail": "Docs directive",
+      "info": "Structured ordered flow for tutorials and install steps.",
+      "label": "Steps cards grid"
+    },
+    {
+      "type": "keyword",
+      "detail": "Layout directive",
+      "info": "Responsive card grid for docs and landing-page content.",
+      "label": ":::cards"
+    },
+    {
+      "type": "keyword",
+      "detail": "Layout directive",
+      "info": "Card content block with optional title, eyebrow, and card link.",
+      "label": ":::card"
+    },
+    {
+      "type": "keyword",
+      "detail": "Tabs directive",
+      "info": "Accessible tabbed content block with server-rendered panels.",
+      "label": ":::tabs"
+    },
+    {
+      "type": "keyword",
+      "detail": "Tabs directive",
+      "info": "Single tab panel. Usually nested inside :::tabs.",
+      "label": ":::tab"
+    }
+  ],
+  "leafDirectiveNames": [
+    "button",
+    "badge"
+  ],
+  "values": {
+    "section": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "section theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "section theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "section theme",
+            "label": "panel"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "section theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "section theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "section theme",
+            "label": "panel"
+          }
+        ]
+      }
+    },
+    "2col": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "columns theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "columns theme",
+            "label": "panel"
+          },
+          {
+            "type": "constant",
+            "detail": "columns theme",
+            "label": "wide"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "columns theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "columns theme",
+            "label": "panel"
+          }
+        ]
+      },
+      "cellTheme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "cell theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "cell theme",
+            "label": "panel"
+          },
+          {
+            "type": "constant",
+            "detail": "cell theme",
+            "label": "boxed"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "cell theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "cell theme",
+            "label": "panel"
+          }
+        ]
+      }
+    },
+    "3col": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "columns theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "columns theme",
+            "label": "panel"
+          },
+          {
+            "type": "constant",
+            "detail": "columns theme",
+            "label": "wide"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "columns theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "columns theme",
+            "label": "panel"
+          }
+        ]
+      },
+      "cellTheme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "cell theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "cell theme",
+            "label": "panel"
+          },
+          {
+            "type": "constant",
+            "detail": "cell theme",
+            "label": "boxed"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "cell theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "cell theme",
+            "label": "panel"
+          }
+        ]
+      }
+    },
+    "cell": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "cell theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "cell theme",
+            "label": "panel"
+          },
+          {
+            "type": "constant",
+            "detail": "cell theme",
+            "label": "boxed"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "cell theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "cell theme",
+            "label": "panel"
+          }
+        ]
+      }
+    },
+    "button": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [],
+        "default": []
+      },
+      "ariaLabel": {
+        "configured": [],
+        "default": []
+      },
+      "href": {
+        "configured": [],
+        "default": []
+      },
+      "iconPosition": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "::button iconPosition",
+            "label": "left"
+          },
+          {
+            "type": "constant",
+            "detail": "::button iconPosition",
+            "label": "right"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "::button iconPosition",
+            "label": "left"
+          },
+          {
+            "type": "constant",
+            "detail": "::button iconPosition",
+            "label": "right"
+          }
+        ]
+      },
+      "newTab": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "::button newTab",
+            "label": "true"
+          },
+          {
+            "type": "constant",
+            "detail": "::button newTab",
+            "label": "false"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "::button newTab",
+            "label": "true"
+          },
+          {
+            "type": "constant",
+            "detail": "::button newTab",
+            "label": "false"
+          }
+        ]
+      },
+      "size": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "::button size",
+            "label": "sm"
+          },
+          {
+            "type": "constant",
+            "detail": "::button size",
+            "label": "md"
+          },
+          {
+            "type": "constant",
+            "detail": "::button size",
+            "label": "lg"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "::button size",
+            "label": "sm"
+          },
+          {
+            "type": "constant",
+            "detail": "::button size",
+            "label": "md"
+          },
+          {
+            "type": "constant",
+            "detail": "::button size",
+            "label": "lg"
+          }
+        ]
+      },
+      "variant": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "::button variant",
+            "label": "primary"
+          },
+          {
+            "type": "constant",
+            "detail": "::button variant",
+            "label": "secondary"
+          },
+          {
+            "type": "constant",
+            "detail": "::button variant",
+            "label": "outline"
+          },
+          {
+            "type": "constant",
+            "detail": "::button variant",
+            "label": "ghost"
+          },
+          {
+            "type": "constant",
+            "detail": "::button variant",
+            "label": "link"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "::button variant",
+            "label": "primary"
+          },
+          {
+            "type": "constant",
+            "detail": "::button variant",
+            "label": "secondary"
+          },
+          {
+            "type": "constant",
+            "detail": "::button variant",
+            "label": "outline"
+          },
+          {
+            "type": "constant",
+            "detail": "::button variant",
+            "label": "ghost"
+          },
+          {
+            "type": "constant",
+            "detail": "::button variant",
+            "label": "link"
+          }
+        ]
+      }
+    },
+    "buttons": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [],
+        "default": []
+      },
+      "align": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::buttons align",
+            "label": "left"
+          },
+          {
+            "type": "constant",
+            "detail": ":::buttons align",
+            "label": "center"
+          },
+          {
+            "type": "constant",
+            "detail": ":::buttons align",
+            "label": "right"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::buttons align",
+            "label": "left"
+          },
+          {
+            "type": "constant",
+            "detail": ":::buttons align",
+            "label": "center"
+          },
+          {
+            "type": "constant",
+            "detail": ":::buttons align",
+            "label": "right"
+          }
+        ]
+      },
+      "gap": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::buttons gap",
+            "label": "sm"
+          },
+          {
+            "type": "constant",
+            "detail": ":::buttons gap",
+            "label": "md"
+          },
+          {
+            "type": "constant",
+            "detail": ":::buttons gap",
+            "label": "lg"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::buttons gap",
+            "label": "sm"
+          },
+          {
+            "type": "constant",
+            "detail": ":::buttons gap",
+            "label": "md"
+          },
+          {
+            "type": "constant",
+            "detail": ":::buttons gap",
+            "label": "lg"
+          }
+        ]
+      },
+      "stack": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::buttons stack",
+            "label": "mobile"
+          },
+          {
+            "type": "constant",
+            "detail": ":::buttons stack",
+            "label": "always"
+          },
+          {
+            "type": "constant",
+            "detail": ":::buttons stack",
+            "label": "never"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::buttons stack",
+            "label": "mobile"
+          },
+          {
+            "type": "constant",
+            "detail": ":::buttons stack",
+            "label": "always"
+          },
+          {
+            "type": "constant",
+            "detail": ":::buttons stack",
+            "label": "never"
+          }
+        ]
+      }
+    },
+    "badge": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [],
+        "default": []
+      },
+      "alt": {
+        "configured": [],
+        "default": []
+      },
+      "href": {
+        "configured": [],
+        "default": []
+      },
+      "interval": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "::badge interval",
+            "label": "dw"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge interval",
+            "label": "dm"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge interval",
+            "label": "dy"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge interval",
+            "label": "dt"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "::badge interval",
+            "label": "dw"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge interval",
+            "label": "dm"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge interval",
+            "label": "dy"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge interval",
+            "label": "dt"
+          }
+        ]
+      },
+      "message": {
+        "configured": [],
+        "default": []
+      },
+      "newTab": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "::badge newTab",
+            "label": "true"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge newTab",
+            "label": "false"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "::badge newTab",
+            "label": "true"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge newTab",
+            "label": "false"
+          }
+        ]
+      },
+      "package": {
+        "configured": [],
+        "default": []
+      },
+      "path": {
+        "configured": [],
+        "default": []
+      },
+      "repo": {
+        "configured": [],
+        "default": []
+      },
+      "src": {
+        "configured": [],
+        "default": []
+      },
+      "target": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "::badge target",
+            "label": "version"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge target",
+            "label": "downloads"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge target",
+            "label": "license"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge target",
+            "label": "workflow"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge target",
+            "label": "release"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge target",
+            "label": "stars"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "::badge target",
+            "label": "version"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge target",
+            "label": "downloads"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge target",
+            "label": "license"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge target",
+            "label": "workflow"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge target",
+            "label": "release"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge target",
+            "label": "stars"
+          }
+        ]
+      },
+      "type": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "::badge type",
+            "label": "static"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge type",
+            "label": "npm"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge type",
+            "label": "github"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge type",
+            "label": "debian"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge type",
+            "label": "apt"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "::badge type",
+            "label": "static"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge type",
+            "label": "npm"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge type",
+            "label": "github"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge type",
+            "label": "debian"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge type",
+            "label": "apt"
+          }
+        ]
+      },
+      "workflow": {
+        "configured": [],
+        "default": []
+      },
+      "style": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "::badge style",
+            "label": "flat"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge style",
+            "label": "flat-square"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge style",
+            "label": "plastic"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge style",
+            "label": "for-the-badge"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge style",
+            "label": "social"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "::badge style",
+            "label": "flat"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge style",
+            "label": "flat-square"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge style",
+            "label": "plastic"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge style",
+            "label": "for-the-badge"
+          },
+          {
+            "type": "constant",
+            "detail": "::badge style",
+            "label": "social"
+          }
+        ]
+      },
+      "logo": {
+        "configured": [],
+        "default": []
+      },
+      "logoColor": {
+        "configured": [],
+        "default": []
+      },
+      "logoSize": {
+        "configured": [],
+        "default": []
+      },
+      "label": {
+        "configured": [],
+        "default": []
+      },
+      "labelColor": {
+        "configured": [],
+        "default": []
+      },
+      "color": {
+        "configured": [],
+        "default": []
+      },
+      "cacheSeconds": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "badges": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [],
+        "default": []
+      },
+      "align": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::badges align",
+            "label": "left"
+          },
+          {
+            "type": "constant",
+            "detail": ":::badges align",
+            "label": "center"
+          },
+          {
+            "type": "constant",
+            "detail": ":::badges align",
+            "label": "right"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::badges align",
+            "label": "left"
+          },
+          {
+            "type": "constant",
+            "detail": ":::badges align",
+            "label": "center"
+          },
+          {
+            "type": "constant",
+            "detail": ":::badges align",
+            "label": "right"
+          }
+        ]
+      },
+      "gap": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::badges gap",
+            "label": "sm"
+          },
+          {
+            "type": "constant",
+            "detail": ":::badges gap",
+            "label": "md"
+          },
+          {
+            "type": "constant",
+            "detail": ":::badges gap",
+            "label": "lg"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::badges gap",
+            "label": "sm"
+          },
+          {
+            "type": "constant",
+            "detail": ":::badges gap",
+            "label": "md"
+          },
+          {
+            "type": "constant",
+            "detail": ":::badges gap",
+            "label": "lg"
+          }
+        ]
+      },
+      "wrap": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::badges wrap",
+            "label": "true"
+          },
+          {
+            "type": "constant",
+            "detail": ":::badges wrap",
+            "label": "false"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::badges wrap",
+            "label": "true"
+          },
+          {
+            "type": "constant",
+            "detail": ":::badges wrap",
+            "label": "false"
+          }
+        ]
+      }
+    },
+    "callout": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "callout theme",
+            "label": "soft"
+          },
+          {
+            "type": "constant",
+            "detail": "callout theme",
+            "label": "solid"
+          },
+          {
+            "type": "constant",
+            "detail": "callout theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "callout theme",
+            "label": "brand"
+          },
+          {
+            "type": "constant",
+            "detail": "callout theme",
+            "label": "danger"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "callout theme",
+            "label": "soft"
+          },
+          {
+            "type": "constant",
+            "detail": "callout theme",
+            "label": "solid"
+          },
+          {
+            "type": "constant",
+            "detail": "callout theme",
+            "label": "glass"
+          }
+        ]
+      },
+      "title": {
+        "configured": [],
+        "default": []
+      },
+      "variant": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "details": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "details theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "details theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "details theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "details theme",
+            "label": "plain"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "details theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "details theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "details theme",
+            "label": "glass"
+          }
+        ]
+      },
+      "open": {
+        "configured": [],
+        "default": []
+      },
+      "title": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "toc": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "toc theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "toc theme",
+            "label": "compact"
+          },
+          {
+            "type": "constant",
+            "detail": "toc theme",
+            "label": "sidebar"
+          },
+          {
+            "type": "constant",
+            "detail": "toc theme",
+            "label": "rail"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "toc theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "toc theme",
+            "label": "compact"
+          },
+          {
+            "type": "constant",
+            "detail": "toc theme",
+            "label": "sidebar"
+          }
+        ]
+      },
+      "depth": {
+        "configured": [],
+        "default": []
+      },
+      "title": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "steps": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "steps theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "steps theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "steps theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "steps theme",
+            "label": "cyan"
+          },
+          {
+            "type": "constant",
+            "detail": "steps theme",
+            "label": "timeline"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "steps theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "steps theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "steps theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "steps theme",
+            "label": "cyan"
+          }
+        ]
+      },
+      "columns": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::steps columns",
+            "label": "1"
+          },
+          {
+            "type": "constant",
+            "detail": ":::steps columns",
+            "label": "2"
+          },
+          {
+            "type": "constant",
+            "detail": ":::steps columns",
+            "label": "3"
+          },
+          {
+            "type": "constant",
+            "detail": ":::steps columns",
+            "label": "4"
+          },
+          {
+            "type": "constant",
+            "detail": ":::steps columns",
+            "label": "auto"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::steps columns",
+            "label": "1"
+          },
+          {
+            "type": "constant",
+            "detail": ":::steps columns",
+            "label": "2"
+          },
+          {
+            "type": "constant",
+            "detail": ":::steps columns",
+            "label": "3"
+          },
+          {
+            "type": "constant",
+            "detail": ":::steps columns",
+            "label": "4"
+          },
+          {
+            "type": "constant",
+            "detail": ":::steps columns",
+            "label": "auto"
+          }
+        ]
+      },
+      "layout": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::steps layout",
+            "label": "stack"
+          },
+          {
+            "type": "constant",
+            "detail": ":::steps layout",
+            "label": "grid"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::steps layout",
+            "label": "stack"
+          },
+          {
+            "type": "constant",
+            "detail": ":::steps layout",
+            "label": "grid"
+          }
+        ]
+      },
+      "numbered": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::steps numbered",
+            "label": "true"
+          },
+          {
+            "type": "constant",
+            "detail": ":::steps numbered",
+            "label": "false"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::steps numbered",
+            "label": "true"
+          },
+          {
+            "type": "constant",
+            "detail": ":::steps numbered",
+            "label": "false"
+          }
+        ]
+      },
+      "stepTheme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "flat"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "cyan"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "violet"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "emerald"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "amber"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "danger"
+          }
+        ]
+      },
+      "variant": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::steps variant",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": ":::steps variant",
+            "label": "cards"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::steps variant",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": ":::steps variant",
+            "label": "cards"
+          }
+        ]
+      }
+    },
+    "cards": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "cards theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "cards theme",
+            "label": "compact"
+          },
+          {
+            "type": "constant",
+            "detail": "cards theme",
+            "label": "spacious"
+          },
+          {
+            "type": "constant",
+            "detail": "cards theme",
+            "label": "feature-grid"
+          },
+          {
+            "type": "constant",
+            "detail": "cards theme",
+            "label": "dense"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "cards theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "cards theme",
+            "label": "compact"
+          },
+          {
+            "type": "constant",
+            "detail": "cards theme",
+            "label": "spacious"
+          },
+          {
+            "type": "constant",
+            "detail": "cards theme",
+            "label": "feature-grid"
+          }
+        ]
+      },
+      "cardTheme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "flat"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "cyan"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "violet"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "emerald"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "amber"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "danger"
+          }
+        ]
+      },
+      "columns": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::cards columns",
+            "label": "1"
+          },
+          {
+            "type": "constant",
+            "detail": ":::cards columns",
+            "label": "2"
+          },
+          {
+            "type": "constant",
+            "detail": ":::cards columns",
+            "label": "3"
+          },
+          {
+            "type": "constant",
+            "detail": ":::cards columns",
+            "label": "4"
+          },
+          {
+            "type": "constant",
+            "detail": ":::cards columns",
+            "label": "auto"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::cards columns",
+            "label": "1"
+          },
+          {
+            "type": "constant",
+            "detail": ":::cards columns",
+            "label": "2"
+          },
+          {
+            "type": "constant",
+            "detail": ":::cards columns",
+            "label": "3"
+          },
+          {
+            "type": "constant",
+            "detail": ":::cards columns",
+            "label": "4"
+          },
+          {
+            "type": "constant",
+            "detail": ":::cards columns",
+            "label": "auto"
+          }
+        ]
+      },
+      "href": {
+        "configured": [],
+        "default": []
+      },
+      "linkScope": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::cards linkScope",
+            "label": "section"
+          },
+          {
+            "type": "constant",
+            "detail": ":::cards linkScope",
+            "label": "card"
+          },
+          {
+            "type": "constant",
+            "detail": ":::cards linkScope",
+            "label": "title"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::cards linkScope",
+            "label": "section"
+          },
+          {
+            "type": "constant",
+            "detail": ":::cards linkScope",
+            "label": "card"
+          },
+          {
+            "type": "constant",
+            "detail": ":::cards linkScope",
+            "label": "title"
+          }
+        ]
+      },
+      "newTab": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::cards newTab",
+            "label": "true"
+          },
+          {
+            "type": "constant",
+            "detail": ":::cards newTab",
+            "label": "false"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::cards newTab",
+            "label": "true"
+          },
+          {
+            "type": "constant",
+            "detail": ":::cards newTab",
+            "label": "false"
+          }
+        ]
+      }
+    },
+    "card": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "flat"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "cyan"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "violet"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "emerald"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "amber"
+          },
+          {
+            "type": "constant",
+            "detail": "card theme",
+            "label": "danger"
+          }
+        ]
+      },
+      "eyebrow": {
+        "configured": [],
+        "default": []
+      },
+      "href": {
+        "configured": [],
+        "default": []
+      },
+      "linkScope": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::card linkScope",
+            "label": "full"
+          },
+          {
+            "type": "constant",
+            "detail": ":::card linkScope",
+            "label": "title"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::card linkScope",
+            "label": "full"
+          },
+          {
+            "type": "constant",
+            "detail": ":::card linkScope",
+            "label": "title"
+          }
+        ]
+      },
+      "newTab": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::card newTab",
+            "label": "true"
+          },
+          {
+            "type": "constant",
+            "detail": ":::card newTab",
+            "label": "false"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::card newTab",
+            "label": "true"
+          },
+          {
+            "type": "constant",
+            "detail": ":::card newTab",
+            "label": "false"
+          }
+        ]
+      },
+      "title": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "tabs": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "tabs theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "tabs theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "tabs theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "tabs theme",
+            "label": "underline"
+          },
+          {
+            "type": "constant",
+            "detail": "tabs theme",
+            "label": "pills"
+          },
+          {
+            "type": "constant",
+            "detail": "tabs theme",
+            "label": "segmented"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "tabs theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "tabs theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "tabs theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "tabs theme",
+            "label": "underline"
+          },
+          {
+            "type": "constant",
+            "detail": "tabs theme",
+            "label": "pills"
+          }
+        ]
+      },
+      "default": {
+        "configured": [],
+        "default": []
+      },
+      "tabTheme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "tab theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "tab theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "tab theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "tab theme",
+            "label": "bare"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "tab theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "tab theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "tab theme",
+            "label": "glass"
+          }
+        ]
+      }
+    },
+    "tab": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "tab theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "tab theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "tab theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "tab theme",
+            "label": "bare"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "tab theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "tab theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "tab theme",
+            "label": "glass"
+          }
+        ]
+      },
+      "disabled": {
+        "configured": [],
+        "default": []
+      },
+      "label": {
+        "configured": [],
+        "default": []
+      },
+      "value": {
+        "configured": [],
+        "default": []
+      }
+    }
+  }
+}

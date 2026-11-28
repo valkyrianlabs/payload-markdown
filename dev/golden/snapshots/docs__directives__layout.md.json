@@ -1,0 +1,103 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 513,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 17,
+        "to": 513
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 21,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "layout-directives",
+          "depth": 1,
+          "text": "Layout Directives"
+        },
+        {
+          "id": "section",
+          "depth": 2,
+          "text": "Section"
+        },
+        {
+          "id": "columns",
+          "depth": 2,
+          "text": "Columns"
+        },
+        {
+          "id": "heading-based-cell-grouping",
+          "depth": 2,
+          "text": "Heading-Based Cell Grouping"
+        },
+        {
+          "id": "explicit-cells",
+          "depth": 2,
+          "text": "Explicit Cells"
+        },
+        {
+          "id": "closing-directives",
+          "depth": 2,
+          "text": "Closing Directives"
+        },
+        {
+          "id": "mixed-layout-example",
+          "depth": 2,
+          "text": "Mixed Layout Example"
+        },
+        {
+          "id": "related-directives",
+          "depth": 2,
+          "text": "Related Directives"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/configuration/palettes"
+        },
+        {
+          "kind": "link",
+          "url": "/directives/callout"
+        },
+        {
+          "kind": "link",
+          "url": "/directives/details"
+        },
+        {
+          "kind": "link",
+          "url": "/directives/table-of-contents"
+        },
+        {
+          "kind": "link",
+          "url": "/directives/steps"
+        },
+        {
+          "kind": "link",
+          "url": "/directives/cards"
+        },
+        {
+          "kind": "link",
+          "url": "/directives/tabs"
+        }
+      ],
+      "text": "title: Layout Directives\nnavTitle: Layout\ndescription: Use sections, columns, and cells to structure Markdown without turning content into page-builder data.\norder: 270\nstatus: published\ntags:\n\ndirectives\n\nlayout\n\nLayout Directives\n\nLayout directives are registry-backed Markdown containers for structured content. They preserve Markdown as the source of truth while giving the renderer enough structure to produce sections, columns, and cells.\n\nOn this page\n\nSection\n\n:::section{theme=\"panel\"}\n\n## Interfaces Without Friction\n\nShort intro text here.\n\n:::\n\n:::section supports:\n\ntheme\n\npalette: colour palette for the section surface, border and links (see Palettes)\n\nClose a section with ::: or :::endsection.\n\nColumns\n\n:::2col{\n  theme=\"default\"\n  cellTheme=\"panel\"\n}\n\n### First column\n\nContent.\n\n### Second column\n\nContent.\n\n:::\n\n:::3col\n\n### First column\n\nContent.\n\n### Second column\n\nContent.\n\n### Third column\n\nContent.\n\n:::\n\nColumn directives support:\n\ntheme\n\ncellTheme\n\n:::2col and :::3col create heading-aware cells. Explicit :::cell blocks are supported, but normal heading-based grouping does not require them.\n\nHeading-Based Cell Grouping\n\nGrids are heading-aware relative to where they open.\n\nIf a grid opens under a heading of depth N, then:\n\nheadings at depth N + 1 start new cells\n\ndeeper headings stay nested inside the current cell\n\nnormal Markdown remains normal Markdown inside each cell\n\nExplicit Cells\n\n:::2col\n\n:::cell{theme=\"panel\"}\nFirst cell content.\n:::\n\n:::cell\nSecond cell content.\n:::\n\n:::\n\n:::cell supports:\n\ntheme\n\nClosing Directives\n\n::: closes the current directive scope\n\n:::endcol explicitly closes the active grid\n\n:::end closes the current section and nested grids\n\n:::endsection closes the current section and nested grids\n\nMixed Layout Example\n\n:::section{theme=\"panel\"}\n\n## Product Documentation\n\n:::2col{cellTheme=\"panel\"}\n\n### Authoring\n\n:::callout[Plain Markdown]{variant=\"tip\"}\nAuthors keep readable source.\n:::\n\n### Rendering\n\n```tsx\n<MarkdownRenderer markdown={content} />\n```\n\n:::\n\n:::\n\nRelated Directives\n\nFor content components built on the same registry, see:\n\nCallout\n\nDetails\n\nTable Of Contents\n\nSteps\n\nCards\n\nTabs",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/directives/layout.md"
+}

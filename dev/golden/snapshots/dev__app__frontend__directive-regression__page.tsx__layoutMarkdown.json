@@ -1,0 +1,408 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 93,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 7,
+        "to": 93
+      },
+      {
+        "from": 140,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 10,
+        "to": 140
+      },
+      {
+        "from": 297,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 22,
+        "to": 297
+      },
+      {
+        "from": 404,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 26,
+        "to": 404
+      },
+      {
+        "from": 497,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 32,
+        "to": 497
+      },
+      {
+        "from": 590,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 36,
+        "to": 590
+      },
+      {
+        "from": 676,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 40,
+        "to": 676
+      },
+      {
+        "from": 774,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 44,
+        "to": 774
+      },
+      {
+        "from": 943,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 52,
+        "to": 943
+      },
+      {
+        "from": 1133,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 58,
+        "to": 1133
+      },
+      {
+        "from": 1268,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 62,
+        "to": 1268
+      },
+      {
+        "from": 1382,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 66,
+        "to": 1382
+      },
+      {
+        "from": 1387,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 68,
+        "to": 1387
+      },
+      {
+        "from": 1565,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 75,
+        "to": 1565
+      },
+      {
+        "from": 1569,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 76,
+        "to": 1569
+      },
+      {
+        "from": 1693,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 81,
+        "to": 1693
+      },
+      {
+        "from": 1697,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 82,
+        "to": 1697
+      },
+      {
+        "from": 1702,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 84,
+        "to": 1702
+      },
+      {
+        "from": 1839,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 88,
+        "to": 1839
+      },
+      {
+        "from": 1988,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 96,
+        "to": 1988
+      },
+      {
+        "from": 2082,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 102,
+        "to": 2082
+      },
+      {
+        "from": 2237,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 107,
+        "to": 2237
+      },
+      {
+        "from": 2314,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 111,
+        "to": 2314
+      },
+      {
+        "from": 2396,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 115,
+        "to": 2396
+      },
+      {
+        "from": 2400,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 116,
+        "to": 2400
+      },
+      {
+        "from": 2405,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 118,
+        "to": 2405
+      },
+      {
+        "from": 2604,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 136,
+        "to": 2604
+      },
+      {
+        "from": 2725,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 144,
+        "to": 2725
+      },
+      {
+        "from": 2887,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 160,
+        "to": 2887
+      },
+      {
+        "from": 3009,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 168,
+        "to": 3009
+      },
+      {
+        "from": 3225,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 176,
+        "to": 3225
+      },
+      {
+        "from": 3276,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 184,
+        "to": 3276
+      },
+      {
+        "from": 3488,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 196,
+        "to": 3488
+      },
+      {
+        "from": 3608,
+        "kind": "suffix",
+        "label": "endcol",
+        "line": 209,
+        "to": 3614
+      },
+      {
+        "from": 3633,
+        "kind": "suffix",
+        "label": "endsection",
+        "line": 212,
+        "to": 3643
+      },
+      {
+        "from": 3752,
+        "kind": "suffix",
+        "label": "endcol",
+        "line": 227,
+        "to": 3758
+      },
+      {
+        "from": 3818,
+        "kind": "widget",
+        "label": "endcell",
+        "line": 232,
+        "to": 3818
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "directive-regression",
+          "depth": 1,
+          "text": "Directive Regression"
+        },
+        {
+          "id": "install",
+          "depth": 2,
+          "text": "Install"
+        },
+        {
+          "id": "install-1",
+          "depth": 2,
+          "text": "Install"
+        },
+        {
+          "id": "install-the-package",
+          "depth": 3,
+          "text": "Install the package"
+        },
+        {
+          "id": "register-the-plugin",
+          "depth": 3,
+          "text": "Register the plugin"
+        },
+        {
+          "id": "render-the-field",
+          "depth": 3,
+          "text": "Render the field"
+        },
+        {
+          "id": "confirm-default-rendering",
+          "depth": 3,
+          "text": "Confirm default rendering"
+        },
+        {
+          "id": "create-content",
+          "depth": 3,
+          "text": "Create content"
+        },
+        {
+          "id": "preview-output",
+          "depth": 3,
+          "text": "Preview output"
+        },
+        {
+          "id": "publish",
+          "depth": 3,
+          "text": "Publish"
+        },
+        {
+          "id": "plan-the-content",
+          "depth": 3,
+          "text": "Plan the content"
+        },
+        {
+          "id": "add-nested-callout",
+          "depth": 3,
+          "text": "Add nested callout"
+        },
+        {
+          "id": "publish-the-page",
+          "depth": 3,
+          "text": "Publish the page"
+        },
+        {
+          "id": "optional-first-step",
+          "depth": 3,
+          "text": "Optional first step"
+        },
+        {
+          "id": "optional-second-step",
+          "depth": 3,
+          "text": "Optional second step"
+        },
+        {
+          "id": "section-scope",
+          "depth": 2,
+          "text": "Section Scope"
+        },
+        {
+          "id": "column-one",
+          "depth": 3,
+          "text": "Column One"
+        },
+        {
+          "id": "column-two",
+          "depth": 3,
+          "text": "Column Two"
+        },
+        {
+          "id": "three-column-group",
+          "depth": 2,
+          "text": "Three Column Group"
+        },
+        {
+          "id": "first",
+          "depth": 3,
+          "text": "First"
+        },
+        {
+          "id": "second",
+          "depth": 3,
+          "text": "Second"
+        },
+        {
+          "id": "third",
+          "depth": 3,
+          "text": "Third"
+        },
+        {
+          "id": "explicit-cell",
+          "depth": 3,
+          "text": "Explicit Cell"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "https://example.com"
+        },
+        {
+          "kind": "directive",
+          "url": "/docs/markdown-field"
+        },
+        {
+          "kind": "directive",
+          "url": "/docs/details"
+        },
+        {
+          "kind": "directive",
+          "url": "/docs/standalone-card"
+        }
+      ],
+      "text": "Directive Regression\n\nIntro paragraph outside any directive.\n\nGuide contents\n\nInstall\n\nDuplicate heading one.\n\nInstall\n\nDuplicate heading two.\n\nDefault note callout with strong Markdown inside.\n\nInformation\n\nInfo callout body with a link.\n\nTip\n\nKeep directives small.\n\nKeep tests semantic.\n\nRead this first\n\nDo not skip the migration notes.\n\nDanger\n\nDestructive operations need review.\n\nSuccess\n\nThe static directive path rendered correctly.\n\nAdvanced install notes\n\nThese steps are only needed when running from source.\n\nInstall dependencies.\n\nStart the dev server.\n\nMarkdown Field\n\nPortable Markdown content with live preview.\n\nLayout Directives\n\nUse structured Markdown without turning content into JSON soup.\n\nDocs Mode\n\nTOC, anchors, callouts, details, steps, and cards.\n\nNested callout\n\nInside a card\n\nNested directives render safely.\n\nNested details\n\nInside details\n\nDetails inside card content.\n\nStandalone Card\n\nStandalone cards render safely outside a cards grid.\n\npnpm\n\npnpm add @valkyrianlabs/payload-markdown\n\nnpm\n\nnpm install @valkyrianlabs/payload-markdown\n\nNested content\n\nInside tabs\n\nNested callouts render inside tab panels.\n\nTab details\n\nNative details still work inside tabs.\n\nTab card\n\nCards also render inside tab panels.\n\nInstall the package\n\npnpm add @valkyrianlabs/payload-markdown\n\nRegister the plugin\n\nAdd it to payload.config.ts.\n\nRender the field\n\nUse the server renderer.\n\nConfirm default rendering\n\nExplicit default variant keeps the ordered docs flow.\n\nCreate content\n\nWrite the Markdown source.\n\nPreview output\n\nCheck the rendered preview.\n\nPublish\n\nPublish the page.\n\nPlan the content\n\nMap the docs flow before writing.\n\nAdd nested callout\n\nNested step callout\n\nNested callouts remain readable inside numbered step cards.\n\nPublish the page\n\npnpm build\n\nOptional first step\n\nNumber markers can be suppressed.\n\nOptional second step\n\nGrid layout still works without visible numbers.\n\nSection Scope\n\nSection paragraph.\n\nColumn One\n\nAlpha\n\nColumn Two\n\nBeta\n\nSection tail.\n\nAfter section paragraph.\n\nThree Column Group\n\nFirst\n\nOne\n\nSecond\n\nTwo\n\nThird\n\nThree\n\nExplicit Cell\n\nCell content remains stable.",
+      "warnings": []
+    }
+  },
+  "source": "dev/app/(frontend)/directive-regression/page.tsx#layoutMarkdown"
+}

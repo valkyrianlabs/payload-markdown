@@ -1,0 +1,436 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 693,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 13,
+        "to": 693
+      },
+      {
+        "from": 900,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 17,
+        "to": 900
+      },
+      {
+        "from": 905,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 19,
+        "to": 905
+      },
+      {
+        "from": 1124,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 25,
+        "to": 1124
+      },
+      {
+        "from": 1360,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 31,
+        "to": 1360
+      },
+      {
+        "from": 1656,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 39,
+        "to": 1656
+      },
+      {
+        "from": 1864,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 45,
+        "to": 1864
+      },
+      {
+        "from": 2070,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 55,
+        "to": 2070
+      },
+      {
+        "from": 2147,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 59,
+        "to": 2147
+      },
+      {
+        "from": 2244,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 63,
+        "to": 2244
+      },
+      {
+        "from": 2249,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 65,
+        "to": 2249
+      },
+      {
+        "from": 2520,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 71,
+        "to": 2520
+      },
+      {
+        "from": 2745,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 77,
+        "to": 2745
+      },
+      {
+        "from": 3075,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 85,
+        "to": 3075
+      },
+      {
+        "from": 3186,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 91,
+        "to": 3186
+      },
+      {
+        "from": 3268,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 97,
+        "to": 3268
+      },
+      {
+        "from": 3318,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 101,
+        "to": 3318
+      },
+      {
+        "from": 3323,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 103,
+        "to": 3323
+      },
+      {
+        "from": 3484,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 115,
+        "to": 3484
+      },
+      {
+        "from": 3662,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 123,
+        "to": 3662
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Unknown palette \"debian\" on \"button\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "directive",
+          "line": 83,
+          "column": 1
+        },
+        {
+          "message": "Unknown palette \"apple\" on \"button\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "directive",
+          "line": 84,
+          "column": 1
+        },
+        {
+          "message": "Unknown palette \"debian\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 11,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"ubuntu\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 11,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"ubuntu\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 15,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"debian\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 15,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"apple\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 23,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"aurora\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 37,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown icon pack \"fa-brands\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-brands\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-brands\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-brands\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-brands\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-brands\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-brands\".",
+          "severity": "warning",
+          "source": "icon"
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "palettes",
+          "depth": 1,
+          "text": "Palettes"
+        },
+        {
+          "id": "icons-with-their-own-palettes",
+          "depth": 2,
+          "text": "Icons With Their Own Palettes"
+        },
+        {
+          "id": "card-debian-red-and-ubuntu-orange-in-one-icon-list",
+          "depth": 3,
+          "text": "Card: Debian red and Ubuntu orange in one icon list"
+        },
+        {
+          "id": "card-apple-silver-on-a-dark-panel",
+          "depth": 3,
+          "text": "Card: Apple silver on a dark panel"
+        },
+        {
+          "id": "card-the-same-icon-twice-styled-independently",
+          "depth": 3,
+          "text": "Card: the same icon twice, styled independently"
+        },
+        {
+          "id": "duotone",
+          "depth": 2,
+          "text": "Duotone"
+        },
+        {
+          "id": "card-distinct-primary-and-secondary-layers",
+          "depth": 3,
+          "text": "Card: distinct primary and secondary layers"
+        },
+        {
+          "id": "card-duotone-without-a-secondary-colour",
+          "depth": 3,
+          "text": "Card: duotone without a secondary colour"
+        },
+        {
+          "id": "directive-palettes",
+          "depth": 2,
+          "text": "Directive Palettes"
+        },
+        {
+          "id": "cards-one-palette-for-every-icon-in-a-grid",
+          "depth": 3,
+          "text": "Cards: one palette for every icon in a grid"
+        },
+        {
+          "id": "card-a-palette-recolours-the-surface-and-its-icons",
+          "depth": 3,
+          "text": "Card: a palette recolours the surface and its icons"
+        },
+        {
+          "id": "callout-the-same-palette-on-another-directive",
+          "depth": 3,
+          "text": "Callout: the same palette on another directive"
+        },
+        {
+          "id": "button-palettes-on-buttons-and-button-icons",
+          "depth": 3,
+          "text": "Button: palettes on buttons and button icons"
+        },
+        {
+          "id": "details-tabs-and-steps",
+          "depth": 3,
+          "text": "Details, tabs and steps"
+        },
+        {
+          "id": "install",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "without-palettes",
+          "depth": 2,
+          "text": "Without Palettes"
+        },
+        {
+          "id": "card-unchanged-icons",
+          "depth": 3,
+          "text": "Card: unchanged icons"
+        }
+      ],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "/docs/palettes"
+        },
+        {
+          "kind": "link",
+          "url": "#"
+        },
+        {
+          "kind": "directive",
+          "url": "#ubuntu"
+        },
+        {
+          "kind": "directive",
+          "url": "#debian"
+        },
+        {
+          "kind": "directive",
+          "url": "#apple"
+        }
+      ],
+      "text": "Palettes\n\nPalettes are named colour themes. A directive's theme decides its shape; a palette only decides colours, so the two combine. This page uses the built-in hue palettes and the ones seeded into the Markdown Appearance global (debian, ubuntu, apple, aurora), which can be edited in the admin or by an MCP agent without a rebuild.\n\nIcons With Their Own Palettes\n\nCard: Debian red and Ubuntu orange in one icon list\n\nLinux\n\nEach icon carries its own palette, so the order of the list never swaps the colours.\n\nLinux, reordered\n\nReordered: Ubuntu stays orange and Debian stays red.\n\nCard: Apple silver on a dark panel\n\nmacOS\n\napple is dark grey on light surfaces and silver in the dark scheme.\n\nCard: the same icon twice, styled independently\n\nStatus\n\nThree copies of one icon, each with its own palette.\n\nDuotone\n\nCard: distinct primary and secondary layers\n\nVault\n\naurora sets color for the primary layer, secondaryColor for the secondary one, and a stronger secondaryOpacity.\n\nCard: duotone without a secondary colour\n\nDefault duotone\n\nWithout secondaryColor the secondary layer uses the same colour at the icon's own opacity.\n\nDirective Palettes\n\nCards: one palette for every icon in a grid\n\nFirst\n\nIcons default to the grid's iconPalette.\n\nSecond\n\nSame palette, no repetition.\n\nThird\n\nAn entry's own palette still wins.\n\nCard: a palette recolours the surface and its icons\n\nTeal card\n\npalette sets the card's background, border and link accent, and its icons follow. Here is a link in the accent colour.\n\nCallout: the same palette on another directive\n\nTeal callout\n\nThe palette that coloured the card recolours this callout's surface, border and icon.\n\nButton: palettes on buttons and button icons\n\nUbuntu\n\nDebian\n\nDetails, tabs and steps\n\nPink details\n\nDetails with a palette.\n\nFirst\n\nTabs with a palette.\n\nSecond\n\nSecond panel.\n\nInstall\n\nStep cards pick up the palette's surface.\n\nConfigure\n\nSecond step.\n\nWithout Palettes\n\nCard: unchanged icons\n\nPlain\n\nNo palette: the icons render exactly as before palettes existed.",
+      "warnings": [
+        "Unknown palette \"debian\" on \"button\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"apple\" on \"button\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"debian\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"ubuntu\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"ubuntu\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"debian\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"apple\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"aurora\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown icon pack \"fa-brands\".",
+        "Unknown icon pack \"fa-brands\".",
+        "Unknown icon pack \"fa-brands\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-brands\".",
+        "Unknown icon pack \"fa-brands\".",
+        "Unknown icon pack \"fa-brands\".",
+        "Unknown icon pack \"fa-brands\"."
+      ]
+    }
+  },
+  "source": "dev/demos/palettes.md"
+}

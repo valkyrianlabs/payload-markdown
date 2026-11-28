@@ -1,8 +1,13 @@
-import type { LayoutDirectiveDefinition } from '../types.js'
+import type { LeafDirective } from 'mdast-util-directive'
+
+import type { DirectiveAttributes } from '../attributes.js'
+import type { DirectiveMessageSink } from '../types.js'
 
 import { getUnknownAttributeWarnings } from '../attributeDiagnostics.js'
-import { SHIELDS_BADGE_QUERY_ATTRIBUTES } from '../shields.js'
-import { getUnsafeHrefWarnings } from '../urls.js'
+import { parseLeafDirectiveLine } from '../leafSyntax.js'
+import { resolveShieldsBadge, SHIELDS_BADGE_QUERY_ATTRIBUTES } from '../shields.js'
+import { defineDirective } from '../types.js'
+import { getSafeHref, getUnsafeHrefWarnings } from '../urls.js'
 
 export const BADGE_TYPES = ['static', 'npm', 'github', 'debian', 'apt'] as const
 export const BADGE_TARGETS = [
@@ -31,9 +36,121 @@ export const BADGE_ALLOWED_ATTRIBUTES = [
   ...SHIELDS_BADGE_QUERY_ATTRIBUTES,
 ] as const
 
-export const badgeDirective: LayoutDirectiveDefinition = {
+function validateBadgeAttributes(attributes: DirectiveAttributes): string[] {
+  return [
+    ...getUnknownAttributeWarnings('badge', BADGE_ALLOWED_ATTRIBUTES, attributes),
+    ...getUnsafeHrefWarnings('badge', attributes),
+  ]
+}
+
+function getAttribute(attributes: Record<string, boolean | string>, name: string): string | undefined {
+  const value = attributes[name]
+
+  return typeof value === 'string' && value.trim() ? value.trim() : undefined
+}
+
+function getBooleanAttribute(attributes: Record<string, boolean | string>, name: string): boolean {
+  const value = attributes[name]
+
+  if (value === true) return true
+  if (typeof value !== 'string') return false
+
+  return value === 'true'
+}
+
+function stringifyAttributes(attributes: Record<string, boolean | string>): Record<string, string> {
+  return Object.fromEntries(Object.entries(attributes).map(([key, value]) => [key, String(value)]))
+}
+
+function makeBadgeImageProperties(src: string, alt: string, includeDirective: boolean) {
+  return {
+    alt,
+    // Badge images opt out of Typography's image margins and rounding.
+    className: ['not-prose', 'pmd-badge'],
+    ...(includeDirective ? { dataDirective: 'badge' } : {}),
+    src,
+  }
+}
+
+/** Builds the `::badge` leaf (the renderer side of `leaf.build`). */
+export function makeBadgeDirective(line: string, file: DirectiveMessageSink): LeafDirective | undefined {
+  const parsed = parseLeafDirectiveLine(line, 'badge')
+  if (!parsed) return undefined
+
+  const attributes = parsed.attributes
+  const label = parsed.label.trim()
+  const href = getSafeHref(getAttribute(attributes, 'href'))
+  const newTab = getBooleanAttribute(attributes, 'newTab')
+  const alt = getAttribute(attributes, 'alt') ?? label
+
+  for (const warning of parsed.warnings) file.message(warning)
+  for (const warning of validateBadgeAttributes(attributes)) file.message(warning)
+
+  const resolved = resolveShieldsBadge(attributes)
+
+  for (const warning of resolved.warnings) file.message(warning)
+  if (!resolved.src) return undefined
+
+  const imgProperties = makeBadgeImageProperties(resolved.src, alt, !href)
+
+  return {
+    name: 'badge',
+    type: 'leafDirective',
+    attributes: stringifyAttributes(attributes),
+    children: label ? [{ type: 'text', value: label }] : [],
+    data: href
+      ? {
+          hChildren: [
+            {
+              type: 'element' as const,
+              children: [],
+              properties: imgProperties,
+              tagName: 'img',
+            },
+          ],
+          hName: 'a',
+          hProperties: {
+            className: ['pmd-badge-link'],
+            dataDirective: 'badge',
+            href,
+            ...(newTab
+              ? {
+                  rel: 'noopener noreferrer',
+                  target: '_blank',
+                }
+              : {}),
+          },
+        }
+      : {
+          // <img> is void: the [label] is the alt text and must not also be
+          // emitted as visible text after the image.
+          hChildren: [],
+          hName: 'img',
+          hProperties: imgProperties,
+        },
+  }
+}
+
+/** Editor diagnostics for a `::badge` line (the editor side of `leaf.lint`). */
+function lintBadgeLine(text: string): string[] {
+  const parsed = parseLeafDirectiveLine(text, 'badge')
+  if (!parsed) return []
+
+  return [
+    ...parsed.warnings,
+    ...validateBadgeAttributes(parsed.attributes),
+    ...resolveShieldsBadge(parsed.attributes).warnings,
+  ]
+}
+
+export const badgeDirective = defineDirective({
   name: 'badge',
   allowedAttributes: BADGE_ALLOWED_ATTRIBUTES,
+  attributeTypes: {
+    cacheSeconds: { type: 'number', min: 0 },
+    href: { type: 'url' },
+    src: { type: 'url' },
+  },
   attributeValues: {
     type: BADGE_TYPES,
     interval: BADGE_INTERVALS,
@@ -52,13 +169,17 @@ export const badgeDirective: LayoutDirectiveDefinition = {
       '::badge[${npm version}]{\n  type="${npm}"\n  target="${version}"\n  package="${package-name}"\n}\n${}',
   },
   kind: 'badge',
+  // No marker: the builder emits the final <img> (or <a><img></a>).
+  leaf: {
+    build: (line, sink) => makeBadgeDirective(line, sink),
+    lint: (line) => lintBadgeLine(line),
+  },
   public: true,
+  sanitize: {
+    a: ['className', 'dataDirective', 'href', 'rel', 'target'],
+    img: ['alt', 'className', 'dataDirective', 'src'],
+  },
   supportsAttributes: true,
   tagName: 'img',
-  validateAttributes({ attributes }) {
-    return [
-      ...getUnknownAttributeWarnings('badge', BADGE_ALLOWED_ATTRIBUTES, attributes),
-      ...getUnsafeHrefWarnings('badge', attributes),
-    ]
-  },
-}
+  validateAttributes: ({ attributes }) => validateBadgeAttributes(attributes),
+})

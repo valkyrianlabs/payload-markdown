@@ -1,10 +1,10 @@
 import type { ContainerDirective } from 'mdast-util-directive'
 
-import type { LayoutDirectiveDefinition } from '../types.js'
-
 import { DIRECTIVE_BODY_CLASS } from '../../styles/directiveSurface.js'
 import { getDirectiveLabel, getDirectiveLabelOrAttribute } from '../labels.js'
+import { findNearestLintFrame } from '../lint.js'
 import { resolveDirectiveTheme } from '../themes.js'
+import { defineDirective } from '../types.js'
 
 function getAttribute(node: ContainerDirective, name: string): string | undefined {
   const value = node.attributes?.[name]
@@ -89,6 +89,14 @@ export function resolveTabsDefault(
   )
 }
 
+/** Editor-linter state of an open `tabs` frame: set by the `tabs` lint hook, filled by `tab`'s. */
+export type TabsLintState = {
+  defaultValue?: string
+  tabCandidates?: TabsDefaultCandidate[]
+  tabCount?: number
+  tabValues?: Map<string, number>
+}
+
 export function isTabDisabled(attributes: TabAttributes): boolean {
   const disabled = attributes?.disabled
 
@@ -98,7 +106,7 @@ export function isTabDisabled(attributes: TabAttributes): boolean {
   return disabled !== 'false'
 }
 
-export const tabDirective: LayoutDirectiveDefinition = {
+export const tabDirective = defineDirective({
   name: 'tab',
   allowedAttributes: ['disabled', 'label', 'theme', 'value'],
   applyHast(node, config, { mergeClassNames }) {
@@ -117,6 +125,12 @@ export const tabDirective: LayoutDirectiveDefinition = {
       DIRECTIVE_BODY_CLASS,
     )
   },
+  attributeTypes: {
+    disabled: { type: 'boolean' },
+  },
+  container: {
+    labelAttribute: 'label',
+  },
   description: 'Single tab panel. Usually nested inside :::tabs.',
   editor: {
     detail: 'Tabs directive',
@@ -133,11 +147,36 @@ export const tabDirective: LayoutDirectiveDefinition = {
     }
   },
   kind: 'tab',
-  openMarker: ':::tab',
+  lint: {
+    // Registers the tab with its tabs block, which reports duplicates and the default on close.
+    open({ attributes, label, stack }) {
+      const tabsFrame = findNearestLintFrame(stack, 'tabs')
+      if (!tabsFrame) return ['Directive "tab" is usually intended inside "tabs".']
+
+      const tabs = (tabsFrame.state ??= {}) as TabsLintState
+      const nextIndex = tabs.tabCount ?? 0
+      const value = slugTabValue(getTabRawValue(attributes, label) ?? `tab-${nextIndex + 1}`, nextIndex)
+
+      tabs.tabCandidates ??= []
+      tabs.tabCandidates.push({
+        label: getTabRawValue({ label: attributes?.label ?? '' }, label) ?? `Tab ${nextIndex + 1}`,
+        raw: getTabRawValue(attributes),
+        value,
+      })
+      tabs.tabCount = nextIndex + 1
+      tabs.tabValues ??= new Map<string, number>()
+      tabs.tabValues.set(value, (tabs.tabValues.get(value) ?? 0) + 1)
+
+      return []
+    },
+  },
   public: true,
+  sanitize: {
+    section: ['dataDirective', 'dataDisabled', 'dataLabel', 'dataTheme', 'dataValue'],
+  },
   supportsAttributes: true,
   tagName: 'section',
   themeAttributes: {
     theme: 'tab',
   },
-}
+})

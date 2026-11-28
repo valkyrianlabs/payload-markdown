@@ -2,10 +2,12 @@ import type { Element, ElementContent } from 'hast'
 import type { ContainerDirective } from 'mdast-util-directive'
 
 import type { LayoutDirectiveDefinition } from '../types.js'
+import type { TabsLintState } from './tab.js'
 
 import { DIRECTIVE_BODY_CLASS, DIRECTIVE_SURFACE_DIVIDER_CLASS } from '../../styles/directiveSurface.js'
 import { applyDirectivePalette, getPaletteRenderProperties } from '../palette.js'
 import { resolveDirectiveTheme } from '../themes.js'
+import { defineDirective } from '../types.js'
 import {
   getTabLabel as getTabDirectiveLabel,
   getTabRawValue,
@@ -199,7 +201,7 @@ function getDirectTabDirectives(node: ContainerDirective): ContainerDirective[] 
   )
 }
 
-export const tabsDirective: LayoutDirectiveDefinition = {
+export const tabsDirective = defineDirective({
   name: 'tabs',
   allowedAttributes: ['default', 'palette', 'tabTheme', 'theme'],
   applyHast(node, config, { mergeClassNames, reserveIds }) {
@@ -243,6 +245,10 @@ export const tabsDirective: LayoutDirectiveDefinition = {
       ),
     ]
   },
+  attributeTypes: {
+    palette: { type: 'palette' },
+  },
+  container: {},
   description: 'Accessible tabbed content block with server-rendered panels.',
   editor: {
     detail: 'Tabs directive',
@@ -266,8 +272,38 @@ export const tabsDirective: LayoutDirectiveDefinition = {
     }
   },
   kind: 'tabs',
-  openMarker: ':::tabs',
+  lint: {
+    // Mirrors validateMdast below; the tab hooks fill the state.
+    close(frame) {
+      const tabs = (frame.state ?? {}) as TabsLintState
+      const diagnostics: string[] = []
+      const tabValues = tabs.tabValues ?? new Map<string, number>()
+
+      if (!tabs.tabCount) diagnostics.push('Directive "tabs" has no child "tab" directives.')
+
+      for (const [value, count] of tabValues)
+        if (count > 1) diagnostics.push(`Duplicate tab value "${value}" in "tabs".`)
+
+      if (tabs.defaultValue && !resolveTabsDefault(tabs.defaultValue, tabs.tabCandidates ?? []))
+        diagnostics.push(`Invalid tabs default "${tabs.defaultValue}". Falling back to the first tab.`)
+
+      return diagnostics
+    },
+    open({ attributes, frame }) {
+      const state: TabsLintState = {
+        defaultValue: typeof attributes.default === 'string' ? attributes.default : undefined,
+        tabCount: 0,
+        tabValues: new Map<string, number>(),
+      }
+
+      frame.state = state
+      return []
+    },
+  },
   public: true,
+  sanitize: {
+    section: ['dataDefault', 'dataDirective', 'dataIconPalette', 'dataPalette', 'dataTabTheme', 'dataTheme'],
+  },
   supportsAttributes: true,
   tagName: 'section',
   themeAttributes: {
@@ -303,4 +339,4 @@ export const tabsDirective: LayoutDirectiveDefinition = {
 
     return warnings
   },
-}
+})

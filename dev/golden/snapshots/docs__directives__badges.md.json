@@ -1,0 +1,46 @@
+{
+  "default": {
+    "closeLabels": [],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 16,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "badges",
+          "depth": 1,
+          "text": "Badges"
+        },
+        {
+          "id": "badge",
+          "depth": 2,
+          "text": "::badge"
+        },
+        {
+          "id": "escape-hatches",
+          "depth": 2,
+          "text": "Escape Hatches"
+        },
+        {
+          "id": "badges-1",
+          "depth": 2,
+          "text": ":::badges"
+        }
+      ],
+      "links": [],
+      "text": "title: Badges\nnavTitle: Badges\ndescription: Render img.shields.io badges with curated directive resolvers and strict Shields escape hatches.\norder: 257\nstatus: published\ntags:\n\ndirectives\n\nbadges\n\nBadges\n\nUse ::badge leaf directives for individual Shields images and :::badges to group them.\n\n:::badges\n::badge[npm]{\n  type=\"npm\"\n  target=\"version\"\n  package=\"@valkyrianlabs/payload-markdown\"\n  href=\"https://www.npmjs.com/package/@valkyrianlabs/payload-markdown\"\n}\n:::\n\n::badge renders an img from https://img.shields.io. When href is present, the renderer wraps the image in an anchor. Click behavior uses that anchor wrapper; the directive does not use Shields' link query parameter.\n\n::badge\n\nCommon attributes:\n\n[Label]: default image alt text\n\nalt: overrides the label-derived image alt text\n\nhref: optional link target\n\nnewTab: adds target=\"_blank\" and rel=\"noopener noreferrer\" when true\n\nstyle, logo, logoColor, logoSize, label, labelColor, color, and cacheSeconds: passed through to Shields as encoded query attributes\n\nCurated resolvers:\n\ntype=\"static\" with label, message, and color\n\ntype=\"npm\" with target=\"version\", target=\"downloads\", or target=\"license\" and package\n\ntype=\"npm\" target=\"downloads\" also accepts interval; default is dw\n\ntype=\"github\" target=\"workflow\" with repo and workflow\n\ntype=\"github\" with target=\"release\", target=\"license\", or target=\"stars\" and repo\n\ntype=\"debian\" target=\"version\" with package\n\ntype=\"apt\" is an alias for type=\"debian\"\n\n::badge[build]{\n  type=\"github\"\n  target=\"workflow\"\n  repo=\"valkyrianlabs/payload-markdown\"\n  workflow=\"deploy.yml\"\n  href=\"https://github.com/valkyrianlabs/payload-markdown/actions\"\n}\n\n::badge[downloads]{\n  type=\"npm\"\n  target=\"downloads\"\n  package=\"@valkyrianlabs/payload-markdown\"\n  interval=\"dm\"\n}\n\n::badge[debian]{\n  type=\"debian\"\n  target=\"version\"\n  package=\"curl\"\n}\n\n::badge[static]{\n  type=\"static\"\n  label=\"docs\"\n  message=\"ready\"\n  color=\"0ea5e9\"\n}\n\nEscape Hatches\n\nUse path for a Shields path that is not covered by the curated resolver map:\n\n::badge[coverage]{\n  path=\"badge/coverage-95%25-brightgreen\"\n  style=\"flat-square\"\n}\n\nA path copied from shields.io is usually percent-encoded already (95%25); you can paste it as is or write the raw text (95%). Both render the same badge. Segments are encoded once, and paths that decode to .. or control characters are rejected.\n\nUse src only for full Shields URLs. The renderer rejects non-https://img.shields.io hosts.\n\n::badge[custom]{\n  src=\"https://img.shields.io/badge/custom-badge-blue\"\n}\n\n:::badges\n\nAttributes:\n\nalign: left, center, or right\n\ngap: sm, md, or lg\n\nwrap: true or false\n\nDefaults:\n\nalign=\"left\"\n\ngap=\"md\"\n\nwrap=\"true\"\n\n:::badges{\n  align=\"center\"\n  gap=\"md\"\n  wrap=true\n}\n::badge[npm]{\n  type=\"npm\"\n  target=\"version\"\n  package=\"@valkyrianlabs/payload-markdown\"\n}\n::badge[license]{\n  type=\"npm\"\n  target=\"license\"\n  package=\"@valkyrianlabs/payload-markdown\"\n}\n:::",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/directives/badges.md"
+}

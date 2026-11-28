@@ -1,0 +1,59 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 3152,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 125,
+        "to": 3152
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 16,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "buttons",
+          "depth": 1,
+          "text": "Buttons"
+        },
+        {
+          "id": "button",
+          "depth": 2,
+          "text": "::button"
+        },
+        {
+          "id": "buttons-1",
+          "depth": 2,
+          "text": ":::buttons"
+        },
+        {
+          "id": "icons",
+          "depth": 2,
+          "text": "Icons"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/configuration/palettes"
+        }
+      ],
+      "text": "title: Buttons\nnavTitle: Buttons\ndescription: Use button links and button groups with local SVG icon packs.\norder: 255\nstatus: published\ntags:\n\ndirectives\n\nbuttons\n\nButtons\n\nUse ::button leaf directives for link buttons and :::buttons container directives for button groups.\n\n::button[Home]{\n  href=\"/home\"\n  icon=\"@fa-duotone/home\"\n}\n\n::button is the real Markdown directive. The editor may offer autocomplete shortcuts such as ::button_icon or ::button_full, but those are snippet variants only. Selecting them inserts canonical ::button[...] Markdown; writing ::button_icon in source is treated as an unknown directive.\n\n::button\n\nAttributes:\n\nhref: required link target\n\nvariant: primary, secondary, outline, ghost, or link\n\nsize: sm, md, or lg\n\nicon: local icon reference such as @fa-duotone/home, optionally with its own palette: @fa-brands/ubuntu palette=ubuntu\n\npalette: colour palette for the button: fill from background, label from color, border from border (see Palettes)\n\niconPalette: palette for the icon when it sets none\n\niconPosition: left or right\n\nnewTab: open href in a new tab when true\n\nariaLabel: accessible label for icon-only buttons\n\nDefaults:\n\nvariant=\"primary\"\n\nsize=\"md\"\n\niconPosition=\"left\"\n\nnewTab=\"false\"\n\nButtons render as anchors. When newTab is true, the renderer adds target=\"_blank\" and rel=\"noopener noreferrer\".\n\n::button[GitHub]{\n  href=\"https://github.com/valkyrianlabs\"\n  icon=\"@brand/github\"\n  newTab=true\n  variant=\"secondary\"\n}\n\nIcon-only buttons require ariaLabel:\n\n::button[]{\n  href=\"/settings\"\n  icon=\"@fa-duotone/gear\"\n  ariaLabel=\"Open settings\"\n}\n\n:::buttons\n\nAttributes:\n\nalign: left, center, or right\n\nstack: mobile, always, or never\n\ngap: sm, md, or lg\n\nDefaults:\n\nalign=\"left\"\n\nstack=\"mobile\"\n\ngap=\"md\"\n\n:::buttons{\n  align=\"center\"\n  stack=\"mobile\"\n  gap=\"md\"\n}\n::button[Get Started]{\n  href=\"/docs\"\n  variant=\"primary\"\n  icon=\"@fa-duotone/rocket\"\n}\n\n::button[GitHub]{\n  href=\"https://github.com/valkyrianlabs\"\n  variant=\"secondary\"\n  icon=\"@brand/github\"\n  newTab=true\n}\n:::\n\n:::buttons is intended for buttons, but non-button Markdown children render normally.\n\nIcons\n\nButton icons come from the local SVG icon packs configured in payloadMarkdown({ icons }). Markdown references use @pack/name; .svg is optional in source and omitted internally.\n\n::button[Docs]{\n  href=\"/docs\"\n  icon=\"@fa-duotone/book-open\"\n}\n\n::button[GitHub]{\n  href=\"https://github.com/valkyrianlabs\"\n  icon=\"@brand/social/github\"\n  iconPosition=\"right\"\n}\n\nIcon refs must stay within a configured pack. Unknown packs, missing SVG files, malformed refs, traversal with .., backslashes, and non-SVG targets produce diagnostics and render the button without the icon.\n\nKeep licensed icons local\n\nPaid or pro SVG icon files should remain in a local ignored folder such as public/icons. Do not commit those assets or make CI depend on them.",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/directives/buttons.md"
+}

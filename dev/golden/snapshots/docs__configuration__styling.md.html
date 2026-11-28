@@ -1,0 +1,135 @@
+<hr>
+<p>title: Styling
+navTitle: Styling
+description: Style Markdown output with renderer config, Tailwind Typography, directive themes, and stable hooks.
+order: 140
+status: published
+tags:</p>
+<ul>
+<li>configuration</li>
+<li>styling</li>
+</ul>
+<hr>
+<h1 id="styling" data-heading-anchor="styling">Styling</h1>
+<p>The renderer ships with practical defaults and supports customization through three separate surfaces:</p>
+<ul>
+<li><code>config</code> for Markdown wrapper and typography presentation</li>
+<li><code>themes</code> for named directive themes</li>
+<li><code>code</code> for code fence rendering behavior</li>
+</ul>
+<nav data-vl-layout="toc" aria-label="On this page" data-directive="toc" data-theme="compact" data-title="On this page" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-compact my-4 rounded-lg border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-3 py-2 text-sm"><p>On this page</p><ol>
+<li data-toc-level="0"><a href="#styling">Styling</a></li>
+<li data-toc-level="1"><a href="#tailwind-typography">Tailwind Typography</a></li>
+<li data-toc-level="1"><a href="#renderer-config">Renderer Config</a></li>
+<li data-toc-level="1"><a href="#variants-and-sizes">Variants And Sizes</a></li>
+<li data-toc-level="1"><a href="#directive-themes">Directive Themes</a></li>
+<li data-toc-level="1"><a href="#light-and-dark">Light And Dark</a></li>
+<li data-toc-level="2"><a href="#design-tokens">Design tokens</a></li>
+<li data-toc-level="1"><a href="#directive-content">Directive Content</a></li>
+<li data-toc-level="1"><a href="#deprecated-class-aliases">Deprecated Class Aliases</a></li>
+<li data-toc-level="1"><a href="#override-order">Override Order</a></li>
+</ol></nav>
+<h2 id="tailwind-typography" data-heading-anchor="tailwind-typography">Tailwind Typography</h2>
+<p>For best defaults, enable Tailwind Typography and scan the package output:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#B392F0">pnpm</span><span style="color:#9ECBFF"> add</span><span style="color:#9ECBFF"> @tailwindcss/typography</span></span></code></pre>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#F97583">@import</span><span style="color:#9ECBFF"> "tailwindcss"</span><span style="color:#E1E4E8">;</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#F97583">@plugin</span><span style="color:#E1E4E8"> "@tailwindcss/typography";</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#F97583">@source</span><span style="color:#E1E4E8"> "../node_modules/payload-markdown/dist";</span></span></code></pre>
+<p>Installed the scoped package? Point <code>@source</code> at <code>../node_modules/@valkyrianlabs/payload-markdown/dist</code> instead.</p>
+<p>If your site switches between light and dark with a class or attribute, tell Tailwind, so the Markdown output switches with it (see <a href="#light-and-dark">Light And Dark</a>):</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#F97583">@custom-variant</span><span style="color:#E1E4E8"> dark (&#x26;:where(.dark, .dark *));</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#6A737D">/* or, for an attribute: (&#x26;:where([data-theme=dark], [data-theme=dark] *)) */</span></span></code></pre>
+<p>If you define custom directive themes with Tailwind classes, keep those class strings in source/config so Tailwind can scan them.</p>
+<h2 id="renderer-config" data-heading-anchor="renderer-config">Renderer Config</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span style="color:#B392F0">payloadMarkdown</span><span style="color:#E1E4E8">({</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">  config: {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">    className: </span><span style="color:#9ECBFF">'[&#x26;_li::marker]:text-cyan-200/90'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">    enableGutter: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span style="color:#E1E4E8">    mutedHeadings: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span style="color:#E1E4E8">    size: </span><span style="color:#9ECBFF">'lg'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span style="color:#E1E4E8">    variant: </span><span style="color:#9ECBFF">'blog'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span style="color:#E1E4E8">    wrapperClassName: </span><span style="color:#9ECBFF">'max-w-4xl'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span style="color:#E1E4E8">  },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span style="color:#E1E4E8">})</span></span></code></pre>
+<p><code>config</code> controls the Markdown wrapper and typography preset. It is not the directive theme registry and it is not code block configuration.</p>
+<h2 id="variants-and-sizes" data-heading-anchor="variants-and-sizes">Variants And Sizes</h2>
+<p>Variants:</p>
+<ul>
+<li><code>blog</code>: larger article-style headings and prose</li>
+<li><code>docs</code>: denser documentation typography</li>
+<li><code>compact</code>: smaller vertical rhythm for panels and previews</li>
+<li><code>unstyled</code>: omits the plugin typography classes and uses your <code>className</code></li>
+</ul>
+<p>Sizes:</p>
+<ul>
+<li><code>lg</code></li>
+<li><code>md</code></li>
+<li><code>sm</code></li>
+</ul>
+<h2 id="directive-themes" data-heading-anchor="directive-themes">Directive Themes</h2>
+<p>Use <code>themes</code> for directive styling:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span style="color:#B392F0">payloadMarkdown</span><span style="color:#E1E4E8">({</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">  themes: {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">    card: {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">      items: [</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span style="color:#E1E4E8">        {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span style="color:#E1E4E8">          name: </span><span style="color:#9ECBFF">'forge'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span style="color:#E1E4E8">          classes: </span><span style="color:#9ECBFF">'rounded-2xl border border-cyan-400/40 bg-cyan-950/30 p-5'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span style="color:#E1E4E8">        },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span style="color:#E1E4E8">      ],</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span style="color:#E1E4E8">    },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span style="color:#E1E4E8">  },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span style="color:#E1E4E8">})</span></span></code></pre>
+<p>Then authors select the theme in Markdown:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::card[Custom Card]{theme="forge"}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>Portable Markdown content.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>:::</span></span></code></pre>
+<p>The renderer emits stable hooks such as:</p>
+<ul>
+<li><code>data-directive="card"</code></li>
+<li><code>data-theme="forge"</code></li>
+<li><code>vl-md-card</code></li>
+<li><code>vl-md-card--theme-forge</code></li>
+</ul>
+<h2 id="light-and-dark" data-heading-anchor="light-and-dark">Light And Dark</h2>
+<p>Directive defaults (cards, callouts, tabs, steps, details, the table of contents, buttons) come in a light and a dark palette, and the typography follows the same switch. <code>colorScheme</code> picks how:</p>
+<ul>
+<li><code>auto</code> (default) follows Tailwind's <code>dark:</code> variant, which you compile, so it tracks whatever your app uses: a <code>.dark</code> class, a <code>data-theme</code> attribute, or the OS preference if you haven't declared a variant. Declare one with <code>@custom-variant dark</code> as shown above if your site has a theme switcher.</li>
+<li><code>light</code> or <code>dark</code> pins the palette regardless of the page theme: use <code>dark</code> for a site that is always dark.</li>
+</ul>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#B392F0">payloadMarkdown</span><span style="color:#E1E4E8">({</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">  config: {</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">    colorScheme: </span><span style="color:#9ECBFF">'dark'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">  },</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span style="color:#E1E4E8">})</span></span></code></pre>
+<p>It can also be set per collection, per block scope, or on <code>MarkdownRenderer</code> directly. Code blocks keep their Shiki theme's surface in both schemes.</p>
+<h3 id="design-tokens" data-heading-anchor="design-tokens">Design tokens</h3>
+<p>Every directive colour reads a public CSS custom property first. The plugin never sets these, so a value you set on any ancestor (<code>:root</code>, a layout wrapper, <code>config.className</code>) always wins:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Token</th><th>Used for</th></tr></thead><tbody><tr><td><code>--pmd-surface</code></td><td>Card, panel, and callout surfaces</td></tr><tr><td><code>--pmd-surface-muted</code></td><td><code>muted</code> themes</td></tr><tr><td><code>--pmd-border</code></td><td>Panel borders and dividers</td></tr><tr><td><code>--pmd-accent</code></td><td>Links, hovered titles, focus rings</td></tr><tr><td><code>--pmd-accent-hover</code></td><td>Hovered links and titles</td></tr><tr><td><code>--pmd-code-bg</code></td><td>Code block background, including code inside directives</td></tr></tbody></table></div>
+<p>When a token is unset, surfaces and borders use your Tailwind theme's <code>--color-card</code> and <code>--color-border</code> if it defines them (as shadcn-style themes do), so directives match your app's cards. Otherwise they use the plugin palette for the active scheme.</p>
+<p>Tokens apply to both schemes, so set them per scheme:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#B392F0">:root</span><span style="color:#E1E4E8"> {</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#FFAB70">  --pmd-surface</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#fdf2f8</span><span style="color:#E1E4E8">;</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#FFAB70">  --pmd-accent</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#be185d</span><span style="color:#E1E4E8">;</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span style="color:#B392F0">.dark</span><span style="color:#E1E4E8"> {</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span style="color:#FFAB70">  --pmd-surface</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#2a0f1d</span><span style="color:#E1E4E8">;</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">8</span><span style="color:#FFAB70">  --pmd-accent</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#f9a8d4</span><span style="color:#E1E4E8">;</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">9</span><span style="color:#E1E4E8">}</span></span></code></pre>
+<p><code>renderMarkdown</code> output without <code>MarkdownRenderer</code> uses the dark palette unless a container sets the scheme. Apply <code>PMD_COLOR_SCHEME_CLASS_NAMES.auto</code> (or <code>.light</code>, <code>.dark</code>) from <code>payload-markdown/render</code> to that container.</p>
+<p>Custom directive themes replace the default classes for their name, so they keep full control: add <code>dark:</code> variants to a custom theme's classes when it should differ between schemes.</p>
+<h2 id="directive-content" data-heading-anchor="directive-content">Directive Content</h2>
+<p>Markdown inside a card, callout, details block, tab panel, or step renders with the same Tailwind Typography styles as the rest of the document, so lists, links, inline code, tables, and quotes look the same everywhere. Typography overrides in <code>config.className</code> (for example <code>prose-a:text-pink-400</code>) apply inside directives too. Directive chrome such as card titles, eyebrows, tab triggers, and the table of contents is marked <code>not-prose</code>, and directive bodies carry <code>data-directive-body</code>.</p>
+<p>Code blocks read their background from the <code>--pmd-code-bg</code> custom property (default <code>#18191c</code>). Code inside a directive body uses a slightly darker inset well unless you set the token. Set it on any element to change the code background everywhere inside it, nested code included:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#B392F0">payloadMarkdown</span><span style="color:#E1E4E8">({</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">  config: {</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">    className: </span><span style="color:#9ECBFF">'[--pmd-code-bg:#0d1117]'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">  },</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span style="color:#E1E4E8">})</span></span></code></pre>
+<h2 id="deprecated-class-aliases" data-heading-anchor="deprecated-class-aliases">Deprecated Class Aliases</h2>
+<p>These still work but should not be the preferred customization path:</p>
+<ul>
+<li><code>sectionClassName</code></li>
+<li><code>columnClassName</code></li>
+</ul>
+<p>Prefer directive themes:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span style="color:#B392F0">payloadMarkdown</span><span style="color:#E1E4E8">({</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">  themes: {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">    columns: {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">      items: [</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span style="color:#E1E4E8">        {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span style="color:#E1E4E8">          name: </span><span style="color:#9ECBFF">'panel'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span style="color:#E1E4E8">          classes: </span><span style="color:#9ECBFF">'grid grid-cols-1 gap-8 rounded-2xl border border-border/60 p-4'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span style="color:#E1E4E8">        },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span style="color:#E1E4E8">      ],</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span style="color:#E1E4E8">    },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span style="color:#E1E4E8">    section: {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span style="color:#E1E4E8">      items: [</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span style="color:#E1E4E8">        {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span style="color:#E1E4E8">          name: </span><span style="color:#9ECBFF">'panel'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span style="color:#E1E4E8">          classes: </span><span style="color:#9ECBFF">'my-12 rounded-2xl border border-border bg-card/70 p-6 shadow-sm'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">16</span><span style="color:#E1E4E8">        },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">17</span><span style="color:#E1E4E8">      ],</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">18</span><span style="color:#E1E4E8">    },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">19</span><span style="color:#E1E4E8">  },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">20</span><span style="color:#E1E4E8">})</span></span></code></pre>
+<p>Legacy aliases remain available for older projects:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#B392F0">payloadMarkdown</span><span style="color:#E1E4E8">({</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">  config: {</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">    columnClassName: </span><span style="color:#9ECBFF">'gap-8 md:gap-12'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">    sectionClassName: </span><span style="color:#9ECBFF">'rounded-2xl border border-white/10 bg-white/5 p-6'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span style="color:#E1E4E8">  },</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span style="color:#E1E4E8">})</span></span></code></pre>
+<h2 id="override-order" data-heading-anchor="override-order">Override Order</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>plugin -> collection -> field/block scope -> direct renderer props</span></span></code></pre>
+<p>Later layers win for scalar config values. Class name values are joined.</p>
+<p><code>className</code> and <code>wrapperClassName</code> are merged over the renderer defaults: a class that sets the same utility as a default replaces it. For example, <code>prose-a:font-bold</code> replaces the default <code>prose-a:font-medium</code>, and <code>prose-a:text-pink-600</code> replaces the default link colour. Without this, two classes of equal specificity resolve by their order in the stylesheet, not in the class list, so the override could silently lose.</p>

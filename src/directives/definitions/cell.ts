@@ -1,11 +1,12 @@
 import type { ContainerDirective } from 'mdast-util-directive'
 
-import type { DirectiveChild, LayoutDirectiveDefinition } from '../types.js'
+import type { DirectiveChild } from '../types.js'
 
 import { setDirectiveRenderData } from '../renderData.js'
 import { resolveDirectiveTheme } from '../themes.js'
+import { defineDirective } from '../types.js'
 
-export const cellDirective: LayoutDirectiveDefinition = {
+export const cellDirective = defineDirective({
   name: 'cell',
   allowedAttributes: ['theme'],
   applyHast(node, config, { mergeClassNames }) {
@@ -24,6 +25,7 @@ export const cellDirective: LayoutDirectiveDefinition = {
       config.columnClassName,
     )
   },
+  container: {},
   editor: {
     detail: 'Layout directive',
     label: 'Layout cell',
@@ -37,14 +39,16 @@ export const cellDirective: LayoutDirectiveDefinition = {
     }
   },
   kind: 'cell',
-  openMarker: ':::cell',
   public: true,
+  sanitize: {
+    div: ['dataTheme'],
+  },
   supportsAttributes: true,
   tagName: 'div',
   themeAttributes: {
     theme: 'cell',
   },
-}
+})
 
 export function makeCellDirective(children: DirectiveChild[]): ContainerDirective {
   const node: ContainerDirective = {

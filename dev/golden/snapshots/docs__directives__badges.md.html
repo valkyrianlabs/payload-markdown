@@ -1,0 +1,59 @@
+<hr>
+<p>title: Badges
+navTitle: Badges
+description: Render img.shields.io badges with curated directive resolvers and strict Shields escape hatches.
+order: 257
+status: published
+tags:</p>
+<ul>
+<li>directives</li>
+<li>badges</li>
+</ul>
+<hr>
+<h1 id="badges" data-heading-anchor="badges">Badges</h1>
+<p>Use <code>::badge</code> leaf directives for individual Shields images and <code>:::badges</code> to group them.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::badges</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>::badge[npm]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  type="npm"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>  target="version"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>  package="@valkyrianlabs/payload-markdown"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>  href="https://www.npmjs.com/package/@valkyrianlabs/payload-markdown"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span>}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">8</span><span>:::</span></span></code></pre>
+<p><code>::badge</code> renders an <code>img</code> from <code>https://img.shields.io</code>. When <code>href</code> is present, the renderer wraps the image in an anchor. Click behavior uses that anchor wrapper; the directive does not use Shields' <code>link</code> query parameter.</p>
+<h2 id="badge" data-heading-anchor="badge"><code>::badge</code></h2>
+<p>Common attributes:</p>
+<ul>
+<li><code>[Label]</code>: default image <code>alt</code> text</li>
+<li><code>alt</code>: overrides the label-derived image alt text</li>
+<li><code>href</code>: optional link target</li>
+<li><code>newTab</code>: adds <code>target="_blank"</code> and <code>rel="noopener noreferrer"</code> when <code>true</code></li>
+<li><code>style</code>, <code>logo</code>, <code>logoColor</code>, <code>logoSize</code>, <code>label</code>, <code>labelColor</code>, <code>color</code>, and <code>cacheSeconds</code>: passed through to Shields as encoded query attributes</li>
+</ul>
+<p>Curated resolvers:</p>
+<ul>
+<li><code>type="static"</code> with <code>label</code>, <code>message</code>, and <code>color</code></li>
+<li><code>type="npm"</code> with <code>target="version"</code>, <code>target="downloads"</code>, or <code>target="license"</code> and <code>package</code></li>
+<li><code>type="npm" target="downloads"</code> also accepts <code>interval</code>; default is <code>dw</code></li>
+<li><code>type="github" target="workflow"</code> with <code>repo</code> and <code>workflow</code></li>
+<li><code>type="github"</code> with <code>target="release"</code>, <code>target="license"</code>, or <code>target="stars"</code> and <code>repo</code></li>
+<li><code>type="debian" target="version"</code> with <code>package</code></li>
+<li><code>type="apt"</code> is an alias for <code>type="debian"</code></li>
+</ul>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>::badge[build]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  type="github"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  target="workflow"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>  repo="valkyrianlabs/payload-markdown"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>  workflow="deploy.yml"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>  href="https://github.com/valkyrianlabs/payload-markdown/actions"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span>}</span></span></code></pre>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>::badge[downloads]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  type="npm"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  target="downloads"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>  package="@valkyrianlabs/payload-markdown"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>  interval="dm"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>}</span></span></code></pre>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>::badge[debian]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  type="debian"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  target="version"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>  package="curl"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>}</span></span></code></pre>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>::badge[static]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  type="static"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  label="docs"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>  message="ready"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>  color="0ea5e9"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>}</span></span></code></pre>
+<h2 id="escape-hatches" data-heading-anchor="escape-hatches">Escape Hatches</h2>
+<p>Use <code>path</code> for a Shields path that is not covered by the curated resolver map:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>::badge[coverage]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  path="badge/coverage-95%25-brightgreen"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  style="flat-square"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>}</span></span></code></pre>
+<p>A path copied from shields.io is usually percent-encoded already (<code>95%25</code>); you can paste it as is or write the raw text (<code>95%</code>). Both render the same badge. Segments are encoded once, and paths that decode to <code>..</code> or control characters are rejected.</p>
+<p>Use <code>src</code> only for full Shields URLs. The renderer rejects non-<code>https://img.shields.io</code> hosts.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>::badge[custom]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  src="https://img.shields.io/badge/custom-badge-blue"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>}</span></span></code></pre>
+<h2 id="badges-1" data-heading-anchor="badges-1"><code>:::badges</code></h2>
+<p>Attributes:</p>
+<ul>
+<li><code>align</code>: <code>left</code>, <code>center</code>, or <code>right</code></li>
+<li><code>gap</code>: <code>sm</code>, <code>md</code>, or <code>lg</code></li>
+<li><code>wrap</code>: <code>true</code> or <code>false</code></li>
+</ul>
+<p>Defaults:</p>
+<ul>
+<li><code>align="left"</code></li>
+<li><code>gap="md"</code></li>
+<li><code>wrap="true"</code></li>
+</ul>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::badges{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span>  align="center"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>  gap="md"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span>  wrap=true</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span>::badge[npm]{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span>  type="npm"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span>  target="version"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span>  package="@valkyrianlabs/payload-markdown"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span>::badge[license]{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span>  type="npm"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span>  target="license"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span>  package="@valkyrianlabs/payload-markdown"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">16</span><span>:::</span></span></code></pre>

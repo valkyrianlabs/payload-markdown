@@ -1,7 +1,5 @@
 import type { ContainerDirective } from 'mdast-util-directive'
 
-import type { LayoutDirectiveDefinition } from '../types.js'
-
 import { parseIconEntries } from '../../icons/entries.js'
 import { DIRECTIVE_BODY_CLASS } from '../../styles/directiveSurface.js'
 import { makeDirectiveIconPlaceholder } from '../iconPlaceholder.js'
@@ -13,6 +11,7 @@ import {
   resolveIconPaletteName,
 } from '../palette.js'
 import { resolveDirectiveTheme } from '../themes.js'
+import { defineDirective } from '../types.js'
 
 export const CALLOUT_VARIANTS = [
   'note',
@@ -58,7 +57,7 @@ function getTitle(node: ContainerDirective): string | undefined {
   return getDirectiveLabelOrAttribute(node, 'title')
 }
 
-export const calloutDirective: LayoutDirectiveDefinition = {
+export const calloutDirective = defineDirective({
   name: 'callout',
   allowedAttributes: ['icon', ...PALETTE_ATTRIBUTES, 'theme', 'title', 'variant'],
   applyHast(node, config, { mergeClassNames }) {
@@ -132,6 +131,15 @@ export const calloutDirective: LayoutDirectiveDefinition = {
       },
     ]
   },
+  attributeTypes: {
+    icon: { type: 'icon' },
+    iconPalette: { type: 'palette' },
+    palette: { type: 'palette' },
+    variant: { type: 'enum', values: CALLOUT_VARIANTS },
+  },
+  container: {
+    labelAttribute: 'title',
+  },
   defaultAttributes: {
     variant: 'note',
   },
@@ -152,12 +160,21 @@ export const calloutDirective: LayoutDirectiveDefinition = {
     }
   },
   kind: 'callout',
-  openMarker: ':::callout',
   public: true,
+  sanitize: {
+    div: ['dataDirective', 'dataIcon', 'dataIconPalette', 'dataPalette', 'dataTheme', 'dataTitle', 'dataVariant'],
+  },
   supportsAttributes: true,
   tagName: 'div',
   themeAttributes: {
     theme: 'callout',
+  },
+  // `theme` picks the surface and `variant` the colour; a variant name given
+  // as the theme is a common mix-up. It still falls back like any unknown theme.
+  unknownThemeHint(attribute, value) {
+    return attribute === 'theme' && isCalloutVariant(value)
+      ? `"${value}" is a callout variant; use variant="${value}".`
+      : undefined
   },
   validateAttributes({ attributes }) {
     const warnings: string[] = []
@@ -169,4 +186,4 @@ export const calloutDirective: LayoutDirectiveDefinition = {
 
     return warnings
   },
-}
+})

@@ -1,0 +1,680 @@
+{
+  "configured": {
+    "lint": [
+      {
+        "from": 129,
+        "line": 8,
+        "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 139
+      },
+      {
+        "from": 156,
+        "line": 10,
+        "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 159
+      },
+      {
+        "from": 163,
+        "line": 12,
+        "message": "Directive marker \"::button\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 196
+      },
+      {
+        "from": 212,
+        "line": 15,
+        "message": "Directive marker \":::details\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 222
+      },
+      {
+        "from": 238,
+        "line": 19,
+        "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 248
+      },
+      {
+        "from": 267,
+        "line": 21,
+        "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 270
+      },
+      {
+        "from": 274,
+        "line": 23,
+        "message": "Directive marker \":::callout\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 284
+      },
+      {
+        "from": 305,
+        "line": 25,
+        "message": "Directive marker \":::\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 308
+      },
+      {
+        "from": 312,
+        "line": 27,
+        "message": "Directive marker \"::badge\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 363
+      },
+      {
+        "from": 391,
+        "line": 31,
+        "message": "Directive marker \":::callout\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 407
+      },
+      {
+        "from": 410,
+        "line": 32,
+        "message": "Directive marker \"::button\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 438
+      },
+      {
+        "from": 489,
+        "line": 36,
+        "message": "Directive marker \":::callout\" inside a footnote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 499
+      }
+    ],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 8,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 10,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \"::button\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 12,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::details\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 15,
+          "column": 4,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 19,
+          "column": 1,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 21,
+          "column": 1,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::callout\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 23,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 25,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \"::badge\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 27,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::callout\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 31,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \"::button\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 32,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::callout\" inside a footnote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 36,
+          "column": 7,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Code block language \"unknown-lang\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 115,
+          "column": 1
+        },
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "message": "Code block language \"diff\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 144,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "golden-stress-markdown-raw-html-and-code-around-directives",
+          "depth": 1,
+          "text": "Golden stress: Markdown, raw HTML and code around directives"
+        },
+        {
+          "id": "markers-inside-other-blocks",
+          "depth": 2,
+          "text": "Markers inside other blocks"
+        },
+        {
+          "id": "gfm",
+          "depth": 2,
+          "text": "GFM"
+        },
+        {
+          "id": "raw-html",
+          "depth": 2,
+          "text": "Raw HTML"
+        },
+        {
+          "id": "code",
+          "depth": 2,
+          "text": "Code"
+        },
+        {
+          "id": "images-and-links",
+          "depth": 2,
+          "text": "Images and links"
+        },
+        {
+          "id": "headings-in-containers",
+          "depth": 2,
+          "text": "Headings in containers"
+        },
+        {
+          "id": "heading-inside-callout",
+          "depth": 2,
+          "text": "Heading inside callout"
+        },
+        {
+          "id": "heading-inside-tab",
+          "depth": 3,
+          "text": "Heading inside tab"
+        },
+        {
+          "id": "setext-heading",
+          "depth": 1,
+          "text": "Setext heading"
+        },
+        {
+          "id": "another-setext",
+          "depth": 2,
+          "text": "Another setext"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "https://example.com"
+        },
+        {
+          "kind": "link",
+          "url": "https://example.com"
+        },
+        {
+          "kind": "link",
+          "url": "https://example.org"
+        },
+        {
+          "kind": "link",
+          "url": "http://www.example.net"
+        },
+        {
+          "kind": "image",
+          "url": "https://example.com/img.png"
+        },
+        {
+          "kind": "link",
+          "url": "/docs"
+        },
+        {
+          "kind": "link",
+          "url": "#raw-heading"
+        },
+        {
+          "kind": "link",
+          "url": "mailto:a@example.com"
+        },
+        {
+          "kind": "link",
+          "url": "javascript:alert(1)"
+        },
+        {
+          "kind": "definition",
+          "url": "https://example.com/ref"
+        }
+      ],
+      "text": "Golden stress: Markdown, raw HTML and code around directives\n\nMarkers inside other blocks\n\nitem one\n\nitem with marker\n\n:::callout\ninside list\n:::\n\n::button[Leaf in list]{href=\"/x\"}\n\nordered\n\n:::details\n\nend\n\nitem\n:::callout\nlazy continuation\n:::\n\n:::callout\nin a blockquote\n:::\n\n::badge[q]{type=\"npm\" target=\"version\" package=\"p\"}\n\na\tb\n\n:::callout\tx\n\n::button[x]{href=\"/x\"}\ty\n\nText with a footnote. Another.\n\n:::callout\n\nA longer footnote with code and a link.\n\nGFM\n\nLeft\tCenter\tRight\n\na\tb\tc\n\nd\te\tf\n\ntask\n\ndone\n\nAutolink https://example.com and https://example.org and www.example.net.\n\nstrike and line\nbreak.\n\nHard\nbreak.\n\nRaw HTML\n\nraw span\n\nraw link\n\nsafe raw link\n\nraw button\n\nInline bold and Ctrl and sup and abbr.\n\nCode\n\nconst x: number = 1 // comment\n\npnpm add payload-markdown\n\nno language\n:::callout\nnot a directive\n:::\n\ncode in an unknown language\n\n:::callout[In a fence]\nFenced directive.\n:::\n\n```\n:::callout\nnested fence\n```\n\nprint(\"tilde fence\")\n\nindented code\n:::callout\nnot a directive\n\n{ \"a\": 1 }\n\n- removed\n+ added\n\nImages and links\n\nAlt text\n\nRelative Anchor Mail Unsafe Reference\n\nHeadings in containers\n\nHeading inside callout\n\nA\n\nHeading inside tab\n\nHeading in list\n\nHeading in blockquote\n\nSetext heading\n\nAnother setext\n\nFinal paragraph.",
+      "warnings": [
+        "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \"::button\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::details\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::callout\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \"::badge\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::callout\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \"::button\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::callout\" inside a footnote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Code block language \"unknown-lang\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+        "Code block language \"diff\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "default": {
+    "closeLabels": [
+      {
+        "from": 2840,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 161,
+        "to": 2840
+      },
+      {
+        "from": 2886,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 166,
+        "to": 2886
+      },
+      {
+        "from": 2890,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 167,
+        "to": 2890
+      }
+    ],
+    "lint": [
+      {
+        "from": 129,
+        "line": 8,
+        "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 139
+      },
+      {
+        "from": 156,
+        "line": 10,
+        "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 159
+      },
+      {
+        "from": 163,
+        "line": 12,
+        "message": "Directive marker \"::button\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 196
+      },
+      {
+        "from": 212,
+        "line": 15,
+        "message": "Directive marker \":::details\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 222
+      },
+      {
+        "from": 238,
+        "line": 19,
+        "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 248
+      },
+      {
+        "from": 267,
+        "line": 21,
+        "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 270
+      },
+      {
+        "from": 274,
+        "line": 23,
+        "message": "Directive marker \":::callout\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 284
+      },
+      {
+        "from": 305,
+        "line": 25,
+        "message": "Directive marker \":::\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 308
+      },
+      {
+        "from": 312,
+        "line": 27,
+        "message": "Directive marker \"::badge\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 363
+      },
+      {
+        "from": 391,
+        "line": 31,
+        "message": "Directive marker \":::callout\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 407
+      },
+      {
+        "from": 410,
+        "line": 32,
+        "message": "Directive marker \"::button\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 438
+      },
+      {
+        "from": 489,
+        "line": 36,
+        "message": "Directive marker \":::callout\" inside a footnote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 499
+      }
+    ],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 8,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 10,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \"::button\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 12,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::details\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 15,
+          "column": 4,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 19,
+          "column": 1,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 21,
+          "column": 1,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::callout\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 23,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 25,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \"::badge\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 27,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::callout\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 31,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \"::button\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 32,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::callout\" inside a footnote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 36,
+          "column": 7,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Code block language \"unknown-lang\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 115,
+          "column": 1
+        },
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "message": "Code block language \"diff\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 144,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "golden-stress-markdown-raw-html-and-code-around-directives",
+          "depth": 1,
+          "text": "Golden stress: Markdown, raw HTML and code around directives"
+        },
+        {
+          "id": "markers-inside-other-blocks",
+          "depth": 2,
+          "text": "Markers inside other blocks"
+        },
+        {
+          "id": "gfm",
+          "depth": 2,
+          "text": "GFM"
+        },
+        {
+          "id": "raw-html",
+          "depth": 2,
+          "text": "Raw HTML"
+        },
+        {
+          "id": "code",
+          "depth": 2,
+          "text": "Code"
+        },
+        {
+          "id": "images-and-links",
+          "depth": 2,
+          "text": "Images and links"
+        },
+        {
+          "id": "headings-in-containers",
+          "depth": 2,
+          "text": "Headings in containers"
+        },
+        {
+          "id": "heading-inside-callout",
+          "depth": 2,
+          "text": "Heading inside callout"
+        },
+        {
+          "id": "heading-inside-tab",
+          "depth": 3,
+          "text": "Heading inside tab"
+        },
+        {
+          "id": "setext-heading",
+          "depth": 1,
+          "text": "Setext heading"
+        },
+        {
+          "id": "another-setext",
+          "depth": 2,
+          "text": "Another setext"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "https://example.com"
+        },
+        {
+          "kind": "link",
+          "url": "https://example.com"
+        },
+        {
+          "kind": "link",
+          "url": "https://example.org"
+        },
+        {
+          "kind": "link",
+          "url": "http://www.example.net"
+        },
+        {
+          "kind": "image",
+          "url": "https://example.com/img.png"
+        },
+        {
+          "kind": "link",
+          "url": "/docs"
+        },
+        {
+          "kind": "link",
+          "url": "#raw-heading"
+        },
+        {
+          "kind": "link",
+          "url": "mailto:a@example.com"
+        },
+        {
+          "kind": "link",
+          "url": "javascript:alert(1)"
+        },
+        {
+          "kind": "definition",
+          "url": "https://example.com/ref"
+        }
+      ],
+      "text": "Golden stress: Markdown, raw HTML and code around directives\n\nMarkers inside other blocks\n\nitem one\n\nitem with marker\n\n:::callout\ninside list\n:::\n\n::button[Leaf in list]{href=\"/x\"}\n\nordered\n\n:::details\n\nend\n\nitem\n:::callout\nlazy continuation\n:::\n\n:::callout\nin a blockquote\n:::\n\n::badge[q]{type=\"npm\" target=\"version\" package=\"p\"}\n\na\tb\n\n:::callout\tx\n\n::button[x]{href=\"/x\"}\ty\n\nText with a footnote. Another.\n\n:::callout\n\nA longer footnote with code and a link.\n\nGFM\n\nLeft\tCenter\tRight\n\na\tb\tc\n\nd\te\tf\n\ntask\n\ndone\n\nAutolink https://example.com and https://example.org and www.example.net.\n\nstrike and line\nbreak.\n\nHard\nbreak.\n\nRaw HTML\n\nraw span\n\nraw link\n\nsafe raw link\n\nraw button\n\nInline bold and Ctrl and sup and abbr.\n\nCode\n\nconst x: number = 1 // comment\n\npnpm add payload-markdown\n\nno language\n:::callout\nnot a directive\n:::\n\ncode in an unknown language\n\n:::callout[In a fence]\nFenced directive.\n:::\n\n```\n:::callout\nnested fence\n```\n\nprint(\"tilde fence\")\n\nindented code\n:::callout\nnot a directive\n\n{ \"a\": 1 }\n\n- removed\n+ added\n\nImages and links\n\nAlt text\n\nRelative Anchor Mail Unsafe Reference\n\nHeadings in containers\n\nHeading inside callout\n\nA\n\nHeading inside tab\n\nHeading in list\n\nHeading in blockquote\n\nSetext heading\n\nAnother setext\n\nFinal paragraph.",
+      "warnings": [
+        "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \"::button\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::details\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::callout\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \"::badge\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::callout\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \"::button\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::callout\" inside a footnote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Code block language \"unknown-lang\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+        "Code block language \"diff\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "dev/golden/stress-markdown.md"
+}

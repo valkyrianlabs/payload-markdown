@@ -1,4 +1,4 @@
-import type { LayoutDirectiveDefinition } from '../types.js'
+import { defineDirective } from '../types.js'
 
 export const BADGES_ALIGNS = ['left', 'center', 'right'] as const
 export const BADGES_GAPS = ['sm', 'md', 'lg'] as const
@@ -24,7 +24,7 @@ function isBadgesWrap(value: unknown): value is BadgesWrap {
   return typeof value === 'string' && BADGES_WRAPS.includes(value as BadgesWrap)
 }
 
-export const badgesDirective: LayoutDirectiveDefinition = {
+export const badgesDirective = defineDirective({
   name: 'badges',
   allowedAttributes: ['align', 'gap', 'wrap'],
   applyHast(node, _config, { mergeClassNames }) {
@@ -57,6 +57,7 @@ export const badgesDirective: LayoutDirectiveDefinition = {
     gap: BADGES_GAPS,
     wrap: BADGES_WRAPS,
   },
+  container: {},
   defaultAttributes: {
     align: DEFAULT_BADGES_ALIGN,
     gap: DEFAULT_BADGES_GAP,
@@ -78,8 +79,10 @@ export const badgesDirective: LayoutDirectiveDefinition = {
     }
   },
   kind: 'badges',
-  openMarker: ':::badges',
   public: true,
+  sanitize: {
+    div: ['dataAlign', 'dataDirective', 'dataGap', 'dataWrap'],
+  },
   supportsAttributes: true,
   tagName: 'div',
   validateAttributes({ attributes }) {
@@ -102,4 +105,4 @@ export const badgesDirective: LayoutDirectiveDefinition = {
 
     return warnings
   },
-}
+})

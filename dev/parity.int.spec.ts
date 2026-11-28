@@ -33,6 +33,7 @@ export const PARITY_VECTORS: Record<string, string> = {
   badgePrototypeType: '::badge[x]{type="toString"}',
   bareWordsAfterMarker: ':::toc is generated from headings.\n\n## A',
   blockquoteDirective: '> :::callout\n> q\n> :::',
+  calloutVariantAsTheme: ':::callout{theme="warning"}\nx\n:::',
   closerInsideCallout: ':::callout\nhi\n:::endcol\nafter',
   emphasisLedProse: '*:::toc* explains it\n\n## A',
   endWithoutSection: 'text\n\n:::end',

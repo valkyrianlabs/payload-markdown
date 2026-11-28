@@ -1,0 +1,70 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 499,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 22,
+        "to": 499
+      },
+      {
+        "from": 629,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 26,
+        "to": 629
+      },
+      {
+        "from": 750,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 30,
+        "to": 750
+      },
+      {
+        "from": 755,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 32,
+        "to": 755
+      },
+      {
+        "from": 1000,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 36,
+        "to": 1000
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "advanced",
+          "depth": 1,
+          "text": "Advanced"
+        }
+      ],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "/advanced/troubleshooting"
+        },
+        {
+          "kind": "directive",
+          "url": "/advanced/migrations"
+        },
+        {
+          "kind": "directive",
+          "url": "/advanced/v1-v1-1"
+        }
+      ],
+      "text": "title: Advanced\nnavTitle: Advanced\ndescription: Troubleshoot rendering, migrate older config shapes, and handle edge cases.\norder: 400\nstatus: published\ntags:\n\nadvanced\n\nAdvanced\n\nUse this section for troubleshooting, migrations, and edge cases that are not part of the quick-start path.\n\nTroubleshooting\n\nWarnings, missing styles, missing blocks, unknown languages, and runtime config issues.\n\nMigrations\n\nCurrent deprecations and migration guidance for older configuration shapes.\n\nv1.0.0 To v1.1.0\n\nSchema reconciliation notes for older block code config fields.\n\nMost content does not need migrations\n\nStored Markdown content usually remains valid across minor releases. Most migration work is config cleanup or Payload schema reconciliation for older block parameter fields.",
+      "warnings": []
+    }
+  },
+  "source": "docs/advanced/index.md"
+}

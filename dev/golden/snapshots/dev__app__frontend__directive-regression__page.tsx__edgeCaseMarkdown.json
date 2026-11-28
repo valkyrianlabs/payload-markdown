@@ -1,0 +1,363 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 152,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 8,
+        "to": 152
+      },
+      {
+        "from": 243,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 12,
+        "to": 243
+      },
+      {
+        "from": 269,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 15,
+        "to": 269
+      },
+      {
+        "from": 469,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 21,
+        "to": 469
+      },
+      {
+        "from": 474,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 23,
+        "to": 474
+      },
+      {
+        "from": 629,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 28,
+        "to": 629
+      },
+      {
+        "from": 743,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 34,
+        "to": 743
+      },
+      {
+        "from": 818,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 38,
+        "to": 818
+      },
+      {
+        "from": 823,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 40,
+        "to": 823
+      }
+    ],
+    "lint": [
+      {
+        "from": 1,
+        "line": 2,
+        "message": "Unknown directive \"unknown\".",
+        "severity": "warning",
+        "to": 11
+      },
+      {
+        "from": 61,
+        "line": 6,
+        "message": "Unsupported callout variant \"weird\". Falling back to \"note\".",
+        "severity": "warning",
+        "to": 106
+      },
+      {
+        "from": 154,
+        "line": 10,
+        "message": "Malformed directive attributes: braces must be balanced.",
+        "severity": "warning",
+        "to": 180
+      },
+      {
+        "from": 245,
+        "line": 14,
+        "message": "Invalid toc depth \"bad\". Falling back to \"3\".",
+        "severity": "warning",
+        "to": 265
+      },
+      {
+        "from": 271,
+        "line": 17,
+        "message": "Invalid cards columns \"invalid\". Falling back to \"3\".",
+        "severity": "warning",
+        "to": 336
+      },
+      {
+        "from": 271,
+        "line": 17,
+        "message": "Unknown cardTheme \"missing\" on \"cards\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 336
+      },
+      {
+        "from": 271,
+        "line": 17,
+        "message": "Unknown theme \"not-real\" on \"cards\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 336
+      },
+      {
+        "from": 338,
+        "line": 19,
+        "message": "Unknown attribute \"unknown\" on \"card\".",
+        "severity": "warning",
+        "to": 403
+      },
+      {
+        "from": 338,
+        "line": 19,
+        "message": "Unknown theme \"missing\" on \"card\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 403
+      },
+      {
+        "from": 476,
+        "line": 25,
+        "message": "Unknown attribute \"mode\" on \"steps\".",
+        "severity": "warning",
+        "to": 563
+      },
+      {
+        "from": 476,
+        "line": 25,
+        "message": "Unsupported steps layout \"diagonal\". Falling back to \"stack\".",
+        "severity": "warning",
+        "to": 563
+      },
+      {
+        "from": 476,
+        "line": 25,
+        "message": "Invalid steps columns \"wide\". Falling back to \"2\".",
+        "severity": "warning",
+        "to": 563
+      },
+      {
+        "from": 476,
+        "line": 25,
+        "message": "Invalid steps numbered value \"maybe\". Falling back to \"true\".",
+        "severity": "warning",
+        "to": 563
+      },
+      {
+        "from": 631,
+        "line": 30,
+        "message": "Unknown theme \"not-real\" on \"tabs\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 675
+      },
+      {
+        "from": 820,
+        "line": 40,
+        "message": "Duplicate tab value \"same\" in \"tabs\".",
+        "severity": "warning",
+        "to": 823
+      },
+      {
+        "from": 820,
+        "line": 40,
+        "message": "Invalid tabs default \"missing\". Falling back to the first tab.",
+        "severity": "warning",
+        "to": 823
+      },
+      {
+        "from": 907,
+        "line": 49,
+        "message": "Unclosed directive \"2col\".",
+        "severity": "warning",
+        "to": 914
+      }
+    ],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Unknown directive \"unknown\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "message": "Unsupported callout variant \"weird\". Falling back to \"note\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "message": "Malformed directive attributes: braces must be balanced.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "message": "Invalid toc depth \"bad\". Falling back to \"3\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "message": "Invalid cards columns \"invalid\". Falling back to \"3\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"unknown\" on \"card\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"mode\" on \"steps\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "message": "Unsupported steps layout \"diagonal\". Falling back to \"stack\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "message": "Invalid steps columns \"wide\". Falling back to \"2\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "message": "Invalid steps numbered value \"maybe\". Falling back to \"true\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "message": "Auto-closing unclosed layout block: 2col",
+          "severity": "warning",
+          "source": "directive",
+          "line": 49,
+          "column": 1,
+          "code": "unclosed-directive"
+        },
+        {
+          "message": "Duplicate tab value \"same\" in \"tabs\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "message": "Invalid tabs default \"missing\". Falling back to the first tab.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "message": "Unknown cardTheme \"missing\" on \"cards\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 17,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"not-real\" on \"cards\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 17,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"missing\" on \"card\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 19,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"not-real\" on \"tabs\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 30,
+          "column": 1,
+          "code": "unknown-theme"
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "safe-malformed-steps",
+          "depth": 3,
+          "text": "Safe malformed steps"
+        },
+        {
+          "id": "unterminated-group",
+          "depth": 2,
+          "text": "Unterminated Group"
+        },
+        {
+          "id": "first",
+          "depth": 3,
+          "text": "First"
+        },
+        {
+          "id": "second",
+          "depth": 3,
+          "text": "Second"
+        }
+      ],
+      "links": [],
+      "text": ":::unknown\n\nUnknown directive should remain authored text.\n\nFallback\n\nInvalid variants should fall back safely.\n\nBroken\n\nMalformed details attributes should warn without crashing.\n\nFallback columns\n\nInvalid columns and unknown card attributes should not crash.\n\nSafe malformed steps\n\nUnknown attributes should not crash.\n\nDuplicate\n\nFirst duplicate value.\n\nDuplicate again\n\nSecond duplicate value.\n\nconst marker = ':::section'\nconsole.log(marker)\n\nUnterminated Group\n\nFirst\n\nAlpha\n\nSecond\n\nBeta",
+      "warnings": [
+        "Unknown directive \"unknown\".",
+        "Unsupported callout variant \"weird\". Falling back to \"note\".",
+        "Malformed directive attributes: braces must be balanced.",
+        "Invalid toc depth \"bad\". Falling back to \"3\".",
+        "Invalid cards columns \"invalid\". Falling back to \"3\".",
+        "Unknown attribute \"unknown\" on \"card\".",
+        "Unknown attribute \"mode\" on \"steps\".",
+        "Unsupported steps layout \"diagonal\". Falling back to \"stack\".",
+        "Invalid steps columns \"wide\". Falling back to \"2\".",
+        "Invalid steps numbered value \"maybe\". Falling back to \"true\".",
+        "Auto-closing unclosed layout block: 2col",
+        "Duplicate tab value \"same\" in \"tabs\".",
+        "Invalid tabs default \"missing\". Falling back to the first tab.",
+        "Unknown cardTheme \"missing\" on \"cards\". Falling back to \"default\".",
+        "Unknown theme \"not-real\" on \"cards\". Falling back to \"default\".",
+        "Unknown theme \"missing\" on \"card\". Falling back to \"default\".",
+        "Unknown theme \"not-real\" on \"tabs\". Falling back to \"default\"."
+      ]
+    }
+  },
+  "source": "dev/app/(frontend)/directive-regression/page.tsx#edgeCaseMarkdown"
+}

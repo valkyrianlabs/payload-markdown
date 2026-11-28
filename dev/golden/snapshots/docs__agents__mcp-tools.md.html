@@ -1,0 +1,400 @@
+<hr>
+<p>title: MCP Tools Reference
+navTitle: MCP Tools
+description: Arguments, results, errors and options of the payload-markdown MCP tools and prompt.
+order: 360
+status: published
+tags:</p>
+<ul>
+<li>agents</li>
+<li>mcp</li>
+<li>reference</li>
+</ul>
+<hr>
+<h1 id="mcp-tools-reference" data-heading-anchor="mcp-tools-reference">MCP Tools Reference</h1>
+<p>The tools registered by <code>withPayloadMarkdownMcp()</code> from <code>payload-markdown/mcp</code>. Results are JSON text; failures set the MCP <code>isError</code> flag and return <code>{ "error": "&#x3C;code>", "message": "…" }</code>.</p>
+<nav data-vl-layout="toc" aria-label="On this page" data-directive="toc" data-theme="compact" data-title="On this page" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-compact my-4 rounded-lg border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-3 py-2 text-sm"><p>On this page</p><ol>
+<li data-toc-level="0"><a href="#mcp-tools-reference">MCP Tools Reference</a></li>
+<li data-toc-level="1"><a href="#addressing-documents">Addressing Documents</a></li>
+<li data-toc-level="1"><a href="#refs">Refs</a></li>
+<li data-toc-level="1"><a href="#markdownguide">markdownGuide</a></li>
+<li data-toc-level="1"><a href="#markdownread">markdownRead</a></li>
+<li data-toc-level="1"><a href="#markdownvalidate">markdownValidate</a></li>
+<li data-toc-level="1"><a href="#markdownwrite">markdownWrite</a></li>
+<li data-toc-level="1"><a href="#markdownpublish">markdownPublish</a></li>
+<li data-toc-level="1"><a href="#markdownpalettes">markdownPalettes</a></li>
+<li data-toc-level="1"><a href="#markdownpalettesave">markdownPaletteSave</a></li>
+<li data-toc-level="1"><a href="#markdownpalettedelete">markdownPaletteDelete</a></li>
+<li data-toc-level="1"><a href="#markdowneditdocument-prompt">markdownEditDocument Prompt</a></li>
+<li data-toc-level="1"><a href="#error-codes">Error Codes</a></li>
+<li data-toc-level="1"><a href="#plugin-options">Plugin Options</a></li>
+</ol></nav>
+<h2 id="addressing-documents" data-heading-anchor="addressing-documents">Addressing Documents</h2>
+<p>Tools that work on one document take either a collection document or a global:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>collection</code></td><td>string</td><td>Collection slug, with <code>id</code> (or <code>search</code> / <code>where</code> in <code>markdownRead</code>).</td></tr><tr><td><code>id</code></td><td>string or number</td><td>Document id.</td></tr><tr><td><code>global</code></td><td>string</td><td>Global slug, instead of <code>collection</code> + <code>id</code>.</td></tr><tr><td><code>locale</code></td><td>string</td><td>Locale for localized content. Defaults to the default locale.</td></tr></tbody></table></div>
+<p>Draft-enabled collections and globals are always read at their latest draft.</p>
+<h2 id="refs" data-heading-anchor="refs">Refs</h2>
+<p><code>markdownRead</code> returns a <code>targets</code> list. Each target is one piece of markdown:</p>
+<ul>
+<li>A markdown block (<code>vlMdBlock</code>) in a blocks field: <code>ref</code> is the block id, <code>scope</code> is <code>blocks</code>.</li>
+<li>A markdown field (<code>markdownField()</code>), at any depth: <code>ref</code> is the data path, for example <code>content</code> or <code>about.body</code>; <code>scope</code> is <code>field</code>.</li>
+</ul>
+<p>Edits address targets by <code>ref</code>. Block ids stay stable when rows move; paths such as <code>layout.2.content</code> are also accepted.</p>
+<h2 id="markdownguide" data-heading-anchor="markdownguide"><code>markdownGuide</code></h2>
+<p>Returns the authoring guide as Markdown. Agents should read it first.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>collection</code></td><td>string</td><td>Show this collection's settings (its themes, icons and code languages).</td></tr></tbody></table></div>
+<p>The guide contains the workflow, every collection and global that holds markdown (with draft support, title field and whether the key may write), the directive themes, icon names and highlighted code languages configured for the site, every directive with its attributes and close markers, syntax rules, and examples. It is generated from the live config and directive registry.</p>
+<h2 id="markdownread" data-heading-anchor="markdownread"><code>markdownRead</code></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>collection</code>, <code>id</code>, <code>global</code>, <code>locale</code></td><td></td><td>See <a href="#addressing-documents">Addressing Documents</a>.</td></tr><tr><td><code>search</code></td><td>string</td><td>Matches the title field (contains), <code>slug</code> (equals) or <code>id</code>.</td></tr><tr><td><code>where</code></td><td>object</td><td>Payload <code>where</code> query, combined with <code>search</code>.</td></tr><tr><td><code>limit</code></td><td>number</td><td>Documents for <code>search</code> / <code>where</code>, 1 to 25 (default 5).</td></tr><tr><td><code>includeMarkdown</code></td><td>boolean</td><td>Include each target's markdown (default <code>true</code>).</td></tr></tbody></table></div>
+<p>Result:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span style="color:#E1E4E8">{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span style="color:#79B8FF">  "totalDocs"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span style="color:#79B8FF">  "docs"</span><span style="color:#E1E4E8">: [</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">    {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span style="color:#79B8FF">      "collection"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"pages"</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span style="color:#79B8FF">      "id"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span style="color:#79B8FF">      "title"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Home"</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span style="color:#79B8FF">      "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"published"</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span style="color:#79B8FF">      "drafts"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span style="color:#79B8FF">      "updatedAt"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-10-05T20:23:00.522Z"</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span style="color:#79B8FF">      "adminUrl"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/admin/collections/pages/1"</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span style="color:#79B8FF">      "previewUrl"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/next/preview?slug=home"</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span style="color:#79B8FF">      "blocks"</span><span style="color:#E1E4E8">: [</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span style="color:#E1E4E8">        {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span style="color:#79B8FF">          "path"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"layout"</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">16</span><span style="color:#79B8FF">          "acceptsMarkdownBlocks"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">17</span><span style="color:#79B8FF">          "rows"</span><span style="color:#E1E4E8">: [</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">18</span><span style="color:#E1E4E8">            { </span><span style="color:#79B8FF">"id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"6ac4…294d"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"type"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"vlMdBlock"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"name"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Intro"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"markdownRef"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"6ac4…294d"</span><span style="color:#E1E4E8"> },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">19</span><span style="color:#E1E4E8">            { </span><span style="color:#79B8FF">"id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"6ac4…294e"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"type"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"archive"</span><span style="color:#E1E4E8"> }</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">20</span><span style="color:#E1E4E8">          ]</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">21</span><span style="color:#E1E4E8">        }</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">22</span><span style="color:#E1E4E8">      ],</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">23</span><span style="color:#79B8FF">      "targets"</span><span style="color:#E1E4E8">: [</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">24</span><span style="color:#E1E4E8">        {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">25</span><span style="color:#79B8FF">          "ref"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"6ac4…294d"</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">26</span><span style="color:#79B8FF">          "path"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"layout.0.content"</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">27</span><span style="color:#79B8FF">          "label"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Intro"</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">28</span><span style="color:#79B8FF">          "scope"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"blocks"</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">29</span><span style="color:#79B8FF">          "block"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"field"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"layout"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"6ac4…294d"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"index"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"name"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Intro"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"type"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"vlMdBlock"</span><span style="color:#E1E4E8"> },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">30</span><span style="color:#79B8FF">          "chars"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">42</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">31</span><span style="color:#79B8FF">          "markdown"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"# Welcome…"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">32</span><span style="color:#E1E4E8">        }</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">33</span><span style="color:#E1E4E8">      ]</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">34</span><span style="color:#E1E4E8">    }</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">35</span><span style="color:#E1E4E8">  ]</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">36</span><span style="color:#E1E4E8">}</span></span></code></pre>
+<p><code>previewUrl</code> comes from the collection's <code>admin.preview</code>, when configured.</p>
+<h2 id="markdownvalidate" data-heading-anchor="markdownvalidate"><code>markdownValidate</code></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>markdown</code></td><td>string</td><td>Required.</td></tr><tr><td><code>collection</code></td><td>string</td><td>Collection whose settings apply.</td></tr><tr><td><code>scope</code></td><td><code>field</code> or <code>blocks</code></td><td><code>blocks</code> for markdown blocks, <code>field</code> for markdown fields (default).</td></tr></tbody></table></div>
+<p>Result: <code>{ ok, counts: { error, warning, info }, diagnostics: [{ severity, source, message, line, column, code }], errors, headings }</code>. <code>ok</code> is <code>true</code> only with no errors and no warnings; <code>info</code> diagnostics (for example a code language without highlighting) never fail validation.</p>
+<h2 id="markdownwrite" data-heading-anchor="markdownwrite"><code>markdownWrite</code></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>collection</code>, <code>id</code>, <code>global</code>, <code>locale</code></td><td></td><td>See <a href="#addressing-documents">Addressing Documents</a>.</td></tr><tr><td><code>edits</code></td><td>array</td><td>Required. Applied together in one save.</td></tr><tr><td><code>ifUpdatedAt</code></td><td>string</td><td><code>updatedAt</code> from <code>markdownRead</code>; the write fails with <code>conflict</code> if the document changed since.</td></tr><tr><td><code>publish</code></td><td>boolean</td><td>Publish instead of saving a draft.</td></tr><tr><td><code>dryRun</code></td><td>boolean</td><td>Validate and report without saving.</td></tr><tr><td><code>allowWarnings</code></td><td>boolean</td><td>Save despite validation warnings. Errors always block.</td></tr><tr><td><code>overrideLock</code></td><td>boolean</td><td>Write while someone has the document open.</td></tr></tbody></table></div>
+<p>Edits:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th><code>action</code></th><th>Fields</th><th>Effect</th></tr></thead><tbody><tr><td><code>replace</code></td><td><code>target</code>, <code>markdown</code></td><td>New markdown for a field or block.</td></tr><tr><td><code>insert</code></td><td><code>field</code>, <code>markdown</code>, optional <code>after</code> / <code>before</code> (row id), <code>blockName</code></td><td>New markdown block in a blocks field; appended when no anchor is given. Anchors can be any block type.</td></tr><tr><td><code>remove</code></td><td><code>target</code></td><td>Removes a markdown block. Fields cannot be removed.</td></tr></tbody></table></div>
+<p>Every new markdown is validated with its target's scope, collection settings and per-block params. If any edit fails, nothing is saved and the error lists each edit's diagnostics. Only the top-level fields that contain edits are sent to Payload.</p>
+<p>Result: <code>{ saved, status, updatedAt, adminUrl, previewUrl, edits: [{ index, action, target, path, blockId, validation }] }</code>. <code>status</code> is <code>draft</code>, <code>published</code>, or <code>live</code> for collections without drafts. Inserted blocks report their new <code>blockId</code>.</p>
+<h2 id="markdownpublish" data-heading-anchor="markdownpublish"><code>markdownPublish</code></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>collection</code>, <code>id</code>, <code>global</code>, <code>locale</code></td><td></td><td>See <a href="#addressing-documents">Addressing Documents</a>.</td></tr><tr><td><code>allowWarnings</code></td><td>boolean</td><td>Publish despite warnings in the draft. Errors always block.</td></tr><tr><td><code>overrideLock</code></td><td>boolean</td><td>Publish while someone has the document open.</td></tr></tbody></table></div>
+<p>Publishes the latest draft after validating every markdown target in it. Fails with <code>no_drafts</code> for collections and globals without drafts.</p>
+<h2 id="markdownpalettes" data-heading-anchor="markdownpalettes"><code>markdownPalettes</code></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>collection</code></td><td>string</td><td>Include palettes configured for this collection.</td></tr></tbody></table></div>
+<p>Lists every palette markdown can use, each with its colours and <code>source</code>: <code>built-in</code>, <code>config</code> (plugin or collection code) or <code>admin</code> (the Markdown Appearance global). <code>appearance</code> says whether runtime palettes are enabled and readable by this connection; <code>usage</code> shows the syntax. Admin palettes are read as the key's user; without read access the built-in and configured palettes are still listed.</p>
+<h2 id="markdownpalettesave" data-heading-anchor="markdownpalettesave"><code>markdownPaletteSave</code></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>palette</code></td><td>object</td><td><code>name</code> (lowercase letters, digits, dashes), optional <code>label</code>, <code>color</code>, <code>secondaryColor</code>, <code>secondaryOpacity</code> (0–1), <code>background</code>, <code>border</code>, <code>accent</code>, and <code>dark</code> with any of the colours.</td></tr><tr><td><code>previousName</code></td><td>string</td><td>Rename: the palette's current name. Markdown using the old name then reports an unknown palette.</td></tr></tbody></table></div>
+<p>Creates or replaces a palette in the Markdown Appearance global, by name. Colours are validated (hex, numeric colour functions, CSS colour names, <code>currentColor</code>, <code>transparent</code>, <code>var(--token)</code>); nothing is saved if any is invalid. The result has the saved palette, <code>created</code>, ready-to-use <code>usage</code> lines, and advisory <code>contrast</code> notes when the icon colour has less than 3:1 contrast in a scheme. Markdown can use the palette immediately; the site picks it up without a rebuild. Requires <code>appearance</code> in the plugin and the key's <code>Update</code> permission on the global.</p>
+<h2 id="markdownpalettedelete" data-heading-anchor="markdownpalettedelete"><code>markdownPaletteDelete</code></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Argument</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td><code>name</code></td><td>string</td><td>An admin palette. Built-in and configured palettes cannot be deleted here.</td></tr></tbody></table></div>
+<p>Markdown that still uses the palette renders without it and reports an unknown palette.</p>
+<h2 id="markdowneditdocument-prompt" data-heading-anchor="markdowneditdocument-prompt"><code>markdownEditDocument</code> Prompt</h2>
+<p>Arguments <code>document</code>, <code>request</code> and optional <code>source</code>. Produces a user message with the full workflow (guide, read, validate, write a draft, report, publish only on request). Clients such as Claude Code list prompts as slash commands.</p>
+<h2 id="error-codes" data-heading-anchor="error-codes">Error Codes</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>forbidden</code></td><td>No user, or the API key lacks <code>Find</code> / <code>Update</code> for the collection or global.</td></tr><tr><td><code>not_found</code></td><td>Unknown collection, global or document.</td></tr><tr><td><code>invalid_edit</code></td><td>Malformed edit, unknown ref, or a blocks field that does not accept markdown blocks.</td></tr><tr><td><code>validation_failed</code></td><td>Markdown did not validate; nothing was saved. <code>details</code> holds the diagnostics.</td></tr><tr><td><code>conflict</code></td><td><code>ifUpdatedAt</code> did not match: read again and reapply.</td></tr><tr><td><code>locked</code></td><td>Someone has the document open. Ask before retrying with <code>overrideLock</code>.</td></tr><tr><td><code>no_drafts</code></td><td><code>publish</code> on a collection or global without drafts.</td></tr><tr><td><code>invalid_palette</code></td><td>A palette failed validation; <code>details.errors</code> lists why. Nothing was saved.</td></tr><tr><td><code>not_enabled</code></td><td>Palette tools need the plugin's <code>appearance</code> option.</td></tr></tbody></table></div>
+<h2 id="plugin-options" data-heading-anchor="plugin-options">Plugin Options</h2>
+<p><code>withPayloadMarkdownMcp(mcpOptions, options?)</code> returns <code>mcpPlugin</code> options with the tools and prompt added. Existing <code>mcp.tools</code>, <code>mcp.prompts</code> and <code>overrideAuth</code> are kept.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Option</th><th>Default</th><th>Notes</th></tr></thead><tbody><tr><td><code>tools</code></td><td>all</td><td>Any of <code>guide</code>, <code>validate</code>, <code>read</code>, <code>write</code>, <code>publish</code>, <code>palettes</code>, <code>savePalette</code>, <code>deletePalette</code>. Drop the write tools for read-only connections.</td></tr><tr><td><code>prompts</code></td><td><code>true</code></td><td>Register <code>markdownEditDocument</code>.</td></tr><tr><td><code>access</code></td><td><code>mcpApiKey</code></td><td><code>mcpApiKey</code> honors the key's per-collection checkboxes; <code>user</code> relies on Payload access control only.</td></tr></tbody></table></div>
+<p>To compose manually, <code>payloadMarkdownMcpTools(options)</code> and <code>payloadMarkdownMcpPrompts()</code> return the raw definitions. With <code>access: 'mcpApiKey'</code> they need the key settings on <code>req.context</code>, which <code>withPayloadMarkdownMcp</code> records.</p>

@@ -1,0 +1,146 @@
+<h1 id="golden-stress-markdown-raw-html-and-code-around-directives" data-heading-anchor="golden-stress-markdown-raw-html-and-code-around-directives">Golden stress: Markdown, raw HTML and code around directives</h1>
+<h2 id="markers-inside-other-blocks" data-heading-anchor="markers-inside-other-blocks">Markers inside other blocks</h2>
+<ul>
+<li>
+<p>item one</p>
+</li>
+<li>
+<p>item with marker</p>
+<p>:::callout
+inside list
+:::</p>
+</li>
+<li>
+<p>::button[Leaf in list]{href="/x"}</p>
+</li>
+</ul>
+<ol>
+<li>ordered</li>
+<li>:::details</li>
+<li>end</li>
+</ol>
+<ul>
+<li>item
+:::callout
+lazy continuation
+:::</li>
+</ul>
+<blockquote>
+<p>:::callout
+in a blockquote
+:::</p>
+</blockquote>
+<blockquote>
+<p>::badge[q]{type="npm" target="version" package="p"}</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th align="left">a</th><th align="right">b</th></tr></thead><tbody><tr><td align="left">:::callout</td><td align="right">x</td></tr><tr><td align="left">::button[x]{href="/x"}</td><td align="right">y</td></tr></tbody></table></div>
+<p>Text with a footnote.<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup> Another.<sup><a href="#user-content-fn-long" id="user-content-fnref-long" data-footnote-ref="" aria-describedby="footnote-label">2</a></sup></p>
+<h2 id="gfm" data-heading-anchor="gfm">GFM</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th align="left">Left</th><th align="center">Center</th><th align="right">Right</th></tr></thead><tbody><tr><td align="left">a</td><td align="center"><strong>b</strong></td><td align="right"><code>c</code></td></tr><tr><td align="left">d</td><td align="center">e</td><td align="right">f</td></tr></tbody></table></div>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> task</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> done</li>
+</ul>
+<p>Autolink <a href="https://example.com">https://example.com</a> and <a href="https://example.org">https://example.org</a> and <a href="http://www.example.net">www.example.net</a>.</p>
+<p><del>strike</del> and line<br>
+break.</p>
+<p>Hard<br>
+break.</p>
+<h2 id="raw-html" data-heading-anchor="raw-html">Raw HTML</h2>
+<div>Forged directive marker</div>
+<section role="tablist"><article>forged card</article></section>
+<p><span>raw span</span></p>
+<p><a class="">raw link</a></p>
+<p><a href="https://example.com" title="t" target="_blank" rel="noopener">safe raw link</a></p>
+<h2 id="user-content-raw-heading">Raw heading</h2>
+<p id="user-content-clobber" name="user-content-clobber">Clobbered id</p>
+<p><button type="button" aria-selected="true">raw button</button></p>
+<details open><summary class="x">Raw summary</summary>Raw details body</details>
+<img src="https://example.com/x.png" alt="raw" width="10" height="20">
+<nav aria-label="raw nav"><a href="#a">nav</a></nav>
+
+body { color: red }
+
+<p>Inline <b>bold</b> and <kbd>Ctrl</kbd> and <sup>sup</sup> and abbr.</p>
+
+<div>
+:::callout
+marker inside an HTML block
+:::
+</div>
+<h2 id="code" data-heading-anchor="code">Code</h2>
+<pre class="md-code-enhanced shiki github-light"><code tabindex="0"><span class="md-line md-line-no-numbers line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> x</span><span style="color:#D73A49">:</span><span style="color:#005CC5"> number</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> 1</span><span style="color:#6A737D"> // comment</span></span></code></pre>
+<pre class="md-code-enhanced shiki github-light"><code tabindex="0"><span class="md-line md-line-no-numbers line"><span style="color:#6F42C1">pnpm</span><span style="color:#032F62"> add</span><span style="color:#032F62"> payload-markdown</span></span></code></pre>
+<pre class="md-code-enhanced shiki github-light"><code tabindex="0"><span class="md-line md-line-no-numbers line"><span>no language</span></span><span class="md-line md-line-no-numbers line"><span>:::callout</span></span><span class="md-line md-line-no-numbers line"><span>not a directive</span></span><span class="md-line md-line-no-numbers line"><span>:::</span></span></code></pre>
+<pre class="md-code-enhanced shiki github-light"><code tabindex="0"><span class="md-line md-line-no-numbers line"><span>code in an unknown language</span></span></code></pre>
+<pre class="md-code-enhanced shiki github-light"><code tabindex="0"><span class="md-line md-line-no-numbers line"><span>:::callout[In a fence]</span></span><span class="md-line md-line-no-numbers line"><span>Fenced directive.</span></span><span class="md-line md-line-no-numbers line"><span>:::</span></span></code></pre>
+<pre class="md-code-enhanced shiki github-light"><code tabindex="0"><span class="md-line md-line-no-numbers line"><span>```</span></span><span class="md-line md-line-no-numbers line"><span>:::callout</span></span><span class="md-line md-line-no-numbers line"><span>nested fence</span></span><span class="md-line md-line-no-numbers line"><span>```</span></span></code></pre>
+<pre class="md-code-enhanced shiki github-light"><code tabindex="0"><span class="md-line md-line-no-numbers line"><span style="color:#005CC5">print</span><span style="color:#24292E">(</span><span style="color:#032F62">"tilde fence"</span><span style="color:#24292E">)</span></span></code></pre>
+<pre class="md-code-enhanced shiki github-light"><code tabindex="0"><span class="md-line md-line-no-numbers line"><span>indented code</span></span><span class="md-line md-line-no-numbers line"><span>:::callout</span></span><span class="md-line md-line-no-numbers line"><span>not a directive</span></span></code></pre>
+<pre class="md-code-enhanced shiki github-light"><code tabindex="0"><span class="md-line md-line-no-numbers line"><span style="color:#24292E">{ </span><span style="color:#005CC5">"a"</span><span style="color:#24292E">: </span><span style="color:#005CC5">1</span><span style="color:#24292E"> }</span></span></code></pre>
+<pre class="md-code-enhanced shiki github-light"><code tabindex="0"><span class="md-line md-line-no-numbers line"><span>- removed</span></span><span class="md-line md-line-no-numbers line"><span>+ added</span></span></code></pre>
+<h2 id="images-and-links" data-heading-anchor="images-and-links">Images and links</h2>
+<p><img src="https://example.com/img.png" alt="Alt text" title="Image title"></p>
+<p><a href="/docs">Relative</a> <a href="#raw-heading">Anchor</a> <a href="mailto:a@example.com">Mail</a> <a>Unsafe</a> <a href="https://example.com/ref">Reference</a></p>
+<h2 id="headings-in-containers" data-heading-anchor="headings-in-containers">Headings in containers</h2>
+<div data-vl-layout="callout" data-directive="callout" data-theme="soft" data-variant="note" class="vl-md-callout vl-md-callout--theme-soft my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:color-mix(in_oklab,var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))_70%,transparent)] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.24)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.04))] px-4 py-3 bg-linear-to-r from-slate-500/10 to-slate-500/10 inset-ring inset-ring-[color:color-mix(in_oklab,rgb(148_163_184/0.15)_calc(var(--pmd-scheme-dark,1)*100%),rgb(100_116_139/0.2))] text-[color:color-mix(in_oklab,rgb(248_250_252)_calc(var(--pmd-scheme-dark,1)*100%),rgb(15_23_42))] [&#x26;>[data-directive-title]]:text-[color:color-mix(in_oklab,rgb(203_213_225)_calc(var(--pmd-scheme-dark,1)*100%),rgb(71_85_105))]"><div class="[&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="callout"><h2 id="heading-inside-callout" data-heading-anchor="heading-inside-callout">Heading inside callout</h2></div></div>
+<section data-vl-layout="tabs" data-directive="tabs" data-theme="default" data-default="a" class="vl-md-tabs vl-md-tabs--theme-default my-8 rounded-2xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] p-2"><div class="not-prose vl-md-tabs-list flex flex-wrap gap-1 border-b border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] pb-2" data-tabs-list="" role="tablist"><button id="tabs-trigger-a" type="button" aria-controls="tabs-panel-a" aria-selected="true" class="vl-md-tabs-trigger vl-md-tabs-trigger--active rounded-lg px-3 py-2 text-sm font-medium text-current/75 transition-colors hover:bg-[color:color-mix(in_oklab,rgb(255_255_255/0.05)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.04))] hover:text-current aria-selected:bg-[color:color-mix(in_oklab,rgb(255_255_255/0.1)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] aria-selected:text-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:color-mix(in_oklab,rgb(255_255_255/0.25)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.2))] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent" data-tab-trigger="" data-tab-value="a" role="tab" tabindex="0">A</button></div><div id="tabs-panel-a" aria-labelledby="tabs-trigger-a" class="vl-md-tabs-panel vl-md-tab vl-md-tab--theme-default mt-4 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] p-4 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316] has-[>pre:only-child]:border-0 has-[>pre:only-child]:bg-transparent has-[>pre:only-child]:p-0 has-[>pre:only-child]:shadow-none" data-tab-panel="" data-tab-value="a" data-theme="default" role="tabpanel" tabindex="0"><h3 id="heading-inside-tab" data-heading-anchor="heading-inside-tab">Heading inside tab</h3></div></section>
+<ul>
+<li>
+<h2>Heading in list</h2>
+</li>
+</ul>
+<blockquote>
+<h2>Heading in blockquote</h2>
+</blockquote>
+<h1 id="setext-heading" data-heading-anchor="setext-heading">Setext heading</h1>
+<h2 id="another-setext" data-heading-anchor="another-setext">Another setext</h2>
+<hr>
+<p>Final paragraph.</p>
+<section data-footnotes="" class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2>
+<ol>
+<li id="user-content-fn-1">
+<p>:::callout <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-long">
+<p>A longer footnote with <code>code</code> and a <a href="https://example.com">link</a>. <a href="#user-content-fnref-long" data-footnote-backref="" aria-label="Back to reference 2" class="data-footnote-backref">↩</a></p>
+</li>
+</ol>
+</section>

@@ -1,0 +1,56 @@
+{
+  "default": {
+    "closeLabels": [],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 16,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "callout",
+          "depth": 1,
+          "text": "Callout"
+        },
+        {
+          "id": "attributes",
+          "depth": 2,
+          "text": "Attributes"
+        },
+        {
+          "id": "markdown-content",
+          "depth": 2,
+          "text": "Markdown Content"
+        },
+        {
+          "id": "variants",
+          "depth": 2,
+          "text": "Variants"
+        },
+        {
+          "id": "themes",
+          "depth": 2,
+          "text": "Themes"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/configuration/palettes"
+        }
+      ],
+      "text": "title: Callout\nnavTitle: Callout\ndescription: Use callouts for emphasized notes, warnings, tips, and status messages.\norder: 210\nstatus: published\ntags:\n\ndirectives\n\ncallout\n\nCallout\n\nUse :::callout for emphasized notes, warnings, tips, and status messages.\n\n:::callout[Read this first]{\n  variant=\"warning\"\n  theme=\"soft\"\n}\nContent stays Markdown.\n:::\n\nAttributes\n\nvariant: note, info, tip, warning, danger, or success\n\ntheme: callout theme name\n\n[Label]: optional title displayed above the body, preferred for new Markdown\n\ntitle: optional title retained for existing Markdown\n\nicon: local icon reference such as @fa-duotone/triangle-exclamation, optionally with its own palette: @fa-duotone/triangle-exclamation palette=amber\n\npalette: colour palette for the callout's surface, border, links and icon (see Palettes)\n\niconPalette: palette for the icon when it sets none\n\nDefaults:\n\nvariant=\"note\"\n\ntheme=\"soft\"\n\nUnknown variants fall back to note and produce a non-fatal diagnostic where diagnostics are available.\n\nExisting title=\"\" content remains valid. If [Label] and title are both present, [Label] is used. Differing values produce a non-fatal diagnostic.\n\nMarkdown Content\n\nCallouts support nested Markdown:\n\n:::callout[Use the server renderer]{variant=\"tip\"}\nRender fields with:\n\n```tsx\n<MarkdownRenderer markdown={post.content} />\n```\n:::\n\nVariants\n\nUse variants semantically:\n\nnote: neutral supporting context\n\ninfo: explanatory context\n\ntip: recommended usage or helpful shortcut\n\nwarning: important caveat\n\ndanger: destructive or breaking behavior\n\nsuccess: confirmation or completed state\n\nThemes\n\nBuilt-in callout themes:\n\nsoft\n\nsolid\n\nglass\n\nRegister custom callout themes in config:\n\npayloadMarkdown({\n  themes: {\n    callout: {\n      items: [\n        {\n          name: 'blueprint',\n          classes: 'rounded-xl border border-cyan-400/40 bg-cyan-950/30 px-4 py-3',\n        },\n      ],\n    },\n  },\n})\n\nThen select it in Markdown:\n\n:::callout[Blueprint]{\n  variant=\"info\"\n  theme=\"blueprint\"\n}\nThis callout uses a source-defined theme.\n:::",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/directives/callout.md"
+}

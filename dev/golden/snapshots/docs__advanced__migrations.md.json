@@ -1,0 +1,63 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 424,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 17,
+        "to": 424
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "migrations",
+          "depth": 1,
+          "text": "Migrations"
+        },
+        {
+          "id": "current-deprecations",
+          "depth": 2,
+          "text": "Current Deprecations"
+        },
+        {
+          "id": "code-config",
+          "depth": 2,
+          "text": "Code Config"
+        },
+        {
+          "id": "layout-class-aliases",
+          "depth": 2,
+          "text": "Layout Class Aliases"
+        },
+        {
+          "id": "available-migration-guides",
+          "depth": 2,
+          "text": "Available Migration Guides"
+        },
+        {
+          "id": "general-guidance",
+          "depth": 2,
+          "text": "General Guidance"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/advanced/v1-v1-1"
+        },
+        {
+          "kind": "link",
+          "url": "/advanced/v1-5-v1-6"
+        }
+      ],
+      "text": "title: Migrations\nnavTitle: Migrations\ndescription: Migrate deprecated Payload Markdown config aliases and older block parameter fields.\norder: 420\nstatus: published\ntags:\n\nadvanced\n\nmigrations\n\nMigrations\n\nMost minor releases do not require stored content migrations. When a release changes stored data or Payload schema fields, a guide is provided here.\n\nOn this page\n\nCurrent Deprecations\n\nThe preferred public configuration shape is:\n\npayloadMarkdown({\n  code: {},\n  themes: {},\n  config: {},\n  collections: {\n    posts: {\n      code: {},\n      themes: {},\n      config: {},\n    },\n  },\n})\n\nLegacy aliases still work but should be migrated when convenient.\n\nCode Config\n\nDeprecated:\n\npayloadMarkdown({\n  config: {\n    fullBleedCode: true,\n    options: {\n      enhancedCodeBlocks: true,\n      langs: ['ts', 'tsx'],\n      lineNumbers: true,\n      theme: 'github-dark',\n    },\n  },\n})\n\nPreferred:\n\npayloadMarkdown({\n  code: {\n    enhanced: true,\n    fullBleed: true,\n    langs: ['ts', 'tsx'],\n    lineNumbers: true,\n    shikiTheme: 'github-dark',\n  },\n})\n\nMapping:\n\nconfig.options.langs to code.langs\n\nconfig.options.lineNumbers to code.lineNumbers\n\nconfig.options.theme to code.shikiTheme\n\nconfig.options.enhancedCodeBlocks to code.enhanced\n\nconfig.fullBleedCode to code.fullBleed\n\nNew code values win over legacy values.\n\nLayout Class Aliases\n\nDeprecated:\n\npayloadMarkdown({\n  config: {\n    columnClassName: 'gap-8',\n    sectionClassName: 'rounded-2xl border p-6',\n  },\n})\n\nPreferred:\n\npayloadMarkdown({\n  themes: {\n    columns: {\n      items: [{ name: 'panel', classes: 'grid grid-cols-1 gap-8' }],\n    },\n    section: {\n      items: [{ name: 'panel', classes: 'rounded-2xl border p-6' }],\n    },\n  },\n})\n\nAvailable Migration Guides\n\nv1.0.0 To v1.1.0\n\nv1.5 To v1.6 (no schema migration; behavior fixes)\n\nGeneral Guidance\n\nBack up production databases before schema migrations.\n\nTest migrations locally or against staging first.\n\nRun Payload locally after schema changes and handle any reconciliation prompts intentionally.\n\nIf no schema warnings appear during development, no action is required.",
+      "warnings": []
+    }
+  },
+  "source": "docs/advanced/migrations.md"
+}

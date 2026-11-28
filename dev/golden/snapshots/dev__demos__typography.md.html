@@ -1,0 +1,324 @@
+<h1 id="typography" data-heading-anchor="typography">Typography</h1>
+<p>This page exercises plain Markdown and GFM with no directives, so the base prose styles can be audited on their own. Every section below is labelled with what it tests.</p>
+<h2 id="headings" data-heading-anchor="headings">Headings</h2>
+<h1 id="heading-level-1" data-heading-anchor="heading-level-1">Heading level 1</h1>
+<h2 id="heading-level-2" data-heading-anchor="heading-level-2">Heading level 2</h2>
+<h3 id="heading-level-3" data-heading-anchor="heading-level-3">Heading level 3</h3>
+<h4 id="heading-level-4" data-heading-anchor="heading-level-4">Heading level 4</h4>
+<h5 id="heading-level-5" data-heading-anchor="heading-level-5">Heading level 5</h5>
+<h6 id="heading-level-6" data-heading-anchor="heading-level-6">Heading level 6</h6>
+<h2 id="headings-followed-by-text" data-heading-anchor="headings-followed-by-text">Headings Followed By Text</h2>
+<h3 id="a-level-3-heading-directly-above-a-paragraph" data-heading-anchor="a-level-3-heading-directly-above-a-paragraph">A level 3 heading directly above a paragraph</h3>
+<p>The spacing between a heading and the first paragraph under it should feel tight but not cramped.</p>
+<h4 id="a-level-4-heading-directly-above-a-paragraph" data-heading-anchor="a-level-4-heading-directly-above-a-paragraph">A level 4 heading directly above a paragraph</h4>
+<p>Smaller headings should still separate clearly from body text.</p>
+<h5 id="a-level-5-heading-directly-above-a-paragraph" data-heading-anchor="a-level-5-heading-directly-above-a-paragraph">A level 5 heading directly above a paragraph</h5>
+<p>Level 5 and 6 headings often end up the same size as body text; check that they still read as headings.</p>
+<h6 id="a-level-6-heading-directly-above-a-paragraph" data-heading-anchor="a-level-6-heading-directly-above-a-paragraph">A level 6 heading directly above a paragraph</h6>
+<p>The smallest heading level, directly above a paragraph.</p>
+<h2 id="inline-formatting" data-heading-anchor="inline-formatting">Inline Formatting</h2>
+<p>A paragraph with <strong>bold text</strong>, <em>italic text</em>, <em><strong>bold italic text</strong></em>, <del>strikethrough text</del>, and <code>inline code</code>. It also has a <a href="/posts">relative link</a>, an <a href="https://payloadcms.com">external link</a>, and an autolinked URL: <a href="https://github.com/valkyrianlabs/payload-markdown">https://github.com/valkyrianlabs/payload-markdown</a>.</p>
+<p>Inline formatting combined: <strong>bold with <code>code</code> inside</strong>, <em>italic with a <a href="/posts">link</a> inside</em>, <del>struck with <strong>bold</strong> inside</del>, and a <a href="/posts">link with <code>code</code> in its label</a>.</p>
+<p>A line ending with two trailing spaces<br>
+forces a hard line break, and this sentence starts on a new line.</p>
+<p>Escaped characters stay literal: *not italic*, `not code`, and [not a link](/nowhere).</p>
+<h2 id="long-paragraph" data-heading-anchor="long-paragraph">Long Paragraph</h2>
+<p>Portable Markdown is valuable precisely because it stays boring: a plain text file that any editor can open, any diff tool can compare, and any reviewer can read without a rendering step. The renderer's job is to make that boring source look deliberate on the page, which means the measure, the line height, the paragraph spacing, and the contrast of the body text all matter far more than any individual component. This paragraph is intentionally long so that the line length, the rhythm of wrapped lines, and the vertical spacing between this paragraph and its neighbours can be judged at desktop and mobile widths. If the measure is too wide the eye loses its place when returning to the start of the next line; if it is too narrow the text feels choppy and the paragraph becomes a tall, thin column. Look for inconsistent word spacing, awkward widows, and any place where inline elements such as <code>code spans</code>, <strong>bold phrases</strong>, or <a href="/posts">links</a> disturb the line height of the surrounding text.</p>
+<p>A short paragraph follows the long one.</p>
+<h2 id="unordered-list" data-heading-anchor="unordered-list">Unordered List</h2>
+<ul>
+<li>First item</li>
+<li>Second item with <strong>bold</strong> and <code>code</code></li>
+<li>Third item with a <a href="/posts">link</a></li>
+<li>A longer item that wraps onto multiple lines so the hanging indent and the alignment of the wrapped text with the first line can be checked at narrow widths.</li>
+</ul>
+<h2 id="ordered-list" data-heading-anchor="ordered-list">Ordered List</h2>
+<ol>
+<li>First step</li>
+<li>Second step</li>
+<li>Third step</li>
+<li>Fourth step</li>
+<li>Fifth step</li>
+<li>Sixth step</li>
+<li>Seventh step</li>
+<li>Eighth step</li>
+<li>Ninth step</li>
+<li>Tenth step, where the marker becomes two digits</li>
+</ol>
+<h2 id="ordered-list-starting-at-7" data-heading-anchor="ordered-list-starting-at-7">Ordered List Starting At 7</h2>
+<ol start="7">
+<li>Seventh</li>
+<li>Eighth</li>
+<li>Ninth</li>
+</ol>
+<h2 id="nested-lists" data-heading-anchor="nested-lists">Nested Lists</h2>
+<ul>
+<li>Level one
+<ul>
+<li>Level two
+<ul>
+<li>Level three
+<ul>
+<li>Level four</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Back to level two</li>
+</ul>
+</li>
+<li>Level one again
+<ol>
+<li>Ordered inside unordered</li>
+<li>Second ordered child
+<ul>
+<li>Unordered inside ordered inside unordered</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+<ol>
+<li>Ordered level one
+<ol>
+<li>Ordered level two
+<ol>
+<li>Ordered level three</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>Ordered level one again
+<ul>
+<li>Unordered child</li>
+</ul>
+</li>
+</ol>
+<h2 id="loose-list-with-paragraphs" data-heading-anchor="loose-list-with-paragraphs">Loose List With Paragraphs</h2>
+<ul>
+<li>
+<p>A loose list item with a paragraph.</p>
+<p>A second paragraph inside the same list item.</p>
+</li>
+<li>
+<p>Another loose item.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> insideAList</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> true</span></span></code></pre>
+</li>
+<li>
+<p>A final loose item.</p>
+</li>
+</ul>
+<h2 id="list-directly-after-a-paragraph" data-heading-anchor="list-directly-after-a-paragraph">List Directly After A Paragraph</h2>
+<p>This paragraph is immediately followed by a list with no heading in between:</p>
+<ul>
+<li>Item one</li>
+<li>Item two</li>
+<li>Item three</li>
+</ul>
+<p>And an ordered list straight after a paragraph:</p>
+<ol>
+<li>One</li>
+<li>Two</li>
+<li>Three</li>
+</ol>
+<h2 id="list-directly-after-a-heading" data-heading-anchor="list-directly-after-a-heading">List Directly After A Heading</h2>
+<ul>
+<li>Item directly under a heading</li>
+<li>Second item</li>
+<li>Third item</li>
+</ul>
+<h3 id="ordered-list-directly-after-a-heading" data-heading-anchor="ordered-list-directly-after-a-heading">Ordered List Directly After A Heading</h3>
+<ol>
+<li>Ordered item directly under a heading</li>
+<li>Second ordered item</li>
+</ol>
+<h2 id="task-list" data-heading-anchor="task-list">Task List</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Completed task</li>
+<li class="task-list-item"><input type="checkbox" disabled> Open task</li>
+<li class="task-list-item"><input type="checkbox" disabled> Open task with <strong>bold</strong> and <code>code</code></li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Completed task with a <a href="/posts">link</a>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Nested open task</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> Nested completed task</li>
+</ul>
+</li>
+</ul>
+<h2 id="blockquote" data-heading-anchor="blockquote">Blockquote</h2>
+<blockquote>
+<p>A single-paragraph blockquote. Quotes should be visually distinct from body text without overpowering it.</p>
+</blockquote>
+<h2 id="multi-paragraph-blockquote" data-heading-anchor="multi-paragraph-blockquote">Multi-Paragraph Blockquote</h2>
+<blockquote>
+<p>The first paragraph of a longer quote, which wraps across multiple lines so that the quote border and the text indentation can be compared over several lines of text.</p>
+<p>A second paragraph inside the same quote, with <strong>bold</strong>, <em>italic</em>, and <code>code</code>.</p>
+<p>— Attribution line</p>
+</blockquote>
+<h2 id="blockquote-with-nested-content" data-heading-anchor="blockquote-with-nested-content">Blockquote With Nested Content</h2>
+<blockquote>
+<h3>A heading inside a quote</h3>
+<ul>
+<li>
+<p>A list inside a quote</p>
+</li>
+<li>
+<p>Second item</p>
+</li>
+</ul>
+<blockquote>
+<p>A nested blockquote.</p>
+</blockquote>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> quoted</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> 'code inside a quote'</span></span></code></pre>
+</blockquote>
+<h2 id="horizontal-rule" data-heading-anchor="horizontal-rule">Horizontal Rule</h2>
+<p>Text above the rule.</p>
+<hr>
+<p>Text below the rule.</p>
+<hr>
+<p>Text below a second rule written with asterisks.</p>
+<h2 id="table" data-heading-anchor="table">Table</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Feature</th><th>Status</th><th>Notes</th></tr></thead><tbody><tr><td>Markdown field</td><td>Stable</td><td>Portable content with live preview</td></tr><tr><td>Directives</td><td>Stable</td><td>Callouts, cards, steps, tabs, and layout</td></tr><tr><td>Code highlighting</td><td>Stable</td><td>Shiki, server rendered</td></tr></tbody></table></div>
+<h2 id="table-with-alignment" data-heading-anchor="table-with-alignment">Table With Alignment</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th align="left">Left aligned</th><th align="center">Centered</th><th align="right">Right aligned</th></tr></thead><tbody><tr><td align="left">apple</td><td align="center">1</td><td align="right">$1.00</td></tr><tr><td align="left">banana</td><td align="center">22</td><td align="right">$22.50</td></tr><tr><td align="left">cherry with a much longer cell value</td><td align="center">333</td><td align="right">$333.75</td></tr><tr><td align="left"><code>inline code</code></td><td align="center"><strong>bold</strong></td><td align="right"><a href="/posts">link</a></td></tr></tbody></table></div>
+<h2 id="wide-table" data-heading-anchor="wide-table">Wide Table</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Column 1</th><th>Column 2</th><th>Column 3</th><th>Column 4</th><th>Column 5</th><th>Column 6</th><th>Column 7</th><th>Column 8</th></tr></thead><tbody><tr><td>A fairly long value</td><td>Another long value</td><td>More content here</td><td>Even more content</td><td>Keep going</td><td>Still going</td><td>Nearly there</td><td>Last column value</td></tr><tr><td>short</td><td>short</td><td>short</td><td>short</td><td>short</td><td>short</td><td>short</td><td>short</td></tr></tbody></table></div>
+<h2 id="image" data-heading-anchor="image">Image</h2>
+<p><img src="https://picsum.photos/seed/pmd/1200/600" alt="A placeholder landscape image"></p>
+<h2 id="image-inside-a-paragraph" data-heading-anchor="image-inside-a-paragraph">Image Inside A Paragraph</h2>
+<p class="pmd-inline-media">Text before the image <img src="https://picsum.photos/seed/pmd/120/60" alt="A small inline image"> and text after it in the same paragraph.</p>
+<h2 id="linked-image" data-heading-anchor="linked-image">Linked Image</h2>
+<p><a href="https://picsum.photos"><img src="https://picsum.photos/seed/pmd/600/300" alt="A linked placeholder image"></a></p>
+<h2 id="footnotes" data-heading-anchor="footnotes">Footnotes</h2>
+<p>Footnotes are supported through GFM.<sup><a href="#user-content-fn-first" id="user-content-fnref-first" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup> A second reference uses a named label.<sup><a href="#user-content-fn-named-note" id="user-content-fnref-named-note" data-footnote-ref="" aria-describedby="footnote-label">2</a></sup> Referencing the first note again reuses its number.<sup><a href="#user-content-fn-first" id="user-content-fnref-first-2" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup></p>
+<h2 id="code-typescript" data-heading-anchor="code-typescript">Code: TypeScript</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { payloadMarkdown } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> '@valkyrianlabs/payload-markdown'</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span style="color:#F97583">export</span><span style="color:#F97583"> default</span><span style="color:#B392F0"> buildConfig</span><span style="color:#E1E4E8">({</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">  plugins: [</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span style="color:#B392F0">    payloadMarkdown</span><span style="color:#E1E4E8">({</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span style="color:#E1E4E8">      collections: {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span style="color:#E1E4E8">        posts: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span style="color:#E1E4E8">      },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span style="color:#E1E4E8">    }),</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span style="color:#E1E4E8">  ],</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span style="color:#E1E4E8">})</span></span></code></pre>
+<h2 id="code-tsx" data-heading-anchor="code-tsx">Code: TSX</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { MarkdownRenderer } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> '@valkyrianlabs/payload-markdown/server'</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#F97583">export</span><span style="color:#F97583"> function</span><span style="color:#B392F0"> Post</span><span style="color:#E1E4E8">({ </span><span style="color:#FFAB70">post</span><span style="color:#E1E4E8"> }</span><span style="color:#F97583">:</span><span style="color:#E1E4E8"> { </span><span style="color:#FFAB70">post</span><span style="color:#F97583">:</span><span style="color:#E1E4E8"> { </span><span style="color:#FFAB70">content</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> string</span><span style="color:#E1E4E8"> } }) {</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#F97583">  return</span><span style="color:#E1E4E8"> &#x3C;</span><span style="color:#79B8FF">MarkdownRenderer</span><span style="color:#B392F0"> collectionSlug</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"posts"</span><span style="color:#B392F0"> markdown</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">{post.content} /></span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span style="color:#E1E4E8">}</span></span></code></pre>
+<h2 id="code-json" data-heading-anchor="code-json">Code: JSON</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#E1E4E8">{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#79B8FF">  "name"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"@valkyrianlabs/payload-markdown"</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#79B8FF">  "private"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#79B8FF">  "version"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"1.7.2"</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span style="color:#79B8FF">  "peerDependencies"</span><span style="color:#E1E4E8">: {</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span style="color:#79B8FF">    "payload"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"^3.0.0"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span style="color:#E1E4E8">  },</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">8</span><span style="color:#79B8FF">  "keywords"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"payload"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"markdown"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"directives"</span><span style="color:#E1E4E8">]</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">9</span><span style="color:#E1E4E8">}</span></span></code></pre>
+<h2 id="code-shell-commands-plain-text-fence" data-heading-anchor="code-shell-commands-plain-text-fence">Code: Shell Commands (Plain Text Fence)</h2>
+<p><code>bash</code> is not in the default Shiki language set, so shell commands use a plain <code>text</code> fence here.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#B392F0">pnpm</span><span style="color:#9ECBFF"> add</span><span style="color:#9ECBFF"> @valkyrianlabs/payload-markdown</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#B392F0">pnpm</span><span style="color:#9ECBFF"> dev</span></span></code></pre>
+<h2 id="code-yaml" data-heading-anchor="code-yaml">Code: YAML</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">deploy</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#79B8FF">on</span><span style="color:#E1E4E8">:</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#85E89D">  push</span><span style="color:#E1E4E8">:</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#85E89D">    branches</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">main</span><span style="color:#E1E4E8">]</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span style="color:#85E89D">jobs</span><span style="color:#E1E4E8">:</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span style="color:#85E89D">  build</span><span style="color:#E1E4E8">:</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span style="color:#85E89D">    runs-on</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">ubuntu-latest</span></span></code></pre>
+<h2 id="code-css" data-heading-anchor="code-css">Code: CSS</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#B392F0">.vl-md-card</span><span style="color:#E1E4E8"> {</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#79B8FF">  border-radius</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1</span><span style="color:#F97583">rem</span><span style="color:#E1E4E8">;</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#79B8FF">  padding</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">1.25</span><span style="color:#F97583">rem</span><span style="color:#E1E4E8">;</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">}</span></span></code></pre>
+<h2 id="code-no-language" data-heading-anchor="code-no-language">Code: No Language</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>A fence with no language renders as plain text.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  Indentation is preserved.</span></span></code></pre>
+<h2 id="code-single-line" data-heading-anchor="code-single-line">Code: Single Line</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#F97583">export</span><span style="color:#F97583"> const</span><span style="color:#79B8FF"> answer</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 42</span></span></code></pre>
+<h2 id="code-ten-or-more-lines-two-digit-line-numbers" data-heading-anchor="code-ten-or-more-lines-two-digit-line-numbers">Code: Ten Or More Lines (Two-Digit Line Numbers)</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> lines</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> [</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span style="color:#9ECBFF">  'one'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span style="color:#9ECBFF">  'two'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span style="color:#9ECBFF">  'three'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span style="color:#9ECBFF">  'four'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span style="color:#9ECBFF">  'five'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span style="color:#9ECBFF">  'six'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span style="color:#9ECBFF">  'seven'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span style="color:#9ECBFF">  'eight'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span style="color:#9ECBFF">  'nine'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span style="color:#9ECBFF">  'ten'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span style="color:#9ECBFF">  'eleven'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span style="color:#E1E4E8">]</span></span></code></pre>
+<h2 id="code-blank-lines-inside-a-block" data-heading-anchor="code-blank-lines-inside-a-block">Code: Blank Lines Inside A Block</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> first</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 1</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> second</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 2</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> afterTwoBlankLines</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> 3</span></span></code></pre>
+<h2 id="code-fence-meta-is-ignored" data-heading-anchor="code-fence-meta-is-ignored">Code: Fence Meta Is Ignored</h2>
+<p>The renderer does not read fence meta (titles, highlighted lines), so this block should look identical to a plain <code>ts</code> fence.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> highlighted</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> false</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> titleShown</span><span style="color:#F97583"> =</span><span style="color:#79B8FF"> false</span></span></code></pre>
+<h2 id="code-very-long-line-horizontal-scroll" data-heading-anchor="code-very-long-line-horizontal-scroll">Code: Very Long Line (Horizontal Scroll)</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#F97583">export</span><span style="color:#F97583"> const</span><span style="color:#79B8FF"> veryLongLine</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> 'This single line is intentionally far wider than any reasonable content column so the code block must scroll horizontally instead of wrapping or overflowing the page layout; keep going past the edge of the container to be sure the scrollbar appears and the line numbers stay fixed in place while scrolling.'</span></span></code></pre>
+<h2 id="code-long-unbroken-token" data-heading-anchor="code-long-unbroken-token">Code: Long Unbroken Token</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>https://example.com/a/really/long/url/without/any/spaces/that/cannot/wrap/naturally/and/must/scroll/horizontally/inside/the/code/block/container/abcdefghijklmnopqrstuvwxyz0123456789</span></span></code></pre>
+<h2 id="inline-code-with-a-long-token" data-heading-anchor="inline-code-with-a-long-token">Inline Code With A Long Token</h2>
+<p>A paragraph with a long inline code token <code>@valkyrianlabs/payload-markdown/server/renderers/MarkdownRendererWithAVeryLongName</code> that may need to wrap on narrow screens.</p>
+<h2 id="end-of-page" data-heading-anchor="end-of-page">End Of Page</h2>
+<p>A final paragraph so the spacing after the last block can be checked.</p>
+<section data-footnotes="" class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2>
+<ol>
+<li id="user-content-fn-first">
+<p>The first footnote, with <strong>bold</strong> and <code>code</code>. <a href="#user-content-fnref-first" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a> <a href="#user-content-fnref-first-2" data-footnote-backref="" aria-label="Back to reference 1-2" class="data-footnote-backref">↩<sup>2</sup></a></p>
+</li>
+<li id="user-content-fn-named-note">
+<p>A named footnote. Footnotes render in a list at the end of the document. <a href="#user-content-fnref-named-note" data-footnote-backref="" aria-label="Back to reference 2" class="data-footnote-backref">↩</a></p>
+</li>
+</ol>
+</section>

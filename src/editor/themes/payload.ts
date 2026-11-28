@@ -256,6 +256,10 @@ const LEAF_DIRECTIVE_LINE_PATTERN = new RegExp(
   `^::(?:${layoutDirectiveRegistry.leafDirectiveNames.join('|')})(?:$|[\\s[{])`,
 )
 
+const LEAF_DIRECTIVE_NAME_PATTERN = new RegExp(
+  `^::(?:${layoutDirectiveRegistry.leafDirectiveNames.join('|')})(?=$|[\\s[{])`,
+)
+
 function isLeafDirectiveLine(line: MarkdownLine): boolean {
   return LEAF_DIRECTIVE_LINE_PATTERN.test(line.text.slice(line.pos))
 }
@@ -383,7 +387,7 @@ function parseDirectiveLineElements(
   const lineStart = cxLineStart(cx)
   const directiveMatch = text
     .slice(start)
-    .match(leaf ? /^::(?:button|badge)(?=$|[\s[{])/ : /^:::[\w-]*/)
+    .match(leaf ? LEAF_DIRECTIVE_NAME_PATTERN : /^:::[\w-]*/)
   const directiveText = directiveMatch?.[0]?.trimEnd()
 
   if (!directiveText) return []

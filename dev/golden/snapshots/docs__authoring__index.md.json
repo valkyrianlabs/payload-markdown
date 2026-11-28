@@ -1,0 +1,75 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 567,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 22,
+        "to": 567
+      },
+      {
+        "from": 716,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 26,
+        "to": 716
+      },
+      {
+        "from": 881,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 30,
+        "to": 881
+      },
+      {
+        "from": 886,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 32,
+        "to": 886
+      },
+      {
+        "from": 1455,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 44,
+        "to": 1455
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "authoring",
+          "depth": 1,
+          "text": "Authoring"
+        },
+        {
+          "id": "authoring-principles",
+          "depth": 2,
+          "text": "Authoring Principles"
+        }
+      ],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "/authoring/editor"
+        },
+        {
+          "kind": "directive",
+          "url": "/authoring/rich-examples"
+        },
+        {
+          "kind": "directive",
+          "url": "/authoring/markdown-in-markdown"
+        }
+      ],
+      "text": "title: Authoring\nnavTitle: Authoring\ndescription: Write Markdown content with editor autocomplete, directive diagnostics, and copyable examples.\norder: 300\nstatus: published\ntags:\n\nauthoring\n\nAuthoring\n\nAuthoring happens in a CodeMirror-powered Payload field. Authors write Markdown, use directive snippets, and preview server-rendered output without storing rich-text JSON.\n\nEditor\n\nAutocomplete, snippets, placeholder tabstops, attribute suggestions, and diagnostics.\n\nRich Examples\n\nCopyable examples for blog posts, docs pages, landing sections, and comparison content.\n\nMarkdown In Markdown\n\nHow to document directive syntax and nested fenced code blocks without breaking examples.\n\nAuthoring Principles\n\nKeep content portable and readable in Git.\n\nUse directives for structure, not arbitrary HTML.\n\nUse named themes from source config rather than raw Tailwind classes in authored Markdown.\n\nPrefer root-relative links inside the docs set, such as /directives/cards.\n\nUse fenced code blocks with language hints for Shiki.\n\nDirectives are still Markdown\n\nEvery directive example in these docs is copyable source content. The same text can live in a Payload Markdown field, a Markdown block, or Git-backed docs.",
+      "warnings": []
+    }
+  },
+  "source": "docs/authoring/index.md"
+}

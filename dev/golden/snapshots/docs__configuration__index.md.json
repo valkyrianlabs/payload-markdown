@@ -1,0 +1,103 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 928,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 40,
+        "to": 928
+      },
+      {
+        "from": 1072,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 44,
+        "to": 1072
+      },
+      {
+        "from": 1220,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 48,
+        "to": 1220
+      },
+      {
+        "from": 1357,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 52,
+        "to": 1357
+      },
+      {
+        "from": 1513,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 56,
+        "to": 1513
+      },
+      {
+        "from": 1637,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 60,
+        "to": 1637
+      },
+      {
+        "from": 1642,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 62,
+        "to": 1642
+      },
+      {
+        "from": 1825,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 66,
+        "to": 1825
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "configuration",
+          "depth": 1,
+          "text": "Configuration"
+        }
+      ],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "/configuration/plugin-config"
+        },
+        {
+          "kind": "directive",
+          "url": "/configuration/scoping"
+        },
+        {
+          "kind": "directive",
+          "url": "/configuration/code-blocks"
+        },
+        {
+          "kind": "directive",
+          "url": "/configuration/styling"
+        },
+        {
+          "kind": "directive",
+          "url": "/configuration/directive-themes"
+        },
+        {
+          "kind": "directive",
+          "url": "/reference/api"
+        }
+      ],
+      "text": "title: Configuration\nnavTitle: Configuration\ndescription: Configure code rendering, directive themes, presentation defaults, and collection overrides.\norder: 100\nstatus: published\ntags:\n\nconfiguration\n\nConfiguration\n\nPayload Markdown separates configuration into clear namespaces:\n\npayloadMarkdown({\n  code: {},\n  icons: {},\n  themes: {},\n  config: {},\n  collections: {\n    posts: {\n      code: {},\n      themes: {},\n      config: {},\n    },\n  },\n})\n\nUse code for Shiki and fenced code behavior, icons for local SVG icon packs, themes for directive theme registries, palettes for named colour palettes (managed at runtime with appearance), and config for Markdown wrapper presentation.\n\nPlugin Config\n\nThe full public config shape, icon packs, collection install options, and preferred namespaces.\n\nScoping\n\nHow defaults merge from plugin config through collection config and direct renderer props.\n\nCode Blocks\n\nShiki themes, language loading, enhanced rendering, line numbers, and full-bleed code.\n\nStyling\n\nTailwind setup, wrapper classes, typography variants, and deprecated class aliases.\n\nDirective Themes\n\nNamed themes, built-in theme groups, parent-child defaults, and stable output hooks.\n\nAPI Reference\n\nOption names, exports, directive names, and renderer props in one place.\n\nKeep namespaces separate\n\nDo not put directive themes under config, and prefer top-level or collection-level code over legacy config.options.",
+      "warnings": []
+    }
+  },
+  "source": "docs/configuration/index.md"
+}

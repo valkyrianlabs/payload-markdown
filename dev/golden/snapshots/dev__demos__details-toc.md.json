@@ -1,0 +1,423 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 403,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 10,
+        "to": 403
+      },
+      {
+        "from": 488,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 15,
+        "to": 488
+      },
+      {
+        "from": 557,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 20,
+        "to": 557
+      },
+      {
+        "from": 658,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 28,
+        "to": 658
+      },
+      {
+        "from": 724,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 33,
+        "to": 724
+      },
+      {
+        "from": 798,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 41,
+        "to": 798
+      },
+      {
+        "from": 872,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 49,
+        "to": 872
+      },
+      {
+        "from": 940,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 54,
+        "to": 940
+      },
+      {
+        "from": 1084,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 62,
+        "to": 1084
+      },
+      {
+        "from": 1220,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 70,
+        "to": 1220
+      },
+      {
+        "from": 1348,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 76,
+        "to": 1348
+      },
+      {
+        "from": 1453,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 82,
+        "to": 1453
+      },
+      {
+        "from": 1614,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 91,
+        "to": 1614
+      },
+      {
+        "from": 1772,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 100,
+        "to": 1772
+      },
+      {
+        "from": 1914,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 109,
+        "to": 1914
+      },
+      {
+        "from": 2062,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 118,
+        "to": 2062
+      },
+      {
+        "from": 2143,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 124,
+        "to": 2143
+      },
+      {
+        "from": 2203,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 128,
+        "to": 2203
+      },
+      {
+        "from": 2263,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 132,
+        "to": 2263
+      },
+      {
+        "from": 2595,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 157,
+        "to": 2595
+      },
+      {
+        "from": 3155,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 176,
+        "to": 3155
+      },
+      {
+        "from": 3377,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 188,
+        "to": 3377
+      },
+      {
+        "from": 3461,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 192,
+        "to": 3461
+      },
+      {
+        "from": 3465,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 193,
+        "to": 3465
+      },
+      {
+        "from": 3703,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 199,
+        "to": 3703
+      },
+      {
+        "from": 3775,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 205,
+        "to": 3775
+      },
+      {
+        "from": 3813,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 209,
+        "to": 3813
+      },
+      {
+        "from": 3852,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 213,
+        "to": 3852
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "details-and-table-of-contents",
+          "depth": 1,
+          "text": "Details And Table Of Contents"
+        },
+        {
+          "id": "table-of-contents",
+          "depth": 2,
+          "text": "Table Of Contents"
+        },
+        {
+          "id": "toc-no-attributes-default-title-depth-3-default-theme",
+          "depth": 3,
+          "text": "TOC: no attributes (default title, depth 3, default theme)"
+        },
+        {
+          "id": "toc-theme-compact-with-a-custom-label",
+          "depth": 3,
+          "text": "TOC: theme=\"compact\" with a custom label"
+        },
+        {
+          "id": "toc-theme-sidebar",
+          "depth": 3,
+          "text": "TOC: theme=\"sidebar\""
+        },
+        {
+          "id": "toc-legacy-title-attribute",
+          "depth": 3,
+          "text": "TOC: legacy title attribute"
+        },
+        {
+          "id": "toc-depth-1-only-the-h1",
+          "depth": 3,
+          "text": "TOC: depth=\"1\" (only the h1)"
+        },
+        {
+          "id": "toc-depth-2",
+          "depth": 3,
+          "text": "TOC: depth=\"2\""
+        },
+        {
+          "id": "toc-depth-4",
+          "depth": 3,
+          "text": "TOC: depth=\"4\""
+        },
+        {
+          "id": "toc-depth-6-every-heading",
+          "depth": 3,
+          "text": "TOC: depth=\"6\" (every heading)"
+        },
+        {
+          "id": "toc-a-long-label",
+          "depth": 3,
+          "text": "TOC: a long label"
+        },
+        {
+          "id": "details",
+          "depth": 2,
+          "text": "Details"
+        },
+        {
+          "id": "details-closed-default-theme",
+          "depth": 3,
+          "text": "Details: closed, default theme"
+        },
+        {
+          "id": "details-open-true-default-theme",
+          "depth": 3,
+          "text": "Details: open=\"true\", default theme"
+        },
+        {
+          "id": "details-no-label-default-summary-text",
+          "depth": 3,
+          "text": "Details: no label (default summary text)"
+        },
+        {
+          "id": "details-legacy-title-attribute",
+          "depth": 3,
+          "text": "Details: legacy title attribute"
+        },
+        {
+          "id": "details-theme-default-open",
+          "depth": 3,
+          "text": "Details: theme=\"default\", open"
+        },
+        {
+          "id": "details-theme-muted-open",
+          "depth": 3,
+          "text": "Details: theme=\"muted\", open"
+        },
+        {
+          "id": "details-theme-glass-open",
+          "depth": 3,
+          "text": "Details: theme=\"glass\", open"
+        },
+        {
+          "id": "details-every-theme-closed",
+          "depth": 3,
+          "text": "Details: every theme, closed"
+        },
+        {
+          "id": "details-code-and-lists-inside-open",
+          "depth": 3,
+          "text": "Details: code and lists inside, open"
+        },
+        {
+          "id": "details-long-body-glass-open",
+          "depth": 3,
+          "text": "Details: long body, glass, open"
+        },
+        {
+          "id": "details-nested-details-and-a-callout",
+          "depth": 3,
+          "text": "Details: nested details and a callout"
+        },
+        {
+          "id": "details-long-summary-text",
+          "depth": 3,
+          "text": "Details: long summary text"
+        },
+        {
+          "id": "details-stacked-back-to-back",
+          "depth": 3,
+          "text": "Details: stacked back to back"
+        },
+        {
+          "id": "sample-headings-for-the-toc",
+          "depth": 2,
+          "text": "Sample Headings For The TOC"
+        },
+        {
+          "id": "getting-started",
+          "depth": 3,
+          "text": "Getting Started"
+        },
+        {
+          "id": "requirements",
+          "depth": 4,
+          "text": "Requirements"
+        },
+        {
+          "id": "installation",
+          "depth": 4,
+          "text": "Installation"
+        },
+        {
+          "id": "configuration",
+          "depth": 3,
+          "text": "Configuration"
+        },
+        {
+          "id": "collections",
+          "depth": 4,
+          "text": "Collections"
+        },
+        {
+          "id": "collection-scope",
+          "depth": 5,
+          "text": "Collection Scope"
+        },
+        {
+          "id": "scope-precedence",
+          "depth": 6,
+          "text": "Scope Precedence"
+        },
+        {
+          "id": "themes",
+          "depth": 4,
+          "text": "Themes"
+        },
+        {
+          "id": "rendering",
+          "depth": 3,
+          "text": "Rendering"
+        },
+        {
+          "id": "server-component",
+          "depth": 4,
+          "text": "Server Component"
+        },
+        {
+          "id": "headless-rendering",
+          "depth": 4,
+          "text": "Headless Rendering"
+        },
+        {
+          "id": "duplicate-headings",
+          "depth": 2,
+          "text": "Duplicate Headings"
+        },
+        {
+          "id": "install",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "install-1",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "last-section",
+          "depth": 2,
+          "text": "Last Section"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/posts"
+        }
+      ],
+      "text": "Details And Table Of Contents\n\nNative disclosure blocks (:::details) in every theme, open and closed, with nested content; and generated tables of contents (:::toc) in every theme and at several depths. A TOC lists every heading in the document up to its depth, including the h1, as one flat list.\n\nTable Of Contents\n\nTOC: no attributes (default title, depth 3, default theme)\n\nTOC: theme=\"compact\" with a custom label\n\nContents\n\nTOC: theme=\"sidebar\"\n\nOn this page\n\nTOC: legacy title attribute\n\nTitle from the title attribute\n\nTOC: depth=\"1\" (only the h1)\n\nDepth 1\n\nTOC: depth=\"2\"\n\nDepth 2\n\nTOC: depth=\"4\"\n\nDepth 4\n\nTOC: depth=\"6\" (every heading)\n\nDepth 6\n\nTOC: a long label\n\nA deliberately long table of contents label that may wrap on small screens\n\nDetails\n\nDetails: closed, default theme\n\nClosed by default\n\nThis content is hidden until the summary is clicked.\n\nDetails: open=\"true\", default theme\n\nOpen by default\n\nThis content is visible on first render.\n\nDetails: no label (default summary text)\n\nWith no label the summary reads \"Details\".\n\nDetails: legacy title attribute\n\nTitle from the title attribute\n\nThe older title=\"\" form still sets the summary.\n\nDetails: theme=\"default\", open\n\nDefault theme\n\nThe default details theme uses the solid panel surface.\n\nDetails: theme=\"muted\", open\n\nMuted theme\n\nThe muted details theme uses a quieter panel.\n\nDetails: theme=\"glass\", open\n\nGlass theme\n\nThe glass details theme uses the translucent panel.\n\nDetails: every theme, closed\n\nDefault theme, closed\n\nHidden.\n\nMuted theme, closed\n\nHidden.\n\nGlass theme, closed\n\nHidden.\n\nDetails: code and lists inside, open\n\nInstall from source\n\nClone the repository.\n\nInstall dependencies.\n\nRun:\n\npnpm install\npnpm build\n\nUnordered notes:\n\nNode 20 or newer\n\npnpm 9\n\nCorepack works too\n\nexport default buildConfig({\n  plugins: [payloadMarkdown()],\n})\n\nDetails: long body, glass, open\n\nMigration notes for older versions\n\nMigration notes often run long. This paragraph wraps across several lines so the padding inside the disclosure and the gap between the summary and the body can be judged at different widths.\n\nA second paragraph with bold, italic, inline code, and a link.\n\nA blockquote inside details.\n\nOld option\tNew option\n\nconfig.options.langs\tcode.langs\n\nconfig.options.theme\tcode.shikiTheme\n\nDetails: nested details and a callout\n\nOuter disclosure\n\nThe outer body.\n\nInner disclosure\n\nA details block nested inside another details block.\n\nInside details\n\nA callout nested inside details.\n\nDetails: long summary text\n\nA deliberately long summary line that should wrap onto a second line on narrow screens and keep the disclosure marker aligned\n\nCheck how the disclosure marker aligns with a wrapped summary.\n\nDetails: stacked back to back\n\nFirst of three\n\nOne.\n\nSecond of three\n\nTwo.\n\nThird of three\n\nThree.\n\nSample Headings For The TOC\n\nThese headings give the tables of contents above some nested structure at depths 2 through 6.\n\nGetting Started\n\nRequirements\n\nNode and a Payload project.\n\nInstallation\n\nInstall the package.\n\nConfiguration\n\nCollections\n\nEnable Markdown on collections.\n\nCollection Scope\n\nA level 5 heading.\n\nScope Precedence\n\nA level 6 heading.\n\nThemes\n\nRegister custom directive themes.\n\nRendering\n\nServer Component\n\nUse MarkdownRenderer.\n\nHeadless Rendering\n\nUse renderMarkdown.\n\nDuplicate Headings\n\nInstall\n\nThe first heading named Install gets the id install.\n\nInstall\n\nThe second one gets install-1, and the TOC links to both.\n\nLast Section\n\nA final section so the TOC has a closing entry.",
+      "warnings": []
+    }
+  },
+  "source": "dev/demos/details-toc.md"
+}

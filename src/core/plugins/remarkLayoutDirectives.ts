@@ -26,11 +26,11 @@ function isContainerDirective(node: MarkdownDirectiveNode): node is ContainerDir
 }
 
 function transformDirective(node: MarkdownDirectiveNode, file: DiagnosticFile) {
-  if (node.type === 'leafDirective' && node.name !== 'button') return
-
   const definition = layoutDirectiveRegistry.get(node.name)
 
   if (!definition) return
+  if (!layoutDirectiveRegistry.receivesLayoutMarker(definition, isContainerDirective(node) ? 'container' : 'leaf'))
+    return
 
   const renderProperties = isContainerDirective(node)
     ? definition.getMdastRenderProperties?.(node)

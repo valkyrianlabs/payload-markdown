@@ -1,0 +1,46 @@
+<hr>
+<p>title: Details
+navTitle: Details
+description: Use native disclosure blocks for optional or advanced content.
+order: 220
+status: published
+tags:</p>
+<ul>
+<li>directives</li>
+<li>details</li>
+</ul>
+<hr>
+<h1 id="details" data-heading-anchor="details">Details</h1>
+<p>Use <code>:::details</code> for optional or advanced content. It renders native <code>&#x3C;details></code> and <code>&#x3C;summary></code> markup.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::details[Advanced notes]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  theme="glass"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  open="true"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>These steps are only needed when running from source.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>:::</span></span></code></pre>
+<h2 id="attributes" data-heading-anchor="attributes">Attributes</h2>
+<ul>
+<li><code>[Label]</code>: summary text, preferred for new Markdown</li>
+<li><code>title</code>: summary text retained for existing Markdown</li>
+<li><code>open</code>: use <code>open="true"</code> to render initially open</li>
+<li><code>theme</code>: details theme name</li>
+<li><code>palette</code>: colour palette for the surface, border and links (see <a href="/configuration/palettes">Palettes</a>)</li>
+</ul>
+<p>Defaults:</p>
+<ul>
+<li><code>title="Details"</code></li>
+<li><code>theme="default"</code></li>
+</ul>
+<h2 id="native-behavior" data-heading-anchor="native-behavior">Native Behavior</h2>
+<p>The directive uses browser-native disclosure behavior. It does not require client-side hydration.</p>
+<h2 id="markdown-content" data-heading-anchor="markdown-content">Markdown Content</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::details[Install from source]</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>1. Clone the repository.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>2. Install dependencies.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>3. Run:</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>```bash</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span>pnpm build</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">8</span><span>```</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">9</span><span>:::</span></span></code></pre>
+<h2 id="good-uses" data-heading-anchor="good-uses">Good Uses</h2>
+<ul>
+<li>migration notes that only apply to older versions</li>
+<li>advanced configuration branches</li>
+<li>long generated examples</li>
+<li>caveats that should be available without interrupting a quick-start flow</li>
+</ul>
+<h2 id="themes" data-heading-anchor="themes">Themes</h2>
+<p>Built-in details themes:</p>
+<ul>
+<li><code>default</code></li>
+<li><code>muted</code></li>
+<li><code>glass</code></li>
+</ul>

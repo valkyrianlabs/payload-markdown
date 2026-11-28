@@ -1,0 +1,469 @@
+{
+  "ancestors": {
+    "tbody": [
+      "table"
+    ],
+    "td": [
+      "table"
+    ],
+    "th": [
+      "table"
+    ],
+    "thead": [
+      "table"
+    ],
+    "tfoot": [
+      "table"
+    ],
+    "tr": [
+      "table"
+    ]
+  },
+  "attributes": {
+    "a": [
+      "ariaDescribedBy",
+      "ariaLabel",
+      "ariaLabelledBy",
+      "dataFootnoteBackref",
+      "dataFootnoteRef",
+      [
+        "className",
+        "data-footnote-backref"
+      ],
+      "href",
+      "ariaLabel",
+      "className",
+      "dataButton",
+      "dataDirective",
+      "dataIconPalette",
+      "dataPalette",
+      "dataDirectiveLink",
+      "dataIconPosition",
+      "dataSize",
+      "dataVariant",
+      "dataVlLayout",
+      "href",
+      "target",
+      "rel",
+      "title"
+    ],
+    "blockquote": [
+      "cite"
+    ],
+    "code": [
+      [
+        "className",
+        {
+          "regexp": "^language-.",
+          "flags": ""
+        }
+      ],
+      "className",
+      "tabIndex"
+    ],
+    "del": [
+      "cite"
+    ],
+    "div": [
+      "itemScope",
+      "itemType",
+      "dataAlign",
+      "dataDirective",
+      "dataIconPalette",
+      "dataPalette",
+      "dataDirectiveBody",
+      "dataDirectiveTitle",
+      "dataEyebrow",
+      "dataHref",
+      "dataGap",
+      "dataCellTheme",
+      "dataIcon",
+      "dataTabsList",
+      "dataTabPanel",
+      "dataTabTrigger",
+      "dataTabValue",
+      "dataTheme",
+      "dataTitle",
+      "dataStack",
+      "dataVariant",
+      "dataVlLayout",
+      "dataWrap",
+      "dataVlCellHeadingDepth",
+      "hidden",
+      "id",
+      "role",
+      "tabIndex"
+    ],
+    "dl": [
+      "ariaDescribedBy",
+      "ariaLabel",
+      "ariaLabelledBy"
+    ],
+    "h2": [
+      [
+        "className",
+        "sr-only"
+      ],
+      "dataDirectiveTitle",
+      "dataHeadingAnchor",
+      "id"
+    ],
+    "img": [
+      "ariaDescribedBy",
+      "ariaLabel",
+      "ariaLabelledBy",
+      "longDesc",
+      "src",
+      "alt",
+      "className",
+      "dataDirective",
+      "src",
+      "title",
+      "width",
+      "height"
+    ],
+    "input": [
+      [
+        "disabled",
+        true
+      ],
+      [
+        "type",
+        "checkbox"
+      ]
+    ],
+    "ins": [
+      "cite"
+    ],
+    "li": [
+      [
+        "className",
+        "task-list-item"
+      ],
+      "dataStep",
+      "dataTocLevel"
+    ],
+    "ol": [
+      "ariaDescribedBy",
+      "ariaLabel",
+      "ariaLabelledBy",
+      [
+        "className",
+        "contains-task-list"
+      ]
+    ],
+    "q": [
+      "cite"
+    ],
+    "section": [
+      "dataFootnotes",
+      [
+        "className",
+        "footnotes"
+      ],
+      "dataColumns",
+      "dataCardTheme",
+      "dataCellTheme",
+      "dataDefault",
+      "dataDisabled",
+      "dataDirective",
+      "dataIconPalette",
+      "dataPalette",
+      "dataHref",
+      "dataLabel",
+      "dataLinkScope",
+      "dataLayout",
+      "dataNewTab",
+      "dataStack",
+      "dataNumbered",
+      "dataStepTheme",
+      "dataTabTheme",
+      "dataTabValue",
+      "dataTheme",
+      "dataVariant",
+      "dataValue",
+      "dataVlLayout",
+      "dataVlCellHeadingDepth",
+      "role"
+    ],
+    "source": [
+      "srcSet"
+    ],
+    "summary": [
+      "ariaDescribedBy",
+      "ariaLabel",
+      "ariaLabelledBy",
+      "className"
+    ],
+    "table": [
+      "ariaDescribedBy",
+      "ariaLabel",
+      "ariaLabelledBy"
+    ],
+    "ul": [
+      "ariaDescribedBy",
+      "ariaLabel",
+      "ariaLabelledBy",
+      [
+        "className",
+        "contains-task-list"
+      ]
+    ],
+    "*": [
+      "abbr",
+      "accept",
+      "acceptCharset",
+      "accessKey",
+      "action",
+      "align",
+      "alt",
+      "axis",
+      "border",
+      "cellPadding",
+      "cellSpacing",
+      "char",
+      "charOff",
+      "charSet",
+      "checked",
+      "clear",
+      "colSpan",
+      "color",
+      "cols",
+      "compact",
+      "coords",
+      "dateTime",
+      "dir",
+      "encType",
+      "frame",
+      "hSpace",
+      "headers",
+      "height",
+      "hrefLang",
+      "htmlFor",
+      "id",
+      "isMap",
+      "itemProp",
+      "label",
+      "lang",
+      "maxLength",
+      "media",
+      "method",
+      "multiple",
+      "name",
+      "noHref",
+      "noShade",
+      "noWrap",
+      "open",
+      "prompt",
+      "readOnly",
+      "rev",
+      "rowSpan",
+      "rows",
+      "rules",
+      "scope",
+      "selected",
+      "shape",
+      "size",
+      "span",
+      "start",
+      "summary",
+      "tabIndex",
+      "title",
+      "useMap",
+      "vAlign",
+      "value",
+      "width"
+    ],
+    "article": [
+      "className",
+      "dataDirective",
+      "dataIconPalette",
+      "dataPalette",
+      "dataEyebrow",
+      "dataHref",
+      "dataIcon",
+      "dataLinkScope",
+      "dataNewTab",
+      "dataStepCard",
+      "dataTabPanel",
+      "dataTabValue",
+      "dataTheme",
+      "dataTitle",
+      "dataVlLayout",
+      "hidden",
+      "id",
+      "role",
+      "tabIndex"
+    ],
+    "button": [
+      "ariaControls",
+      "ariaSelected",
+      "className",
+      "dataTabTrigger",
+      "dataTabValue",
+      "disabled",
+      "id",
+      "role",
+      "tabIndex",
+      "type"
+    ],
+    "details": [
+      "dataDirective",
+      "dataIconPalette",
+      "dataPalette",
+      "dataTheme",
+      "dataTitle",
+      "dataVlLayout",
+      "open"
+    ],
+    "h1": [
+      "dataDirectiveTitle",
+      "dataHeadingAnchor",
+      "id"
+    ],
+    "h3": [
+      "dataDirectiveTitle",
+      "dataHeadingAnchor",
+      "id"
+    ],
+    "h4": [
+      "dataHeadingAnchor",
+      "id"
+    ],
+    "h5": [
+      "dataHeadingAnchor",
+      "id"
+    ],
+    "h6": [
+      "dataHeadingAnchor",
+      "id"
+    ],
+    "nav": [
+      "ariaLabel",
+      "dataDirective",
+      "dataTheme",
+      "dataTitle",
+      "dataVlLayout"
+    ],
+    "p": [
+      "className",
+      "dataDirectiveEyebrow"
+    ],
+    "pre": [
+      "className",
+      "tabindex"
+    ],
+    "span": [
+      "className",
+      "dataPmdIcon",
+      "dataPmdIconPalette",
+      "dataPmdIconRef",
+      "dataStepNumber",
+      "focusable",
+      "style"
+    ]
+  },
+  "clobber": [
+    "ariaDescribedBy",
+    "ariaLabelledBy",
+    "id",
+    "name"
+  ],
+  "clobberPrefix": "",
+  "protocols": {
+    "cite": [
+      "http",
+      "https"
+    ],
+    "href": [
+      "http",
+      "https",
+      "irc",
+      "ircs",
+      "mailto",
+      "xmpp"
+    ],
+    "longDesc": [
+      "http",
+      "https"
+    ],
+    "src": [
+      "http",
+      "https"
+    ]
+  },
+  "required": {
+    "input": {
+      "disabled": true,
+      "type": "checkbox"
+    }
+  },
+  "strip": [
+    "script"
+  ],
+  "tagNames": [
+    "a",
+    "b",
+    "blockquote",
+    "br",
+    "code",
+    "dd",
+    "del",
+    "details",
+    "div",
+    "dl",
+    "dt",
+    "em",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "hr",
+    "i",
+    "img",
+    "input",
+    "ins",
+    "kbd",
+    "li",
+    "ol",
+    "p",
+    "picture",
+    "pre",
+    "q",
+    "rp",
+    "rt",
+    "ruby",
+    "s",
+    "samp",
+    "section",
+    "source",
+    "span",
+    "strike",
+    "strong",
+    "sub",
+    "summary",
+    "sup",
+    "table",
+    "tbody",
+    "td",
+    "tfoot",
+    "th",
+    "thead",
+    "tr",
+    "tt",
+    "ul",
+    "var",
+    "a",
+    "article",
+    "br",
+    "button",
+    "details",
+    "img",
+    "nav",
+    "section",
+    "span",
+    "summary"
+  ]
+}

@@ -1,0 +1,122 @@
+<hr>
+<p>title: Editor Autocomplete And Diagnostics
+navTitle: Editor
+description: Understand CodeMirror directive autocomplete, snippets, attribute completion, and non-fatal diagnostics.
+order: 310
+status: published
+tags:</p>
+<ul>
+<li>authoring</li>
+<li>editor</li>
+</ul>
+<hr>
+<h1 id="editor-autocomplete-and-diagnostics" data-heading-anchor="editor-autocomplete-and-diagnostics">Editor Autocomplete And Diagnostics</h1>
+<p>The Payload field uses CodeMirror for Markdown editing.</p>
+<nav data-vl-layout="toc" aria-label="On this page" data-directive="toc" data-theme="compact" data-title="On this page" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-compact my-4 rounded-lg border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-3 py-2 text-sm"><p>On this page</p><ol>
+<li data-toc-level="0"><a href="#editor-autocomplete-and-diagnostics">Editor Autocomplete And Diagnostics</a></li>
+<li data-toc-level="1"><a href="#directive-autocomplete">Directive Autocomplete</a></li>
+<li data-toc-level="1"><a href="#snippet-examples">Snippet Examples</a></li>
+<li data-toc-level="1"><a href="#syntax-highlighting">Syntax Highlighting</a></li>
+<li data-toc-level="1"><a href="#closing-labels">Closing Labels</a></li>
+<li data-toc-level="1"><a href="#attribute-completion">Attribute Completion</a></li>
+<li data-toc-level="1"><a href="#theme-completion-limits">Theme Completion Limits</a></li>
+<li data-toc-level="1"><a href="#diagnostics">Diagnostics</a></li>
+</ol></nav>
+<h2 id="directive-autocomplete" data-heading-anchor="directive-autocomplete">Directive Autocomplete</h2>
+<p>Typing or invoking completion around <code>:::</code> offers public directives from the directive registry:</p>
+<ul>
+<li><code>:::section</code></li>
+<li><code>:::2col</code></li>
+<li><code>:::3col</code></li>
+<li><code>:::cell</code></li>
+<li><code>:::callout</code></li>
+<li><code>:::details</code></li>
+<li><code>:::toc</code></li>
+<li><code>:::steps</code></li>
+<li><code>:::cards</code></li>
+<li><code>:::card</code></li>
+<li><code>:::buttons</code></li>
+<li><code>:::badges</code></li>
+<li><code>:::tabs</code></li>
+<li><code>:::tab</code></li>
+</ul>
+<p>Typing or invoking completion around <code>::button</code> or <code>::badge</code> offers the leaf directive and its attributes.</p>
+<p>Button completion may also show shortcut labels such as <code>::button_icon</code> and <code>::button_full</code>. These are autocomplete variants only. Selecting them inserts canonical <code>::button[...]</code> Markdown; <code>::button_icon</code> and <code>::button_full</code> are not valid directive names in source.</p>
+<p>Common button completions:</p>
+<ul>
+<li><code>::button</code> inserts a compact button with <code>href</code> and <code>variant</code></li>
+<li><code>::button_icon</code> inserts canonical <code>::button</code> with an <code>icon</code> attribute included</li>
+<li><code>::button_full</code> inserts canonical <code>::button</code> with the common button attributes filled in</li>
+</ul>
+<p>Snippets insert directive skeletons and use CodeMirror placeholders/tabstops, so placeholder content such as <code>Content</code> can be overwritten immediately.</p>
+<h2 id="snippet-examples" data-heading-anchor="snippet-examples">Snippet Examples</h2>
+<p>Steps snippets include normal and card-based layouts:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::steps</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>### Step title</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>Content</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span>:::</span></span></code></pre>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::steps{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span>  variant="cards"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>  layout="grid"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span>  columns="2"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span>  numbered</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span>### First step</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span>Content</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span>### Second step</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span>Content</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">16</span><span>:::</span></span></code></pre>
+<p>Tabs snippets include child <code>tab</code> panels and code fences:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::tabs{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span>  default="pnpm"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span>:::tab[pnpm]{value="pnpm"}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span>```bash</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span>pnpm add package-name</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span>```</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span>:::tab[npm]{value="npm"}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span>```bash</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span>npm install package-name</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span>```</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">16</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">17</span><span>:::</span></span></code></pre>
+<p>Button snippets use the leaf directive form:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>::button[Label]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  href="/docs"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  variant="primary"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>}</span></span></code></pre>
+<p>Badge snippets use the same leaf directive form:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>::badge[npm version]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  type="npm"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  target="version"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>  package="package-name"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>}</span></span></code></pre>
+<p>Expanded multiline attributes are preferred for readability:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::card[Fast Setup]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  icon="@fa-duotone/bolt"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  theme="glass"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>Install, configure, ship.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>:::</span></span></code></pre>
+<p>For visible directive headings, <code>[Label]</code> is preferred over <code>title=""</code>. Existing <code>title=""</code> content remains compatible.</p>
+<p>If both <code>[Label]</code> and <code>title</code> are present, the renderer uses <code>[Label]</code>. Matching values do not warn; differing values produce a non-fatal diagnostic so authors can remove the ambiguity.</p>
+<h2 id="syntax-highlighting" data-heading-anchor="syntax-highlighting">Syntax Highlighting</h2>
+<p>Directive highlighting distinguishes supported pieces where the active theme can style them:</p>
+<ul>
+<li>leaf directives such as <code>::button</code> and <code>::badge</code></li>
+<li>container directives such as <code>:::card</code></li>
+<li>directive labels such as <code>[Fast Setup]</code></li>
+<li>argument names such as <code>href=</code></li>
+<li>argument values such as <code>"/docs"</code> or <code>true</code></li>
+<li>nested directive boundaries and closing markers</li>
+</ul>
+<p>The editor now handles directive highlighting more robustly across nested blocks and after partially edited or non-clean previous lines.</p>
+<h2 id="closing-labels" data-heading-anchor="closing-labels">Closing Labels</h2>
+<p>Nested directives can be hard to scan when several <code>:::</code> closers appear in a row. The editor adds lightweight visual labels beside plain closers, such as <code>endcard</code> or <code>endbuttons</code>, without changing the stored Markdown.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::cards{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span>  columns="2"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span>:::card[First Card]</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span>Content.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span>:::card[Second Card]</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span>Content.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span>:::</span></span></code></pre>
+<p>The source remains plain Markdown. In the editor, the three closing markers are decorated so authors can see which <code>card</code> or <code>cards</code> block each closer ends. Explicit layout closers such as <code>:::endcol</code> and <code>:::endsection</code> are also highlighted as closing labels.</p>
+<h2 id="attribute-completion" data-heading-anchor="attribute-completion">Attribute Completion</h2>
+<p>Inside directive attribute braces, the editor suggests valid attributes where the registry knows them:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::card[Fast Setup]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  theme=""</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>}</span></span></code></pre>
+<p>Theme-aware attributes include:</p>
+<ul>
+<li><code>theme</code></li>
+<li><code>cardTheme</code></li>
+<li><code>cellTheme</code></li>
+<li><code>stepTheme</code></li>
+<li><code>tabTheme</code></li>
+</ul>
+<p>Known attribute values are suggested for supported attributes such as:</p>
+<ul>
+<li>callout <code>variant</code></li>
+<li>toc <code>depth</code></li>
+<li>steps <code>variant</code></li>
+<li>steps <code>layout</code></li>
+<li>steps <code>columns</code></li>
+<li>steps <code>numbered</code></li>
+<li>card and container theme names</li>
+<li>tabs and tab panel theme names</li>
+</ul>
+<h2 id="theme-completion-limits" data-heading-anchor="theme-completion-limits">Theme Completion Limits</h2>
+<p>Theme value completions are registry-backed. Built-in theme names are available in the editor.</p>
+<p>Custom theme names can still be typed manually. Editor-side completion and linting may not know collection-scoped custom themes in every context, so treat editor suggestions as assistance rather than the source of truth. Render-time theme resolution uses the resolved plugin and collection config and falls back safely when unknown values are used.</p>
+<h2 id="diagnostics" data-heading-anchor="diagnostics">Diagnostics</h2>
+<p>The editor provides lightweight, non-fatal directive diagnostics for issues such as:</p>
+<ul>
+<li>unknown directive names</li>
+<li>malformed directive attributes</li>
+<li>unknown attributes</li>
+<li>unsupported callout variants</li>
+<li>invalid TOC depth</li>
+<li>invalid steps variant, layout, columns, or numbered value</li>
+<li>invalid cards columns</li>
+<li>invalid tabs defaults or duplicate tab values</li>
+<li>invalid badge types, targets, or required Shields attributes</li>
+<li>unknown theme, <code>cardTheme</code>, <code>cellTheme</code>, <code>stepTheme</code>, or <code>tabTheme</code></li>
+<li>obvious unclosed directives</li>
+</ul>
+<p>Diagnostics do not block rendering. The renderer falls back to safe defaults where possible.</p>
+<details data-vl-layout="details" data-directive="details" data-theme="default" data-title="Attribute parser notes" class="vl-md-details vl-md-details--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Attribute parser notes</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>The parser understands quoted values and shorthand markers such as <code>.class</code>, <code>#id</code>, and boolean attributes. Directive definitions still control which attributes are valid for each directive; unknown attributes can warn even if the attribute parser can read them.</p></div></details>

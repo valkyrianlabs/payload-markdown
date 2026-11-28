@@ -1,0 +1,71 @@
+{
+  "default": {
+    "closeLabels": [],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 16,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "tabs",
+          "depth": 1,
+          "text": "Tabs"
+        },
+        {
+          "id": "tabs-1",
+          "depth": 2,
+          "text": ":::tabs"
+        },
+        {
+          "id": "tab",
+          "depth": 2,
+          "text": ":::tab"
+        },
+        {
+          "id": "nested-markdown",
+          "depth": 2,
+          "text": "Nested Markdown"
+        },
+        {
+          "id": "duplicate-values",
+          "depth": 2,
+          "text": "Duplicate Values"
+        },
+        {
+          "id": "disabled-tabs",
+          "depth": 2,
+          "text": "Disabled Tabs"
+        },
+        {
+          "id": "interactivity-and-accessibility",
+          "depth": 2,
+          "text": "Interactivity And Accessibility"
+        },
+        {
+          "id": "themes",
+          "depth": 2,
+          "text": "Themes"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/configuration/palettes"
+        }
+      ],
+      "text": "title: Tabs\nnavTitle: Tabs\ndescription: Use tabs for package-manager examples, comparisons, and compact server-rendered content groups.\norder: 260\nstatus: published\ntags:\n\ndirectives\n\ntabs\n\nTabs\n\nUse :::tabs with child :::tab directives for package-manager examples, feature comparisons, and compact docs sections.\n\n:::tabs{\n  default=\"pnpm\"\n  theme=\"glass\"\n}\n\n:::tab[pnpm]{value=\"pnpm\"}\n```bash\npnpm add payload-markdown\n```\n:::\n\n:::tab[npm]{value=\"npm\"}\n```bash\nnpm install payload-markdown\n```\n:::\n\n:::\n\n:::tabs\n\nAttributes:\n\ndefault: selected tab value on first render\n\ntheme: tabs container theme\n\npalette: colour palette for the surface, border and links (see Palettes)\n\ntabTheme: default child tab panel theme\n\nWhen default is missing or does not match a child tab value, the first tab is selected.\n\n:::tab\n\nAttributes:\n\n[Label]: visible tab label, preferred for new Markdown\n\nlabel: visible tab label retained for existing Markdown\n\nvalue: stable tab identity\n\ntheme: tab panel theme\n\ndisabled: optional disabled trigger state\n\nIf value is missing, the renderer derives one from [Label] or label. If both are missing, it generates a safe fallback.\n\nNested Markdown\n\nTab panels support normal Markdown, code fences, and nested directives:\n\n:::tabs{default=\"install\"}\n\n:::tab[Install]{value=\"install\"}\n```bash\npnpm add payload-markdown\n```\n:::\n\n:::tab[Notes]{value=\"notes\"}\n:::callout[Portable content]{variant=\"tip\"}\nTabs still store as plain Markdown directives.\n:::\n:::\n\n:::\n\nDuplicate Values\n\nDuplicate tab values are slugged and made unique in rendered output, but diagnostics warn when duplicates are found. Use stable explicit values when tabs appear in long-lived docs:\n\n:::tab[pnpm]{value=\"pnpm\"}\n\nDisabled Tabs\n\nUse disabled when a tab should render but not be selectable:\n\n:::tab[Coming soon]{value=\"soon\" disabled}\nContent can stay in source while the trigger is disabled.\n:::\n\ndisabled=\"false\" keeps the tab enabled.\n\nInteractivity And Accessibility\n\nTabs render accessible server HTML with role=\"tablist\", role=\"tab\", and role=\"tabpanel\".\n\nThe renderer progressively enhances tabs on the client:\n\nclicking a trigger switches panels\n\narrow keys move between triggers\n\nHome and End jump to the first and last triggers\n\nEnter and Space activate a focused trigger\n\nThere is no URL hash or cross-page tab sync.\n\nThemes\n\nBuilt-in tabs container themes:\n\ndefault\n\nmuted\n\nglass\n\nunderline\n\npills\n\nBuilt-in tab panel themes:\n\ndefault\n\nmuted\n\nglass",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/directives/tabs.md"
+}

@@ -1,0 +1,65 @@
+<hr>
+<p>title: Steps
+navTitle: Steps
+description: Use steps for tutorials, install flows, procedural docs, and card-based task lists.
+order: 240
+status: published
+tags:</p>
+<ul>
+<li>directives</li>
+<li>steps</li>
+</ul>
+<hr>
+<h1 id="steps" data-heading-anchor="steps">Steps</h1>
+<p>Use <code>:::steps</code> for tutorials, install flows, and procedural docs.</p>
+<nav data-vl-layout="toc" aria-label="On this page" data-directive="toc" data-theme="compact" data-title="On this page" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-compact my-4 rounded-lg border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-3 py-2 text-sm"><p>On this page</p><ol>
+<li data-toc-level="0"><a href="#steps">Steps</a></li>
+<li data-toc-level="1"><a href="#default-steps">Default Steps</a></li>
+<li data-toc-level="1"><a href="#card-steps">Card Steps</a></li>
+<li data-toc-level="1"><a href="#attributes">Attributes</a></li>
+<li data-toc-level="1"><a href="#nested-markdown">Nested Markdown</a></li>
+<li data-toc-level="1"><a href="#step-grouping">Step Grouping</a></li>
+<li data-toc-level="1"><a href="#themes">Themes</a></li>
+</ol></nav>
+<h2 id="default-steps" data-heading-anchor="default-steps">Default Steps</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::steps</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>### Install</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span>Content.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span>### Configure</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span>Content.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span>:::</span></span></code></pre>
+<p><code>:::steps</code> without a variant renders the default ordered docs flow.</p>
+<p>This is equivalent:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::steps{variant="default"}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>### Install</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>Content.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span>:::</span></span></code></pre>
+<h2 id="card-steps" data-heading-anchor="card-steps">Card Steps</h2>
+<p>Card steps are for richer procedural sections. They render as a vertical numbered stack by default:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::steps{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span>  variant="cards"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>  layout="stack"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span>  numbered</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span>  stepTheme="cyan"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span>### Install</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span>Content.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span>### Configure</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span>Content.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">16</span><span>:::</span></span></code></pre>
+<p>Grid mode is explicit:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::steps{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span>  variant="cards"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>  layout="grid"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span>  columns="2"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span>  numbered</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span>### Install</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span>Content.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span>### Configure</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span>Content.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">16</span><span>:::</span></span></code></pre>
+<h2 id="attributes" data-heading-anchor="attributes">Attributes</h2>
+<ul>
+<li><code>variant</code>: <code>default</code> or <code>cards</code></li>
+<li><code>layout</code>: <code>stack</code> or <code>grid</code> for card steps</li>
+<li><code>columns</code>: <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, or <code>auto</code> for card-step grid layout</li>
+<li><code>numbered</code>: visible generated numbers for card steps</li>
+<li><code>theme</code>: steps wrapper theme</li>
+<li><code>palette</code>: colour palette for the wrapper and step cards (see <a href="/configuration/palettes">Palettes</a>)</li>
+<li><code>stepTheme</code>: card theme applied to individual step cards</li>
+</ul>
+<p>Defaults:</p>
+<ul>
+<li><code>variant="default"</code></li>
+<li><code>layout="stack"</code> when <code>variant="cards"</code></li>
+<li><code>columns="2"</code> when <code>variant="cards"</code> and <code>layout="grid"</code></li>
+<li><code>numbered="true"</code> when <code>variant="cards"</code></li>
+</ul>
+<p>Invalid values fall back safely and produce non-fatal diagnostics where diagnostics are available.</p>
+<h2 id="nested-markdown" data-heading-anchor="nested-markdown">Nested Markdown</h2>
+<p>Code fences, callouts, details, and normal Markdown render inside steps:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::steps{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span>  variant="cards"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>  stepTheme="glass"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span>### Install</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span>```bash</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span>pnpm add payload-markdown</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span>```</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span>### Configure</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span>:::callout[Use scoped config]{variant="tip"}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span>Use collection-scoped config for posts.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">16</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">17</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">18</span><span>:::</span></span></code></pre>
+<h2 id="step-grouping" data-heading-anchor="step-grouping">Step Grouping</h2>
+<p>The renderer groups step content by <code>h2</code>, <code>h3</code>, or <code>h4</code> headings. Start each step with a heading and keep subheadings below that level inside the step content.</p>
+<h2 id="themes" data-heading-anchor="themes">Themes</h2>
+<p>Built-in steps wrapper themes:</p>
+<ul>
+<li><code>default</code></li>
+<li><code>muted</code></li>
+<li><code>glass</code></li>
+<li><code>cyan</code></li>
+</ul>
+<p><code>stepTheme</code> uses card themes, so values such as <code>default</code>, <code>glass</code>, <code>cyan</code>, <code>violet</code>, <code>emerald</code>, <code>amber</code>, and <code>danger</code> are available by default.</p>

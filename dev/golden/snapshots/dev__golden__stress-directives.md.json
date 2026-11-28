@@ -1,0 +1,1338 @@
+{
+  "configured": {
+    "lint": [
+      {
+        "from": 3674,
+        "line": 172,
+        "message": "Unknown stepTheme \"cyan\" on \"steps\". Falling back to \"flat\".",
+        "severity": "warning",
+        "to": 3789
+      },
+      {
+        "from": 4024,
+        "line": 202,
+        "message": "Unknown cardTheme \"glass\" on \"cards\". Falling back to \"flat\".",
+        "severity": "warning",
+        "to": 4079
+      },
+      {
+        "from": 4112,
+        "line": 208,
+        "message": "Unknown theme \"cyan\" on \"card\". Falling back to \"flat\".",
+        "severity": "warning",
+        "to": 4233
+      },
+      {
+        "from": 4410,
+        "line": 220,
+        "message": "Unknown theme \"violet\" on \"card\". Falling back to \"flat\".",
+        "severity": "warning",
+        "to": 4451
+      },
+      {
+        "from": 4794,
+        "line": 246,
+        "message": "Unknown theme \"emerald\" on \"card\". Falling back to \"flat\".",
+        "severity": "warning",
+        "to": 4900
+      },
+      {
+        "from": 4957,
+        "line": 250,
+        "message": "Unknown theme \"amber\" on \"card\". Falling back to \"flat\".",
+        "severity": "warning",
+        "to": 5034
+      },
+      {
+        "from": 5046,
+        "line": 254,
+        "message": "Unknown theme \"danger\" on \"card\". Falling back to \"flat\".",
+        "severity": "warning",
+        "to": 5095
+      },
+      {
+        "from": 5891,
+        "line": 328,
+        "message": "Unknown attribute \"id\" on \"callout\".",
+        "severity": "warning",
+        "to": 5941
+      },
+      {
+        "from": 5891,
+        "line": 328,
+        "message": "Unknown attribute \"class\" on \"callout\".",
+        "severity": "warning",
+        "to": 5941
+      },
+      {
+        "from": 6140,
+        "line": 343,
+        "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "severity": "warning",
+        "to": 6194
+      }
+    ],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Unknown attribute \"id\" on \"callout\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 328,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"class\" on \"callout\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 328,
+          "column": 1
+        },
+        {
+          "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 343,
+          "column": 1
+        },
+        {
+          "message": "Unknown stepTheme \"cyan\" on \"steps\". Falling back to \"flat\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 172,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown cardTheme \"glass\" on \"cards\". Falling back to \"flat\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 202,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"cyan\" on \"card\". Falling back to \"flat\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 208,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"violet\" on \"card\". Falling back to \"flat\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 220,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"emerald\" on \"card\". Falling back to \"flat\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 246,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"amber\" on \"card\". Falling back to \"flat\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 250,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"danger\" on \"card\". Falling back to \"flat\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 254,
+          "column": 1,
+          "code": "unknown-theme"
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "golden-stress-every-directive-every-attribute",
+          "depth": 1,
+          "text": "Golden stress: every directive, every attribute"
+        },
+        {
+          "id": "layout",
+          "depth": 2,
+          "text": "Layout"
+        },
+        {
+          "id": "section-heading",
+          "depth": 2,
+          "text": "Section heading"
+        },
+        {
+          "id": "left-column",
+          "depth": 3,
+          "text": "Left column"
+        },
+        {
+          "id": "right-column",
+          "depth": 3,
+          "text": "Right column"
+        },
+        {
+          "id": "one",
+          "depth": 3,
+          "text": "One"
+        },
+        {
+          "id": "two",
+          "depth": 3,
+          "text": "Two"
+        },
+        {
+          "id": "three",
+          "depth": 3,
+          "text": "Three"
+        },
+        {
+          "id": "buttons",
+          "depth": 2,
+          "text": "Buttons"
+        },
+        {
+          "id": "badges",
+          "depth": 2,
+          "text": "Badges"
+        },
+        {
+          "id": "callouts",
+          "depth": 2,
+          "text": "Callouts"
+        },
+        {
+          "id": "details",
+          "depth": 2,
+          "text": "Details"
+        },
+        {
+          "id": "steps",
+          "depth": 2,
+          "text": "Steps"
+        },
+        {
+          "id": "first",
+          "depth": 3,
+          "text": "First"
+        },
+        {
+          "id": "second",
+          "depth": 3,
+          "text": "Second"
+        },
+        {
+          "id": "not-a-step",
+          "depth": 4,
+          "text": "Not a step"
+        },
+        {
+          "id": "grid-one",
+          "depth": 2,
+          "text": "Grid one"
+        },
+        {
+          "id": "grid-two",
+          "depth": 2,
+          "text": "Grid two"
+        },
+        {
+          "id": "stack-one",
+          "depth": 3,
+          "text": "Stack one"
+        },
+        {
+          "id": "auto-columns",
+          "depth": 3,
+          "text": "Auto columns"
+        },
+        {
+          "id": "cards",
+          "depth": 2,
+          "text": "Cards"
+        },
+        {
+          "id": "tabs",
+          "depth": 2,
+          "text": "Tabs"
+        },
+        {
+          "id": "attribute-syntax",
+          "depth": 2,
+          "text": "Attribute syntax"
+        },
+        {
+          "id": "headings",
+          "depth": 2,
+          "text": "Headings"
+        },
+        {
+          "id": "duplicate",
+          "depth": 3,
+          "text": "Duplicate"
+        },
+        {
+          "id": "duplicate-1",
+          "depth": 3,
+          "text": "Duplicate"
+        },
+        {
+          "id": "duplicate-1-1",
+          "depth": 3,
+          "text": "Duplicate-1"
+        },
+        {
+          "id": "whats-new",
+          "depth": 3,
+          "text": "What's New?"
+        },
+        {
+          "id": "section",
+          "depth": 3,
+          "text": "日本語"
+        },
+        {
+          "id": "api-v2-0",
+          "depth": 3,
+          "text": "API v2.0"
+        },
+        {
+          "id": "deep-heading",
+          "depth": 4,
+          "text": "Deep heading"
+        },
+        {
+          "id": "deeper-heading",
+          "depth": 5,
+          "text": "Deeper heading"
+        },
+        {
+          "id": "deepest-heading",
+          "depth": 6,
+          "text": "Deepest heading"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "https://example.com"
+        },
+        {
+          "kind": "directive",
+          "url": "/docs"
+        },
+        {
+          "kind": "directive",
+          "url": "https://example.com"
+        },
+        {
+          "kind": "directive",
+          "url": "/a"
+        },
+        {
+          "kind": "directive",
+          "url": "/b"
+        },
+        {
+          "kind": "directive",
+          "url": "mailto:hi@example.com"
+        },
+        {
+          "kind": "directive",
+          "url": "/icon-only"
+        },
+        {
+          "kind": "directive",
+          "url": "/multi"
+        },
+        {
+          "kind": "directive",
+          "url": "/standalone"
+        },
+        {
+          "kind": "directive",
+          "url": "https://www.npmjs.com/package/payload"
+        },
+        {
+          "kind": "directive",
+          "url": "https://example.com/license"
+        },
+        {
+          "kind": "directive",
+          "url": "https://img.shields.io/badge/custom-badge-blue"
+        },
+        {
+          "kind": "link",
+          "url": "/docs"
+        },
+        {
+          "kind": "directive",
+          "url": "/section-link"
+        },
+        {
+          "kind": "directive",
+          "url": "/card-link"
+        },
+        {
+          "kind": "directive",
+          "url": "/own"
+        },
+        {
+          "kind": "directive",
+          "url": "/title-link"
+        },
+        {
+          "kind": "directive",
+          "url": "https://example.com"
+        },
+        {
+          "kind": "link",
+          "url": "/inner"
+        },
+        {
+          "kind": "directive",
+          "url": "/title"
+        }
+      ],
+      "text": "Golden stress: every directive, every attribute\n\nIntro paragraph with strong, emphasis, code, strike and a link.\n\nOn this page\n\nDeep contents\n\nLayout\n\nSection heading\n\nSection body.\n\nLeft column\n\nLeft text.\n\nRight column\n\nRight text.\n\nOne\n\n1\n\nTwo\n\n2\n\nThree\n\n3\n\nExplicit cell one.\n\nExplicit cell two.\n\nPlain section closed with end.\n\nSection closed with generic closer.\n\nButtons\n\nPrimary\n\nSecondary\n\nOutline\n\nGhost\n\nLink\n\nMulti line\n\nStandalone\n\nBadges\n\nnpm version\n\nnpm downloads\n\nlicense\n\nworkflow\n\nrelease\n\nstars\n\ndebian\n\napt\n\nstatic\n\npath\n\nCallouts\n\nDefault note callout.\n\nInfo title\n\nInfo callout with a link.\n\nTip from attribute\n\none\n\ntwo\n\nWarning\n\nWarning body.\n\nDanger\n\nDanger body.\n\nSuccess with icon and no title.\n\nSame\n\nLabel equal to title attribute.\n\nDetails\n\nDefault title details.\n\nOpen details\n\nOpen body.\n\nAttribute title\n\nClosed body.\n\nSteps\n\nFirst\n\nDo one.\n\nSecond\n\nDo two.\n\nNot a step\n\nGrid one\n\nBody.\n\nGrid two\n\nBody.\n\nStack one\n\nBody.\n\nAuto columns\n\nBody.\n\nCards\n\nPlain card\n\nBody.\n\nAttribute card\n\nBody with icons.\n\nSection linked A\n\nA.\n\nSection linked B\n\nB.\n\nInherits link\n\nBody.\n\nOwn link\n\nBody.\n\nTitle linked\n\nBody.\n\nStandalone full link\n\nStandalone card body with an inner link.\n\nStandalone title link\n\nBody.\n\nUntitled card.\n\nTabs\n\npnpm\n\npnpm add payload-markdown\n\nnpm\n\nnpm install payload-markdown\n\nYarn\n\nYarn body.\n\nDisabled\n\nDisabled body.\n\nNot disabled\n\nEnabled body.\n\ncamelCaseLabel\n\nOne.\n\n日本\n\nTwo.\n\nHello, World!\n\nThree.\n\n日本\n\na\n\n中文\n\nb\n\nFirst\n\n1\n\nSecond\n\n2\n\nAttribute syntax\n\nSpace before the brace.\n\nUnbraced key=value.\n\nId and class shorthand.\n\nMulti-line attributes\n\nBody.\n\nLabel with [nested] brackets\n\nNested brackets in the label.\n\nEscapes\n\nEscapes in attributes.\n\nHeadings\n\nDuplicate\n\nDuplicate\n\nDuplicate-1\n\nWhat's New?\n\n日本語\n\nAPI v2.0\n\nDeep heading\n\nDeeper heading\n\nDeepest heading",
+      "warnings": [
+        "Unknown attribute \"id\" on \"callout\".",
+        "Unknown attribute \"class\" on \"callout\".",
+        "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "Unknown stepTheme \"cyan\" on \"steps\". Falling back to \"flat\".",
+        "Unknown cardTheme \"glass\" on \"cards\". Falling back to \"flat\".",
+        "Unknown theme \"cyan\" on \"card\". Falling back to \"flat\".",
+        "Unknown theme \"violet\" on \"card\". Falling back to \"flat\".",
+        "Unknown theme \"emerald\" on \"card\". Falling back to \"flat\".",
+        "Unknown theme \"amber\" on \"card\". Falling back to \"flat\".",
+        "Unknown theme \"danger\" on \"card\". Falling back to \"flat\"."
+      ]
+    }
+  },
+  "default": {
+    "closeLabels": [
+      {
+        "from": 212,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 6,
+        "to": 212
+      },
+      {
+        "from": 273,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 9,
+        "to": 273
+      },
+      {
+        "from": 285,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 12,
+        "to": 285
+      },
+      {
+        "from": 481,
+        "kind": "suffix",
+        "label": "endcol",
+        "line": 32,
+        "to": 487
+      },
+      {
+        "from": 539,
+        "kind": "suffix",
+        "label": "endcol",
+        "line": 48,
+        "to": 545
+      },
+      {
+        "from": 601,
+        "kind": "widget",
+        "label": "endcell",
+        "line": 54,
+        "to": 601
+      },
+      {
+        "from": 633,
+        "kind": "widget",
+        "label": "endcell",
+        "line": 58,
+        "to": 633
+      },
+      {
+        "from": 638,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 60,
+        "to": 638
+      },
+      {
+        "from": 643,
+        "kind": "suffix",
+        "label": "endsection",
+        "line": 62,
+        "to": 653
+      },
+      {
+        "from": 700,
+        "kind": "suffix",
+        "label": "end",
+        "line": 66,
+        "to": 703
+      },
+      {
+        "from": 770,
+        "kind": "widget",
+        "label": "endsection",
+        "line": 70,
+        "to": 770
+      },
+      {
+        "from": 1351,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 81,
+        "to": 1351
+      },
+      {
+        "from": 1574,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 93,
+        "to": 1574
+      },
+      {
+        "from": 2750,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 110,
+        "to": 2750
+      },
+      {
+        "from": 2800,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 114,
+        "to": 2800
+      },
+      {
+        "from": 2851,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 120,
+        "to": 2851
+      },
+      {
+        "from": 2930,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 124,
+        "to": 2930
+      },
+      {
+        "from": 3001,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 130,
+        "to": 3001
+      },
+      {
+        "from": 3073,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 134,
+        "to": 3073
+      },
+      {
+        "from": 3168,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 138,
+        "to": 3168
+      },
+      {
+        "from": 3311,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 142,
+        "to": 3311
+      },
+      {
+        "from": 3379,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 146,
+        "to": 3379
+      },
+      {
+        "from": 3430,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 152,
+        "to": 3430
+      },
+      {
+        "from": 3514,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 156,
+        "to": 3514
+      },
+      {
+        "from": 3595,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 160,
+        "to": 3595
+      },
+      {
+        "from": 3672,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 170,
+        "to": 3672
+      },
+      {
+        "from": 3834,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 182,
+        "to": 3834
+      },
+      {
+        "from": 3917,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 190,
+        "to": 3917
+      },
+      {
+        "from": 4012,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 198,
+        "to": 4012
+      },
+      {
+        "from": 4110,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 206,
+        "to": 4110
+      },
+      {
+        "from": 4254,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 210,
+        "to": 4254
+      },
+      {
+        "from": 4259,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 212,
+        "to": 4259
+      },
+      {
+        "from": 4408,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 218,
+        "to": 4408
+      },
+      {
+        "from": 4458,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 222,
+        "to": 4458
+      },
+      {
+        "from": 4463,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 224,
+        "to": 4463
+      },
+      {
+        "from": 4575,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 230,
+        "to": 4575
+      },
+      {
+        "from": 4649,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 234,
+        "to": 4649
+      },
+      {
+        "from": 4654,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 236,
+        "to": 4654
+      },
+      {
+        "from": 4787,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 242,
+        "to": 4787
+      },
+      {
+        "from": 4792,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 244,
+        "to": 4792
+      },
+      {
+        "from": 4955,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 248,
+        "to": 4955
+      },
+      {
+        "from": 5044,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 252,
+        "to": 5044
+      },
+      {
+        "from": 5114,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 256,
+        "to": 5114
+      },
+      {
+        "from": 5250,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 266,
+        "to": 5250
+      },
+      {
+        "from": 5321,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 272,
+        "to": 5321
+      },
+      {
+        "from": 5372,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 276,
+        "to": 5372
+      },
+      {
+        "from": 5426,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 280,
+        "to": 5426
+      },
+      {
+        "from": 5484,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 284,
+        "to": 5484
+      },
+      {
+        "from": 5489,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 286,
+        "to": 5489
+      },
+      {
+        "from": 5549,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 291,
+        "to": 5549
+      },
+      {
+        "from": 5569,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 294,
+        "to": 5569
+      },
+      {
+        "from": 5602,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 297,
+        "to": 5602
+      },
+      {
+        "from": 5606,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 298,
+        "to": 5606
+      },
+      {
+        "from": 5660,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 303,
+        "to": 5660
+      },
+      {
+        "from": 5677,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 306,
+        "to": 5677
+      },
+      {
+        "from": 5681,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 307,
+        "to": 5681
+      },
+      {
+        "from": 5738,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 312,
+        "to": 5738
+      },
+      {
+        "from": 5759,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 315,
+        "to": 5759
+      },
+      {
+        "from": 5763,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 316,
+        "to": 5763
+      },
+      {
+        "from": 5840,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 322,
+        "to": 5840
+      },
+      {
+        "from": 5889,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 326,
+        "to": 5889
+      },
+      {
+        "from": 5969,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 330,
+        "to": 5969
+      },
+      {
+        "from": 6046,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 337,
+        "to": 6046
+      },
+      {
+        "from": 6138,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 341,
+        "to": 6138
+      },
+      {
+        "from": 6221,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 345,
+        "to": 6221
+      }
+    ],
+    "lint": [
+      {
+        "from": 5891,
+        "line": 328,
+        "message": "Unknown attribute \"id\" on \"callout\".",
+        "severity": "warning",
+        "to": 5941
+      },
+      {
+        "from": 5891,
+        "line": 328,
+        "message": "Unknown attribute \"class\" on \"callout\".",
+        "severity": "warning",
+        "to": 5941
+      },
+      {
+        "from": 6140,
+        "line": 343,
+        "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "severity": "warning",
+        "to": 6194
+      }
+    ],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Unknown attribute \"id\" on \"callout\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 328,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"class\" on \"callout\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 328,
+          "column": 1
+        },
+        {
+          "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 343,
+          "column": 1
+        },
+        {
+          "message": "Unknown palette \"ocean\" on \"button\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "directive",
+          "line": 78,
+          "column": 1
+        },
+        {
+          "message": "Unknown palette \"forest\" on \"button\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "directive",
+          "line": 78,
+          "column": 1
+        },
+        {
+          "message": "Unknown palette \"ocean\" on \"section\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 16,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"ocean\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 140,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"forest\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 140,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"ocean\" on \"details\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 154,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"ocean\" on \"steps\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 172,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"forest\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 208,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"ocean\" on \"cards\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 214,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"forest\" on \"cards\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 214,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"ocean\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 246,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"ocean\" on \"tabs\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 260,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "golden-stress-every-directive-every-attribute",
+          "depth": 1,
+          "text": "Golden stress: every directive, every attribute"
+        },
+        {
+          "id": "layout",
+          "depth": 2,
+          "text": "Layout"
+        },
+        {
+          "id": "section-heading",
+          "depth": 2,
+          "text": "Section heading"
+        },
+        {
+          "id": "left-column",
+          "depth": 3,
+          "text": "Left column"
+        },
+        {
+          "id": "right-column",
+          "depth": 3,
+          "text": "Right column"
+        },
+        {
+          "id": "one",
+          "depth": 3,
+          "text": "One"
+        },
+        {
+          "id": "two",
+          "depth": 3,
+          "text": "Two"
+        },
+        {
+          "id": "three",
+          "depth": 3,
+          "text": "Three"
+        },
+        {
+          "id": "buttons",
+          "depth": 2,
+          "text": "Buttons"
+        },
+        {
+          "id": "badges",
+          "depth": 2,
+          "text": "Badges"
+        },
+        {
+          "id": "callouts",
+          "depth": 2,
+          "text": "Callouts"
+        },
+        {
+          "id": "details",
+          "depth": 2,
+          "text": "Details"
+        },
+        {
+          "id": "steps",
+          "depth": 2,
+          "text": "Steps"
+        },
+        {
+          "id": "first",
+          "depth": 3,
+          "text": "First"
+        },
+        {
+          "id": "second",
+          "depth": 3,
+          "text": "Second"
+        },
+        {
+          "id": "not-a-step",
+          "depth": 4,
+          "text": "Not a step"
+        },
+        {
+          "id": "grid-one",
+          "depth": 2,
+          "text": "Grid one"
+        },
+        {
+          "id": "grid-two",
+          "depth": 2,
+          "text": "Grid two"
+        },
+        {
+          "id": "stack-one",
+          "depth": 3,
+          "text": "Stack one"
+        },
+        {
+          "id": "auto-columns",
+          "depth": 3,
+          "text": "Auto columns"
+        },
+        {
+          "id": "cards",
+          "depth": 2,
+          "text": "Cards"
+        },
+        {
+          "id": "tabs",
+          "depth": 2,
+          "text": "Tabs"
+        },
+        {
+          "id": "attribute-syntax",
+          "depth": 2,
+          "text": "Attribute syntax"
+        },
+        {
+          "id": "headings",
+          "depth": 2,
+          "text": "Headings"
+        },
+        {
+          "id": "duplicate",
+          "depth": 3,
+          "text": "Duplicate"
+        },
+        {
+          "id": "duplicate-1",
+          "depth": 3,
+          "text": "Duplicate"
+        },
+        {
+          "id": "duplicate-1-1",
+          "depth": 3,
+          "text": "Duplicate-1"
+        },
+        {
+          "id": "whats-new",
+          "depth": 3,
+          "text": "What's New?"
+        },
+        {
+          "id": "section",
+          "depth": 3,
+          "text": "日本語"
+        },
+        {
+          "id": "api-v2-0",
+          "depth": 3,
+          "text": "API v2.0"
+        },
+        {
+          "id": "deep-heading",
+          "depth": 4,
+          "text": "Deep heading"
+        },
+        {
+          "id": "deeper-heading",
+          "depth": 5,
+          "text": "Deeper heading"
+        },
+        {
+          "id": "deepest-heading",
+          "depth": 6,
+          "text": "Deepest heading"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "https://example.com"
+        },
+        {
+          "kind": "directive",
+          "url": "/docs"
+        },
+        {
+          "kind": "directive",
+          "url": "https://example.com"
+        },
+        {
+          "kind": "directive",
+          "url": "/a"
+        },
+        {
+          "kind": "directive",
+          "url": "/b"
+        },
+        {
+          "kind": "directive",
+          "url": "mailto:hi@example.com"
+        },
+        {
+          "kind": "directive",
+          "url": "/icon-only"
+        },
+        {
+          "kind": "directive",
+          "url": "/multi"
+        },
+        {
+          "kind": "directive",
+          "url": "/standalone"
+        },
+        {
+          "kind": "directive",
+          "url": "https://www.npmjs.com/package/payload"
+        },
+        {
+          "kind": "directive",
+          "url": "https://example.com/license"
+        },
+        {
+          "kind": "directive",
+          "url": "https://img.shields.io/badge/custom-badge-blue"
+        },
+        {
+          "kind": "link",
+          "url": "/docs"
+        },
+        {
+          "kind": "directive",
+          "url": "/section-link"
+        },
+        {
+          "kind": "directive",
+          "url": "/card-link"
+        },
+        {
+          "kind": "directive",
+          "url": "/own"
+        },
+        {
+          "kind": "directive",
+          "url": "/title-link"
+        },
+        {
+          "kind": "directive",
+          "url": "https://example.com"
+        },
+        {
+          "kind": "link",
+          "url": "/inner"
+        },
+        {
+          "kind": "directive",
+          "url": "/title"
+        }
+      ],
+      "text": "Golden stress: every directive, every attribute\n\nIntro paragraph with strong, emphasis, code, strike and a link.\n\nOn this page\n\nDeep contents\n\nLayout\n\nSection heading\n\nSection body.\n\nLeft column\n\nLeft text.\n\nRight column\n\nRight text.\n\nOne\n\n1\n\nTwo\n\n2\n\nThree\n\n3\n\nExplicit cell one.\n\nExplicit cell two.\n\nPlain section closed with end.\n\nSection closed with generic closer.\n\nButtons\n\nPrimary\n\nSecondary\n\nOutline\n\nGhost\n\nLink\n\nMulti line\n\nStandalone\n\nBadges\n\nnpm version\n\nnpm downloads\n\nlicense\n\nworkflow\n\nrelease\n\nstars\n\ndebian\n\napt\n\nstatic\n\npath\n\nCallouts\n\nDefault note callout.\n\nInfo title\n\nInfo callout with a link.\n\nTip from attribute\n\none\n\ntwo\n\nWarning\n\nWarning body.\n\nDanger\n\nDanger body.\n\nSuccess with icon and no title.\n\nSame\n\nLabel equal to title attribute.\n\nDetails\n\nDefault title details.\n\nOpen details\n\nOpen body.\n\nAttribute title\n\nClosed body.\n\nSteps\n\nFirst\n\nDo one.\n\nSecond\n\nDo two.\n\nNot a step\n\nGrid one\n\nBody.\n\nGrid two\n\nBody.\n\nStack one\n\nBody.\n\nAuto columns\n\nBody.\n\nCards\n\nPlain card\n\nBody.\n\nAttribute card\n\nBody with icons.\n\nSection linked A\n\nA.\n\nSection linked B\n\nB.\n\nInherits link\n\nBody.\n\nOwn link\n\nBody.\n\nTitle linked\n\nBody.\n\nStandalone full link\n\nStandalone card body with an inner link.\n\nStandalone title link\n\nBody.\n\nUntitled card.\n\nTabs\n\npnpm\n\npnpm add payload-markdown\n\nnpm\n\nnpm install payload-markdown\n\nYarn\n\nYarn body.\n\nDisabled\n\nDisabled body.\n\nNot disabled\n\nEnabled body.\n\ncamelCaseLabel\n\nOne.\n\n日本\n\nTwo.\n\nHello, World!\n\nThree.\n\n日本\n\na\n\n中文\n\nb\n\nFirst\n\n1\n\nSecond\n\n2\n\nAttribute syntax\n\nSpace before the brace.\n\nUnbraced key=value.\n\nId and class shorthand.\n\nMulti-line attributes\n\nBody.\n\nLabel with [nested] brackets\n\nNested brackets in the label.\n\nEscapes\n\nEscapes in attributes.\n\nHeadings\n\nDuplicate\n\nDuplicate\n\nDuplicate-1\n\nWhat's New?\n\n日本語\n\nAPI v2.0\n\nDeep heading\n\nDeeper heading\n\nDeepest heading",
+      "warnings": [
+        "Unknown attribute \"id\" on \"callout\".",
+        "Unknown attribute \"class\" on \"callout\".",
+        "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "Unknown palette \"ocean\" on \"button\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"forest\" on \"button\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"ocean\" on \"section\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"ocean\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"forest\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"ocean\" on \"details\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"ocean\" on \"steps\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"forest\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"ocean\" on \"cards\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"forest\" on \"cards\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"ocean\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"ocean\" on \"tabs\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\"."
+      ]
+    }
+  },
+  "source": "dev/golden/stress-directives.md"
+}

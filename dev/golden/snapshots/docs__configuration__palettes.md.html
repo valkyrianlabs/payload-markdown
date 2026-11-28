@@ -1,0 +1,203 @@
+<hr>
+<p>title: Colour Palettes
+navTitle: Palettes
+description: Named colour themes for icons and directives, managed in code or at runtime in the admin and over MCP, without CSS or rebuilds.
+order: 155
+status: published
+tags:</p>
+<ul>
+<li>configuration</li>
+<li>palettes</li>
+<li>icons</li>
+<li>themes</li>
+</ul>
+<hr>
+<h1 id="colour-palettes" data-heading-anchor="colour-palettes">Colour Palettes</h1>
+<p>A palette is a named set of colours. Markdown references it by name to colour an icon, or to recolour a card, callout or button. Palettes only set colours, so they combine with a directive's structural <code>theme</code> (<code>glass</code>, <code>muted</code>, <code>cyan</code>, …): the theme keeps the shape, spacing and shadow, and the palette chooses the colours.</p>
+<nav data-vl-layout="toc" aria-label="On this page" data-directive="toc" data-theme="compact" data-title="On this page" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-compact my-4 rounded-lg border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-3 py-2 text-sm"><p>On this page</p><ol>
+<li data-toc-level="0"><a href="#colour-palettes">Colour Palettes</a></li>
+<li data-toc-level="1"><a href="#using-palettes-in-markdown">Using Palettes In Markdown</a></li>
+<li data-toc-level="1"><a href="#built-in-palettes">Built-In Palettes</a></li>
+<li data-toc-level="1"><a href="#palette-colours">Palette Colours</a></li>
+<li data-toc-level="1"><a href="#how-icons-are-painted">How Icons Are Painted</a></li>
+<li data-toc-level="1"><a href="#palettes-in-code">Palettes In Code</a></li>
+<li data-toc-level="1"><a href="#managing-palettes-without-code">Managing Palettes Without Code</a></li>
+<li data-toc-level="1"><a href="#editor-support">Editor Support</a></li>
+<li data-toc-level="1"><a href="#example-platform-cards-without-custom-css">Example: Platform Cards Without Custom CSS</a></li>
+</ol></nav>
+<h2 id="using-palettes-in-markdown" data-heading-anchor="using-palettes-in-markdown">Using Palettes In Markdown</h2>
+<p>Give each icon in an <code>icon</code> list its own palette with <code>palette=&#x3C;name></code> after the icon reference:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::card[Linux]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  icon="@fa-brands/debian palette=debian, @fa-brands/ubuntu palette=ubuntu"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  theme="glass"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>Debian and Ubuntu support.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>:::</span></span></code></pre>
+<p>The palette belongs to the icon, not to its position: reordering the list never swaps the colours, and the same icon can appear twice with different palettes.</p>
+<p>Other ways to use a palette:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Where</th><th>Syntax</th><th>Effect</th></tr></thead><tbody><tr><td>One icon</td><td><code>icon="@pack/name palette=ubuntu"</code></td><td>Colours that icon. Works on <code>card</code>, <code>callout</code> and <code>button</code> icons.</td></tr><tr><td>A directive's icons</td><td><code>iconPalette="ubuntu"</code></td><td>Default for the directive's icons without their own (<code>card</code>, <code>cards</code>, <code>callout</code>, <code>button</code>).</td></tr><tr><td>A directive</td><td><code>palette="teal"</code></td><td>Surface, border and link accent of the directive, and the default for its icons (<code>card</code>, <code>cards</code>, <code>callout</code>, <code>button</code>, <code>details</code>, <code>section</code>, <code>steps</code>, <code>tabs</code>).</td></tr></tbody></table></div>
+<p>An icon uses its own <code>palette=</code> first, then the directive's <code>iconPalette</code>, then the directive's <code>palette</code>. On <code>:::cards</code>, <code>palette</code> and <code>iconPalette</code> also apply to child cards that set neither.</p>
+<p>Markdown without palettes renders exactly as before.</p>
+<h2 id="built-in-palettes" data-heading-anchor="built-in-palettes">Built-In Palettes</h2>
+<p>Every Tailwind hue is available without setup, tuned for both colour schemes: <code>red</code>, <code>orange</code>, <code>amber</code>, <code>yellow</code>, <code>lime</code>, <code>green</code>, <code>emerald</code>, <code>teal</code>, <code>cyan</code>, <code>sky</code>, <code>blue</code>, <code>indigo</code>, <code>violet</code>, <code>purple</code>, <code>fuchsia</code>, <code>pink</code>, <code>rose</code>, <code>slate</code>, <code>neutral</code>.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::card[Release notes]{palette="emerald" icon="@fa-duotone/rocket"}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>…</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>:::</span></span></code></pre>
+<h2 id="palette-colours" data-heading-anchor="palette-colours">Palette Colours</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Colour</th><th>Used for</th></tr></thead><tbody><tr><td><code>color</code></td><td>Icon colour and the duotone primary layer; a button's label colour.</td></tr><tr><td><code>secondaryColor</code></td><td>Duotone secondary layer (default: <code>color</code>).</td></tr><tr><td><code>secondaryOpacity</code></td><td>Opacity of the duotone secondary layer, 0–1 (default: the icon's own, 0.4 for Font Awesome).</td></tr><tr><td><code>background</code></td><td>Surface of a directive that uses the palette (<code>--pmd-surface</code>); a button's fill.</td></tr><tr><td><code>border</code></td><td>Border of a directive that uses the palette (<code>--pmd-border</code>).</td></tr><tr><td><code>accent</code></td><td>Links and hovered titles inside the directive (<code>--pmd-accent</code>).</td></tr><tr><td><code>dark</code></td><td>Any of the colours above, for the dark scheme. Unset ones keep the light value.</td></tr></tbody></table></div>
+<p>Colours must be a hex colour (<code>#e95420</code>), <code>rgb()</code> / <code>hsl()</code> / <code>oklch()</code> / <code>lab()</code> and friends with numeric arguments, a CSS colour name, <code>currentColor</code>, <code>transparent</code>, or <code>var(--token)</code> to reuse a design token from your app. Anything else is rejected wherever a palette is defined, so a palette can never inject CSS.</p>
+<p>Light and dark values follow the same switch as the directive defaults (see <a href="/configuration/styling#light-and-dark">Light And Dark</a>).</p>
+<h2 id="how-icons-are-painted" data-heading-anchor="how-icons-are-painted">How Icons Are Painted</h2>
+<p>Palettes colour the SVG itself, not a wrapper:</p>
+<ul>
+<li><strong>Monochrome icons</strong> that draw with <code>currentColor</code> take the palette <code>color</code>.</li>
+<li><strong>Brand icons that set no fill</strong> (Font Awesome brands, for one) get <code>fill="currentColor"</code>, so they take the palette colour instead of rendering black.</li>
+<li><strong>Duotone icons</strong>: the layer with class <code>fa-secondary</code> (or <code>pmd-icon-secondary</code> in your own SVGs) is painted with <code>secondaryColor</code>, at the icon's own opacity unless the palette sets <code>secondaryOpacity</code>. The primary layer takes <code>color</code>.</li>
+<li><strong>Icons with explicit colours</strong> (<code>fill="#…"</code>, <code>stroke</code>, or the same in a <code>style</code>) are recoloured to the palette when, and only when, a palette is applied. <code>none</code> and gradient references (<code>url(#…)</code>) are kept.</li>
+</ul>
+<p>Icons are still sanitized as before, and painting only adds a class (<code>pmd-icon--palette</code>), a <code>data-pmd-palette</code> attribute and generated, validated <code>style</code> values.</p>
+<h2 id="palettes-in-code" data-heading-anchor="palettes-in-code">Palettes In Code</h2>
+<p>Define palettes for the whole site, per collection, or per render. They are added to the built-ins, and replace them by name:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#B392F0">payloadMarkdown</span><span style="color:#E1E4E8">({</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">  palettes: [</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">    { name: </span><span style="color:#9ECBFF">'debian'</span><span style="color:#E1E4E8">, label: </span><span style="color:#9ECBFF">'Debian'</span><span style="color:#E1E4E8">, color: </span><span style="color:#9ECBFF">'#a80030'</span><span style="color:#E1E4E8">, dark: { color: </span><span style="color:#9ECBFF">'#ff5277'</span><span style="color:#E1E4E8"> } },</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">    { name: </span><span style="color:#9ECBFF">'ubuntu'</span><span style="color:#E1E4E8">, label: </span><span style="color:#9ECBFF">'Ubuntu'</span><span style="color:#E1E4E8">, color: </span><span style="color:#9ECBFF">'#e95420'</span><span style="color:#E1E4E8"> },</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span style="color:#E1E4E8">    { name: </span><span style="color:#9ECBFF">'apple'</span><span style="color:#E1E4E8">, label: </span><span style="color:#9ECBFF">'Apple'</span><span style="color:#E1E4E8">, color: </span><span style="color:#9ECBFF">'#555555'</span><span style="color:#E1E4E8">, dark: { color: </span><span style="color:#9ECBFF">'#d4d4d8'</span><span style="color:#E1E4E8"> } },</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span style="color:#E1E4E8">  ],</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span style="color:#E1E4E8">})</span></span></code></pre>
+<p><code>palettes: { extendDefaults: false, items: [...] }</code> drops the built-ins. Collections take <code>palettes</code> too, and <code>MarkdownRenderer</code> and <code>renderMarkdown</code> accept <code>palettes</code> for one render.</p>
+<h2 id="managing-palettes-without-code" data-heading-anchor="managing-palettes-without-code">Managing Palettes Without Code</h2>
+<p>Enable the <strong>Markdown Appearance</strong> global to let editors and MCP agents create, edit and delete palettes at runtime, without code changes, CSS or a rebuild:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#B392F0">payloadMarkdown</span><span style="color:#E1E4E8">({</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">  appearance: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">})</span></span></code></pre>
+<p>It adds a global (slug <code>markdown-appearance</code>) with a list of palettes, each with the colours above and colour swatches in the row label. Regenerate the import map (<code>payload generate:importmap</code>) after enabling it. On a SQL database, create and run a migration for the new global; until it exists, renders use the configured palettes and log one warning.</p>
+<p>Options (<code>appearance: { … }</code>):</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Option</th><th>Default</th><th>Notes</th></tr></thead><tbody><tr><td><code>slug</code></td><td><code>markdown-appearance</code></td><td>Global slug.</td></tr><tr><td><code>access</code></td><td>any authenticated user may read and update</td><td>Payload access control for the global. Rendering reads it on the server regardless.</td></tr><tr><td><code>admin</code></td><td>group <code>Markdown</code></td><td>Global admin options.</td></tr><tr><td><code>cacheTtl</code></td><td><code>30000</code></td><td>How long, in milliseconds, a server process reuses the palettes it loaded.</td></tr><tr><td><code>revalidate</code></td><td><code>true</code></td><td>After a save: <code>true</code> revalidates every Next.js route (<code>revalidatePath('/', 'layout')</code>) so statically rendered pages pick up the change; <code>false</code> skips it; a function runs instead.</td></tr></tbody></table></div>
+<p>Rendering reads the global at most once per <code>cacheTtl</code> per server process, never per icon or per render. Saving clears the cache of the process that saved it at once; other processes pick the change up within <code>cacheTtl</code>.</p>
+<p>A palette in the global replaces a built-in or configured palette with the same name. A palette passed directly to <code>MarkdownRenderer</code> or <code>renderMarkdown</code> still wins over both.</p>
+<h3 id="rendering-elsewhere" data-heading-anchor="rendering-elsewhere">Rendering Elsewhere</h3>
+<p><code>MarkdownRenderer</code> loads admin palettes itself, and so does <code>renderMarkdown</code> when <code>settings</code> is the Payload instance:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { renderMarkdown } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'payload-markdown/render'</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> result</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> renderMarkdown</span><span style="color:#E1E4E8">(markdown, { settings: payload })</span></span></code></pre>
+<p><code>loadMarkdownPalettes(payload)</code> (from the main entry) returns the cached admin palettes for other uses; pass them as <code>runtimePalettes</code>. Without Payload, <code>renderMarkdown</code> uses the built-in and configured palettes only.</p>
+<h3 id="over-mcp" data-heading-anchor="over-mcp">Over MCP</h3>
+<p>With <code>withPayloadMarkdownMcp()</code>, agents get <code>markdownPalettes</code>, <code>markdownPaletteSave</code> and <code>markdownPaletteDelete</code> (see <a href="/agents/mcp-tools">MCP Tools</a>), and <code>markdownGuide</code> lists every palette. Expose the global to API keys so they get <code>Find</code> / <code>Update</code> checkboxes for it:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#B392F0">mcpPlugin</span><span style="color:#E1E4E8">(</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#B392F0">  withPayloadMarkdownMcp</span><span style="color:#E1E4E8">({</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">    collections: { pages: { enabled: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> } },</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">    globals: { </span><span style="color:#9ECBFF">'markdown-appearance'</span><span style="color:#E1E4E8">: { enabled: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> } },</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span style="color:#E1E4E8">  }),</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span style="color:#E1E4E8">)</span></span></code></pre>
+<p>Saving requires the key's <code>Update</code> permission on the global and passes Payload access control as the key's user.</p>
+<h2 id="editor-support" data-heading-anchor="editor-support">Editor Support</h2>
+<p>The markdown editor completes palette names after <code>palette=</code> and <code>iconPalette=</code> (inside icon lists too) and warns about unknown palettes and icon options, using the configured palettes and, once loaded, the ones in the Markdown Appearance global.</p>
+<h2 id="example-platform-cards-without-custom-css" data-heading-anchor="example-platform-cards-without-custom-css">Example: Platform Cards Without Custom CSS</h2>
+<p>Before palettes, a site that wanted Debian red and Ubuntu orange icons in one card needed site CSS that picked icons by position, plus custom card themes:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#6A737D">/* No longer needed */</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#B392F0">.vl-md-card--theme-linux</span><span style="color:#B392F0"> .pmd-card__icon:nth-child</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">) { </span><span style="color:#79B8FF">color</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#a80030</span><span style="color:#E1E4E8">; }</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#B392F0">.vl-md-card--theme-linux</span><span style="color:#B392F0"> .pmd-card__icon:nth-child</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">) { </span><span style="color:#79B8FF">color</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#e95420</span><span style="color:#E1E4E8">; }</span></span></code></pre>
+<p>With palettes, keep the card theme you already use and colour each icon by name. Create <code>debian</code>, <code>ubuntu</code> and <code>apple</code> once, in code or in the Markdown Appearance global (by hand or with <code>markdownPaletteSave</code>):</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Name</th><th><code>color</code></th><th><code>dark.color</code></th></tr></thead><tbody><tr><td><code>debian</code></td><td><code>#a80030</code></td><td><code>#ff5277</code></td></tr><tr><td><code>ubuntu</code></td><td><code>#e95420</code></td><td></td></tr><tr><td><code>apple</code></td><td><code>#555555</code></td><td><code>#d4d4d8</code></td></tr></tbody></table></div>
+<p>Then the markdown carries the colours:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::cards{columns="2"}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>:::card[Linux]{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span>  eyebrow="amd64 · Debian &#x26; Ubuntu"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span>  icon="@fa-brands/debian palette=debian, @fa-brands/ubuntu palette=ubuntu"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span>  href="/docs/linux"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span>The production platform: a signed APT repository, systemd services, and a native FUSE mount.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span>:::card[macOS]{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span>  eyebrow="New · Apple Silicon · macOS 14+"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span>  icon="@fa-brands/apple palette=apple"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span>  href="/docs/macos"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">16</span><span>One Homebrew command or a self-contained installer.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">17</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">18</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">19</span><span>:::</span></span></code></pre>
+<p>Delete the position-based CSS and the <code>linux</code> / <code>macos</code> card themes. Changing a brand colour later is an edit in the admin (or one <code>markdownPaletteSave</code> call), live without a deploy.</p>

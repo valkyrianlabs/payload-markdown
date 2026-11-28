@@ -16,8 +16,6 @@ import {
 } from '../../directives/lineScanner.js'
 import { layoutDirectiveRegistry } from '../../directives/registry.js'
 import { placeAt, reportDiagnostic } from '../diagnostics.js'
-import { makeBadgeDirective } from './directiveBadge.js'
-import { makeButtonDirective } from './directiveButton.js'
 
 type PlacedWarning = {
   place?: DiagnosticPlace
@@ -25,9 +23,20 @@ type PlacedWarning = {
 }
 
 type WarningBuckets = {
-  badge: PlacedWarning[]
-  button: PlacedWarning[]
   layout: PlacedWarning[]
+  /** One bucket per leaf directive, in registry order. */
+  leaf: Map<string, PlacedWarning[]>
+  /** Unknown `::name` lines (historically reported with the first leaf directive). */
+  unknownLeaf: PlacedWarning[]
+}
+
+function createWarningBuckets(): WarningBuckets {
+  const leaf = new Map(layoutDirectiveRegistry.leafDirectiveNames.map((name) => [name, [] as PlacedWarning[]]))
+  const [firstLeafName = ''] = layoutDirectiveRegistry.leafDirectiveNames
+
+  if (!leaf.has(firstLeafName)) leaf.set(firstLeafName, [])
+
+  return { layout: [], leaf, unknownLeaf: leaf.get(firstLeafName) ?? [] }
 }
 
 function makeSink(target: PlacedWarning[], place: DiagnosticPlace | undefined) {
@@ -98,13 +107,15 @@ function splitParagraph(
       continue
     }
 
-    if (!layoutDirectiveRegistry.isLeafDirectiveName(leafName)) {
-      push(warnings.button, `Unknown directive "${leafName}".`)
+    const leaf = layoutDirectiveRegistry.get(leafName)?.leaf
+    const bucket = warnings.leaf.get(leafName)
+
+    if (!leaf || !bucket) {
+      push(warnings.unknownLeaf, `Unknown directive "${leafName}".`)
       pending.push(lines[lineIndex])
       continue
     }
 
-    const bucket = leafName === 'button' ? warnings.button : warnings.badge
     const problem = getLeafDirectiveProblem(scanned.text, leafName)
 
     if (problem) {
@@ -113,10 +124,7 @@ function splitParagraph(
       continue
     }
 
-    const directive =
-      leafName === 'button'
-        ? makeButtonDirective(scanned.text, makeSink(bucket, place), config)
-        : makeBadgeDirective(scanned.text, makeSink(bucket, place))
+    const directive = leaf.build(scanned.text, makeSink(bucket, place), config)
 
     if (directive) lineIndex = emit(directive as RootContent, scanned.phrasingEnd)
     else pending.push(lines[lineIndex])
@@ -131,26 +139,28 @@ function splitParagraph(
 
 /**
  * Lifts directive lines out of root-level paragraphs: `:::` markers become
- * layout tokens for remarkCompileLayouts, and `::button` / `::badge` lines
- * become leaf directive nodes. Detection is source-based (see lineScanner).
+ * layout tokens for remarkCompileLayouts, and `::name` lines become leaf
+ * directive nodes built by the definition's `leaf.build`. Detection is
+ * source-based (see lineScanner).
  *
- * Warnings keep the historical order: container-line diagnostics, then
- * button/unknown-leaf diagnostics, then badge diagnostics, followed by
- * markers found inside lists, blockquotes, tables or footnotes.
+ * Warnings keep the historical order: container-line diagnostics, then each
+ * leaf directive's diagnostics in registry order (unknown leaf names with the
+ * first leaf directive, `button`), followed by markers found inside lists,
+ * blockquotes, tables or footnotes.
  */
 export const remarkDirectiveLines: Plugin<[MarkdownRenderConfig?], Root> = (
   config: MarkdownRenderConfig = {},
 ) => {
   return (tree, file) => {
     const index = createSourceIndex(String(file.value ?? ''))
-    const warnings: WarningBuckets = { badge: [], button: [], layout: [] }
+    const warnings = createWarningBuckets()
     const nestedMarkers = findNestedDirectiveMarkers(tree, index)
 
     tree.children = tree.children.flatMap((node): RootContent[] =>
       node.type === 'paragraph' ? splitParagraph(node, index, warnings, config) : [node],
     )
 
-    for (const { place, reason } of [...warnings.layout, ...warnings.button, ...warnings.badge])
+    for (const { place, reason } of [...warnings.layout, ...[...warnings.leaf.values()].flat()])
       reportDiagnostic(file, reason, { place, source: 'directive' })
 
     for (const marker of nestedMarkers)

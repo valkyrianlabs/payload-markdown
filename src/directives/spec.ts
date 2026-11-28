@@ -1,10 +1,9 @@
 import type { DirectiveThemeGroupName } from './themes.js'
 import type { LayoutDirectiveDefinition } from './types.js'
 
-import { CALLOUT_VARIANTS } from './definitions/callout.js'
 import { slugTabValue } from './definitions/tab.js'
 import { slugifyHeading } from './headingAnchors.js'
-import { DIRECTIVE_LABEL_ATTRIBUTES, layoutDirectiveRegistry } from './registry.js'
+import { layoutDirectiveRegistry } from './registry.js'
 import {
   SHIELDS_BADGE_ORIGIN,
   SHIELDS_BADGE_QUERY_ATTRIBUTES,
@@ -75,26 +74,22 @@ export type DirectiveSpec = {
   themes: Record<string, { builtIn: string[]; fallback: string }>
 }
 
-const URL_ATTRIBUTES = new Set(['href', 'src'])
-const BOOLEAN_ATTRIBUTES = new Set(['disabled', 'open'])
-const NUMBER_ATTRIBUTES: Record<string, { max?: number; min?: number }> = {
-  cacheSeconds: { min: 0 },
-  depth: { max: 6, min: 1 },
-}
-/** Enumerations the definitions validate in code rather than through `attributeValues`. */
-const EXTRA_ENUMS: Record<string, Record<string, readonly string[]>> = {
-  callout: { variant: CALLOUT_VARIANTS },
-}
-
 function isBooleanValues(values: readonly string[] | undefined): boolean {
   return Boolean(values && values.length === 2 && values.includes('true') && values.includes('false'))
 }
 
+/**
+ * An attribute's spec entry, from the definition alone: `themeAttributes`
+ * (theme names), `attributeTypes` (declared types), `attributeValues` (enums,
+ * or booleans when the values are exactly true/false), else a string.
+ */
 function describeAttribute(
   definition: LayoutDirectiveDefinition,
   name: string,
 ): DirectiveSpecAttribute {
-  const values = definition.attributeValues?.[name] ?? EXTRA_ENUMS[definition.name]?.[name]
+  const declared = definition.attributeTypes?.[name]
+  const values =
+    definition.attributeValues?.[name] ?? (declared?.type === 'enum' ? declared.values : undefined)
   const themeGroup = definition.themeAttributes?.[name]
   const defaultValue = definition.defaultAttributes?.[name]
   const base = {
@@ -103,28 +98,26 @@ function describeAttribute(
   }
 
   if (themeGroup) return { ...base, type: 'string', themeGroup }
-  if (URL_ATTRIBUTES.has(name)) return { ...base, type: 'url' }
-  if (BOOLEAN_ATTRIBUTES.has(name) || isBooleanValues(values))
+  if (declared?.type === 'url') return { ...base, type: 'url' }
+  if (declared?.type === 'boolean' || isBooleanValues(values))
     return { ...base, type: 'boolean', values: ['true', 'false'] }
-  if (NUMBER_ATTRIBUTES[name]) return { ...base, ...NUMBER_ATTRIBUTES[name], type: 'number' }
+  if (declared?.type === 'number')
+    return {
+      ...base,
+      ...(declared.max !== undefined ? { max: declared.max } : {}),
+      ...(declared.min !== undefined ? { min: declared.min } : {}),
+      type: 'number',
+    }
   if (values) return { ...base, type: 'enum', values: [...values] }
-  if (name === 'icon') return { ...base, type: 'string', format: 'icon' }
-  if (name === 'palette' || name === 'iconPalette') return { ...base, type: 'string', format: 'palette' }
+  if (declared?.type === 'icon') return { ...base, type: 'string', format: 'icon' }
+  if (declared?.type === 'palette') return { ...base, type: 'string', format: 'palette' }
 
   return { ...base, type: 'string' }
 }
 
-function getCloseMarkers(definition: LayoutDirectiveDefinition): string[] {
-  if (!definition.openMarker) return []
-  if (layoutDirectiveRegistry.isGridName(definition.name)) return [':::', ':::endcol']
-  if (definition.name === 'section') return [':::', ':::end', ':::endsection']
-
-  return [':::']
-}
-
 function describeDirective(definition: LayoutDirectiveDefinition): DirectiveSpecDirective {
-  const container = Boolean(definition.openMarker)
-  const labelAttribute = DIRECTIVE_LABEL_ATTRIBUTES.get(definition.name)
+  const container = Boolean(definition.container)
+  const labelAttribute = definition.container?.labelAttribute
 
   return {
     name: definition.name,
@@ -132,11 +125,11 @@ function describeDirective(definition: LayoutDirectiveDefinition): DirectiveSpec
       .sort()
       .map((name) => describeAttribute(definition, name)),
     ...(container ? { closeLabel: layoutDirectiveRegistry.getCloseLabel(definition.name) } : {}),
-    closeMarkers: getCloseMarkers(definition),
+    closeMarkers: [...layoutDirectiveRegistry.getCloseMarkers(definition)],
     ...(definition.description ? { description: definition.description } : {}),
     kind: container ? 'container' : 'leaf',
     ...(labelAttribute ? { labelAttribute } : {}),
-    open: definition.openMarker ?? `::${definition.name}`,
+    open: layoutDirectiveRegistry.getOpenMarker(definition),
     supportsAttributes: Boolean(definition.supportsAttributes),
   }
 }

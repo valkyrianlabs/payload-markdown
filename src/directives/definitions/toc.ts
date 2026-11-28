@@ -1,12 +1,14 @@
 import type { ContainerDirective } from 'mdast-util-directive'
 
-import type { LayoutDirectiveDefinition } from '../types.js'
-
 import { getDirectiveLabelOrAttribute } from '../labels.js'
 import { resolveDirectiveTheme } from '../themes.js'
+import { defineDirective } from '../types.js'
 
 export const DEFAULT_TOC_DEPTH = 3
 export const DEFAULT_TOC_TITLE = 'On this page'
+
+const TOC_CONTENT_DIAGNOSTIC =
+  'Directive "toc" contains authored content; it is rendered after the generated table of contents. Close ":::toc" with ":::" on the next line.'
 
 export function resolveTocDepth(node: ContainerDirective): number {
   const value = node.attributes?.depth
@@ -21,7 +23,7 @@ export function resolveTocTitle(node: ContainerDirective): string {
   return title ?? DEFAULT_TOC_TITLE
 }
 
-export const tocDirective: LayoutDirectiveDefinition = {
+export const tocDirective = defineDirective({
   name: 'toc',
   allowedAttributes: ['depth', 'theme', 'title'],
   applyHast(node, config, { mergeClassNames }) {
@@ -44,6 +46,12 @@ export const tocDirective: LayoutDirectiveDefinition = {
       theme.classes,
     )
   },
+  attributeTypes: {
+    depth: { type: 'number', max: 6, min: 1 },
+  },
+  container: {
+    labelAttribute: 'title',
+  },
   defaultAttributes: {
     depth: String(DEFAULT_TOC_DEPTH),
     title: DEFAULT_TOC_TITLE,
@@ -65,8 +73,15 @@ export const tocDirective: LayoutDirectiveDefinition = {
     }
   },
   kind: 'toc',
-  openMarker: ':::toc',
+  lint: {
+    close: (frame) => (frame.hasContent ? [TOC_CONTENT_DIAGNOSTIC] : []),
+  },
   public: true,
+  sanitize: {
+    // The generated list (remarkHeadingAnchorsAndToc) indents entries by level.
+    li: ['dataTocLevel'],
+    nav: ['ariaLabel', 'dataDirective', 'dataTheme', 'dataTitle'],
+  },
   supportsAttributes: true,
   tagName: 'nav',
   themeAttributes: {
@@ -86,10 +101,6 @@ export const tocDirective: LayoutDirectiveDefinition = {
     return warnings
   },
   validateMdast(node) {
-    return node.children.length > 0
-      ? [
-          'Directive "toc" contains authored content; it is rendered after the generated table of contents. Close ":::toc" with ":::" on the next line.',
-        ]
-      : []
+    return node.children.length > 0 ? [TOC_CONTENT_DIAGNOSTIC] : []
   },
-}
+})

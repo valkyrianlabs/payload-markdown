@@ -1,10 +1,9 @@
 import type { Element, Parent, Root, RootContent } from 'hast'
-import type { Schema } from 'hast-util-sanitize'
 
 import { fromHtml } from 'hast-util-from-html'
 import { toString } from 'hast-util-to-string'
 import rehypeRaw from 'rehype-raw'
-import rehypeSanitize, { defaultSchema } from 'rehype-sanitize'
+import rehypeSanitize from 'rehype-sanitize'
 import rehypeStringify from 'rehype-stringify'
 import remarkGfm from 'remark-gfm'
 import remarkParse from 'remark-parse'
@@ -37,6 +36,7 @@ import { remarkLayoutDirectives } from './plugins/remarkLayoutDirectives.js'
 import { remarkValidateDirectiveThemes } from './plugins/remarkValidateDirectiveThemes.js'
 import { remarkValidatePalettes } from './plugins/remarkValidatePalettes.js'
 import { getRenderData } from './renderData.js'
+import { sanitizeSchema } from './sanitizeSchema.js'
 
 function extractCodeLanguage(
   className?: Array<number | string> | boolean | null | number | string  ,
@@ -133,224 +133,6 @@ function rehypeShikiCodeBlocks(options: RenderMarkdownOptions = {}) {
       })
     }
   }
-}
-
-type SanitizeAttributeValue = boolean | null | number | RegExp | string | undefined
-type SanitizeAttributeDefinition = [string, ...SanitizeAttributeValue[]] | string
-
-function getAttributeDefinitions(
-  value: Schema['attributes'] extends infer A
-    ? A extends Record<string, infer V>
-      ? V
-      : never
-    : never,
-): SanitizeAttributeDefinition[] {
-  return (value as SanitizeAttributeDefinition[] | undefined) ?? []
-}
-
-const sanitizeSchema: Schema = {
-  ...defaultSchema,
-  attributes: {
-    ...(defaultSchema.attributes ?? {}),
-    a: [
-      ...getAttributeDefinitions(defaultSchema.attributes?.a ?? []),
-      'ariaLabel',
-      'className',
-      'dataButton',
-      'dataDirective',
-      'dataIconPalette',
-      'dataPalette',
-      'dataDirectiveLink',
-      'dataIconPosition',
-      'dataSize',
-      'dataVariant',
-      'dataVlLayout',
-      'href',
-      'target',
-      'rel',
-      'title',
-    ],
-    article: [
-      ...getAttributeDefinitions(defaultSchema.attributes?.article ?? []),
-      'className',
-      'dataDirective',
-      'dataIconPalette',
-      'dataPalette',
-      'dataEyebrow',
-      'dataHref',
-      'dataIcon',
-      'dataLinkScope',
-      'dataNewTab',
-      'dataStepCard',
-      'dataTabPanel',
-      'dataTabValue',
-      'dataTheme',
-      'dataTitle',
-      'dataVlLayout',
-      'hidden',
-      'id',
-      'role',
-      'tabIndex',
-    ],
-    button: [
-      ...getAttributeDefinitions(defaultSchema.attributes?.button ?? []),
-      'ariaControls',
-      'ariaSelected',
-      'className',
-      'dataTabTrigger',
-      'dataTabValue',
-      'disabled',
-      'id',
-      'role',
-      'tabIndex',
-      'type',
-    ],
-    code: [...getAttributeDefinitions(defaultSchema.attributes?.code ?? []), 'className', 'tabIndex'],
-    details: [
-      ...getAttributeDefinitions(defaultSchema.attributes?.details ?? []),
-      'dataDirective',
-      'dataIconPalette',
-      'dataPalette',
-      'dataTheme',
-      'dataTitle',
-      'dataVlLayout',
-      'open',
-    ],
-    div: [
-      ...getAttributeDefinitions(defaultSchema.attributes?.div ?? []),
-      'dataAlign',
-      'dataDirective',
-      'dataIconPalette',
-      'dataPalette',
-      'dataDirectiveBody',
-      'dataDirectiveTitle',
-      'dataEyebrow',
-      'dataHref',
-      'dataGap',
-      'dataCellTheme',
-      'dataIcon',
-      'dataTabsList',
-      'dataTabPanel',
-      'dataTabTrigger',
-      'dataTabValue',
-      'dataTheme',
-      'dataTitle',
-      'dataStack',
-      'dataVariant',
-      'dataVlLayout',
-      'dataWrap',
-      'dataVlCellHeadingDepth',
-      'hidden',
-      'id',
-      'role',
-      'tabIndex',
-    ],
-    h1: [
-      ...getAttributeDefinitions(defaultSchema.attributes?.h1 ?? []),
-      'dataDirectiveTitle',
-      'dataHeadingAnchor',
-      'id',
-    ],
-    h2: [
-      ...getAttributeDefinitions(defaultSchema.attributes?.h2 ?? []),
-      'dataDirectiveTitle',
-      'dataHeadingAnchor',
-      'id',
-    ],
-    h3: [
-      ...getAttributeDefinitions(defaultSchema.attributes?.h3 ?? []),
-      'dataDirectiveTitle',
-      'dataHeadingAnchor',
-      'id',
-    ],
-    h4: [...getAttributeDefinitions(defaultSchema.attributes?.h4 ?? []), 'dataHeadingAnchor', 'id'],
-    h5: [...getAttributeDefinitions(defaultSchema.attributes?.h5 ?? []), 'dataHeadingAnchor', 'id'],
-    h6: [...getAttributeDefinitions(defaultSchema.attributes?.h6 ?? []), 'dataHeadingAnchor', 'id'],
-    img: [
-      ...getAttributeDefinitions(defaultSchema.attributes?.img ?? []),
-      'alt',
-      'className',
-      'dataDirective',
-      'src',
-      'title',
-      'width',
-      'height',
-    ],
-    li: [...getAttributeDefinitions(defaultSchema.attributes?.li ?? []), 'dataStep', 'dataTocLevel'],
-    nav: [
-      ...getAttributeDefinitions(defaultSchema.attributes?.nav ?? []),
-      'ariaLabel',
-      'dataDirective',
-      'dataTheme',
-      'dataTitle',
-      'dataVlLayout',
-    ],
-    p: [
-      ...getAttributeDefinitions(defaultSchema.attributes?.p ?? []),
-      'className',
-      'dataDirectiveEyebrow',
-    ],
-    pre: [
-      ...getAttributeDefinitions(defaultSchema.attributes?.pre ?? []),
-      'className',
-      'tabindex',
-    ],
-    section: [
-      ...getAttributeDefinitions(defaultSchema.attributes?.section ?? []),
-      'dataColumns',
-      'dataCardTheme',
-      'dataCellTheme',
-      'dataDefault',
-      'dataDisabled',
-      'dataDirective',
-      'dataIconPalette',
-      'dataPalette',
-      'dataHref',
-      'dataLabel',
-      'dataLinkScope',
-      'dataLayout',
-      'dataNewTab',
-      'dataStack',
-      'dataNumbered',
-      'dataStepTheme',
-      'dataTabTheme',
-      'dataTabValue',
-      'dataTheme',
-      'dataVariant',
-      'dataValue',
-      'dataVlLayout',
-      'dataVlCellHeadingDepth',
-      'role',
-    ],
-    span: [
-      ...getAttributeDefinitions(defaultSchema.attributes?.span ?? []),
-      'className',
-      'dataPmdIcon',
-      'dataPmdIconPalette',
-      'dataPmdIconRef',
-      'dataStepNumber',
-      'focusable',
-      'style',
-    ],
-    summary: [...getAttributeDefinitions(defaultSchema.attributes?.summary ?? []), 'className'],
-  },
-  // Clobber protection for author raw HTML is applied by rehypeTrustBoundary
-  // (raw-HTML ids/names get the default `user-content-` prefix there), so the
-  // pipeline's own heading, footnote and tab ids stay unprefixed.
-  clobberPrefix: '',
-  tagNames: [
-    ...(defaultSchema.tagNames ?? []),
-    'a',
-    'article',
-    'br',
-    'button',
-    'details',
-    'img',
-    'nav',
-    'section',
-    'span',
-    'summary',
-  ],
 }
 
 const FAILED_RENDER_HTML = '<p>Failed to render markdown.</p>'

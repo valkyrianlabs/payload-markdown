@@ -1,0 +1,843 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 582,
+        "kind": "widget",
+        "label": "endsection",
+        "line": 15,
+        "to": 582
+      },
+      {
+        "from": 735,
+        "kind": "widget",
+        "label": "endsection",
+        "line": 25,
+        "to": 735
+      },
+      {
+        "from": 867,
+        "kind": "widget",
+        "label": "endsection",
+        "line": 35,
+        "to": 867
+      },
+      {
+        "from": 1030,
+        "kind": "widget",
+        "label": "endsection",
+        "line": 45,
+        "to": 1030
+      },
+      {
+        "from": 1275,
+        "kind": "widget",
+        "label": "endsection",
+        "line": 59,
+        "to": 1275
+      },
+      {
+        "from": 1444,
+        "kind": "suffix",
+        "label": "endsection",
+        "line": 69,
+        "to": 1454
+      },
+      {
+        "from": 1580,
+        "kind": "suffix",
+        "label": "end",
+        "line": 79,
+        "to": 1583
+      },
+      {
+        "from": 1758,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 93,
+        "to": 1758
+      },
+      {
+        "from": 1941,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 107,
+        "to": 1941
+      },
+      {
+        "from": 2135,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 121,
+        "to": 2135
+      },
+      {
+        "from": 2383,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 138,
+        "to": 2383
+      },
+      {
+        "from": 2477,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 156,
+        "to": 2477
+      },
+      {
+        "from": 2584,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 174,
+        "to": 2584
+      },
+      {
+        "from": 2699,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 192,
+        "to": 2699
+      },
+      {
+        "from": 2852,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 213,
+        "to": 2852
+      },
+      {
+        "from": 3219,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 229,
+        "to": 3219
+      },
+      {
+        "from": 3549,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 251,
+        "to": 3549
+      },
+      {
+        "from": 3962,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 275,
+        "to": 3962
+      },
+      {
+        "from": 4019,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 281,
+        "to": 4019
+      },
+      {
+        "from": 4190,
+        "kind": "suffix",
+        "label": "endcol",
+        "line": 295,
+        "to": 4196
+      },
+      {
+        "from": 4393,
+        "kind": "widget",
+        "label": "endcell",
+        "line": 307,
+        "to": 4393
+      },
+      {
+        "from": 4470,
+        "kind": "widget",
+        "label": "endcell",
+        "line": 313,
+        "to": 4470
+      },
+      {
+        "from": 4475,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 315,
+        "to": 4475
+      },
+      {
+        "from": 4620,
+        "kind": "widget",
+        "label": "endcell",
+        "line": 323,
+        "to": 4620
+      },
+      {
+        "from": 4670,
+        "kind": "widget",
+        "label": "endcell",
+        "line": 327,
+        "to": 4670
+      },
+      {
+        "from": 4725,
+        "kind": "widget",
+        "label": "endcell",
+        "line": 331,
+        "to": 4725
+      },
+      {
+        "from": 4730,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 333,
+        "to": 4730
+      },
+      {
+        "from": 4860,
+        "kind": "widget",
+        "label": "endcell",
+        "line": 341,
+        "to": 4860
+      },
+      {
+        "from": 4933,
+        "kind": "widget",
+        "label": "endcell",
+        "line": 345,
+        "to": 4933
+      },
+      {
+        "from": 4962,
+        "kind": "widget",
+        "label": "endcell",
+        "line": 349,
+        "to": 4962
+      },
+      {
+        "from": 4967,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 351,
+        "to": 4967
+      },
+      {
+        "from": 5114,
+        "kind": "widget",
+        "label": "endcell",
+        "line": 359,
+        "to": 5114
+      },
+      {
+        "from": 5420,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 375,
+        "to": 5420
+      },
+      {
+        "from": 5681,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 391,
+        "to": 5681
+      },
+      {
+        "from": 5753,
+        "kind": "suffix",
+        "label": "endcol",
+        "line": 399,
+        "to": 5759
+      },
+      {
+        "from": 5818,
+        "kind": "suffix",
+        "label": "endsection",
+        "line": 403,
+        "to": 5828
+      },
+      {
+        "from": 6106,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 427,
+        "to": 6106
+      },
+      {
+        "from": 6111,
+        "kind": "widget",
+        "label": "endsection",
+        "line": 429,
+        "to": 6111
+      },
+      {
+        "from": 6543,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 451,
+        "to": 6543
+      },
+      {
+        "from": 6701,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 459,
+        "to": 6701
+      },
+      {
+        "from": 6849,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 466,
+        "to": 6849
+      },
+      {
+        "from": 6854,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 468,
+        "to": 6854
+      },
+      {
+        "from": 6859,
+        "kind": "widget",
+        "label": "endsection",
+        "line": 470,
+        "to": 6859
+      },
+      {
+        "from": 7190,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 490,
+        "to": 7190
+      },
+      {
+        "from": 7316,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 499,
+        "to": 7316
+      },
+      {
+        "from": 7386,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 503,
+        "to": 7386
+      },
+      {
+        "from": 7391,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 505,
+        "to": 7391
+      },
+      {
+        "from": 7396,
+        "kind": "widget",
+        "label": "endsection",
+        "line": 507,
+        "to": 7396
+      },
+      {
+        "from": 7540,
+        "kind": "widget",
+        "label": "endsection",
+        "line": 517,
+        "to": 7540
+      },
+      {
+        "from": 7647,
+        "kind": "widget",
+        "label": "endsection",
+        "line": 525,
+        "to": 7647
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "layout",
+          "depth": 1,
+          "text": "Layout"
+        },
+        {
+          "id": "section-theme-default",
+          "depth": 2,
+          "text": "Section: theme=\"default\""
+        },
+        {
+          "id": "default-section",
+          "depth": 2,
+          "text": "Default Section"
+        },
+        {
+          "id": "section-theme-muted",
+          "depth": 2,
+          "text": "Section: theme=\"muted\""
+        },
+        {
+          "id": "muted-section",
+          "depth": 2,
+          "text": "Muted Section"
+        },
+        {
+          "id": "section-theme-panel",
+          "depth": 2,
+          "text": "Section: theme=\"panel\""
+        },
+        {
+          "id": "panel-section",
+          "depth": 2,
+          "text": "Panel Section"
+        },
+        {
+          "id": "section-h1-inside-a-default-section",
+          "depth": 2,
+          "text": "Section: h1 inside a default section"
+        },
+        {
+          "id": "a-level-1-heading-in-a-section",
+          "depth": 1,
+          "text": "A Level 1 Heading In A Section"
+        },
+        {
+          "id": "section-h3-and-h4-inside-a-section",
+          "depth": 2,
+          "text": "Section: h3 and h4 inside a section"
+        },
+        {
+          "id": "a-level-3-heading-in-a-section",
+          "depth": 3,
+          "text": "A Level 3 Heading In A Section"
+        },
+        {
+          "id": "a-level-4-heading-in-a-section",
+          "depth": 4,
+          "text": "A Level 4 Heading In A Section"
+        },
+        {
+          "id": "section-closed-with-endsection",
+          "depth": 2,
+          "text": "Section: closed with :::endsection"
+        },
+        {
+          "id": "closed-with-endsection",
+          "depth": 2,
+          "text": "Closed With endsection"
+        },
+        {
+          "id": "section-closed-with-end",
+          "depth": 2,
+          "text": "Section: closed with :::end"
+        },
+        {
+          "id": "closed-with-end",
+          "depth": 2,
+          "text": "Closed With end"
+        },
+        {
+          "id": "2col-theme-default",
+          "depth": 2,
+          "text": "2col: theme=\"default\""
+        },
+        {
+          "id": "first-column",
+          "depth": 3,
+          "text": "First Column"
+        },
+        {
+          "id": "second-column",
+          "depth": 3,
+          "text": "Second Column"
+        },
+        {
+          "id": "2col-theme-panel",
+          "depth": 2,
+          "text": "2col: theme=\"panel\""
+        },
+        {
+          "id": "first-column-1",
+          "depth": 3,
+          "text": "First Column"
+        },
+        {
+          "id": "second-column-1",
+          "depth": 3,
+          "text": "Second Column"
+        },
+        {
+          "id": "2col-celltheme-panel",
+          "depth": 2,
+          "text": "2col: cellTheme=\"panel\""
+        },
+        {
+          "id": "first-column-2",
+          "depth": 3,
+          "text": "First Column"
+        },
+        {
+          "id": "second-column-2",
+          "depth": 3,
+          "text": "Second Column"
+        },
+        {
+          "id": "2col-theme-panel-and-celltheme-panel",
+          "depth": 2,
+          "text": "2col: theme=\"panel\" and cellTheme=\"panel\""
+        },
+        {
+          "id": "first-column-3",
+          "depth": 3,
+          "text": "First Column"
+        },
+        {
+          "id": "second-column-3",
+          "depth": 3,
+          "text": "Second Column"
+        },
+        {
+          "id": "3col-theme-default",
+          "depth": 2,
+          "text": "3col: theme=\"default\""
+        },
+        {
+          "id": "first",
+          "depth": 3,
+          "text": "First"
+        },
+        {
+          "id": "second",
+          "depth": 3,
+          "text": "Second"
+        },
+        {
+          "id": "third",
+          "depth": 3,
+          "text": "Third"
+        },
+        {
+          "id": "3col-theme-panel",
+          "depth": 2,
+          "text": "3col: theme=\"panel\""
+        },
+        {
+          "id": "first-1",
+          "depth": 3,
+          "text": "First"
+        },
+        {
+          "id": "second-1",
+          "depth": 3,
+          "text": "Second"
+        },
+        {
+          "id": "third-1",
+          "depth": 3,
+          "text": "Third"
+        },
+        {
+          "id": "3col-celltheme-panel",
+          "depth": 2,
+          "text": "3col: cellTheme=\"panel\""
+        },
+        {
+          "id": "first-2",
+          "depth": 3,
+          "text": "First"
+        },
+        {
+          "id": "second-2",
+          "depth": 3,
+          "text": "Second"
+        },
+        {
+          "id": "third-2",
+          "depth": 3,
+          "text": "Third"
+        },
+        {
+          "id": "3col-theme-panel-and-celltheme-panel",
+          "depth": 2,
+          "text": "3col: theme=\"panel\" and cellTheme=\"panel\""
+        },
+        {
+          "id": "first-3",
+          "depth": 3,
+          "text": "First"
+        },
+        {
+          "id": "second-3",
+          "depth": 3,
+          "text": "Second"
+        },
+        {
+          "id": "third-3",
+          "depth": 3,
+          "text": "Third"
+        },
+        {
+          "id": "2col-unequal-content-lengths",
+          "depth": 2,
+          "text": "2col: unequal content lengths"
+        },
+        {
+          "id": "short-cell",
+          "depth": 3,
+          "text": "Short Cell"
+        },
+        {
+          "id": "long-cell",
+          "depth": 3,
+          "text": "Long Cell"
+        },
+        {
+          "id": "2col-deeper-headings-stay-inside-a-cell",
+          "depth": 2,
+          "text": "2col: deeper headings stay inside a cell"
+        },
+        {
+          "id": "authoring",
+          "depth": 3,
+          "text": "Authoring"
+        },
+        {
+          "id": "a-level-4-subheading",
+          "depth": 4,
+          "text": "A Level 4 Subheading"
+        },
+        {
+          "id": "rendering",
+          "depth": 3,
+          "text": "Rendering"
+        },
+        {
+          "id": "another-subheading",
+          "depth": 4,
+          "text": "Another Subheading"
+        },
+        {
+          "id": "2col-code-lists-and-callouts-in-cells",
+          "depth": 2,
+          "text": "2col: code, lists, and callouts in cells"
+        },
+        {
+          "id": "field-content",
+          "depth": 3,
+          "text": "Field Content"
+        },
+        {
+          "id": "block-content",
+          "depth": 3,
+          "text": "Block Content"
+        },
+        {
+          "id": "2col-closed-with-endcol",
+          "depth": 2,
+          "text": "2col: closed with :::endcol"
+        },
+        {
+          "id": "left",
+          "depth": 3,
+          "text": "Left"
+        },
+        {
+          "id": "right",
+          "depth": 3,
+          "text": "Right"
+        },
+        {
+          "id": "cells-explicit-cells-with-mixed-themes",
+          "depth": 2,
+          "text": "Cells: explicit cells with mixed themes"
+        },
+        {
+          "id": "panel-cell",
+          "depth": 3,
+          "text": "Panel Cell"
+        },
+        {
+          "id": "default-cell",
+          "depth": 3,
+          "text": "Default Cell"
+        },
+        {
+          "id": "cells-explicit-cells-in-a-3col-panel-grid",
+          "depth": 2,
+          "text": "Cells: explicit cells in a 3col panel grid"
+        },
+        {
+          "id": "cells-explicit-cells-override-celltheme",
+          "depth": 2,
+          "text": "Cells: explicit cells override cellTheme"
+        },
+        {
+          "id": "cell-standalone-cell-outside-a-grid",
+          "depth": 2,
+          "text": "Cell: standalone cell outside a grid"
+        },
+        {
+          "id": "standalone-cell",
+          "depth": 3,
+          "text": "Standalone Cell"
+        },
+        {
+          "id": "grid-opened-under-an-h3-so-h4-headings-start-cells",
+          "depth": 2,
+          "text": "Grid: opened under an h3, so h4 headings start cells"
+        },
+        {
+          "id": "grid-under-a-level-3-heading",
+          "depth": 3,
+          "text": "Grid Under A Level 3 Heading"
+        },
+        {
+          "id": "cell-from-an-h4",
+          "depth": 4,
+          "text": "Cell From An h4"
+        },
+        {
+          "id": "second-cell-from-an-h4",
+          "depth": 4,
+          "text": "Second Cell From An h4"
+        },
+        {
+          "id": "section-with-a-grid-inside",
+          "depth": 2,
+          "text": "Section: with a grid inside"
+        },
+        {
+          "id": "product-documentation",
+          "depth": 2,
+          "text": "Product Documentation"
+        },
+        {
+          "id": "authoring-1",
+          "depth": 3,
+          "text": "Authoring"
+        },
+        {
+          "id": "rendering-1",
+          "depth": 3,
+          "text": "Rendering"
+        },
+        {
+          "id": "section-with-a-3col-grid-and-h2-paragraph",
+          "depth": 2,
+          "text": "Section: with a 3col grid and h2 + paragraph"
+        },
+        {
+          "id": "three-reasons-to-use-it",
+          "depth": 2,
+          "text": "Three Reasons To Use It"
+        },
+        {
+          "id": "portable",
+          "depth": 3,
+          "text": "Portable"
+        },
+        {
+          "id": "structured",
+          "depth": 3,
+          "text": "Structured"
+        },
+        {
+          "id": "fast",
+          "depth": 3,
+          "text": "Fast"
+        },
+        {
+          "id": "section-with-nested-cards-landing-page",
+          "depth": 2,
+          "text": "Section: with nested cards (landing page)"
+        },
+        {
+          "id": "build-docs-without-losing-markdown",
+          "depth": 2,
+          "text": "Build Docs Without Losing Markdown"
+        },
+        {
+          "id": "section-default-theme-with-cards-and-buttons-hero",
+          "depth": 2,
+          "text": "Section: default theme with cards and buttons (hero)"
+        },
+        {
+          "id": "ship-docs-faster",
+          "depth": 2,
+          "text": "Ship Docs Faster"
+        },
+        {
+          "id": "sections-stacked-back-to-back",
+          "depth": 2,
+          "text": "Sections: stacked back to back"
+        },
+        {
+          "id": "first-stacked-section",
+          "depth": 2,
+          "text": "First Stacked Section"
+        },
+        {
+          "id": "second-stacked-section",
+          "depth": 2,
+          "text": "Second Stacked Section"
+        }
+      ],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        }
+      ],
+      "text": "Layout\n\nSections (:::section), grids (:::2col, :::3col), and cells (:::cell) in every built-in theme. Grids group cells by heading: a grid opened under a heading of depth N starts a new cell at every heading of depth N + 1. On this page each example is labelled with an h2, so ### headings start cells.\n\nSection: theme=\"default\"\n\nDefault Section\n\nThe default section theme is a soft panel. Its direct h1 and h2 children are styled large (text-4xl), so this heading should look like a hero title.\n\nA second paragraph inside the default section.\n\nSection: theme=\"muted\"\n\nMuted Section\n\nThe muted section theme has a quieter panel and no special heading sizing.\n\nSection: theme=\"panel\"\n\nPanel Section\n\nThe panel section theme uses the solid panel surface.\n\nSection: h1 inside a default section\n\nA Level 1 Heading In A Section\n\nThe default theme styles a direct h1 the same way as a direct h2.\n\nSection: h3 and h4 inside a section\n\nA Level 3 Heading In A Section\n\nDeeper headings keep their normal prose sizes inside sections.\n\nA Level 4 Heading In A Section\n\nBody text under a level 4 heading.\n\nSection: closed with :::endsection\n\nClosed With endsection\n\n:::endsection closes the section and any grid still open inside it.\n\nSection: closed with :::end\n\nClosed With end\n\n:::end is an alias of :::endsection.\n\n2col: theme=\"default\"\n\nFirst Column\n\nThe default columns theme is a bare grid with no surface.\n\nSecond Column\n\nEach ### heading starts a new cell.\n\n2col: theme=\"panel\"\n\nFirst Column\n\nThe panel columns theme wraps the whole grid in a muted panel.\n\nSecond Column\n\nCells inside stay unthemed.\n\n2col: cellTheme=\"panel\"\n\nFirst Column\n\ncellTheme=\"panel\" gives every generated cell a muted panel.\n\nSecond Column\n\nThe grid itself has no surface.\n\n2col: theme=\"panel\" and cellTheme=\"panel\"\n\nFirst Column\n\nPanel cells inside a panel grid: check that the nested surfaces are still distinguishable.\n\nSecond Column\n\nSecond panel cell.\n\n3col: theme=\"default\"\n\nFirst\n\nOne.\n\nSecond\n\nTwo.\n\nThird\n\nThree.\n\n3col: theme=\"panel\"\n\nFirst\n\nOne.\n\nSecond\n\nTwo.\n\nThird\n\nThree.\n\n3col: cellTheme=\"panel\"\n\nFirst\n\nOne.\n\nSecond\n\nTwo.\n\nThird\n\nThree.\n\n3col: theme=\"panel\" and cellTheme=\"panel\"\n\nFirst\n\nOne.\n\nSecond\n\nTwo.\n\nThird\n\nThree.\n\n2col: unequal content lengths\n\nShort Cell\n\nOne line.\n\nLong Cell\n\nA much longer cell that runs on for several sentences so the two cells differ in height. Check whether the shorter panel stretches to match its neighbour or shrinks to its content, and whether either looks intentional.\n\nA second paragraph in the long cell.\n\n2col: deeper headings stay inside a cell\n\nAuthoring\n\nAuthors write plain Markdown.\n\nA Level 4 Subheading\n\nLevel 4 headings stay inside the current cell instead of starting a new one.\n\nRendering\n\nThe renderer adds structure.\n\nAnother Subheading\n\nStill inside the second cell.\n\n2col: code, lists, and callouts in cells\n\nField Content\n\nUse direct Markdown fields for articles, posts, and docs.\n\nPosts\n\nDocs pages\n\nRelease notes\n\n<MarkdownRenderer collectionSlug=\"posts\" markdown={post.content} />\n\nBlock Content\n\nUse the Markdown block inside layout builders.\n\nPlain Markdown\n\nAuthors keep readable source.\n\nconst block = { blockType: 'vlMdBlock' }\n\n2col: closed with :::endcol\n\nLeft\n\n:::endcol explicitly closes the active grid.\n\nRight\n\nThe paragraph after the grid is back at the top level.\n\nThis paragraph follows a grid closed with :::endcol.\n\nCells: explicit cells with mixed themes\n\nPanel Cell\n\nAn explicit :::cell with theme=\"panel\".\n\nDefault Cell\n\nAn explicit :::cell with the default theme.\n\nCells: explicit cells in a 3col panel grid\n\nFirst explicit panel cell, without a heading.\n\nSecond explicit cell, default theme.\n\nThird explicit panel cell.\n\nCells: explicit cells override cellTheme\n\nInherits cellTheme=\"panel\" from the grid.\n\nOverrides the grid with theme=\"default\".\n\nInherits again.\n\nCell: standalone cell outside a grid\n\nStandalone Cell\n\nA :::cell outside a grid still renders with its theme.\n\nGrid: opened under an h3, so h4 headings start cells\n\nGrid Under A Level 3 Heading\n\nCell From An h4\n\nBecause the grid opened under an ### heading, #### headings start the cells.\n\nSecond Cell From An h4\n\nThe cell theme styles a direct h4 at text-lg.\n\nSection: with a grid inside\n\nProduct Documentation\n\nAn intro paragraph inside the section, above the grid.\n\nAuthoring\n\nPlain Markdown\n\nAuthors keep readable source.\n\nRendering\n\n<MarkdownRenderer markdown={content} />\n\nA tail paragraph inside the section, after the grid.\n\nSection: with a 3col grid and h2 + paragraph\n\nThree Reasons To Use It\n\nShort supporting copy under the section title.\n\nPortable\n\nContent stays Markdown.\n\nStructured\n\nDirectives add layout without JSON.\n\nFast\n\nRendered on the server.\n\nSection: with nested cards (landing page)\n\nBuild Docs Without Losing Markdown\n\nDirectives give the renderer enough structure for landing-page sections while authors keep writing plain Markdown.\n\nMarkdown Field\n\nPortable Markdown content with live preview.\n\nDirective Autocomplete\n\nSnippets, placeholders, and lightweight diagnostics.\n\nServer Rendered\n\nShiki code blocks, heading anchors, TOCs, and themed directives.\n\nSection: default theme with cards and buttons (hero)\n\nShip Docs Faster\n\nA hero-style section: a large h2, a paragraph, a button row, then a card grid.\n\nGet Started\n\nRead the Docs\n\nInstall\n\nOne package, one plugin call.\n\nRender\n\nOne server component.\n\nSections: stacked back to back\n\nFirst Stacked Section\n\nCheck the vertical gap between adjacent sections.\n\nSecond Stacked Section\n\nThe sections have large outer margins (my-12).\n\nA closing paragraph after the last section.",
+      "warnings": [
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\"."
+      ]
+    }
+  },
+  "source": "dev/demos/layout.md"
+}

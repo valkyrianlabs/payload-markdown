@@ -8,6 +8,18 @@ import { layoutDirectiveRegistry } from '../../directives/registry.js'
 import { getDirectiveThemeNames } from '../../directives/themes.js'
 import { getEditorPaletteNames } from '../directiveConfig.js'
 
+/** `::name` for leaf directives, `:::name` otherwise (completion details). */
+function getMarkerPrefix(name: string): string {
+  return layoutDirectiveRegistry.isLeafDirectiveName(name) ? `::${name}` : `:::${name}`
+}
+
+// `::name` lines of the registry's leaf directives (button, badge).
+const LEAF_NAMES_PATTERN = layoutDirectiveRegistry.leafDirectiveNames.join('|')
+const LEAF_ATTRIBUTES_BEFORE_CURSOR = new RegExp(
+  `^\\s*::(${LEAF_NAMES_PATTERN})(?:\\[[^\\]]*\\])?\\s*\\{([^}]*)$`,
+)
+const LEAF_ATTRIBUTES_OPEN = new RegExp(`^\\s*::(${LEAF_NAMES_PATTERN})(?:\\[[^\\]]*\\])?\\s*\\{`)
+
 export function getDirectiveCompletionOptions() {
   return layoutDirectiveRegistry.getPublicDefinitions().flatMap((definition) => {
     const label = definition.editor.label.startsWith(':')
@@ -40,7 +52,7 @@ export function getDirectiveCompletionOptions() {
 export function getDirectiveAttributeCompletionOptions(name: string): Completion[] {
   const definition = layoutDirectiveRegistry.get(name)
   const attributes = definition?.allowedAttributes ?? []
-  const detailPrefix = name === 'button' || name === 'badge' ? `::${name}` : `:::${name}`
+  const detailPrefix = getMarkerPrefix(name)
 
   return attributes.map((attribute) =>
     snippetCompletion(`${attribute}="\${${attribute}}"`, {
@@ -58,7 +70,7 @@ export function getDirectiveThemeValueCompletionOptions(
 ): Completion[] {
   const definition = layoutDirectiveRegistry.get(name)
   const groupName = definition?.themeAttributes?.[attribute]
-  const detailPrefix = name === 'button' || name === 'badge' ? `::${name}` : `:::${name}`
+  const detailPrefix = getMarkerPrefix(name)
 
   if (attribute === 'palette' || attribute === 'iconPalette') return getPaletteCompletionOptions(config)
 
@@ -97,7 +109,7 @@ function attributeCompletionSource(
   const line = context.state.doc.lineAt(context.pos)
   const beforeCursor = line.text.slice(0, context.pos - line.from)
   const containerMatch = beforeCursor.match(/^\s*:::(\w+)(?:\[[^\]]*\])?\s*\{([^}]*)$/)
-  const leafMatch = beforeCursor.match(/^\s*::(button|badge)(?:\[[^\]]*\])?\s*\{([^}]*)$/)
+  const leafMatch = beforeCursor.match(LEAF_ATTRIBUTES_BEFORE_CURSOR)
   const multilineMatch =
     containerMatch || leafMatch
       ? null
@@ -176,7 +188,7 @@ function findOpenDirectiveAttributeBlock(
         attributesBeforeCursor,
       }
 
-    const leafMatch = previousLine.match(/^\s*::(button|badge)(?:\[[^\]]*\])?\s*\{/)
+    const leafMatch = previousLine.match(LEAF_ATTRIBUTES_OPEN)
     if (leafMatch)
       return {
         name: leafMatch[1],

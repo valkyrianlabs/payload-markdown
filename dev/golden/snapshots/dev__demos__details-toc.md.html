@@ -1,0 +1,317 @@
+<h1 id="details-and-table-of-contents" data-heading-anchor="details-and-table-of-contents">Details And Table Of Contents</h1>
+<p>Native disclosure blocks (<code>:::details</code>) in every theme, open and closed, with nested content; and generated tables of contents (<code>:::toc</code>) in every theme and at several depths. A TOC lists every heading in the document up to its depth, including the <code>h1</code>, as one flat list.</p>
+<h2 id="table-of-contents" data-heading-anchor="table-of-contents">Table Of Contents</h2>
+<h3 id="toc-no-attributes-default-title-depth-3-default-theme" data-heading-anchor="toc-no-attributes-default-title-depth-3-default-theme">TOC: no attributes (default title, depth 3, default theme)</h3>
+<nav data-vl-layout="toc" aria-label="On this page" data-directive="toc" data-theme="default" data-title="On this page" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3 text-[0.95rem]"><p>On this page</p><ol>
+<li data-toc-level="0"><a href="#details-and-table-of-contents">Details And Table Of Contents</a></li>
+<li data-toc-level="1"><a href="#table-of-contents">Table Of Contents</a></li>
+<li data-toc-level="2"><a href="#toc-no-attributes-default-title-depth-3-default-theme">TOC: no attributes (default title, depth 3, default theme)</a></li>
+<li data-toc-level="2"><a href="#toc-theme-compact-with-a-custom-label">TOC: theme="compact" with a custom label</a></li>
+<li data-toc-level="2"><a href="#toc-theme-sidebar">TOC: theme="sidebar"</a></li>
+<li data-toc-level="2"><a href="#toc-legacy-title-attribute">TOC: legacy title attribute</a></li>
+<li data-toc-level="2"><a href="#toc-depth-1-only-the-h1">TOC: depth="1" (only the h1)</a></li>
+<li data-toc-level="2"><a href="#toc-depth-2">TOC: depth="2"</a></li>
+<li data-toc-level="2"><a href="#toc-depth-4">TOC: depth="4"</a></li>
+<li data-toc-level="2"><a href="#toc-depth-6-every-heading">TOC: depth="6" (every heading)</a></li>
+<li data-toc-level="2"><a href="#toc-a-long-label">TOC: a long label</a></li>
+<li data-toc-level="1"><a href="#details">Details</a></li>
+<li data-toc-level="2"><a href="#details-closed-default-theme">Details: closed, default theme</a></li>
+<li data-toc-level="2"><a href="#details-open-true-default-theme">Details: open="true", default theme</a></li>
+<li data-toc-level="2"><a href="#details-no-label-default-summary-text">Details: no label (default summary text)</a></li>
+<li data-toc-level="2"><a href="#details-legacy-title-attribute">Details: legacy title attribute</a></li>
+<li data-toc-level="2"><a href="#details-theme-default-open">Details: theme="default", open</a></li>
+<li data-toc-level="2"><a href="#details-theme-muted-open">Details: theme="muted", open</a></li>
+<li data-toc-level="2"><a href="#details-theme-glass-open">Details: theme="glass", open</a></li>
+<li data-toc-level="2"><a href="#details-every-theme-closed">Details: every theme, closed</a></li>
+<li data-toc-level="2"><a href="#details-code-and-lists-inside-open">Details: code and lists inside, open</a></li>
+<li data-toc-level="2"><a href="#details-long-body-glass-open">Details: long body, glass, open</a></li>
+<li data-toc-level="2"><a href="#details-nested-details-and-a-callout">Details: nested details and a callout</a></li>
+<li data-toc-level="2"><a href="#details-long-summary-text">Details: long summary text</a></li>
+<li data-toc-level="2"><a href="#details-stacked-back-to-back">Details: stacked back to back</a></li>
+<li data-toc-level="1"><a href="#sample-headings-for-the-toc">Sample Headings For The TOC</a></li>
+<li data-toc-level="2"><a href="#getting-started">Getting Started</a></li>
+<li data-toc-level="2"><a href="#configuration">Configuration</a></li>
+<li data-toc-level="2"><a href="#rendering">Rendering</a></li>
+<li data-toc-level="1"><a href="#duplicate-headings">Duplicate Headings</a></li>
+<li data-toc-level="2"><a href="#install">Install</a></li>
+<li data-toc-level="2"><a href="#install-1">Install</a></li>
+<li data-toc-level="1"><a href="#last-section">Last Section</a></li>
+</ol></nav>
+<h3 id="toc-theme-compact-with-a-custom-label" data-heading-anchor="toc-theme-compact-with-a-custom-label">TOC: theme="compact" with a custom label</h3>
+<nav data-vl-layout="toc" aria-label="Contents" data-directive="toc" data-theme="compact" data-title="Contents" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-compact my-4 rounded-lg border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-3 py-2 text-sm"><p>Contents</p><ol>
+<li data-toc-level="0"><a href="#details-and-table-of-contents">Details And Table Of Contents</a></li>
+<li data-toc-level="1"><a href="#table-of-contents">Table Of Contents</a></li>
+<li data-toc-level="2"><a href="#toc-no-attributes-default-title-depth-3-default-theme">TOC: no attributes (default title, depth 3, default theme)</a></li>
+<li data-toc-level="2"><a href="#toc-theme-compact-with-a-custom-label">TOC: theme="compact" with a custom label</a></li>
+<li data-toc-level="2"><a href="#toc-theme-sidebar">TOC: theme="sidebar"</a></li>
+<li data-toc-level="2"><a href="#toc-legacy-title-attribute">TOC: legacy title attribute</a></li>
+<li data-toc-level="2"><a href="#toc-depth-1-only-the-h1">TOC: depth="1" (only the h1)</a></li>
+<li data-toc-level="2"><a href="#toc-depth-2">TOC: depth="2"</a></li>
+<li data-toc-level="2"><a href="#toc-depth-4">TOC: depth="4"</a></li>
+<li data-toc-level="2"><a href="#toc-depth-6-every-heading">TOC: depth="6" (every heading)</a></li>
+<li data-toc-level="2"><a href="#toc-a-long-label">TOC: a long label</a></li>
+<li data-toc-level="1"><a href="#details">Details</a></li>
+<li data-toc-level="2"><a href="#details-closed-default-theme">Details: closed, default theme</a></li>
+<li data-toc-level="2"><a href="#details-open-true-default-theme">Details: open="true", default theme</a></li>
+<li data-toc-level="2"><a href="#details-no-label-default-summary-text">Details: no label (default summary text)</a></li>
+<li data-toc-level="2"><a href="#details-legacy-title-attribute">Details: legacy title attribute</a></li>
+<li data-toc-level="2"><a href="#details-theme-default-open">Details: theme="default", open</a></li>
+<li data-toc-level="2"><a href="#details-theme-muted-open">Details: theme="muted", open</a></li>
+<li data-toc-level="2"><a href="#details-theme-glass-open">Details: theme="glass", open</a></li>
+<li data-toc-level="2"><a href="#details-every-theme-closed">Details: every theme, closed</a></li>
+<li data-toc-level="2"><a href="#details-code-and-lists-inside-open">Details: code and lists inside, open</a></li>
+<li data-toc-level="2"><a href="#details-long-body-glass-open">Details: long body, glass, open</a></li>
+<li data-toc-level="2"><a href="#details-nested-details-and-a-callout">Details: nested details and a callout</a></li>
+<li data-toc-level="2"><a href="#details-long-summary-text">Details: long summary text</a></li>
+<li data-toc-level="2"><a href="#details-stacked-back-to-back">Details: stacked back to back</a></li>
+<li data-toc-level="1"><a href="#sample-headings-for-the-toc">Sample Headings For The TOC</a></li>
+<li data-toc-level="2"><a href="#getting-started">Getting Started</a></li>
+<li data-toc-level="2"><a href="#configuration">Configuration</a></li>
+<li data-toc-level="2"><a href="#rendering">Rendering</a></li>
+<li data-toc-level="1"><a href="#duplicate-headings">Duplicate Headings</a></li>
+<li data-toc-level="2"><a href="#install">Install</a></li>
+<li data-toc-level="2"><a href="#install-1">Install</a></li>
+<li data-toc-level="1"><a href="#last-section">Last Section</a></li>
+</ol></nav>
+<h3 id="toc-theme-sidebar" data-heading-anchor="toc-theme-sidebar">TOC: theme="sidebar"</h3>
+<nav data-vl-layout="toc" aria-label="On this page" data-directive="toc" data-theme="sidebar" data-title="On this page" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-sidebar my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-4 py-3 text-[0.95rem]"><p>On this page</p><ol>
+<li data-toc-level="0"><a href="#details-and-table-of-contents">Details And Table Of Contents</a></li>
+<li data-toc-level="1"><a href="#table-of-contents">Table Of Contents</a></li>
+<li data-toc-level="2"><a href="#toc-no-attributes-default-title-depth-3-default-theme">TOC: no attributes (default title, depth 3, default theme)</a></li>
+<li data-toc-level="2"><a href="#toc-theme-compact-with-a-custom-label">TOC: theme="compact" with a custom label</a></li>
+<li data-toc-level="2"><a href="#toc-theme-sidebar">TOC: theme="sidebar"</a></li>
+<li data-toc-level="2"><a href="#toc-legacy-title-attribute">TOC: legacy title attribute</a></li>
+<li data-toc-level="2"><a href="#toc-depth-1-only-the-h1">TOC: depth="1" (only the h1)</a></li>
+<li data-toc-level="2"><a href="#toc-depth-2">TOC: depth="2"</a></li>
+<li data-toc-level="2"><a href="#toc-depth-4">TOC: depth="4"</a></li>
+<li data-toc-level="2"><a href="#toc-depth-6-every-heading">TOC: depth="6" (every heading)</a></li>
+<li data-toc-level="2"><a href="#toc-a-long-label">TOC: a long label</a></li>
+<li data-toc-level="1"><a href="#details">Details</a></li>
+<li data-toc-level="2"><a href="#details-closed-default-theme">Details: closed, default theme</a></li>
+<li data-toc-level="2"><a href="#details-open-true-default-theme">Details: open="true", default theme</a></li>
+<li data-toc-level="2"><a href="#details-no-label-default-summary-text">Details: no label (default summary text)</a></li>
+<li data-toc-level="2"><a href="#details-legacy-title-attribute">Details: legacy title attribute</a></li>
+<li data-toc-level="2"><a href="#details-theme-default-open">Details: theme="default", open</a></li>
+<li data-toc-level="2"><a href="#details-theme-muted-open">Details: theme="muted", open</a></li>
+<li data-toc-level="2"><a href="#details-theme-glass-open">Details: theme="glass", open</a></li>
+<li data-toc-level="2"><a href="#details-every-theme-closed">Details: every theme, closed</a></li>
+<li data-toc-level="2"><a href="#details-code-and-lists-inside-open">Details: code and lists inside, open</a></li>
+<li data-toc-level="2"><a href="#details-long-body-glass-open">Details: long body, glass, open</a></li>
+<li data-toc-level="2"><a href="#details-nested-details-and-a-callout">Details: nested details and a callout</a></li>
+<li data-toc-level="2"><a href="#details-long-summary-text">Details: long summary text</a></li>
+<li data-toc-level="2"><a href="#details-stacked-back-to-back">Details: stacked back to back</a></li>
+<li data-toc-level="1"><a href="#sample-headings-for-the-toc">Sample Headings For The TOC</a></li>
+<li data-toc-level="2"><a href="#getting-started">Getting Started</a></li>
+<li data-toc-level="2"><a href="#configuration">Configuration</a></li>
+<li data-toc-level="2"><a href="#rendering">Rendering</a></li>
+<li data-toc-level="1"><a href="#duplicate-headings">Duplicate Headings</a></li>
+<li data-toc-level="2"><a href="#install">Install</a></li>
+<li data-toc-level="2"><a href="#install-1">Install</a></li>
+<li data-toc-level="1"><a href="#last-section">Last Section</a></li>
+</ol></nav>
+<h3 id="toc-legacy-title-attribute" data-heading-anchor="toc-legacy-title-attribute">TOC: legacy title attribute</h3>
+<nav data-vl-layout="toc" aria-label="Title from the title attribute" data-directive="toc" data-theme="default" data-title="Title from the title attribute" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3 text-[0.95rem]"><p>Title from the title attribute</p><ol>
+<li data-toc-level="0"><a href="#details-and-table-of-contents">Details And Table Of Contents</a></li>
+<li data-toc-level="1"><a href="#table-of-contents">Table Of Contents</a></li>
+<li data-toc-level="1"><a href="#details">Details</a></li>
+<li data-toc-level="1"><a href="#sample-headings-for-the-toc">Sample Headings For The TOC</a></li>
+<li data-toc-level="1"><a href="#duplicate-headings">Duplicate Headings</a></li>
+<li data-toc-level="1"><a href="#last-section">Last Section</a></li>
+</ol></nav>
+<h3 id="toc-depth-1-only-the-h1" data-heading-anchor="toc-depth-1-only-the-h1">TOC: depth="1" (only the h1)</h3>
+<nav data-vl-layout="toc" aria-label="Depth 1" data-directive="toc" data-theme="default" data-title="Depth 1" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3 text-[0.95rem]"><p>Depth 1</p><ol>
+<li data-toc-level="0"><a href="#details-and-table-of-contents">Details And Table Of Contents</a></li>
+</ol></nav>
+<h3 id="toc-depth-2" data-heading-anchor="toc-depth-2">TOC: depth="2"</h3>
+<nav data-vl-layout="toc" aria-label="Depth 2" data-directive="toc" data-theme="compact" data-title="Depth 2" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-compact my-4 rounded-lg border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-3 py-2 text-sm"><p>Depth 2</p><ol>
+<li data-toc-level="0"><a href="#details-and-table-of-contents">Details And Table Of Contents</a></li>
+<li data-toc-level="1"><a href="#table-of-contents">Table Of Contents</a></li>
+<li data-toc-level="1"><a href="#details">Details</a></li>
+<li data-toc-level="1"><a href="#sample-headings-for-the-toc">Sample Headings For The TOC</a></li>
+<li data-toc-level="1"><a href="#duplicate-headings">Duplicate Headings</a></li>
+<li data-toc-level="1"><a href="#last-section">Last Section</a></li>
+</ol></nav>
+<h3 id="toc-depth-4" data-heading-anchor="toc-depth-4">TOC: depth="4"</h3>
+<nav data-vl-layout="toc" aria-label="Depth 4" data-directive="toc" data-theme="sidebar" data-title="Depth 4" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-sidebar my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-4 py-3 text-[0.95rem]"><p>Depth 4</p><ol>
+<li data-toc-level="0"><a href="#details-and-table-of-contents">Details And Table Of Contents</a></li>
+<li data-toc-level="1"><a href="#table-of-contents">Table Of Contents</a></li>
+<li data-toc-level="2"><a href="#toc-no-attributes-default-title-depth-3-default-theme">TOC: no attributes (default title, depth 3, default theme)</a></li>
+<li data-toc-level="2"><a href="#toc-theme-compact-with-a-custom-label">TOC: theme="compact" with a custom label</a></li>
+<li data-toc-level="2"><a href="#toc-theme-sidebar">TOC: theme="sidebar"</a></li>
+<li data-toc-level="2"><a href="#toc-legacy-title-attribute">TOC: legacy title attribute</a></li>
+<li data-toc-level="2"><a href="#toc-depth-1-only-the-h1">TOC: depth="1" (only the h1)</a></li>
+<li data-toc-level="2"><a href="#toc-depth-2">TOC: depth="2"</a></li>
+<li data-toc-level="2"><a href="#toc-depth-4">TOC: depth="4"</a></li>
+<li data-toc-level="2"><a href="#toc-depth-6-every-heading">TOC: depth="6" (every heading)</a></li>
+<li data-toc-level="2"><a href="#toc-a-long-label">TOC: a long label</a></li>
+<li data-toc-level="1"><a href="#details">Details</a></li>
+<li data-toc-level="2"><a href="#details-closed-default-theme">Details: closed, default theme</a></li>
+<li data-toc-level="2"><a href="#details-open-true-default-theme">Details: open="true", default theme</a></li>
+<li data-toc-level="2"><a href="#details-no-label-default-summary-text">Details: no label (default summary text)</a></li>
+<li data-toc-level="2"><a href="#details-legacy-title-attribute">Details: legacy title attribute</a></li>
+<li data-toc-level="2"><a href="#details-theme-default-open">Details: theme="default", open</a></li>
+<li data-toc-level="2"><a href="#details-theme-muted-open">Details: theme="muted", open</a></li>
+<li data-toc-level="2"><a href="#details-theme-glass-open">Details: theme="glass", open</a></li>
+<li data-toc-level="2"><a href="#details-every-theme-closed">Details: every theme, closed</a></li>
+<li data-toc-level="2"><a href="#details-code-and-lists-inside-open">Details: code and lists inside, open</a></li>
+<li data-toc-level="2"><a href="#details-long-body-glass-open">Details: long body, glass, open</a></li>
+<li data-toc-level="2"><a href="#details-nested-details-and-a-callout">Details: nested details and a callout</a></li>
+<li data-toc-level="2"><a href="#details-long-summary-text">Details: long summary text</a></li>
+<li data-toc-level="2"><a href="#details-stacked-back-to-back">Details: stacked back to back</a></li>
+<li data-toc-level="1"><a href="#sample-headings-for-the-toc">Sample Headings For The TOC</a></li>
+<li data-toc-level="2"><a href="#getting-started">Getting Started</a></li>
+<li data-toc-level="3"><a href="#requirements">Requirements</a></li>
+<li data-toc-level="3"><a href="#installation">Installation</a></li>
+<li data-toc-level="2"><a href="#configuration">Configuration</a></li>
+<li data-toc-level="3"><a href="#collections">Collections</a></li>
+<li data-toc-level="3"><a href="#themes">Themes</a></li>
+<li data-toc-level="2"><a href="#rendering">Rendering</a></li>
+<li data-toc-level="3"><a href="#server-component">Server Component</a></li>
+<li data-toc-level="3"><a href="#headless-rendering">Headless Rendering</a></li>
+<li data-toc-level="1"><a href="#duplicate-headings">Duplicate Headings</a></li>
+<li data-toc-level="2"><a href="#install">Install</a></li>
+<li data-toc-level="2"><a href="#install-1">Install</a></li>
+<li data-toc-level="1"><a href="#last-section">Last Section</a></li>
+</ol></nav>
+<h3 id="toc-depth-6-every-heading" data-heading-anchor="toc-depth-6-every-heading">TOC: depth="6" (every heading)</h3>
+<nav data-vl-layout="toc" aria-label="Depth 6" data-directive="toc" data-theme="default" data-title="Depth 6" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3 text-[0.95rem]"><p>Depth 6</p><ol>
+<li data-toc-level="0"><a href="#details-and-table-of-contents">Details And Table Of Contents</a></li>
+<li data-toc-level="1"><a href="#table-of-contents">Table Of Contents</a></li>
+<li data-toc-level="2"><a href="#toc-no-attributes-default-title-depth-3-default-theme">TOC: no attributes (default title, depth 3, default theme)</a></li>
+<li data-toc-level="2"><a href="#toc-theme-compact-with-a-custom-label">TOC: theme="compact" with a custom label</a></li>
+<li data-toc-level="2"><a href="#toc-theme-sidebar">TOC: theme="sidebar"</a></li>
+<li data-toc-level="2"><a href="#toc-legacy-title-attribute">TOC: legacy title attribute</a></li>
+<li data-toc-level="2"><a href="#toc-depth-1-only-the-h1">TOC: depth="1" (only the h1)</a></li>
+<li data-toc-level="2"><a href="#toc-depth-2">TOC: depth="2"</a></li>
+<li data-toc-level="2"><a href="#toc-depth-4">TOC: depth="4"</a></li>
+<li data-toc-level="2"><a href="#toc-depth-6-every-heading">TOC: depth="6" (every heading)</a></li>
+<li data-toc-level="2"><a href="#toc-a-long-label">TOC: a long label</a></li>
+<li data-toc-level="1"><a href="#details">Details</a></li>
+<li data-toc-level="2"><a href="#details-closed-default-theme">Details: closed, default theme</a></li>
+<li data-toc-level="2"><a href="#details-open-true-default-theme">Details: open="true", default theme</a></li>
+<li data-toc-level="2"><a href="#details-no-label-default-summary-text">Details: no label (default summary text)</a></li>
+<li data-toc-level="2"><a href="#details-legacy-title-attribute">Details: legacy title attribute</a></li>
+<li data-toc-level="2"><a href="#details-theme-default-open">Details: theme="default", open</a></li>
+<li data-toc-level="2"><a href="#details-theme-muted-open">Details: theme="muted", open</a></li>
+<li data-toc-level="2"><a href="#details-theme-glass-open">Details: theme="glass", open</a></li>
+<li data-toc-level="2"><a href="#details-every-theme-closed">Details: every theme, closed</a></li>
+<li data-toc-level="2"><a href="#details-code-and-lists-inside-open">Details: code and lists inside, open</a></li>
+<li data-toc-level="2"><a href="#details-long-body-glass-open">Details: long body, glass, open</a></li>
+<li data-toc-level="2"><a href="#details-nested-details-and-a-callout">Details: nested details and a callout</a></li>
+<li data-toc-level="2"><a href="#details-long-summary-text">Details: long summary text</a></li>
+<li data-toc-level="2"><a href="#details-stacked-back-to-back">Details: stacked back to back</a></li>
+<li data-toc-level="1"><a href="#sample-headings-for-the-toc">Sample Headings For The TOC</a></li>
+<li data-toc-level="2"><a href="#getting-started">Getting Started</a></li>
+<li data-toc-level="3"><a href="#requirements">Requirements</a></li>
+<li data-toc-level="3"><a href="#installation">Installation</a></li>
+<li data-toc-level="2"><a href="#configuration">Configuration</a></li>
+<li data-toc-level="3"><a href="#collections">Collections</a></li>
+<li data-toc-level="4"><a href="#collection-scope">Collection Scope</a></li>
+<li data-toc-level="5"><a href="#scope-precedence">Scope Precedence</a></li>
+<li data-toc-level="3"><a href="#themes">Themes</a></li>
+<li data-toc-level="2"><a href="#rendering">Rendering</a></li>
+<li data-toc-level="3"><a href="#server-component">Server Component</a></li>
+<li data-toc-level="3"><a href="#headless-rendering">Headless Rendering</a></li>
+<li data-toc-level="1"><a href="#duplicate-headings">Duplicate Headings</a></li>
+<li data-toc-level="2"><a href="#install">Install</a></li>
+<li data-toc-level="2"><a href="#install-1">Install</a></li>
+<li data-toc-level="1"><a href="#last-section">Last Section</a></li>
+</ol></nav>
+<h3 id="toc-a-long-label" data-heading-anchor="toc-a-long-label">TOC: a long label</h3>
+<nav data-vl-layout="toc" aria-label="A deliberately long table of contents label that may wrap on small screens" data-directive="toc" data-theme="compact" data-title="A deliberately long table of contents label that may wrap on small screens" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-compact my-4 rounded-lg border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-3 py-2 text-sm"><p>A deliberately long table of contents label that may wrap on small screens</p><ol>
+<li data-toc-level="0"><a href="#details-and-table-of-contents">Details And Table Of Contents</a></li>
+<li data-toc-level="1"><a href="#table-of-contents">Table Of Contents</a></li>
+<li data-toc-level="1"><a href="#details">Details</a></li>
+<li data-toc-level="1"><a href="#sample-headings-for-the-toc">Sample Headings For The TOC</a></li>
+<li data-toc-level="1"><a href="#duplicate-headings">Duplicate Headings</a></li>
+<li data-toc-level="1"><a href="#last-section">Last Section</a></li>
+</ol></nav>
+<h2 id="details" data-heading-anchor="details">Details</h2>
+<h3 id="details-closed-default-theme" data-heading-anchor="details-closed-default-theme">Details: closed, default theme</h3>
+<details data-vl-layout="details" data-directive="details" data-theme="default" data-title="Closed by default" class="vl-md-details vl-md-details--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Closed by default</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>This content is hidden until the summary is clicked.</p></div></details>
+<h3 id="details-open-true-default-theme" data-heading-anchor="details-open-true-default-theme">Details: open="true", default theme</h3>
+<details data-vl-layout="details" data-directive="details" data-theme="default" data-title="Open by default" open class="vl-md-details vl-md-details--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Open by default</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>This content is visible on first render.</p></div></details>
+<h3 id="details-no-label-default-summary-text" data-heading-anchor="details-no-label-default-summary-text">Details: no label (default summary text)</h3>
+<details data-vl-layout="details" data-directive="details" data-theme="default" data-title="Details" class="vl-md-details vl-md-details--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Details</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>With no label the summary reads "Details".</p></div></details>
+<h3 id="details-legacy-title-attribute" data-heading-anchor="details-legacy-title-attribute">Details: legacy title attribute</h3>
+<details data-vl-layout="details" data-directive="details" data-theme="default" data-title="Title from the title attribute" open class="vl-md-details vl-md-details--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Title from the title attribute</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>The older <code>title=""</code> form still sets the summary.</p></div></details>
+<h3 id="details-theme-default-open" data-heading-anchor="details-theme-default-open">Details: theme="default", open</h3>
+<details data-vl-layout="details" data-directive="details" data-theme="default" data-title="Default theme" open class="vl-md-details vl-md-details--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Default theme</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>The default details theme uses the solid panel surface.</p></div></details>
+<h3 id="details-theme-muted-open" data-heading-anchor="details-theme-muted-open">Details: theme="muted", open</h3>
+<details data-vl-layout="details" data-directive="details" data-theme="muted" data-title="Muted theme" open class="vl-md-details vl-md-details--theme-muted my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Muted theme</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>The muted details theme uses a quieter panel.</p></div></details>
+<h3 id="details-theme-glass-open" data-heading-anchor="details-theme-glass-open">Details: theme="glass", open</h3>
+<details data-vl-layout="details" data-directive="details" data-theme="glass" data-title="Glass theme" open class="vl-md-details vl-md-details--theme-glass my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:color-mix(in_oklab,var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))_70%,transparent)] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.32)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] backdrop-blur-xl px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Glass theme</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>The glass details theme uses the translucent panel.</p></div></details>
+<h3 id="details-every-theme-closed" data-heading-anchor="details-every-theme-closed">Details: every theme, closed</h3>
+<details data-vl-layout="details" data-directive="details" data-theme="default" data-title="Default theme, closed" class="vl-md-details vl-md-details--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Default theme, closed</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>Hidden.</p></div></details>
+<details data-vl-layout="details" data-directive="details" data-theme="muted" data-title="Muted theme, closed" class="vl-md-details vl-md-details--theme-muted my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Muted theme, closed</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>Hidden.</p></div></details>
+<details data-vl-layout="details" data-directive="details" data-theme="glass" data-title="Glass theme, closed" class="vl-md-details vl-md-details--theme-glass my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:color-mix(in_oklab,var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))_70%,transparent)] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.32)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] backdrop-blur-xl px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Glass theme, closed</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>Hidden.</p></div></details>
+<h3 id="details-code-and-lists-inside-open" data-heading-anchor="details-code-and-lists-inside-open">Details: code and lists inside, open</h3>
+<details data-vl-layout="details" data-directive="details" data-theme="default" data-title="Install from source" open class="vl-md-details vl-md-details--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Install from source</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><ol>
+<li>Clone the repository.</li>
+<li>Install dependencies.</li>
+<li>Run:</li>
+</ol><pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#B392F0">pnpm</span><span style="color:#9ECBFF"> install</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#B392F0">pnpm</span><span style="color:#9ECBFF"> build</span></span></code></pre><p>Unordered notes:</p><ul>
+<li>Node 20 or newer</li>
+<li>pnpm 9
+<ul>
+<li>Corepack works too</li>
+</ul>
+</li>
+</ul><pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#F97583">export</span><span style="color:#F97583"> default</span><span style="color:#B392F0"> buildConfig</span><span style="color:#E1E4E8">({</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">  plugins: [</span><span style="color:#B392F0">payloadMarkdown</span><span style="color:#E1E4E8">()],</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">})</span></span></code></pre></div></details>
+<h3 id="details-long-body-glass-open" data-heading-anchor="details-long-body-glass-open">Details: long body, glass, open</h3>
+<details data-vl-layout="details" data-directive="details" data-theme="glass" data-title="Migration notes for older versions" open class="vl-md-details vl-md-details--theme-glass my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:color-mix(in_oklab,var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))_70%,transparent)] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.32)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] backdrop-blur-xl px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Migration notes for older versions</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>Migration notes often run long. This paragraph wraps across several lines so the padding inside the disclosure and the gap between the summary and the body can be judged at different widths.</p><p>A second paragraph with <strong>bold</strong>, <em>italic</em>, <code>inline code</code>, and a <a href="/posts">link</a>.</p><blockquote>
+<p>A blockquote inside details.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Old option</th><th>New option</th></tr></thead><tbody><tr><td><code>config.options.langs</code></td><td><code>code.langs</code></td></tr><tr><td><code>config.options.theme</code></td><td><code>code.shikiTheme</code></td></tr></tbody></table></div></div></details>
+<h3 id="details-nested-details-and-a-callout" data-heading-anchor="details-nested-details-and-a-callout">Details: nested details and a callout</h3>
+<details data-vl-layout="details" data-directive="details" data-theme="muted" data-title="Outer disclosure" open class="vl-md-details vl-md-details--theme-muted my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Outer disclosure</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>The outer body.</p><details data-vl-layout="details" data-directive="details" data-theme="default" data-title="Inner disclosure" open class="vl-md-details vl-md-details--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Inner disclosure</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>A details block nested inside another details block.</p></div></details><div data-vl-layout="callout" data-directive="callout" data-theme="soft" data-title="Inside details" data-variant="warning" class="vl-md-callout vl-md-callout--theme-soft my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:color-mix(in_oklab,var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))_70%,transparent)] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.24)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.04))] px-4 py-3 bg-linear-to-r from-amber-500/10 to-amber-500/10 inset-ring inset-ring-[color:color-mix(in_oklab,rgb(251_191_36/0.15)_calc(var(--pmd-scheme-dark,1)*100%),rgb(217_119_6/0.2))] text-[color:color-mix(in_oklab,rgb(255_251_235)_calc(var(--pmd-scheme-dark,1)*100%),rgb(69_26_3))] [&#x26;>[data-directive-title]]:text-[color:color-mix(in_oklab,rgb(252_211_77)_calc(var(--pmd-scheme-dark,1)*100%),rgb(146_64_14))]"><div class="not-prose mb-2 flex items-start gap-2 text-sm font-semibold tracking-wide" data-directive-title="callout">Inside details</div><div class="[&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="callout"><p>A callout nested inside details.</p></div></div></div></details>
+<h3 id="details-long-summary-text" data-heading-anchor="details-long-summary-text">Details: long summary text</h3>
+<details data-vl-layout="details" data-directive="details" data-theme="default" data-title="A deliberately long summary line that should wrap onto a second line on narrow screens and keep the disclosure marker aligned" class="vl-md-details vl-md-details--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">A deliberately long summary line that should wrap onto a second line on narrow screens and keep the disclosure marker aligned</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>Check how the disclosure marker aligns with a wrapped summary.</p></div></details>
+<h3 id="details-stacked-back-to-back" data-heading-anchor="details-stacked-back-to-back">Details: stacked back to back</h3>
+<details data-vl-layout="details" data-directive="details" data-theme="default" data-title="First of three" class="vl-md-details vl-md-details--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">First of three</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>One.</p></div></details>
+<details data-vl-layout="details" data-directive="details" data-theme="default" data-title="Second of three" class="vl-md-details vl-md-details--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Second of three</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>Two.</p></div></details>
+<details data-vl-layout="details" data-directive="details" data-theme="default" data-title="Third of three" class="vl-md-details vl-md-details--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] px-4 py-3"><summary class="not-prose ml-4 cursor-pointer list-outside text-sm font-semibold tracking-wide transition-colors hover:text-(--tw-prose-headings) marker:text-(--tw-prose-captions)">Third of three</summary><div class="mt-3 [&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="details"><p>Three.</p></div></details>
+<h2 id="sample-headings-for-the-toc" data-heading-anchor="sample-headings-for-the-toc">Sample Headings For The TOC</h2>
+<p>These headings give the tables of contents above some nested structure at depths 2 through 6.</p>
+<h3 id="getting-started" data-heading-anchor="getting-started">Getting Started</h3>
+<h4 id="requirements" data-heading-anchor="requirements">Requirements</h4>
+<p>Node and a Payload project.</p>
+<h4 id="installation" data-heading-anchor="installation">Installation</h4>
+<p>Install the package.</p>
+<h3 id="configuration" data-heading-anchor="configuration">Configuration</h3>
+<h4 id="collections" data-heading-anchor="collections">Collections</h4>
+<p>Enable Markdown on collections.</p>
+<h5 id="collection-scope" data-heading-anchor="collection-scope">Collection Scope</h5>
+<p>A level 5 heading.</p>
+<h6 id="scope-precedence" data-heading-anchor="scope-precedence">Scope Precedence</h6>
+<p>A level 6 heading.</p>
+<h4 id="themes" data-heading-anchor="themes">Themes</h4>
+<p>Register custom directive themes.</p>
+<h3 id="rendering" data-heading-anchor="rendering">Rendering</h3>
+<h4 id="server-component" data-heading-anchor="server-component">Server Component</h4>
+<p>Use <code>MarkdownRenderer</code>.</p>
+<h4 id="headless-rendering" data-heading-anchor="headless-rendering">Headless Rendering</h4>
+<p>Use <code>renderMarkdown</code>.</p>
+<h2 id="duplicate-headings" data-heading-anchor="duplicate-headings">Duplicate Headings</h2>
+<h3 id="install" data-heading-anchor="install">Install</h3>
+<p>The first heading named Install gets the id <code>install</code>.</p>
+<h3 id="install-1" data-heading-anchor="install-1">Install</h3>
+<p>The second one gets <code>install-1</code>, and the TOC links to both.</p>
+<h2 id="last-section" data-heading-anchor="last-section">Last Section</h2>
+<p>A final section so the TOC has a closing entry.</p>

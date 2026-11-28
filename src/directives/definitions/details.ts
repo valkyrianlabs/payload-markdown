@@ -1,11 +1,10 @@
 import type { ContainerDirective } from 'mdast-util-directive'
 
-import type { LayoutDirectiveDefinition } from '../types.js'
-
 import { DIRECTIVE_BODY_CLASS } from '../../styles/directiveSurface.js'
 import { getDirectiveLabelOrAttribute } from '../labels.js'
 import { applyDirectivePalette, getPaletteRenderProperties } from '../palette.js'
 import { resolveDirectiveTheme } from '../themes.js'
+import { defineDirective } from '../types.js'
 
 const DEFAULT_DETAILS_TITLE = 'Details'
 
@@ -15,7 +14,7 @@ function getTitle(node: ContainerDirective): string {
   return title ?? DEFAULT_DETAILS_TITLE
 }
 
-export const detailsDirective: LayoutDirectiveDefinition = {
+export const detailsDirective = defineDirective({
   name: 'details',
   allowedAttributes: ['open', 'palette', 'theme', 'title'],
   applyHast(node, config, { mergeClassNames }) {
@@ -57,6 +56,13 @@ export const detailsDirective: LayoutDirectiveDefinition = {
       },
     ]
   },
+  attributeTypes: {
+    open: { type: 'boolean' },
+    palette: { type: 'palette' },
+  },
+  container: {
+    labelAttribute: 'title',
+  },
   defaultAttributes: {
     title: DEFAULT_DETAILS_TITLE,
   },
@@ -76,11 +82,13 @@ export const detailsDirective: LayoutDirectiveDefinition = {
     }
   },
   kind: 'details',
-  openMarker: ':::details',
   public: true,
+  sanitize: {
+    details: ['dataDirective', 'dataIconPalette', 'dataPalette', 'dataTheme', 'dataTitle', 'open'],
+  },
   supportsAttributes: true,
   tagName: 'details',
   themeAttributes: {
     theme: 'details',
   },
-}
+})

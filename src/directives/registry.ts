@@ -1,4 +1,5 @@
 import type {
+  DirectiveCloseMarker,
   GridDirectiveName,
   LayoutDirectiveDefinition,
   LayoutName,
@@ -25,7 +26,13 @@ import { tabDirective } from './definitions/tab.js'
 import { tabsDirective } from './definitions/tabs.js'
 import { tocDirective } from './definitions/toc.js'
 
-const directiveDefinitions = [
+/**
+ * Every directive, in registry order (the order of the spec, the editor
+ * completions and the leaf diagnostics). A directive is one definition file
+ * under definitions/ plus an entry here; names, kinds, the sanitize
+ * allowlist, the spec and the leaf pipeline are derived from the definitions.
+ */
+export const directiveDefinitions = [
   sectionDirective,
   ...columnDirectives,
   cellDirective,
@@ -43,12 +50,22 @@ const directiveDefinitions = [
   tabDirective,
 ] as const satisfies readonly LayoutDirectiveDefinition[]
 
-const closeMarkers = new Map<string, LayoutToken>([
+const definitionsByName = new Map<string, LayoutDirectiveDefinition>(
+  directiveDefinitions.map((definition) => [definition.name, definition]),
+)
+
+/**
+ * Close markers and the layout action each produces (the directive grammar;
+ * a container lists the ones that close it in `container.closeMarkers`).
+ */
+const closeMarkers = new Map<DirectiveCloseMarker, LayoutToken>([
   [':::', { type: 'vlLayoutToken', action: 'close' }],
   [':::end', { type: 'vlLayoutToken', action: 'closeSection' }],
   [':::endcol', { type: 'vlLayoutToken', action: 'closeGrid' }],
   [':::endsection', { type: 'vlLayoutToken', action: 'closeSection' }],
 ])
+
+const DEFAULT_CLOSE_MARKERS: readonly DirectiveCloseMarker[] = [':::']
 
 function cloneToken(token: LayoutToken): LayoutToken {
   return { ...token }
@@ -59,42 +76,59 @@ type ParseMarkdownLineResult = {
   token: LayoutToken | null
 }
 
-function isLayoutName(name: MarkdownDirectiveName): name is LayoutName {
-  return Boolean(directiveDefinitions.find((definition) => definition.name === name)?.openMarker)
-}
-
 function getDirectiveDefinition(name: string): LayoutDirectiveDefinition | undefined {
-  return directiveDefinitions.find((definition) => definition.name === name)
+  return definitionsByName.get(name)
 }
-
-/** Leaf directives (`::name[label]{…}`): definitions without a `:::` open marker. */
-const leafDirectiveNames: readonly string[] = directiveDefinitions
-  .filter((definition) => !('openMarker' in definition) || !definition.openMarker)
-  .map((definition) => definition.name)
 
 function isSupportedDirectiveName(name: string): name is MarkdownDirectiveName {
-  return directiveDefinitions.some((definition) => definition.name === name)
+  return definitionsByName.has(name)
 }
+
+/** Directives with a container form (`:::name…`). */
+function isContainerName(name: MarkdownDirectiveName): name is LayoutName {
+  return Boolean(getDirectiveDefinition(name)?.container)
+}
+
+/** Leaf directives (`::name[label]{…}`): definitions with a leaf form. */
+const leafDirectiveNames: readonly string[] = directiveDefinitions
+  .filter((definition) => 'leaf' in definition && definition.leaf)
+  .map((definition) => definition.name)
+
+const gridDirectiveNames: readonly string[] = directiveDefinitions
+  .filter((definition) => definition.kind === 'grid')
+  .map((definition) => definition.name)
 
 function getPublicDefinitions(): LayoutDirectiveDefinition[] {
   return directiveDefinitions.filter((definition) => definition.public)
 }
 
-/** Attribute a container directive's `[label]` stands for. */
-export const DIRECTIVE_LABEL_ATTRIBUTES: ReadonlyMap<string, string> = new Map<string, string>([
-  ['callout', 'title'],
-  ['card', 'title'],
-  ['details', 'title'],
-  ['tab', 'label'],
-  ['toc', 'title'],
-])
+/** Opening marker of a definition's primary form: `:::name` (container) or `::name` (leaf). */
+function getOpenMarker(definition: LayoutDirectiveDefinition): string {
+  return definition.container ? `:::${definition.name}` : `::${definition.name}`
+}
+
+/** Markers that close a container directive; empty for leaf-only directives. */
+function getDefinitionCloseMarkers(definition: LayoutDirectiveDefinition): readonly DirectiveCloseMarker[] {
+  if (!definition.container) return []
+
+  return definition.container.closeMarkers ?? DEFAULT_CLOSE_MARKERS
+}
+
+/**
+ * Whether the directive's element carries the `data-vl-layout` marker that
+ * runs its `applyHast` after sanitizing: every container, and leaves that
+ * ask for it (`leaf.marker`).
+ */
+function receivesLayoutMarker(definition: LayoutDirectiveDefinition, form: 'container' | 'leaf'): boolean {
+  return form === 'container' ? Boolean(definition.container) : Boolean(definition.leaf?.marker)
+}
 
 function getLabelConflictDiagnostics(
-  name: string,
+  definition: LayoutDirectiveDefinition,
   label: string | undefined,
   attributes: Record<string, boolean | string>,
 ): string[] {
-  const labelAttribute = DIRECTIVE_LABEL_ATTRIBUTES.get(name)
+  const labelAttribute = definition.container?.labelAttribute
   if (!labelAttribute) return []
 
   const normalizedLabel = label?.trim()
@@ -115,7 +149,7 @@ export function getUnexpectedTextDiagnostic(marker: string, text: string): strin
 
 function parseMarkdownLineDetailed(text: string): ParseMarkdownLineResult {
   const trimmed = text.trim()
-  const closeToken = closeMarkers.get(trimmed)
+  const closeToken = closeMarkers.get(trimmed as DirectiveCloseMarker)
 
   if (closeToken)
     return {
@@ -144,14 +178,14 @@ function parseMarkdownLineDetailed(text: string): ParseMarkdownLineResult {
       token: null,
     }
 
-  if (!isLayoutName(parsed.name))
+  if (!isContainerName(parsed.name))
     return {
       diagnostics: [],
       token: null,
     }
 
   const definition = getDirectiveDefinition(parsed.name)
-  if (!definition?.openMarker)
+  if (!definition?.container)
     return {
       diagnostics: [],
       token: null,
@@ -163,12 +197,13 @@ function parseMarkdownLineDetailed(text: string): ParseMarkdownLineResult {
       token: null,
     }
 
-  const exactMatch = definition.openMarker === trimmed
+  const openMarker = getOpenMarker(definition)
+  const exactMatch = openMarker === trimmed
   const attributedMatch =
     definition.supportsAttributes &&
-    (trimmed.startsWith(`${definition.openMarker} `) ||
-      trimmed.startsWith(`${definition.openMarker}[`) ||
-      trimmed.startsWith(`${definition.openMarker}{`))
+    (trimmed.startsWith(`${openMarker} `) ||
+      trimmed.startsWith(`${openMarker}[`) ||
+      trimmed.startsWith(`${openMarker}{`))
 
   if (!exactMatch && !attributedMatch)
     return {
@@ -179,7 +214,7 @@ function parseMarkdownLineDetailed(text: string): ParseMarkdownLineResult {
   const diagnostics = [
     ...parsed.warnings,
     ...getUnknownAttributeWarnings(parsed.name, definition.allowedAttributes, parsed.attributes),
-    ...getLabelConflictDiagnostics(parsed.name, parsed.label, parsed.attributes),
+    ...getLabelConflictDiagnostics(definition, parsed.label, parsed.attributes),
     ...(typeof parsed.attributes.icon === 'string'
       ? [normalizePayloadMarkdownIconRef(parsed.attributes.icon).warning].filter(
           (warning): warning is string => Boolean(warning),
@@ -219,13 +254,17 @@ export const layoutDirectiveRegistry = {
 
   /** Editor close-label text for a container directive (`endcard`, `endcol`, …). */
   getCloseLabel(name: string): string {
-    return name === '2col' || name === '3col' ? 'endcol' : `end${name}`
+    return getDirectiveDefinition(name)?.container?.closeLabel ?? `end${name}`
   },
+
+  getCloseMarkers: getDefinitionCloseMarkers,
+
+  getOpenMarker,
 
   getPublicDefinitions,
 
   isGridName(name: string | undefined): name is GridDirectiveName {
-    return name === '2col' || name === '3col'
+    return name !== undefined && gridDirectiveNames.includes(name)
   },
 
   isLeafDirectiveName(name: string): boolean {
@@ -239,6 +278,8 @@ export const layoutDirectiveRegistry = {
   parseMarkdownLine,
 
   parseMarkdownLineDetailed,
+
+  receivesLayoutMarker,
 }
 
 export type { GridDirectiveName, LayoutName, LayoutToken, MarkdownDirectiveName }

@@ -1,0 +1,74 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 664,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 25,
+        "to": 664
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 127,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "directive-themes",
+          "depth": 1,
+          "text": "Directive Themes"
+        },
+        {
+          "id": "register-themes",
+          "depth": 2,
+          "text": "Register Themes"
+        },
+        {
+          "id": "defaults-and-overrides",
+          "depth": 2,
+          "text": "Defaults And Overrides"
+        },
+        {
+          "id": "collection-scoped-themes",
+          "depth": 2,
+          "text": "Collection-Scoped Themes"
+        },
+        {
+          "id": "themeable-directive-groups",
+          "depth": 2,
+          "text": "Themeable Directive Groups"
+        },
+        {
+          "id": "parent-child-defaults",
+          "depth": 2,
+          "text": "Parent-Child Defaults"
+        },
+        {
+          "id": "stable-output-hooks",
+          "depth": 2,
+          "text": "Stable Output Hooks"
+        },
+        {
+          "id": "default-theme-exports",
+          "depth": 2,
+          "text": "Default Theme Exports"
+        }
+      ],
+      "links": [],
+      "text": "title: Directive Themes\nnavTitle: Directive Themes\ndescription: Register named directive themes, override built-ins, and use stable hook classes.\norder: 150\nstatus: published\ntags:\n\nconfiguration\n\nthemes\n\ndirectives\n\nDirective Themes\n\nDirective themes let authors select named visual treatments without putting raw Tailwind classes into CMS-authored Markdown.\n\nThe recommended model:\n\ndefine theme class strings in source/config\n\nlet Tailwind scan those class strings\n\nselect a named theme in Markdown with theme=\"...\"\n\nuse stable emitted vl-md-* classes for additional CSS overrides\n\nOn this page\n\nRegister Themes\n\npayloadMarkdown({\n  themes: {\n    card: {\n      extendDefaults: true,\n      items: [\n        {\n          name: 'forge',\n          classes: 'rounded-2xl border border-white/10 bg-cyan-950/30 p-5 shadow-sm',\n        },\n      ],\n    },\n  },\n})\n\nTheme objects use classes, not className.\n\nDefaults And Overrides\n\nextendDefaults defaults to true:\n\npayloadMarkdown({\n  themes: {\n    card: {\n      items: [\n        {\n          name: 'forge',\n          classes: 'rounded-2xl border border-white/10 bg-cyan-950/30 p-5',\n        },\n      ],\n    },\n  },\n})\n\nIf a custom theme has the same name as a built-in theme, it overrides the built-in theme.\n\nFor total control:\n\npayloadMarkdown({\n  themes: {\n    card: {\n      extendDefaults: false,\n      items: [\n        {\n          name: 'default',\n          classes: 'rounded-xl border border-white/10 bg-[#18191c] p-4',\n        },\n      ],\n    },\n  },\n})\n\nCollection-Scoped Themes\n\npayloadMarkdown({\n  collections: {\n    posts: {\n      themes: {\n        card: {\n          items: [\n            {\n              name: 'postHeroCard',\n              classes: 'rounded-2xl border border-white/10 bg-cyan-950/30 p-5',\n            },\n          ],\n        },\n      },\n    },\n  },\n})\n\nCollection themes merge after plugin-level themes. If a collection theme has the same name as a plugin-level theme, the collection theme wins for that collection.\n\nThemeable Directive Groups\n\ncallout\n\ncard\n\ncards\n\ncell\n\ncolumns\n\ndetails\n\nsection\n\nsteps\n\ntab\n\ntabs\n\ntoc\n\nParent-Child Defaults\n\nCards can set a default child card theme:\n\n:::cards{\n  columns=\"3\"\n  cardTheme=\"glass\"\n}\n\n:::card[Inherits Glass]\nContent.\n:::\n\n:::card[Overrides Parent]{theme=\"cyan\"}\nContent.\n:::\n\n:::\n\nSteps can set a default card theme for individual step cards:\n\n:::steps{\n  variant=\"cards\"\n  stepTheme=\"cyan\"\n}\n\n### Install\n\nContent.\n\n:::\n\nTabs can set a default child panel theme:\n\n:::tabs{\n  default=\"pnpm\"\n  tabTheme=\"glass\"\n}\n\n:::tab[pnpm]{value=\"pnpm\"}\nContent.\n:::\n\n:::\n\nStable Output Hooks\n\nThe renderer emits stable hooks:\n\n<article\n  class=\"vl-md-card vl-md-card--theme-cyan ...\"\n  data-directive=\"card\"\n  data-theme=\"cyan\"\n>\n  ...\n</article>\n\nCustom theme names are slugged for modifier classes:\n\nclass=\"vl-md-card vl-md-card--theme-post-hero-card ...\"\n\nDefault Theme Exports\n\nimport {\n  DEFAULT_CALLOUT_THEMES,\n  DEFAULT_CARD_THEMES,\n  DEFAULT_CARDS_THEMES,\n  DEFAULT_CELL_THEMES,\n  DEFAULT_COLUMNS_THEMES,\n  DEFAULT_DETAILS_THEMES,\n  DEFAULT_SECTION_THEMES,\n  DEFAULT_STEPS_THEMES,\n  DEFAULT_TAB_THEMES,\n  DEFAULT_TABS_THEMES,\n  DEFAULT_TOC_THEMES,\n} from 'payload-markdown'\n\nYou usually do not need to spread these manually. Built-ins are included automatically unless extendDefaults: false.",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/configuration/directive-themes.md"
+}

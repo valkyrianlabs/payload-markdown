@@ -1,0 +1,1031 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 416,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 11,
+        "to": 416
+      },
+      {
+        "from": 513,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 17,
+        "to": 513
+      },
+      {
+        "from": 676,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 26,
+        "to": 676
+      },
+      {
+        "from": 745,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 32,
+        "to": 745
+      },
+      {
+        "from": 900,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 40,
+        "to": 900
+      },
+      {
+        "from": 1042,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 46,
+        "to": 1042
+      },
+      {
+        "from": 1184,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 52,
+        "to": 1184
+      },
+      {
+        "from": 1341,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 58,
+        "to": 1341
+      },
+      {
+        "from": 1490,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 64,
+        "to": 1490
+      },
+      {
+        "from": 1640,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 70,
+        "to": 1640
+      },
+      {
+        "from": 1790,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 78,
+        "to": 1790
+      },
+      {
+        "from": 1922,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 84,
+        "to": 1922
+      },
+      {
+        "from": 2062,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 90,
+        "to": 2062
+      },
+      {
+        "from": 2213,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 96,
+        "to": 2213
+      },
+      {
+        "from": 2357,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 102,
+        "to": 2357
+      },
+      {
+        "from": 2501,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 108,
+        "to": 2501
+      },
+      {
+        "from": 2792,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 121,
+        "to": 2792
+      },
+      {
+        "from": 2975,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 130,
+        "to": 2975
+      },
+      {
+        "from": 3158,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 139,
+        "to": 3158
+      },
+      {
+        "from": 3356,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 148,
+        "to": 3356
+      },
+      {
+        "from": 3546,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 157,
+        "to": 3546
+      },
+      {
+        "from": 3737,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 166,
+        "to": 3737
+      },
+      {
+        "from": 3935,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 177,
+        "to": 3935
+      },
+      {
+        "from": 4105,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 186,
+        "to": 4105
+      },
+      {
+        "from": 4283,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 195,
+        "to": 4283
+      },
+      {
+        "from": 4472,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 204,
+        "to": 4472
+      },
+      {
+        "from": 4654,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 213,
+        "to": 4654
+      },
+      {
+        "from": 4836,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 222,
+        "to": 4836
+      },
+      {
+        "from": 5037,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 234,
+        "to": 5037
+      },
+      {
+        "from": 5234,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 244,
+        "to": 5234
+      },
+      {
+        "from": 5431,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 254,
+        "to": 5431
+      },
+      {
+        "from": 5643,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 264,
+        "to": 5643
+      },
+      {
+        "from": 5847,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 274,
+        "to": 5847
+      },
+      {
+        "from": 6052,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 284,
+        "to": 6052
+      },
+      {
+        "from": 6257,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 296,
+        "to": 6257
+      },
+      {
+        "from": 6457,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 306,
+        "to": 6457
+      },
+      {
+        "from": 6657,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 316,
+        "to": 6657
+      },
+      {
+        "from": 6872,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 326,
+        "to": 6872
+      },
+      {
+        "from": 7079,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 336,
+        "to": 7079
+      },
+      {
+        "from": 7287,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 346,
+        "to": 7287
+      },
+      {
+        "from": 7492,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 358,
+        "to": 7492
+      },
+      {
+        "from": 7692,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 368,
+        "to": 7692
+      },
+      {
+        "from": 7892,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 378,
+        "to": 7892
+      },
+      {
+        "from": 8107,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 388,
+        "to": 8107
+      },
+      {
+        "from": 8314,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 398,
+        "to": 8314
+      },
+      {
+        "from": 8522,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 408,
+        "to": 8522
+      },
+      {
+        "from": 9045,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 436,
+        "to": 9045
+      },
+      {
+        "from": 9563,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 462,
+        "to": 9563
+      },
+      {
+        "from": 10081,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 488,
+        "to": 10081
+      },
+      {
+        "from": 10614,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 514,
+        "to": 10614
+      },
+      {
+        "from": 11139,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 540,
+        "to": 11139
+      },
+      {
+        "from": 11665,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 566,
+        "to": 11665
+      },
+      {
+        "from": 11969,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 577,
+        "to": 11969
+      },
+      {
+        "from": 12420,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 583,
+        "to": 12420
+      },
+      {
+        "from": 12701,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 597,
+        "to": 12701
+      },
+      {
+        "from": 12923,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 608,
+        "to": 12923
+      },
+      {
+        "from": 12927,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 609,
+        "to": 12927
+      },
+      {
+        "from": 13042,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 615,
+        "to": 13042
+      },
+      {
+        "from": 13135,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 619,
+        "to": 13135
+      },
+      {
+        "from": 13321,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 627,
+        "to": 13321
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "callouts",
+          "depth": 1,
+          "text": "Callouts"
+        },
+        {
+          "id": "defaults",
+          "depth": 2,
+          "text": "Defaults"
+        },
+        {
+          "id": "callout-no-attributes-at-all",
+          "depth": 3,
+          "text": "Callout: no attributes at all"
+        },
+        {
+          "id": "callout-label-only",
+          "depth": 3,
+          "text": "Callout: label only"
+        },
+        {
+          "id": "callout-legacy-title-attribute",
+          "depth": 3,
+          "text": "Callout: legacy title attribute"
+        },
+        {
+          "id": "callout-one-line-body",
+          "depth": 3,
+          "text": "Callout: one-line body"
+        },
+        {
+          "id": "variants-title-only",
+          "depth": 2,
+          "text": "Variants: Title Only"
+        },
+        {
+          "id": "callout-note-with-title",
+          "depth": 3,
+          "text": "Callout: note with title"
+        },
+        {
+          "id": "callout-info-with-title",
+          "depth": 3,
+          "text": "Callout: info with title"
+        },
+        {
+          "id": "callout-tip-with-title",
+          "depth": 3,
+          "text": "Callout: tip with title"
+        },
+        {
+          "id": "callout-warning-with-title",
+          "depth": 3,
+          "text": "Callout: warning with title"
+        },
+        {
+          "id": "callout-danger-with-title",
+          "depth": 3,
+          "text": "Callout: danger with title"
+        },
+        {
+          "id": "callout-success-with-title",
+          "depth": 3,
+          "text": "Callout: success with title"
+        },
+        {
+          "id": "variants-no-title",
+          "depth": 2,
+          "text": "Variants: No Title"
+        },
+        {
+          "id": "callout-note-without-title",
+          "depth": 3,
+          "text": "Callout: note without title"
+        },
+        {
+          "id": "callout-info-without-title",
+          "depth": 3,
+          "text": "Callout: info without title"
+        },
+        {
+          "id": "callout-tip-without-title",
+          "depth": 3,
+          "text": "Callout: tip without title"
+        },
+        {
+          "id": "callout-warning-without-title",
+          "depth": 3,
+          "text": "Callout: warning without title"
+        },
+        {
+          "id": "callout-danger-without-title",
+          "depth": 3,
+          "text": "Callout: danger without title"
+        },
+        {
+          "id": "callout-success-without-title",
+          "depth": 3,
+          "text": "Callout: success without title"
+        },
+        {
+          "id": "variants-icon-and-title",
+          "depth": 2,
+          "text": "Variants: Icon And Title"
+        },
+        {
+          "id": "callout-note-with-icon-and-title",
+          "depth": 3,
+          "text": "Callout: note with icon and title"
+        },
+        {
+          "id": "callout-info-with-icon-and-title",
+          "depth": 3,
+          "text": "Callout: info with icon and title"
+        },
+        {
+          "id": "callout-tip-with-icon-and-title",
+          "depth": 3,
+          "text": "Callout: tip with icon and title"
+        },
+        {
+          "id": "callout-warning-with-icon-and-title",
+          "depth": 3,
+          "text": "Callout: warning with icon and title"
+        },
+        {
+          "id": "callout-danger-with-icon-and-title",
+          "depth": 3,
+          "text": "Callout: danger with icon and title"
+        },
+        {
+          "id": "callout-success-with-icon-and-title",
+          "depth": 3,
+          "text": "Callout: success with icon and title"
+        },
+        {
+          "id": "variants-icon-without-title",
+          "depth": 2,
+          "text": "Variants: Icon Without Title"
+        },
+        {
+          "id": "callout-note-with-icon-no-title",
+          "depth": 3,
+          "text": "Callout: note with icon, no title"
+        },
+        {
+          "id": "callout-info-with-icon-no-title",
+          "depth": 3,
+          "text": "Callout: info with icon, no title"
+        },
+        {
+          "id": "callout-tip-with-icon-no-title",
+          "depth": 3,
+          "text": "Callout: tip with icon, no title"
+        },
+        {
+          "id": "callout-warning-with-icon-no-title",
+          "depth": 3,
+          "text": "Callout: warning with icon, no title"
+        },
+        {
+          "id": "callout-danger-with-icon-no-title",
+          "depth": 3,
+          "text": "Callout: danger with icon, no title"
+        },
+        {
+          "id": "callout-success-with-icon-no-title",
+          "depth": 3,
+          "text": "Callout: success with icon, no title"
+        },
+        {
+          "id": "theme-soft",
+          "depth": 2,
+          "text": "Theme: soft"
+        },
+        {
+          "id": "callout-note-soft-theme",
+          "depth": 3,
+          "text": "Callout: note, soft theme"
+        },
+        {
+          "id": "callout-info-soft-theme",
+          "depth": 3,
+          "text": "Callout: info, soft theme"
+        },
+        {
+          "id": "callout-tip-soft-theme",
+          "depth": 3,
+          "text": "Callout: tip, soft theme"
+        },
+        {
+          "id": "callout-warning-soft-theme",
+          "depth": 3,
+          "text": "Callout: warning, soft theme"
+        },
+        {
+          "id": "callout-danger-soft-theme",
+          "depth": 3,
+          "text": "Callout: danger, soft theme"
+        },
+        {
+          "id": "callout-success-soft-theme",
+          "depth": 3,
+          "text": "Callout: success, soft theme"
+        },
+        {
+          "id": "theme-solid",
+          "depth": 2,
+          "text": "Theme: solid"
+        },
+        {
+          "id": "callout-note-solid-theme",
+          "depth": 3,
+          "text": "Callout: note, solid theme"
+        },
+        {
+          "id": "callout-info-solid-theme",
+          "depth": 3,
+          "text": "Callout: info, solid theme"
+        },
+        {
+          "id": "callout-tip-solid-theme",
+          "depth": 3,
+          "text": "Callout: tip, solid theme"
+        },
+        {
+          "id": "callout-warning-solid-theme",
+          "depth": 3,
+          "text": "Callout: warning, solid theme"
+        },
+        {
+          "id": "callout-danger-solid-theme",
+          "depth": 3,
+          "text": "Callout: danger, solid theme"
+        },
+        {
+          "id": "callout-success-solid-theme",
+          "depth": 3,
+          "text": "Callout: success, solid theme"
+        },
+        {
+          "id": "theme-glass",
+          "depth": 2,
+          "text": "Theme: glass"
+        },
+        {
+          "id": "callout-note-glass-theme",
+          "depth": 3,
+          "text": "Callout: note, glass theme"
+        },
+        {
+          "id": "callout-info-glass-theme",
+          "depth": 3,
+          "text": "Callout: info, glass theme"
+        },
+        {
+          "id": "callout-tip-glass-theme",
+          "depth": 3,
+          "text": "Callout: tip, glass theme"
+        },
+        {
+          "id": "callout-warning-glass-theme",
+          "depth": 3,
+          "text": "Callout: warning, glass theme"
+        },
+        {
+          "id": "callout-danger-glass-theme",
+          "depth": 3,
+          "text": "Callout: danger, glass theme"
+        },
+        {
+          "id": "callout-success-glass-theme",
+          "depth": 3,
+          "text": "Callout: success, glass theme"
+        },
+        {
+          "id": "rich-content",
+          "depth": 2,
+          "text": "Rich Content"
+        },
+        {
+          "id": "callout-note-with-multiple-paragraphs-a-list-and-code",
+          "depth": 3,
+          "text": "Callout: note with multiple paragraphs, a list, and code"
+        },
+        {
+          "id": "callout-info-with-multiple-paragraphs-a-list-and-code",
+          "depth": 3,
+          "text": "Callout: info with multiple paragraphs, a list, and code"
+        },
+        {
+          "id": "callout-tip-with-multiple-paragraphs-a-list-and-code",
+          "depth": 3,
+          "text": "Callout: tip with multiple paragraphs, a list, and code"
+        },
+        {
+          "id": "callout-warning-with-multiple-paragraphs-a-list-and-code",
+          "depth": 3,
+          "text": "Callout: warning with multiple paragraphs, a list, and code"
+        },
+        {
+          "id": "callout-danger-with-multiple-paragraphs-a-list-and-code",
+          "depth": 3,
+          "text": "Callout: danger with multiple paragraphs, a list, and code"
+        },
+        {
+          "id": "callout-success-with-multiple-paragraphs-a-list-and-code",
+          "depth": 3,
+          "text": "Callout: success with multiple paragraphs, a list, and code"
+        },
+        {
+          "id": "edge-cases",
+          "depth": 2,
+          "text": "Edge Cases"
+        },
+        {
+          "id": "callout-long-title-that-wraps",
+          "depth": 3,
+          "text": "Callout: long title that wraps"
+        },
+        {
+          "id": "callout-long-body-paragraph",
+          "depth": 3,
+          "text": "Callout: long body paragraph"
+        },
+        {
+          "id": "callout-blockquote-and-table-inside",
+          "depth": 3,
+          "text": "Callout: blockquote and table inside"
+        },
+        {
+          "id": "callout-nested-details",
+          "depth": 3,
+          "text": "Callout: nested details"
+        },
+        {
+          "id": "callouts-stacked-back-to-back",
+          "depth": 3,
+          "text": "Callouts: stacked back to back"
+        },
+        {
+          "id": "callout-directly-after-a-paragraph",
+          "depth": 3,
+          "text": "Callout: directly after a paragraph"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        }
+      ],
+      "text": "Callouts\n\nEvery callout variant (note, info, tip, warning, danger, success) in every built-in theme (soft, solid, glass), with and without titles and icons, and with rich nested content. The default theme is soft and the default variant is note.\n\nDefaults\n\nCallout: no attributes at all\n\nA callout with no label and no attributes renders as a note in the soft theme.\n\nCallout: label only\n\nJust a label\n\nA callout with a label and no attributes.\n\nCallout: legacy title attribute\n\nTitle from the title attribute\n\nThe older title=\"\" form still renders a title.\n\nCallout: one-line body\n\nOne line.\n\nVariants: Title Only\n\nCallout: note with title\n\nNote\n\nNeutral supporting context that sits alongside the main text.\n\nCallout: info with title\n\nInformation\n\nExplanatory context, such as how a feature behaves under the hood.\n\nCallout: tip with title\n\nTip\n\nA recommended shortcut: use [Label] instead of title=\"\" in new Markdown.\n\nCallout: warning with title\n\nWarning\n\nAn important caveat: pass collectionSlug so collection-scoped config applies.\n\nCallout: danger with title\n\nDanger\n\nDestructive behavior: this operation drops the field and cannot be undone.\n\nCallout: success with title\n\nSuccess\n\nConfirmation: the migration finished and every document was re-rendered.\n\nVariants: No Title\n\nCallout: note without title\n\nNeutral supporting context that sits alongside the main text.\n\nCallout: info without title\n\nExplanatory context, such as how a feature behaves under the hood.\n\nCallout: tip without title\n\nA recommended shortcut: use [Label] instead of title=\"\" in new Markdown.\n\nCallout: warning without title\n\nAn important caveat: pass collectionSlug so collection-scoped config applies.\n\nCallout: danger without title\n\nDestructive behavior: this operation drops the field and cannot be undone.\n\nCallout: success without title\n\nConfirmation: the migration finished and every document was re-rendered.\n\nVariants: Icon And Title\n\nOnly two icons exist in the dev icon pack: @fa-duotone/server and @fa-duotone/laptop.\n\nCallout: note with icon and title\n\nNote\n\nNeutral supporting context that sits alongside the main text.\n\nCallout: info with icon and title\n\nInformation\n\nExplanatory context, such as how a feature behaves under the hood.\n\nCallout: tip with icon and title\n\nTip\n\nA recommended shortcut: use [Label] instead of title=\"\" in new Markdown.\n\nCallout: warning with icon and title\n\nWarning\n\nAn important caveat: pass collectionSlug so collection-scoped config applies.\n\nCallout: danger with icon and title\n\nDanger\n\nDestructive behavior: this operation drops the field and cannot be undone.\n\nCallout: success with icon and title\n\nSuccess\n\nConfirmation: the migration finished and every document was re-rendered.\n\nVariants: Icon Without Title\n\nCallout: note with icon, no title\n\nNeutral supporting context that sits alongside the main text.\n\nCallout: info with icon, no title\n\nExplanatory context, such as how a feature behaves under the hood.\n\nCallout: tip with icon, no title\n\nA recommended shortcut: use [Label] instead of title=\"\" in new Markdown.\n\nCallout: warning with icon, no title\n\nAn important caveat: pass collectionSlug so collection-scoped config applies.\n\nCallout: danger with icon, no title\n\nDestructive behavior: this operation drops the field and cannot be undone.\n\nCallout: success with icon, no title\n\nConfirmation: the migration finished and every document was re-rendered.\n\nTheme: soft\n\nCallout: note, soft theme\n\nNote (soft)\n\nNeutral supporting context that sits alongside the main text.\n\nCallout: info, soft theme\n\nInformation (soft)\n\nExplanatory context, such as how a feature behaves under the hood.\n\nCallout: tip, soft theme\n\nTip (soft)\n\nA recommended shortcut: use [Label] instead of title=\"\" in new Markdown.\n\nCallout: warning, soft theme\n\nWarning (soft)\n\nAn important caveat: pass collectionSlug so collection-scoped config applies.\n\nCallout: danger, soft theme\n\nDanger (soft)\n\nDestructive behavior: this operation drops the field and cannot be undone.\n\nCallout: success, soft theme\n\nSuccess (soft)\n\nConfirmation: the migration finished and every document was re-rendered.\n\nTheme: solid\n\nCallout: note, solid theme\n\nNote (solid)\n\nNeutral supporting context that sits alongside the main text.\n\nCallout: info, solid theme\n\nInformation (solid)\n\nExplanatory context, such as how a feature behaves under the hood.\n\nCallout: tip, solid theme\n\nTip (solid)\n\nA recommended shortcut: use [Label] instead of title=\"\" in new Markdown.\n\nCallout: warning, solid theme\n\nWarning (solid)\n\nAn important caveat: pass collectionSlug so collection-scoped config applies.\n\nCallout: danger, solid theme\n\nDanger (solid)\n\nDestructive behavior: this operation drops the field and cannot be undone.\n\nCallout: success, solid theme\n\nSuccess (solid)\n\nConfirmation: the migration finished and every document was re-rendered.\n\nTheme: glass\n\nCallout: note, glass theme\n\nNote (glass)\n\nNeutral supporting context that sits alongside the main text.\n\nCallout: info, glass theme\n\nInformation (glass)\n\nExplanatory context, such as how a feature behaves under the hood.\n\nCallout: tip, glass theme\n\nTip (glass)\n\nA recommended shortcut: use [Label] instead of title=\"\" in new Markdown.\n\nCallout: warning, glass theme\n\nWarning (glass)\n\nAn important caveat: pass collectionSlug so collection-scoped config applies.\n\nCallout: danger, glass theme\n\nDanger (glass)\n\nDestructive behavior: this operation drops the field and cannot be undone.\n\nCallout: success, glass theme\n\nSuccess (glass)\n\nConfirmation: the migration finished and every document was re-rendered.\n\nRich Content\n\nCallout: note with multiple paragraphs, a list, and code\n\nNote: rich body\n\nNeutral supporting context that sits alongside the main text.\n\nA second paragraph with bold, italic, a link, and inline code.\n\nFirst list item\n\nSecond list item with code\n\nA nested item\n\nAn ordered item\n\nAnother ordered item\n\npayloadMarkdown({\n  collections: { posts: true },\n})\n\nA closing paragraph after the code block.\n\nCallout: info with multiple paragraphs, a list, and code\n\nInformation: rich body\n\nExplanatory context, such as how a feature behaves under the hood.\n\nA second paragraph with bold, italic, a link, and inline code.\n\nFirst list item\n\nSecond list item with code\n\nA nested item\n\nAn ordered item\n\nAnother ordered item\n\npayloadMarkdown({\n  collections: { posts: true },\n})\n\nA closing paragraph after the code block.\n\nCallout: tip with multiple paragraphs, a list, and code\n\nTip: rich body\n\nA recommended shortcut: use [Label] instead of title=\"\" in new Markdown.\n\nA second paragraph with bold, italic, a link, and inline code.\n\nFirst list item\n\nSecond list item with code\n\nA nested item\n\nAn ordered item\n\nAnother ordered item\n\npayloadMarkdown({\n  collections: { posts: true },\n})\n\nA closing paragraph after the code block.\n\nCallout: warning with multiple paragraphs, a list, and code\n\nWarning: rich body\n\nAn important caveat: pass collectionSlug so collection-scoped config applies.\n\nA second paragraph with bold, italic, a link, and inline code.\n\nFirst list item\n\nSecond list item with code\n\nA nested item\n\nAn ordered item\n\nAnother ordered item\n\npayloadMarkdown({\n  collections: { posts: true },\n})\n\nA closing paragraph after the code block.\n\nCallout: danger with multiple paragraphs, a list, and code\n\nDanger: rich body\n\nDestructive behavior: this operation drops the field and cannot be undone.\n\nA second paragraph with bold, italic, a link, and inline code.\n\nFirst list item\n\nSecond list item with code\n\nA nested item\n\nAn ordered item\n\nAnother ordered item\n\npayloadMarkdown({\n  collections: { posts: true },\n})\n\nA closing paragraph after the code block.\n\nCallout: success with multiple paragraphs, a list, and code\n\nSuccess: rich body\n\nConfirmation: the migration finished and every document was re-rendered.\n\nA second paragraph with bold, italic, a link, and inline code.\n\nFirst list item\n\nSecond list item with code\n\nA nested item\n\nAn ordered item\n\nAnother ordered item\n\npayloadMarkdown({\n  collections: { posts: true },\n})\n\nA closing paragraph after the code block.\n\nEdge Cases\n\nCallout: long title that wraps\n\nA deliberately long callout title that should wrap onto a second line on narrow screens without colliding with the icon\n\nCheck that the icon stays aligned with the first line of the title.\n\nCallout: long body paragraph\n\nLong body\n\nThis callout holds a single long paragraph so the inner padding, the line length, and the contrast of variant-tinted text can be judged over several wrapped lines. Callouts are often dropped into the middle of long articles, so they must not feel cramped next to the surrounding prose, and the text colour must stay readable against every variant background in every theme.\n\nCallout: blockquote and table inside\n\nA blank line is required between the last table row and the closing marker.\n\nQuote and table\n\nA blockquote inside a callout.\n\nOption\tDefault\n\nvariant\tnote\n\ntheme\tsoft\n\nCallout: nested details\n\nWith nested details\n\nThe disclosure below is nested inside the callout.\n\nShow the recovery steps\n\nRestore the backup.\n\nRe-run the migration.\n\nCallouts: stacked back to back\n\nFirst\n\nTwo callouts with nothing between them.\n\nSecond\n\nCheck the vertical gap between adjacent callouts.\n\nCallout: directly after a paragraph\n\nThe callout below follows this paragraph with no heading in between.\n\nSpacing between a paragraph and a callout.\n\nA paragraph directly after a callout.",
+      "warnings": [
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\"."
+      ]
+    }
+  },
+  "source": "dev/demos/callouts.md"
+}

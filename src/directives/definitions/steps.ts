@@ -1,11 +1,10 @@
 import type { Element, ElementContent } from 'hast'
 import type { ContainerDirective } from 'mdast-util-directive'
 
-import type { LayoutDirectiveDefinition } from '../types.js'
-
 import { DIRECTIVE_BODY_CLASS } from '../../styles/directiveSurface.js'
 import { applyDirectivePalette, getPaletteRenderProperties } from '../palette.js'
 import { resolveDirectiveTheme } from '../themes.js'
+import { defineDirective } from '../types.js'
 import { CARD_BODY_CLASS_NAMES } from './card.js'
 
 const STEP_VARIANTS = ['default', 'cards'] as const
@@ -198,7 +197,7 @@ function groupStepChildren(
   ]
 }
 
-export const stepsDirective: LayoutDirectiveDefinition = {
+export const stepsDirective = defineDirective({
   name: 'steps',
   allowedAttributes: ['columns', 'layout', 'numbered', 'palette', 'stepTheme', 'theme', 'variant'],
   applyHast(node, config, { mergeClassNames }) {
@@ -237,12 +236,16 @@ export const stepsDirective: LayoutDirectiveDefinition = {
     )
     node.children = groupStepChildren(node.children, columns, layout, numbered, variant, stepTheme)
   },
+  attributeTypes: {
+    palette: { type: 'palette' },
+  },
   attributeValues: {
     columns: STEP_CARD_COLUMNS,
     layout: STEP_CARD_LAYOUTS,
     numbered: ['true', 'false'],
     variant: STEP_VARIANTS,
   },
+  container: {},
   description: 'Structured ordered flow for tutorials and install steps.',
   editor: {
     detail: 'Docs directive',
@@ -282,8 +285,20 @@ export const stepsDirective: LayoutDirectiveDefinition = {
     }
   },
   kind: 'steps',
-  openMarker: ':::steps',
   public: true,
+  sanitize: {
+    section: [
+      'dataColumns',
+      'dataDirective',
+      'dataIconPalette',
+      'dataLayout',
+      'dataNumbered',
+      'dataPalette',
+      'dataStepTheme',
+      'dataTheme',
+      'dataVariant',
+    ],
+  },
   supportsAttributes: true,
   tagName: 'section',
   themeAttributes: {
@@ -312,4 +327,4 @@ export const stepsDirective: LayoutDirectiveDefinition = {
 
     return warnings
   },
-}
+})

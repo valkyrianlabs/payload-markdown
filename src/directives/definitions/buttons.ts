@@ -1,4 +1,4 @@
-import type { LayoutDirectiveDefinition } from '../types.js'
+import { defineDirective } from '../types.js'
 
 export const BUTTONS_ALIGNS = ['left', 'center', 'right'] as const
 export const BUTTONS_STACKS = ['mobile', 'always', 'never'] as const
@@ -24,7 +24,7 @@ function isButtonsGap(value: unknown): value is ButtonsGap {
   return typeof value === 'string' && BUTTONS_GAPS.includes(value as ButtonsGap)
 }
 
-export const buttonsDirective: LayoutDirectiveDefinition = {
+export const buttonsDirective = defineDirective({
   name: 'buttons',
   allowedAttributes: ['align', 'gap', 'stack'],
   applyHast(node, _config, { mergeClassNames }) {
@@ -57,6 +57,7 @@ export const buttonsDirective: LayoutDirectiveDefinition = {
     gap: BUTTONS_GAPS,
     stack: BUTTONS_STACKS,
   },
+  container: {},
   defaultAttributes: {
     align: DEFAULT_BUTTONS_ALIGN,
     gap: DEFAULT_BUTTONS_GAP,
@@ -78,8 +79,10 @@ export const buttonsDirective: LayoutDirectiveDefinition = {
     }
   },
   kind: 'buttons',
-  openMarker: ':::buttons',
   public: true,
+  sanitize: {
+    div: ['dataAlign', 'dataDirective', 'dataGap', 'dataStack'],
+  },
   supportsAttributes: true,
   tagName: 'div',
   validateAttributes({ attributes }) {
@@ -102,4 +105,4 @@ export const buttonsDirective: LayoutDirectiveDefinition = {
 
     return warnings
   },
-}
+})
