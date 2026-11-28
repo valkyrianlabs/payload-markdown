@@ -1,0 +1,46 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 97,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 5,
+        "to": 97
+      },
+      {
+        "from": 175,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 9,
+        "to": 175
+      },
+      {
+        "from": 180,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 11,
+        "to": 180
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "/getting-started"
+        },
+        {
+          "kind": "directive",
+          "url": "/directives"
+        }
+      ],
+      "text": "Fast setup\n\nInstall, configure, ship.\n\nDirectives\n\nCallouts, cards, tabs and steps.",
+      "warnings": []
+    }
+  },
+  "source": "MARKDOWN_GUIDE_EXAMPLES[1] Cards"
+}

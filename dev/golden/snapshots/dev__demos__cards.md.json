@@ -1,0 +1,1616 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 316,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 13,
+        "to": 316
+      },
+      {
+        "from": 374,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 17,
+        "to": 374
+      },
+      {
+        "from": 379,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 19,
+        "to": 379
+      },
+      {
+        "from": 484,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 27,
+        "to": 484
+      },
+      {
+        "from": 542,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 31,
+        "to": 542
+      },
+      {
+        "from": 600,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 35,
+        "to": 600
+      },
+      {
+        "from": 658,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 39,
+        "to": 658
+      },
+      {
+        "from": 663,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 41,
+        "to": 663
+      },
+      {
+        "from": 768,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 49,
+        "to": 768
+      },
+      {
+        "from": 826,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 53,
+        "to": 826
+      },
+      {
+        "from": 884,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 57,
+        "to": 884
+      },
+      {
+        "from": 942,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 61,
+        "to": 942
+      },
+      {
+        "from": 1000,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 65,
+        "to": 1000
+      },
+      {
+        "from": 1058,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 69,
+        "to": 1058
+      },
+      {
+        "from": 1063,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 71,
+        "to": 1063
+      },
+      {
+        "from": 1168,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 79,
+        "to": 1168
+      },
+      {
+        "from": 1226,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 83,
+        "to": 1226
+      },
+      {
+        "from": 1284,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 87,
+        "to": 1284
+      },
+      {
+        "from": 1342,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 91,
+        "to": 1342
+      },
+      {
+        "from": 1400,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 95,
+        "to": 1400
+      },
+      {
+        "from": 1458,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 99,
+        "to": 1458
+      },
+      {
+        "from": 1516,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 103,
+        "to": 1516
+      },
+      {
+        "from": 1574,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 107,
+        "to": 1574
+      },
+      {
+        "from": 1579,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 109,
+        "to": 1579
+      },
+      {
+        "from": 1693,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 117,
+        "to": 1693
+      },
+      {
+        "from": 1754,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 121,
+        "to": 1754
+      },
+      {
+        "from": 1815,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 125,
+        "to": 1815
+      },
+      {
+        "from": 1876,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 129,
+        "to": 1876
+      },
+      {
+        "from": 1937,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 133,
+        "to": 1937
+      },
+      {
+        "from": 1942,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 135,
+        "to": 1942
+      },
+      {
+        "from": 2054,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 143,
+        "to": 2054
+      },
+      {
+        "from": 2102,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 147,
+        "to": 2102
+      },
+      {
+        "from": 2150,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 151,
+        "to": 2150
+      },
+      {
+        "from": 2155,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 153,
+        "to": 2155
+      },
+      {
+        "from": 2331,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 166,
+        "to": 2331
+      },
+      {
+        "from": 2418,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 170,
+        "to": 2418
+      },
+      {
+        "from": 2505,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 174,
+        "to": 2505
+      },
+      {
+        "from": 2510,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 176,
+        "to": 2510
+      },
+      {
+        "from": 2670,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 187,
+        "to": 2670
+      },
+      {
+        "from": 2757,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 191,
+        "to": 2757
+      },
+      {
+        "from": 2844,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 195,
+        "to": 2844
+      },
+      {
+        "from": 2849,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 197,
+        "to": 2849
+      },
+      {
+        "from": 3013,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 208,
+        "to": 3013
+      },
+      {
+        "from": 3102,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 212,
+        "to": 3102
+      },
+      {
+        "from": 3191,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 216,
+        "to": 3191
+      },
+      {
+        "from": 3196,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 218,
+        "to": 3196
+      },
+      {
+        "from": 3376,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 229,
+        "to": 3376
+      },
+      {
+        "from": 3473,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 233,
+        "to": 3473
+      },
+      {
+        "from": 3570,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 237,
+        "to": 3570
+      },
+      {
+        "from": 3575,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 239,
+        "to": 3575
+      },
+      {
+        "from": 3780,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 253,
+        "to": 3780
+      },
+      {
+        "from": 3909,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 261,
+        "to": 3909
+      },
+      {
+        "from": 4038,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 269,
+        "to": 4038
+      },
+      {
+        "from": 4164,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 277,
+        "to": 4164
+      },
+      {
+        "from": 4296,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 285,
+        "to": 4296
+      },
+      {
+        "from": 4431,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 293,
+        "to": 4431
+      },
+      {
+        "from": 4560,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 301,
+        "to": 4560
+      },
+      {
+        "from": 4692,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 309,
+        "to": 4692
+      },
+      {
+        "from": 4697,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 311,
+        "to": 4697
+      },
+      {
+        "from": 4926,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 322,
+        "to": 4926
+      },
+      {
+        "from": 5024,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 326,
+        "to": 5024
+      },
+      {
+        "from": 5029,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 328,
+        "to": 5029
+      },
+      {
+        "from": 5250,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 339,
+        "to": 5250
+      },
+      {
+        "from": 5348,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 343,
+        "to": 5348
+      },
+      {
+        "from": 5353,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 345,
+        "to": 5353
+      },
+      {
+        "from": 5574,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 356,
+        "to": 5574
+      },
+      {
+        "from": 5672,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 360,
+        "to": 5672
+      },
+      {
+        "from": 5677,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 362,
+        "to": 5677
+      },
+      {
+        "from": 5894,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 373,
+        "to": 5894
+      },
+      {
+        "from": 5996,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 377,
+        "to": 5996
+      },
+      {
+        "from": 6001,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 379,
+        "to": 6001
+      },
+      {
+        "from": 6226,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 390,
+        "to": 6226
+      },
+      {
+        "from": 6324,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 394,
+        "to": 6324
+      },
+      {
+        "from": 6329,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 396,
+        "to": 6329
+      },
+      {
+        "from": 6558,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 407,
+        "to": 6558
+      },
+      {
+        "from": 6656,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 411,
+        "to": 6656
+      },
+      {
+        "from": 6661,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 413,
+        "to": 6661
+      },
+      {
+        "from": 6882,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 424,
+        "to": 6882
+      },
+      {
+        "from": 6980,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 428,
+        "to": 6980
+      },
+      {
+        "from": 6985,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 430,
+        "to": 6985
+      },
+      {
+        "from": 7210,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 441,
+        "to": 7210
+      },
+      {
+        "from": 7308,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 445,
+        "to": 7308
+      },
+      {
+        "from": 7313,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 447,
+        "to": 7313
+      },
+      {
+        "from": 7438,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 457,
+        "to": 7438
+      },
+      {
+        "from": 7527,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 461,
+        "to": 7527
+      },
+      {
+        "from": 7618,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 465,
+        "to": 7618
+      },
+      {
+        "from": 7756,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 472,
+        "to": 7756
+      },
+      {
+        "from": 7832,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 476,
+        "to": 7832
+      },
+      {
+        "from": 7905,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 480,
+        "to": 7905
+      },
+      {
+        "from": 7997,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 487,
+        "to": 7997
+      },
+      {
+        "from": 8047,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 491,
+        "to": 8047
+      },
+      {
+        "from": 8052,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 493,
+        "to": 8052
+      },
+      {
+        "from": 8216,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 502,
+        "to": 8216
+      },
+      {
+        "from": 8475,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 513,
+        "to": 8475
+      },
+      {
+        "from": 8582,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 520,
+        "to": 8582
+      },
+      {
+        "from": 8699,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 524,
+        "to": 8699
+      },
+      {
+        "from": 8704,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 526,
+        "to": 8704
+      },
+      {
+        "from": 9033,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 534,
+        "to": 9033
+      },
+      {
+        "from": 9234,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 538,
+        "to": 9234
+      },
+      {
+        "from": 9239,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 540,
+        "to": 9239
+      },
+      {
+        "from": 9387,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 550,
+        "to": 9387
+      },
+      {
+        "from": 9532,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 554,
+        "to": 9532
+      },
+      {
+        "from": 9928,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 558,
+        "to": 9928
+      },
+      {
+        "from": 9933,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 560,
+        "to": 9933
+      },
+      {
+        "from": 10354,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 573,
+        "to": 10354
+      },
+      {
+        "from": 10624,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 593,
+        "to": 10624
+      },
+      {
+        "from": 10822,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 610,
+        "to": 10822
+      },
+      {
+        "from": 10827,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 612,
+        "to": 10827
+      },
+      {
+        "from": 11031,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 622,
+        "to": 11031
+      },
+      {
+        "from": 11108,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 626,
+        "to": 11108
+      },
+      {
+        "from": 11218,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 634,
+        "to": 11218
+      },
+      {
+        "from": 11222,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 635,
+        "to": 11222
+      },
+      {
+        "from": 11444,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 648,
+        "to": 11444
+      },
+      {
+        "from": 11579,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 656,
+        "to": 11579
+      },
+      {
+        "from": 11743,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 664,
+        "to": 11743
+      },
+      {
+        "from": 11748,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 666,
+        "to": 11748
+      },
+      {
+        "from": 11938,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 678,
+        "to": 11938
+      },
+      {
+        "from": 12110,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 687,
+        "to": 12110
+      },
+      {
+        "from": 12115,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 689,
+        "to": 12115
+      },
+      {
+        "from": 12267,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 700,
+        "to": 12267
+      },
+      {
+        "from": 12346,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 704,
+        "to": 12346
+      },
+      {
+        "from": 12422,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 708,
+        "to": 12422
+      },
+      {
+        "from": 12427,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 710,
+        "to": 12427
+      },
+      {
+        "from": 12663,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 723,
+        "to": 12663
+      },
+      {
+        "from": 12751,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 727,
+        "to": 12751
+      },
+      {
+        "from": 12863,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 734,
+        "to": 12863
+      },
+      {
+        "from": 12868,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 736,
+        "to": 12868
+      },
+      {
+        "from": 13030,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 748,
+        "to": 13030
+      },
+      {
+        "from": 13080,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 752,
+        "to": 13080
+      },
+      {
+        "from": 13205,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 759,
+        "to": 13205
+      },
+      {
+        "from": 13210,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 761,
+        "to": 13210
+      },
+      {
+        "from": 13400,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 774,
+        "to": 13400
+      },
+      {
+        "from": 13492,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 778,
+        "to": 13492
+      },
+      {
+        "from": 13497,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 780,
+        "to": 13497
+      },
+      {
+        "from": 13708,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 791,
+        "to": 13708
+      },
+      {
+        "from": 13894,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 801,
+        "to": 13894
+      },
+      {
+        "from": 14461,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 829,
+        "to": 14461
+      },
+      {
+        "from": 14466,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 831,
+        "to": 14466
+      },
+      {
+        "from": 14636,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 845,
+        "to": 14636
+      },
+      {
+        "from": 14729,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 849,
+        "to": 14729
+      },
+      {
+        "from": 14933,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 853,
+        "to": 14933
+      },
+      {
+        "from": 14956,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 857,
+        "to": 14956
+      },
+      {
+        "from": 14961,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 859,
+        "to": 14961
+      },
+      {
+        "from": 15227,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 875,
+        "to": 15227
+      },
+      {
+        "from": 15385,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 883,
+        "to": 15385
+      },
+      {
+        "from": 15533,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 890,
+        "to": 15533
+      },
+      {
+        "from": 15538,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 892,
+        "to": 15538
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Unknown palette \"debian\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 532,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"ubuntu\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 532,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-brands\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "cards",
+          "depth": 1,
+          "text": "Cards"
+        },
+        {
+          "id": "columns",
+          "depth": 2,
+          "text": "Columns"
+        },
+        {
+          "id": "cards-columns-1",
+          "depth": 3,
+          "text": "Cards: columns=\"1\""
+        },
+        {
+          "id": "cards-columns-2",
+          "depth": 3,
+          "text": "Cards: columns=\"2\""
+        },
+        {
+          "id": "cards-columns-3",
+          "depth": 3,
+          "text": "Cards: columns=\"3\""
+        },
+        {
+          "id": "cards-columns-4",
+          "depth": 3,
+          "text": "Cards: columns=\"4\""
+        },
+        {
+          "id": "cards-columns-auto",
+          "depth": 3,
+          "text": "Cards: columns=\"auto\""
+        },
+        {
+          "id": "cards-default-columns-no-attribute-renders-3",
+          "depth": 3,
+          "text": "Cards: default columns (no attribute, renders 3)"
+        },
+        {
+          "id": "grid-themes",
+          "depth": 2,
+          "text": "Grid Themes"
+        },
+        {
+          "id": "cards-theme-default",
+          "depth": 3,
+          "text": "Cards: theme=\"default\""
+        },
+        {
+          "id": "cards-theme-compact",
+          "depth": 3,
+          "text": "Cards: theme=\"compact\""
+        },
+        {
+          "id": "cards-theme-spacious",
+          "depth": 3,
+          "text": "Cards: theme=\"spacious\""
+        },
+        {
+          "id": "cards-theme-feature-grid",
+          "depth": 3,
+          "text": "Cards: theme=\"feature-grid\""
+        },
+        {
+          "id": "card-themes",
+          "depth": 2,
+          "text": "Card Themes"
+        },
+        {
+          "id": "cards-one-card-per-theme",
+          "depth": 3,
+          "text": "Cards: one card per theme"
+        },
+        {
+          "id": "cards-cardtheme-default-inherited-by-children",
+          "depth": 3,
+          "text": "Cards: cardTheme=\"default\" inherited by children"
+        },
+        {
+          "id": "cards-cardtheme-muted-inherited-by-children",
+          "depth": 3,
+          "text": "Cards: cardTheme=\"muted\" inherited by children"
+        },
+        {
+          "id": "cards-cardtheme-glass-inherited-by-children",
+          "depth": 3,
+          "text": "Cards: cardTheme=\"glass\" inherited by children"
+        },
+        {
+          "id": "cards-cardtheme-cyan-inherited-by-children",
+          "depth": 3,
+          "text": "Cards: cardTheme=\"cyan\" inherited by children"
+        },
+        {
+          "id": "cards-cardtheme-violet-inherited-by-children",
+          "depth": 3,
+          "text": "Cards: cardTheme=\"violet\" inherited by children"
+        },
+        {
+          "id": "cards-cardtheme-emerald-inherited-by-children",
+          "depth": 3,
+          "text": "Cards: cardTheme=\"emerald\" inherited by children"
+        },
+        {
+          "id": "cards-cardtheme-amber-inherited-by-children",
+          "depth": 3,
+          "text": "Cards: cardTheme=\"amber\" inherited by children"
+        },
+        {
+          "id": "cards-cardtheme-danger-inherited-by-children",
+          "depth": 3,
+          "text": "Cards: cardTheme=\"danger\" inherited by children"
+        },
+        {
+          "id": "header-combinations",
+          "depth": 2,
+          "text": "Header Combinations"
+        },
+        {
+          "id": "card-title-only",
+          "depth": 3,
+          "text": "Card: title only"
+        },
+        {
+          "id": "card-legacy-title-attribute",
+          "depth": 3,
+          "text": "Card: legacy title attribute"
+        },
+        {
+          "id": "card-long-title-that-wraps",
+          "depth": 3,
+          "text": "Card: long title that wraps"
+        },
+        {
+          "id": "cards-multiple-icons-comma-separated",
+          "depth": 3,
+          "text": "Cards: multiple icons (comma-separated)"
+        },
+        {
+          "id": "body-content",
+          "depth": 2,
+          "text": "Body Content"
+        },
+        {
+          "id": "cards-unequal-body-lengths-side-by-side",
+          "depth": 3,
+          "text": "Cards: unequal body lengths side by side"
+        },
+        {
+          "id": "card-long-body-with-multiple-paragraphs",
+          "depth": 3,
+          "text": "Card: long body with multiple paragraphs"
+        },
+        {
+          "id": "card-list-and-code-inside",
+          "depth": 3,
+          "text": "Card: list and code inside"
+        },
+        {
+          "id": "card-nested-callout-details-and-buttons",
+          "depth": 3,
+          "text": "Card: nested callout, details, and buttons"
+        },
+        {
+          "id": "links",
+          "depth": 2,
+          "text": "Links"
+        },
+        {
+          "id": "card-href-with-default-linkscope-full-card-link",
+          "depth": 3,
+          "text": "Card: href with default linkScope (full card link)"
+        },
+        {
+          "id": "card-newtab",
+          "depth": 3,
+          "text": "Card: newTab"
+        },
+        {
+          "id": "cards-href-with-linkscope-section-default",
+          "depth": 3,
+          "text": "Cards: href with linkScope=\"section\" (default)"
+        },
+        {
+          "id": "cards-href-with-linkscope-card",
+          "depth": 3,
+          "text": "Cards: href with linkScope=\"card\""
+        },
+        {
+          "id": "cards-href-with-linkscope-title",
+          "depth": 3,
+          "text": "Cards: href with linkScope=\"title\""
+        },
+        {
+          "id": "cards-newtab-on-the-grid",
+          "depth": 3,
+          "text": "Cards: newTab on the grid"
+        },
+        {
+          "id": "standalone-cards",
+          "depth": 2,
+          "text": "Standalone Cards"
+        },
+        {
+          "id": "card-standalone-default-theme",
+          "depth": 3,
+          "text": "Card: standalone, default theme"
+        },
+        {
+          "id": "card-standalone-glass-with-link",
+          "depth": 3,
+          "text": "Card: standalone, glass with link"
+        },
+        {
+          "id": "card-cta-composition-title-link-buttons",
+          "depth": 3,
+          "text": "Card: CTA composition (title link + buttons)"
+        },
+        {
+          "id": "dense-grids",
+          "depth": 2,
+          "text": "Dense Grids"
+        },
+        {
+          "id": "cards-columns-auto-with-uneven-lengths-muted",
+          "depth": 3,
+          "text": "Cards: columns=\"auto\" with uneven lengths, muted"
+        },
+        {
+          "id": "cards-feature-grid-with-glass-cards-landing-style",
+          "depth": 3,
+          "text": "Cards: feature-grid with glass cards (landing style)"
+        }
+      ],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "/docs/linux"
+        },
+        {
+          "kind": "directive",
+          "url": "/docs/macos"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "https://payloadcms.com"
+        },
+        {
+          "kind": "directive",
+          "url": "https://payloadcms.com"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/"
+        },
+        {
+          "kind": "directive",
+          "url": "https://payloadcms.com"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "https://github.com/valkyrianlabs/payload-markdown"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        }
+      ],
+      "text": "Cards\n\nCard grids (:::cards) and individual cards (:::card): every column count, every grid theme, every card theme, header combinations (eyebrow, icon, title), link scopes, and nested content.\n\nColumns\n\nCards: columns=\"1\"\n\nCard 1\n\nCard 1 of 2 in a columns=\"1\" grid.\n\nCard 2\n\nCard 2 of 2 in a columns=\"1\" grid.\n\nCards: columns=\"2\"\n\nCard 1\n\nCard 1 of 4 in a columns=\"2\" grid.\n\nCard 2\n\nCard 2 of 4 in a columns=\"2\" grid.\n\nCard 3\n\nCard 3 of 4 in a columns=\"2\" grid.\n\nCard 4\n\nCard 4 of 4 in a columns=\"2\" grid.\n\nCards: columns=\"3\"\n\nCard 1\n\nCard 1 of 6 in a columns=\"3\" grid.\n\nCard 2\n\nCard 2 of 6 in a columns=\"3\" grid.\n\nCard 3\n\nCard 3 of 6 in a columns=\"3\" grid.\n\nCard 4\n\nCard 4 of 6 in a columns=\"3\" grid.\n\nCard 5\n\nCard 5 of 6 in a columns=\"3\" grid.\n\nCard 6\n\nCard 6 of 6 in a columns=\"3\" grid.\n\nCards: columns=\"4\"\n\nCard 1\n\nCard 1 of 8 in a columns=\"4\" grid.\n\nCard 2\n\nCard 2 of 8 in a columns=\"4\" grid.\n\nCard 3\n\nCard 3 of 8 in a columns=\"4\" grid.\n\nCard 4\n\nCard 4 of 8 in a columns=\"4\" grid.\n\nCard 5\n\nCard 5 of 8 in a columns=\"4\" grid.\n\nCard 6\n\nCard 6 of 8 in a columns=\"4\" grid.\n\nCard 7\n\nCard 7 of 8 in a columns=\"4\" grid.\n\nCard 8\n\nCard 8 of 8 in a columns=\"4\" grid.\n\nCards: columns=\"auto\"\n\nCard 1\n\nCard 1 of 5 in a columns=\"auto\" grid.\n\nCard 2\n\nCard 2 of 5 in a columns=\"auto\" grid.\n\nCard 3\n\nCard 3 of 5 in a columns=\"auto\" grid.\n\nCard 4\n\nCard 4 of 5 in a columns=\"auto\" grid.\n\nCard 5\n\nCard 5 of 5 in a columns=\"auto\" grid.\n\nCards: default columns (no attribute, renders 3)\n\nDefault 1\n\nNo columns attribute.\n\nDefault 2\n\nNo columns attribute.\n\nDefault 3\n\nNo columns attribute.\n\nGrid Themes\n\nCards: theme=\"default\"\n\ndefault 1\n\nGrid gap and outer margin come from the default cards theme.\n\ndefault 2\n\nGrid gap and outer margin come from the default cards theme.\n\ndefault 3\n\nGrid gap and outer margin come from the default cards theme.\n\nCards: theme=\"compact\"\n\ncompact 1\n\nGrid gap and outer margin come from the compact cards theme.\n\ncompact 2\n\nGrid gap and outer margin come from the compact cards theme.\n\ncompact 3\n\nGrid gap and outer margin come from the compact cards theme.\n\nCards: theme=\"spacious\"\n\nspacious 1\n\nGrid gap and outer margin come from the spacious cards theme.\n\nspacious 2\n\nGrid gap and outer margin come from the spacious cards theme.\n\nspacious 3\n\nGrid gap and outer margin come from the spacious cards theme.\n\nCards: theme=\"feature-grid\"\n\nfeature-grid 1\n\nGrid gap and outer margin come from the feature-grid cards theme.\n\nfeature-grid 2\n\nGrid gap and outer margin come from the feature-grid cards theme.\n\nfeature-grid 3\n\nGrid gap and outer margin come from the feature-grid cards theme.\n\nCard Themes\n\nCards: one card per theme\n\nTheme: default\n\nThis card uses theme=\"default\".\n\nTheme: muted\n\nThis card uses theme=\"muted\".\n\nTheme: glass\n\nThis card uses theme=\"glass\".\n\nTheme: cyan\n\nThis card uses theme=\"cyan\".\n\nTheme: violet\n\nThis card uses theme=\"violet\".\n\nTheme: emerald\n\nThis card uses theme=\"emerald\".\n\nTheme: amber\n\nThis card uses theme=\"amber\".\n\nTheme: danger\n\nThis card uses theme=\"danger\".\n\nCards: cardTheme=\"default\" inherited by children\n\nInherits default\n\nNo theme on this card, so it takes cardTheme=\"default\" from the grid.\n\nOverrides with cyan\n\nA child theme overrides the parent cardTheme.\n\nCards: cardTheme=\"muted\" inherited by children\n\nInherits muted\n\nNo theme on this card, so it takes cardTheme=\"muted\" from the grid.\n\nOverrides with cyan\n\nA child theme overrides the parent cardTheme.\n\nCards: cardTheme=\"glass\" inherited by children\n\nInherits glass\n\nNo theme on this card, so it takes cardTheme=\"glass\" from the grid.\n\nOverrides with cyan\n\nA child theme overrides the parent cardTheme.\n\nCards: cardTheme=\"cyan\" inherited by children\n\nInherits cyan\n\nNo theme on this card, so it takes cardTheme=\"cyan\" from the grid.\n\nOverrides with violet\n\nA child theme overrides the parent cardTheme.\n\nCards: cardTheme=\"violet\" inherited by children\n\nInherits violet\n\nNo theme on this card, so it takes cardTheme=\"violet\" from the grid.\n\nOverrides with cyan\n\nA child theme overrides the parent cardTheme.\n\nCards: cardTheme=\"emerald\" inherited by children\n\nInherits emerald\n\nNo theme on this card, so it takes cardTheme=\"emerald\" from the grid.\n\nOverrides with cyan\n\nA child theme overrides the parent cardTheme.\n\nCards: cardTheme=\"amber\" inherited by children\n\nInherits amber\n\nNo theme on this card, so it takes cardTheme=\"amber\" from the grid.\n\nOverrides with cyan\n\nA child theme overrides the parent cardTheme.\n\nCards: cardTheme=\"danger\" inherited by children\n\nInherits danger\n\nNo theme on this card, so it takes cardTheme=\"danger\" from the grid.\n\nOverrides with cyan\n\nA child theme overrides the parent cardTheme.\n\nHeader Combinations\n\nCard: title only\n\nTitle only\n\nBody text under a plain title.\n\nEyebrow + title\n\nBody text under an eyebrow and a title.\n\nIcon + title\n\nBody text under an icon and a title.\n\nIcon + eyebrow + title\n\nBody text under an eyebrow, an icon, and a title.\n\nIcon only, no title and no eyebrow.\n\nEyebrow only, no title and no icon.\n\nIcon and eyebrow, no title.\n\nTitle-less card with only body text.\n\nCard: legacy title attribute\n\nTitle from the title attribute\n\nThe older title=\"\" form still renders a card title.\n\nCard: long title that wraps\n\nA deliberately long card title that wraps across several lines in a narrow column\n\nCheck the title line height and the gap to the body.\n\nShort\n\nA neighbour with a short title.\n\nMedium length title\n\nA neighbour with a long eyebrow.\n\nCards: multiple icons (comma-separated)\n\nLinux\n\nThe production platform: a signed APT repository, systemd services and a native FUSE mount at /mnt/vaulthalla.\n\nmacOS\n\nOne Homebrew command or a self-contained installer that brings its own PostgreSQL and Caddy.\n\nBody Content\n\nCards: unequal body lengths side by side\n\nShort body\n\nOne line.\n\nMedium body\n\nA couple of sentences of body text. Enough to wrap onto a few lines in a three-column grid.\n\nLong body\n\nA much longer body that runs on for several sentences so this card is noticeably taller than its neighbours. Grid rows stretch cards to equal height by default, so the short cards should fill the row without their content floating in the middle. This also shows whether the bottom padding stays consistent when one card dictates the row height.\n\nCard: long body with multiple paragraphs\n\nLong body\n\nThe first paragraph of a long card body. Cards are often used as summaries, but sometimes authors put real content in them, so paragraph spacing inside a card matters.\n\nThe second paragraph continues with bold, italic, inline code, and a link.\n\nThe third paragraph closes the card.\n\nCard: list and code inside\n\nList inside\n\nBefore deploying:\n\nRun the test suite\n\nBuild the package\n\nCheck the bundle size\n\nTag the release\n\nOrdered one\n\nOrdered two\n\nCode inside\n\nRegister the plugin:\n\npayloadMarkdown({\n  collections: {\n    posts: true,\n  },\n})\n\nThen restart the dev server.\n\nCard: nested callout, details, and buttons\n\nNested directives\n\nInside a card\n\nA callout nested in a card.\n\nDetails inside a card\n\nNative disclosure inside a card body.\n\nPrimary\n\nSecondary\n\nLinks\n\nCard: href with default linkScope (full card link)\n\nFull card link\n\nThe whole card is clickable. Hover anywhere on the card.\n\nExplicit linkScope=\"full\"\n\nSame as the default when href is set.\n\nTitle-only link\n\nOnly the title is a link, so this body link stays valid.\n\nCard: newTab\n\nExternal, new tab\n\nOpens in a new tab (target=\"_blank\").\n\nExternal title link, new tab\n\nOnly the title opens in a new tab.\n\nCards: href with linkScope=\"section\" (default)\n\nSection link 1\n\nThe whole grid is one link.\n\nSection link 2\n\nHovering any card should hint at the same target.\n\nSection link 3\n\nA body link still sits above the overlay.\n\nCards: href with linkScope=\"card\"\n\nInherits link 1\n\nEach card is its own full-card link to the parent href.\n\nInherits link 2\n\nSame target as the first card.\n\nOverrides target\n\nThis card overrides the parent href.\n\nCards: href with linkScope=\"title\"\n\nTitle link 1\n\nTitles inherit the parent link.\n\nTitle link 2\n\nBody text stays plain.\n\nFull override\n\nThis card overrides the parent default and links the full card.\n\nCards: newTab on the grid\n\nNew tab from parent\n\nInherits newTab from the grid.\n\nSame tab override\n\nOverrides the parent with newTab=\"false\".\n\nStandalone Cards\n\nCard: standalone, default theme\n\nStandalone card\n\nA card rendered outside :::cards takes the full content width.\n\nCard: standalone, glass with link\n\nStandalone glass link\n\nA standalone full-card link in the glass theme.\n\nCard: CTA composition (title link + buttons)\n\nReady to build better docs?\n\nUse rich Markdown directives, icon packs, buttons, cards, and clean autocomplete without turning docs into a page builder.\n\nGet Started\n\nView GitHub\n\nDense Grids\n\nCards: columns=\"auto\" with uneven lengths, muted\n\nShort\n\nSmall note.\n\nLonger\n\nLonger content can wrap without forcing every card into a rigid column.\n\nLongest\n\nThe longest card in this auto grid has several sentences. Auto-fit columns are at least 16rem wide, so the number of columns depends on the content width.\n\nTiny\n\nHi.\n\nCards: feature-grid with glass cards (landing style)\n\nMarkdown Field\n\nPortable Markdown content with live preview.\n\nDirective Autocomplete\n\nSnippets, placeholders, and lightweight diagnostics.\n\nServer Rendered\n\nShiki code blocks, heading anchors, TOCs, and themed directives.",
+      "warnings": [
+        "Unknown palette \"debian\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"ubuntu\" on \"card\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-brands\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\"."
+      ]
+    }
+  },
+  "source": "dev/demos/cards.md"
+}

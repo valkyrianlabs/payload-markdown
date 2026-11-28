@@ -1,0 +1,75 @@
+<hr>
+<p>title: Custom Agents
+navTitle: Custom Agents
+description: Use the payload-markdown agent operations in your own chat, dashboard or automation without MCP.
+order: 370
+status: published
+tags:</p>
+<ul>
+<li>agents</li>
+<li>api</li>
+</ul>
+<hr>
+<h1 id="custom-agents" data-heading-anchor="custom-agents">Custom Agents</h1>
+<p>The MCP tools are thin wrappers around plain server functions. Use the functions directly to build an in-admin chat, a scheduled content job, or an agent on any LLM SDK, with the same validation, draft and access behavior.</p>
+<nav data-vl-layout="toc" aria-label="On this page" data-directive="toc" data-theme="compact" data-title="On this page" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-compact my-4 rounded-lg border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-3 py-2 text-sm"><p>On this page</p><ol>
+<li data-toc-level="0"><a href="#custom-agents">Custom Agents</a></li>
+<li data-toc-level="1"><a href="#the-operations">The Operations</a></li>
+<li data-toc-level="1"><a href="#example-a-server-endpoint">Example: A Server Endpoint</a></li>
+<li data-toc-level="1"><a href="#example-tools-for-an-llm">Example: Tools For An LLM</a></li>
+<li data-toc-level="1"><a href="#building-blocks">Building Blocks</a></li>
+</ol></nav>
+<h2 id="the-operations" data-heading-anchor="the-operations">The Operations</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">  getMarkdownGuide,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">  publishMarkdown,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">  readMarkdownDocuments,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span style="color:#E1E4E8">  validateMarkdown,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span style="color:#E1E4E8">  writeMarkdown,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span style="color:#E1E4E8">} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'payload-markdown/mcp'</span></span></code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Function</th><th>MCP tool</th><th>Returns</th></tr></thead><tbody><tr><td><code>getMarkdownGuide({ payload, collection? })</code></td><td><code>markdownGuide</code></td><td>Guide Markdown string.</td></tr><tr><td><code>readMarkdownDocuments({ req, collection, id | search | where })</code></td><td><code>markdownRead</code></td><td><code>{ docs, totalDocs }</code></td></tr><tr><td><code>validateMarkdown(markdown, { payload, collection?, scope? })</code></td><td><code>markdownValidate</code></td><td><code>{ ok, counts, diagnostics, errors, headings }</code></td></tr><tr><td><code>writeMarkdown({ req, collection, id, edits, … })</code></td><td><code>markdownWrite</code></td><td><code>{ saved, status, edits, adminUrl, … }</code></td></tr><tr><td><code>publishMarkdown({ req, collection, id })</code></td><td><code>markdownPublish</code></td><td><code>{ saved, status, … }</code></td></tr></tbody></table></div>
+<p>The document operations take a <code>PayloadRequest</code> with a user and always run with <code>overrideAccess: false</code>, so they act exactly as that user could in the admin. They throw <code>MarkdownAgentError</code> with a <code>code</code> (see <a href="/agents/mcp-tools#error-codes">error codes</a>).</p>
+<h2 id="example-a-server-endpoint" data-heading-anchor="example-a-server-endpoint">Example: A Server Endpoint</h2>
+<p>A Payload endpoint that applies an agent's edits for the logged-in user:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span style="color:#F97583">import</span><span style="color:#F97583"> type</span><span style="color:#E1E4E8"> { Endpoint } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'payload'</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { MarkdownAgentError, writeMarkdown } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'payload-markdown/mcp'</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span style="color:#F97583">export</span><span style="color:#F97583"> const</span><span style="color:#79B8FF"> applyAgentEdits</span><span style="color:#F97583">:</span><span style="color:#B392F0"> Endpoint</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span style="color:#E1E4E8">  path: </span><span style="color:#9ECBFF">'/agent/markdown'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span style="color:#E1E4E8">  method: </span><span style="color:#9ECBFF">'post'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span style="color:#B392F0">  handler</span><span style="color:#E1E4E8">: </span><span style="color:#F97583">async</span><span style="color:#E1E4E8"> (</span><span style="color:#FFAB70">req</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span style="color:#F97583">    const</span><span style="color:#E1E4E8"> { </span><span style="color:#79B8FF">collection</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">edits</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">id</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">ifUpdatedAt</span><span style="color:#E1E4E8"> } </span><span style="color:#F97583">=</span><span style="color:#F97583"> await</span><span style="color:#E1E4E8"> req.</span><span style="color:#B392F0">json</span><span style="color:#E1E4E8">?.()</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span style="color:#F97583">    try</span><span style="color:#E1E4E8"> {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span style="color:#F97583">      const</span><span style="color:#79B8FF"> result</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> writeMarkdown</span><span style="color:#E1E4E8">({ collection, edits, id, ifUpdatedAt, req })</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span style="color:#F97583">      return</span><span style="color:#E1E4E8"> Response.</span><span style="color:#B392F0">json</span><span style="color:#E1E4E8">(result)</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span style="color:#E1E4E8">    } </span><span style="color:#F97583">catch</span><span style="color:#E1E4E8"> (error) {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span style="color:#F97583">      if</span><span style="color:#E1E4E8"> (error </span><span style="color:#F97583">instanceof</span><span style="color:#B392F0"> MarkdownAgentError</span><span style="color:#E1E4E8">)</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">16</span><span style="color:#F97583">        return</span><span style="color:#E1E4E8"> Response.</span><span style="color:#B392F0">json</span><span style="color:#E1E4E8">({ code: error.code, details: error.details, message: error.message }, { status: </span><span style="color:#79B8FF">400</span><span style="color:#E1E4E8"> })</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">17</span><span style="color:#F97583">      throw</span><span style="color:#E1E4E8"> error</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">18</span><span style="color:#E1E4E8">    }</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">19</span><span style="color:#E1E4E8">  },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">20</span><span style="color:#E1E4E8">}</span></span></code></pre>
+<h2 id="example-tools-for-an-llm" data-heading-anchor="example-tools-for-an-llm">Example: Tools For An LLM</h2>
+<p>Give your model the guide as context and expose read, validate and write as tools. A minimal loop with any SDK:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> guide</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> getMarkdownGuide</span><span style="color:#E1E4E8">({ collection: </span><span style="color:#9ECBFF">'pages'</span><span style="color:#E1E4E8">, payload: req.payload })</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> tools</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> {</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#B392F0">  read</span><span style="color:#E1E4E8">: (</span><span style="color:#FFAB70">args</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#B392F0"> readMarkdownDocuments</span><span style="color:#E1E4E8">({ </span><span style="color:#F97583">...</span><span style="color:#E1E4E8">args, req }),</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span style="color:#B392F0">  validate</span><span style="color:#E1E4E8">: (</span><span style="color:#FFAB70">args</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#B392F0"> validateMarkdown</span><span style="color:#E1E4E8">(args.markdown, { collection: </span><span style="color:#9ECBFF">'pages'</span><span style="color:#E1E4E8">, payload: req.payload, scope: args.scope }),</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span style="color:#B392F0">  write</span><span style="color:#E1E4E8">: (</span><span style="color:#FFAB70">args</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">=></span><span style="color:#B392F0"> writeMarkdown</span><span style="color:#E1E4E8">({ </span><span style="color:#F97583">...</span><span style="color:#E1E4E8">args, req }),</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span style="color:#E1E4E8">}</span></span></code></pre>
+<p>Keep <code>publish</code> out of the model's tools and publish from your UI after review, or call <code>publishMarkdown</code> only on an explicit user action.</p>
+<h2 id="building-blocks" data-heading-anchor="building-blocks">Building Blocks</h2>
+<p>For lower-level work the export also includes:</p>
+<ul>
+<li><code>collectMarkdownTargets(fields, data, payload)</code>: markdown targets and blocks outlines of any document data.</li>
+<li><code>describeMarkdownLocations(fields, payload)</code>: where markdown can live in a collection or global config.</li>
+<li><code>isMarkdownField(field)</code>: detects fields created by <code>markdownField()</code>.</li>
+<li><code>MARKDOWN_GUIDE_EXAMPLES</code>: the guide's examples, each validated in the package tests.</li>
+</ul>

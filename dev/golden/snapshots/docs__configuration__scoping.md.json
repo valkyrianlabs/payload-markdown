@@ -1,0 +1,66 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 529,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 23,
+        "to": 529
+      },
+      {
+        "from": 3205,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 155,
+        "to": 3205
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "scoping",
+          "depth": 1,
+          "text": "Scoping"
+        },
+        {
+          "id": "plugin-defaults",
+          "depth": 2,
+          "text": "Plugin Defaults"
+        },
+        {
+          "id": "collection-overrides",
+          "depth": 2,
+          "text": "Collection Overrides"
+        },
+        {
+          "id": "field-and-block-scope",
+          "depth": 2,
+          "text": "Field And Block Scope"
+        },
+        {
+          "id": "direct-rendering",
+          "depth": 2,
+          "text": "Direct Rendering"
+        },
+        {
+          "id": "renderer-overrides",
+          "depth": 2,
+          "text": "Renderer Overrides"
+        },
+        {
+          "id": "theme-merge-behavior",
+          "depth": 2,
+          "text": "Theme Merge Behavior"
+        }
+      ],
+      "links": [],
+      "text": "title: Scoping\nnavTitle: Scoping\ndescription: Understand how global, collection, scope-specific, and renderer-level Markdown config merge.\norder: 120\nstatus: published\ntags:\n\nconfiguration\n\nscoping\n\nScoping\n\nConfig resolves from broad defaults to local overrides:\n\nplugin -> collection -> field/block scope -> direct renderer props\n\nLater layers win for scalar values. Class names are joined so global and collection class additions can both apply.\n\nOn this page\n\nPlugin Defaults\n\npayloadMarkdown({\n  code: {\n    lineNumbers: true,\n    shikiTheme: 'github-dark',\n  },\n  config: {\n    size: 'lg',\n    variant: 'blog',\n  },\n  themes: {\n    card: {\n      items: [\n        {\n          name: 'brand',\n          classes: 'rounded-2xl border border-cyan-400/40 bg-cyan-950/30 p-5',\n        },\n      ],\n    },\n  },\n})\n\nThese defaults apply everywhere unless a collection or renderer overrides them.\n\nCollection Overrides\n\npayloadMarkdown({\n  code: {\n    lineNumbers: true,\n  },\n  collections: {\n    posts: {\n      code: {\n        lineNumbers: false,\n      },\n      config: {\n        className: 'posts-markdown',\n        variant: 'docs',\n      },\n      themes: {\n        card: {\n          items: [\n            {\n              name: 'brand',\n              classes: 'rounded-2xl border border-emerald-400/40 bg-emerald-950/30 p-5',\n            },\n          ],\n        },\n      },\n    },\n  },\n  config: {\n    className: 'global-markdown',\n    variant: 'blog',\n  },\n})\n\nFor posts, the resolved className becomes global-markdown posts-markdown, while variant becomes docs.\n\nField And Block Scope\n\nUse field and blocks when the same collection needs different presentation:\n\npayloadMarkdown({\n  collections: {\n    pages: {\n      config: {\n        blocks: {\n          size: 'md',\n          variant: 'docs',\n        },\n        field: {\n          size: 'lg',\n          variant: 'blog',\n        },\n      },\n    },\n  },\n})\n\nMarkdownRenderer defaults to field scope. MarkdownBlockComponent uses block scope.\n\nDirect Rendering\n\n<MarkdownRenderer\n  collectionSlug=\"posts\"\n  markdown={post.content}\n  scope=\"field\"\n/>\n\nWithout collectionSlug, collection-scoped config cannot be resolved.\n\nRenderer Overrides\n\n<MarkdownRenderer\n  collectionSlug=\"posts\"\n  code={{ lineNumbers: true }}\n  markdown={post.content}\n  themes={{\n    callout: {\n      items: [\n        {\n          name: 'preview',\n          classes: 'rounded-xl border border-amber-400/40 bg-amber-950/20 px-4 py-3',\n        },\n      ],\n    },\n  }}\n  variant=\"compact\"\n/>\n\nUse local overrides for preview states, one-off pages, tests, or migration paths. Prefer plugin and collection config for repeatable production behavior.\n\nTheme Merge Behavior\n\nTheme groups merge by theme name. A collection theme with the same name as a global theme overrides that global theme for the collection.\n\nUse deliberate names\n\nUse stable, semantic theme names such as postHero, docsWarning, or featureCard. These names become data-theme values and slugged vl-md-*--theme-* class modifiers.",
+      "warnings": []
+    }
+  },
+  "source": "docs/configuration/scoping.md"
+}

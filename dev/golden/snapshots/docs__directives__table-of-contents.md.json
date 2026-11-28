@@ -1,0 +1,51 @@
+{
+  "default": {
+    "closeLabels": [],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 16,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "table-of-contents",
+          "depth": 1,
+          "text": "Table Of Contents"
+        },
+        {
+          "id": "attributes",
+          "depth": 2,
+          "text": "Attributes"
+        },
+        {
+          "id": "heading-anchors",
+          "depth": 2,
+          "text": "Heading Anchors"
+        },
+        {
+          "id": "placement",
+          "depth": 2,
+          "text": "Placement"
+        },
+        {
+          "id": "themes",
+          "depth": 2,
+          "text": "Themes"
+        }
+      ],
+      "links": [],
+      "text": "title: Table Of Contents\nnavTitle: TOC\ndescription: Generate a table of contents from headings in the current Markdown document.\norder: 230\nstatus: published\ntags:\n\ndirectives\n\ntoc\n\nTable Of Contents\n\nUse :::toc to render a table of contents from headings in the current Markdown document.\n\n:::toc[On this page]{\n  depth=\"3\"\n  theme=\"compact\"\n}\n:::\n\nAttributes\n\n[Label]: visible TOC title and aria label, preferred for new Markdown\n\ntitle: visible TOC title retained for existing Markdown\n\ndepth: maximum heading depth from 1 to 6\n\ntheme: TOC theme name\n\nDefaults:\n\ntitle=\"On this page\"\n\ndepth=\"3\"\n\ntheme=\"default\"\n\nInvalid depth values fall back to 3 and produce a non-fatal diagnostic where diagnostics are available.\n\nHeading Anchors\n\nThe renderer gives headings stable IDs:\n\n## Install\n\n## Install\n\nConceptual output:\n\n<h2 id=\"install\">Install</h2>\n<h2 id=\"install-1\">Install</h2>\n\n:::toc links to the same IDs, so heading anchors and TOC entries stay aligned.\n\nPlacement\n\nPlace :::toc after the H1 and introductory paragraph on long reference pages:\n\n# Configuration\n\nShort introduction.\n\n:::toc[On this page]{\n  depth=\"3\"\n  theme=\"compact\"\n}\n:::\n\nThemes\n\nBuilt-in TOC themes:\n\ndefault\n\ncompact\n\nsidebar",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/directives/table-of-contents.md"
+}

@@ -1,0 +1,98 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 675,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 19,
+        "to": 675
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 25,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "colour-palettes",
+          "depth": 1,
+          "text": "Colour Palettes"
+        },
+        {
+          "id": "using-palettes-in-markdown",
+          "depth": 2,
+          "text": "Using Palettes In Markdown"
+        },
+        {
+          "id": "built-in-palettes",
+          "depth": 2,
+          "text": "Built-In Palettes"
+        },
+        {
+          "id": "palette-colours",
+          "depth": 2,
+          "text": "Palette Colours"
+        },
+        {
+          "id": "how-icons-are-painted",
+          "depth": 2,
+          "text": "How Icons Are Painted"
+        },
+        {
+          "id": "palettes-in-code",
+          "depth": 2,
+          "text": "Palettes In Code"
+        },
+        {
+          "id": "managing-palettes-without-code",
+          "depth": 2,
+          "text": "Managing Palettes Without Code"
+        },
+        {
+          "id": "rendering-elsewhere",
+          "depth": 3,
+          "text": "Rendering Elsewhere"
+        },
+        {
+          "id": "over-mcp",
+          "depth": 3,
+          "text": "Over MCP"
+        },
+        {
+          "id": "editor-support",
+          "depth": 2,
+          "text": "Editor Support"
+        },
+        {
+          "id": "example-platform-cards-without-custom-css",
+          "depth": 2,
+          "text": "Example: Platform Cards Without Custom CSS"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/configuration/styling#light-and-dark"
+        },
+        {
+          "kind": "link",
+          "url": "/agents/mcp-tools"
+        }
+      ],
+      "text": "title: Colour Palettes\nnavTitle: Palettes\ndescription: Named colour themes for icons and directives, managed in code or at runtime in the admin and over MCP, without CSS or rebuilds.\norder: 155\nstatus: published\ntags:\n\nconfiguration\n\npalettes\n\nicons\n\nthemes\n\nColour Palettes\n\nA palette is a named set of colours. Markdown references it by name to colour an icon, or to recolour a card, callout or button. Palettes only set colours, so they combine with a directive's structural theme (glass, muted, cyan, …): the theme keeps the shape, spacing and shadow, and the palette chooses the colours.\n\nOn this page\n\nUsing Palettes In Markdown\n\nGive each icon in an icon list its own palette with palette=<name> after the icon reference:\n\n:::card[Linux]{\n  icon=\"@fa-brands/debian palette=debian, @fa-brands/ubuntu palette=ubuntu\"\n  theme=\"glass\"\n}\nDebian and Ubuntu support.\n:::\n\nThe palette belongs to the icon, not to its position: reordering the list never swaps the colours, and the same icon can appear twice with different palettes.\n\nOther ways to use a palette:\n\nWhere\tSyntax\tEffect\n\nOne icon\ticon=\"@pack/name palette=ubuntu\"\tColours that icon. Works on card, callout and button icons.\n\nA directive's icons\ticonPalette=\"ubuntu\"\tDefault for the directive's icons without their own (card, cards, callout, button).\n\nA directive\tpalette=\"teal\"\tSurface, border and link accent of the directive, and the default for its icons (card, cards, callout, button, details, section, steps, tabs).\n\nAn icon uses its own palette= first, then the directive's iconPalette, then the directive's palette. On :::cards, palette and iconPalette also apply to child cards that set neither.\n\nMarkdown without palettes renders exactly as before.\n\nBuilt-In Palettes\n\nEvery Tailwind hue is available without setup, tuned for both colour schemes: red, orange, amber, yellow, lime, green, emerald, teal, cyan, sky, blue, indigo, violet, purple, fuchsia, pink, rose, slate, neutral.\n\n:::card[Release notes]{palette=\"emerald\" icon=\"@fa-duotone/rocket\"}\n…\n:::\n\nPalette Colours\n\nColour\tUsed for\n\ncolor\tIcon colour and the duotone primary layer; a button's label colour.\n\nsecondaryColor\tDuotone secondary layer (default: color).\n\nsecondaryOpacity\tOpacity of the duotone secondary layer, 0–1 (default: the icon's own, 0.4 for Font Awesome).\n\nbackground\tSurface of a directive that uses the palette (--pmd-surface); a button's fill.\n\nborder\tBorder of a directive that uses the palette (--pmd-border).\n\naccent\tLinks and hovered titles inside the directive (--pmd-accent).\n\ndark\tAny of the colours above, for the dark scheme. Unset ones keep the light value.\n\nColours must be a hex colour (#e95420), rgb() / hsl() / oklch() / lab() and friends with numeric arguments, a CSS colour name, currentColor, transparent, or var(--token) to reuse a design token from your app. Anything else is rejected wherever a palette is defined, so a palette can never inject CSS.\n\nLight and dark values follow the same switch as the directive defaults (see Light And Dark).\n\nHow Icons Are Painted\n\nPalettes colour the SVG itself, not a wrapper:\n\nMonochrome icons that draw with currentColor take the palette color.\n\nBrand icons that set no fill (Font Awesome brands, for one) get fill=\"currentColor\", so they take the palette colour instead of rendering black.\n\nDuotone icons: the layer with class fa-secondary (or pmd-icon-secondary in your own SVGs) is painted with secondaryColor, at the icon's own opacity unless the palette sets secondaryOpacity. The primary layer takes color.\n\nIcons with explicit colours (fill=\"#…\", stroke, or the same in a style) are recoloured to the palette when, and only when, a palette is applied. none and gradient references (url(#…)) are kept.\n\nIcons are still sanitized as before, and painting only adds a class (pmd-icon--palette), a data-pmd-palette attribute and generated, validated style values.\n\nPalettes In Code\n\nDefine palettes for the whole site, per collection, or per render. They are added to the built-ins, and replace them by name:\n\npayloadMarkdown({\n  palettes: [\n    { name: 'debian', label: 'Debian', color: '#a80030', dark: { color: '#ff5277' } },\n    { name: 'ubuntu', label: 'Ubuntu', color: '#e95420' },\n    { name: 'apple', label: 'Apple', color: '#555555', dark: { color: '#d4d4d8' } },\n  ],\n})\n\npalettes: { extendDefaults: false, items: [...] } drops the built-ins. Collections take palettes too, and MarkdownRenderer and renderMarkdown accept palettes for one render.\n\nManaging Palettes Without Code\n\nEnable the Markdown Appearance global to let editors and MCP agents create, edit and delete palettes at runtime, without code changes, CSS or a rebuild:\n\npayloadMarkdown({\n  appearance: true,\n})\n\nIt adds a global (slug markdown-appearance) with a list of palettes, each with the colours above and colour swatches in the row label. Regenerate the import map (payload generate:importmap) after enabling it. On a SQL database, create and run a migration for the new global; until it exists, renders use the configured palettes and log one warning.\n\nOptions (appearance: { … }):\n\nOption\tDefault\tNotes\n\nslug\tmarkdown-appearance\tGlobal slug.\n\naccess\tany authenticated user may read and update\tPayload access control for the global. Rendering reads it on the server regardless.\n\nadmin\tgroup Markdown\tGlobal admin options.\n\ncacheTtl\t30000\tHow long, in milliseconds, a server process reuses the palettes it loaded.\n\nrevalidate\ttrue\tAfter a save: true revalidates every Next.js route (revalidatePath('/', 'layout')) so statically rendered pages pick up the change; false skips it; a function runs instead.\n\nRendering reads the global at most once per cacheTtl per server process, never per icon or per render. Saving clears the cache of the process that saved it at once; other processes pick the change up within cacheTtl.\n\nA palette in the global replaces a built-in or configured palette with the same name. A palette passed directly to MarkdownRenderer or renderMarkdown still wins over both.\n\nRendering Elsewhere\n\nMarkdownRenderer loads admin palettes itself, and so does renderMarkdown when settings is the Payload instance:\n\nimport { renderMarkdown } from 'payload-markdown/render'\n\nconst result = await renderMarkdown(markdown, { settings: payload })\n\nloadMarkdownPalettes(payload) (from the main entry) returns the cached admin palettes for other uses; pass them as runtimePalettes. Without Payload, renderMarkdown uses the built-in and configured palettes only.\n\nOver MCP\n\nWith withPayloadMarkdownMcp(), agents get markdownPalettes, markdownPaletteSave and markdownPaletteDelete (see MCP Tools), and markdownGuide lists every palette. Expose the global to API keys so they get Find / Update checkboxes for it:\n\nmcpPlugin(\n  withPayloadMarkdownMcp({\n    collections: { pages: { enabled: true } },\n    globals: { 'markdown-appearance': { enabled: true } },\n  }),\n)\n\nSaving requires the key's Update permission on the global and passes Payload access control as the key's user.\n\nEditor Support\n\nThe markdown editor completes palette names after palette= and iconPalette= (inside icon lists too) and warns about unknown palettes and icon options, using the configured palettes and, once loaded, the ones in the Markdown Appearance global.\n\nExample: Platform Cards Without Custom CSS\n\nBefore palettes, a site that wanted Debian red and Ubuntu orange icons in one card needed site CSS that picked icons by position, plus custom card themes:\n\n/* No longer needed */\n.vl-md-card--theme-linux .pmd-card__icon:nth-child(1) { color: #a80030; }\n.vl-md-card--theme-linux .pmd-card__icon:nth-child(2) { color: #e95420; }\n\nWith palettes, keep the card theme you already use and colour each icon by name. Create debian, ubuntu and apple once, in code or in the Markdown Appearance global (by hand or with markdownPaletteSave):\n\nName\tcolor\tdark.color\n\ndebian\t#a80030\t#ff5277\n\nubuntu\t#e95420\t\n\napple\t#555555\t#d4d4d8\n\nThen the markdown carries the colours:\n\n:::cards{columns=\"2\"}\n\n:::card[Linux]{\n  eyebrow=\"amd64 · Debian & Ubuntu\"\n  icon=\"@fa-brands/debian palette=debian, @fa-brands/ubuntu palette=ubuntu\"\n  href=\"/docs/linux\"\n}\nThe production platform: a signed APT repository, systemd services, and a native FUSE mount.\n:::\n\n:::card[macOS]{\n  eyebrow=\"New · Apple Silicon · macOS 14+\"\n  icon=\"@fa-brands/apple palette=apple\"\n  href=\"/docs/macos\"\n}\nOne Homebrew command or a self-contained installer.\n:::\n\n:::\n\nDelete the position-based CSS and the linux / macos card themes. Changing a brand colour later is an edit in the admin (or one markdownPaletteSave call), live without a deploy.",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/configuration/palettes.md"
+}

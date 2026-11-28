@@ -1,0 +1,60 @@
+<hr>
+<p>title: Buttons
+navTitle: Buttons
+description: Use button links and button groups with local SVG icon packs.
+order: 255
+status: published
+tags:</p>
+<ul>
+<li>directives</li>
+<li>buttons</li>
+</ul>
+<hr>
+<h1 id="buttons" data-heading-anchor="buttons">Buttons</h1>
+<p>Use <code>::button</code> leaf directives for link buttons and <code>:::buttons</code> container directives for button groups.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>::button[Home]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  href="/home"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  icon="@fa-duotone/home"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>}</span></span></code></pre>
+<p><code>::button</code> is the real Markdown directive. The editor may offer autocomplete shortcuts such as <code>::button_icon</code> or <code>::button_full</code>, but those are snippet variants only. Selecting them inserts canonical <code>::button[...]</code> Markdown; writing <code>::button_icon</code> in source is treated as an unknown directive.</p>
+<h2 id="button" data-heading-anchor="button"><code>::button</code></h2>
+<p>Attributes:</p>
+<ul>
+<li><code>href</code>: required link target</li>
+<li><code>variant</code>: <code>primary</code>, <code>secondary</code>, <code>outline</code>, <code>ghost</code>, or <code>link</code></li>
+<li><code>size</code>: <code>sm</code>, <code>md</code>, or <code>lg</code></li>
+<li><code>icon</code>: local icon reference such as <code>@fa-duotone/home</code>, optionally with its own palette: <code>@fa-brands/ubuntu palette=ubuntu</code></li>
+<li><code>palette</code>: colour palette for the button: fill from <code>background</code>, label from <code>color</code>, border from <code>border</code> (see <a href="/configuration/palettes">Palettes</a>)</li>
+<li><code>iconPalette</code>: palette for the icon when it sets none</li>
+<li><code>iconPosition</code>: <code>left</code> or <code>right</code></li>
+<li><code>newTab</code>: open <code>href</code> in a new tab when <code>true</code></li>
+<li><code>ariaLabel</code>: accessible label for icon-only buttons</li>
+</ul>
+<p>Defaults:</p>
+<ul>
+<li><code>variant="primary"</code></li>
+<li><code>size="md"</code></li>
+<li><code>iconPosition="left"</code></li>
+<li><code>newTab="false"</code></li>
+</ul>
+<p>Buttons render as anchors. When <code>newTab</code> is true, the renderer adds <code>target="_blank"</code> and <code>rel="noopener noreferrer"</code>.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>::button[GitHub]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  href="https://github.com/valkyrianlabs"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  icon="@brand/github"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>  newTab=true</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>  variant="secondary"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>}</span></span></code></pre>
+<p>Icon-only buttons require <code>ariaLabel</code>:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>::button[]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  href="/settings"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  icon="@fa-duotone/gear"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>  ariaLabel="Open settings"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>}</span></span></code></pre>
+<h2 id="buttons-1" data-heading-anchor="buttons-1"><code>:::buttons</code></h2>
+<p>Attributes:</p>
+<ul>
+<li><code>align</code>: <code>left</code>, <code>center</code>, or <code>right</code></li>
+<li><code>stack</code>: <code>mobile</code>, <code>always</code>, or <code>never</code></li>
+<li><code>gap</code>: <code>sm</code>, <code>md</code>, or <code>lg</code></li>
+</ul>
+<p>Defaults:</p>
+<ul>
+<li><code>align="left"</code></li>
+<li><code>stack="mobile"</code></li>
+<li><code>gap="md"</code></li>
+</ul>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::buttons{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span>  align="center"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>  stack="mobile"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span>  gap="md"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span>::button[Get Started]{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span>  href="/docs"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span>  variant="primary"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span>  icon="@fa-duotone/rocket"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span>::button[GitHub]{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span>  href="https://github.com/valkyrianlabs"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span>  variant="secondary"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span>  icon="@brand/github"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">16</span><span>  newTab=true</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">17</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">18</span><span>:::</span></span></code></pre>
+<p><code>:::buttons</code> is intended for buttons, but non-button Markdown children render normally.</p>
+<h2 id="icons" data-heading-anchor="icons">Icons</h2>
+<p>Button icons come from the local SVG icon packs configured in <code>payloadMarkdown({ icons })</code>. Markdown references use <code>@pack/name</code>; <code>.svg</code> is optional in source and omitted internally.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>::button[Docs]{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span>  href="/docs"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>  icon="@fa-duotone/book-open"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span>::button[GitHub]{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span>  href="https://github.com/valkyrianlabs"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span>  icon="@brand/social/github"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span>  iconPosition="right"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span>}</span></span></code></pre>
+<p>Icon refs must stay within a configured pack. Unknown packs, missing SVG files, malformed refs, traversal with <code>..</code>, backslashes, and non-SVG targets produce diagnostics and render the button without the icon.</p>
+<div data-vl-layout="callout" data-directive="callout" data-theme="soft" data-title="Keep licensed icons local" data-variant="warning" class="vl-md-callout vl-md-callout--theme-soft my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:color-mix(in_oklab,var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))_70%,transparent)] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.24)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.04))] px-4 py-3 bg-linear-to-r from-amber-500/10 to-amber-500/10 inset-ring inset-ring-[color:color-mix(in_oklab,rgb(251_191_36/0.15)_calc(var(--pmd-scheme-dark,1)*100%),rgb(217_119_6/0.2))] text-[color:color-mix(in_oklab,rgb(255_251_235)_calc(var(--pmd-scheme-dark,1)*100%),rgb(69_26_3))] [&#x26;>[data-directive-title]]:text-[color:color-mix(in_oklab,rgb(252_211_77)_calc(var(--pmd-scheme-dark,1)*100%),rgb(146_64_14))]"><div class="not-prose mb-2 flex items-start gap-2 text-sm font-semibold tracking-wide" data-directive-title="callout">Keep licensed icons local</div><div class="[&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="callout"><p>Paid or pro SVG icon files should remain in a local ignored folder such as <code>public/icons</code>. Do not commit those assets or make CI depend on them.</p></div></div>

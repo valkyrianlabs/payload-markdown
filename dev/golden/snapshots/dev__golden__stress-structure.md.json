@@ -1,0 +1,1442 @@
+{
+  "configured": {
+    "lint": [
+      {
+        "from": 731,
+        "line": 80,
+        "message": "Encountered :::endcol with no open grid.",
+        "severity": "warning",
+        "to": 740
+      },
+      {
+        "from": 1094,
+        "line": 124,
+        "message": "Encountered :::endcol with no open grid.",
+        "severity": "warning",
+        "to": 1103
+      },
+      {
+        "from": 1161,
+        "line": 131,
+        "message": "Encountered ::: with no open layout block.",
+        "severity": "warning",
+        "to": 1164
+      },
+      {
+        "from": 1166,
+        "line": 133,
+        "message": "Encountered :::endcol with no open grid.",
+        "severity": "warning",
+        "to": 1175
+      },
+      {
+        "from": 1177,
+        "line": 135,
+        "message": "Encountered :::end or :::endsection with no open section.",
+        "severity": "warning",
+        "to": 1183
+      },
+      {
+        "from": 1185,
+        "line": 137,
+        "message": "Encountered :::end or :::endsection with no open section.",
+        "severity": "warning",
+        "to": 1198
+      },
+      {
+        "from": 1206,
+        "line": 141,
+        "message": "Encountered ::: with no open layout block.",
+        "severity": "warning",
+        "to": 1209
+      },
+      {
+        "from": 1247,
+        "line": 145,
+        "message": "Malformed directive marker.",
+        "severity": "warning",
+        "to": 1258
+      },
+      {
+        "from": 1271,
+        "line": 147,
+        "message": "Malformed directive marker.",
+        "severity": "warning",
+        "to": 1275
+      },
+      {
+        "from": 1277,
+        "line": 149,
+        "message": "Unexpected text \"extra words after marker\" after \":::callout\". Directive attributes must be wrapped in {…}; the line is rendered as text.",
+        "severity": "warning",
+        "to": 1312
+      },
+      {
+        "from": 1313,
+        "line": 150,
+        "message": "Encountered ::: with no open layout block.",
+        "severity": "warning",
+        "to": 1316
+      },
+      {
+        "from": 1318,
+        "line": 152,
+        "message": "Malformed directive marker.",
+        "severity": "warning",
+        "to": 1343
+      },
+      {
+        "from": 1349,
+        "line": 154,
+        "message": "Encountered ::: with no open layout block.",
+        "severity": "warning",
+        "to": 1352
+      },
+      {
+        "from": 1354,
+        "line": 156,
+        "message": "Malformed directive attributes: braces must be balanced.",
+        "severity": "warning",
+        "to": 1381
+      },
+      {
+        "from": 1354,
+        "line": 156,
+        "message": "Unknown attribute \"unclosed\" on \"callout\".",
+        "severity": "warning",
+        "to": 1381
+      },
+      {
+        "from": 1388,
+        "line": 159,
+        "message": "Unexpected text \"}\" after \":::callout\". Directive attributes must be wrapped in {…}; the line is rendered as text.",
+        "severity": "warning",
+        "to": 1399
+      },
+      {
+        "from": 1410,
+        "line": 163,
+        "message": "Unknown directive \"not-real\".",
+        "severity": "warning",
+        "to": 1421
+      },
+      {
+        "from": 1440,
+        "line": 165,
+        "message": "Encountered ::: with no open layout block.",
+        "severity": "warning",
+        "to": 1443
+      },
+      {
+        "from": 1445,
+        "line": 167,
+        "message": "Unknown directive \"Callout\".",
+        "severity": "warning",
+        "to": 1455
+      },
+      {
+        "from": 1468,
+        "line": 169,
+        "message": "Encountered ::: with no open layout block.",
+        "severity": "warning",
+        "to": 1471
+      },
+      {
+        "from": 1621,
+        "line": 183,
+        "message": "Unknown directive \"not-leaf\".",
+        "severity": "warning",
+        "to": 1634
+      },
+      {
+        "from": 1636,
+        "line": 185,
+        "message": "Malformed \"::button\" directive. Expected ::button[Label]{…}; the line is rendered as text.",
+        "severity": "warning",
+        "to": 1663
+      },
+      {
+        "from": 1665,
+        "line": 187,
+        "message": "Malformed \"::button\" directive. Expected ::button[Label]{…}; the line is rendered as text.",
+        "severity": "warning",
+        "to": 1693
+      },
+      {
+        "from": 1695,
+        "line": 189,
+        "message": "Malformed \"::badge\" directive. Expected ::badge[Label]{…}; the line is rendered as text.",
+        "severity": "warning",
+        "to": 1711
+      },
+      {
+        "from": 1724,
+        "line": 192,
+        "message": "Malformed directive marker.",
+        "severity": "warning",
+        "to": 1751
+      },
+      {
+        "from": 1998,
+        "line": 211,
+        "message": "Unclosed directive \"section\".",
+        "severity": "warning",
+        "to": 2008
+      },
+      {
+        "from": 2025,
+        "line": 213,
+        "message": "Unclosed directive \"cards\".",
+        "severity": "warning",
+        "to": 2033
+      },
+      {
+        "from": 2035,
+        "line": 215,
+        "message": "Unclosed directive \"card\".",
+        "severity": "warning",
+        "to": 2042
+      },
+      {
+        "from": 2083,
+        "line": 218,
+        "message": "Unclosed directive \"tabs\".",
+        "severity": "warning",
+        "to": 2090
+      },
+      {
+        "from": 2091,
+        "line": 219,
+        "message": "Unclosed directive \"tab\".",
+        "severity": "warning",
+        "to": 2097
+      }
+    ],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Malformed directive marker.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 145,
+          "column": 1
+        },
+        {
+          "message": "Malformed directive marker.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 147,
+          "column": 1
+        },
+        {
+          "message": "Unexpected text \"extra words after marker\" after \":::callout\". Directive attributes must be wrapped in {…}; the line is rendered as text.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 149,
+          "column": 1
+        },
+        {
+          "message": "Malformed directive marker.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 152,
+          "column": 1
+        },
+        {
+          "message": "Malformed directive attributes: braces must be balanced.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"unclosed\" on \"callout\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "message": "Unexpected text \"}\" after \":::callout\". Directive attributes must be wrapped in {…}; the line is rendered as text.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 159,
+          "column": 1
+        },
+        {
+          "message": "Unknown directive \"not-real\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 163,
+          "column": 1
+        },
+        {
+          "message": "Unknown directive \"Callout\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 167,
+          "column": 1
+        },
+        {
+          "message": "Malformed directive marker.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 192,
+          "column": 1
+        },
+        {
+          "message": "Unknown directive \"not-leaf\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 183,
+          "column": 1
+        },
+        {
+          "message": "Malformed \"::button\" directive. Expected ::button[Label]{…}; the line is rendered as text.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 185,
+          "column": 1
+        },
+        {
+          "message": "Malformed \"::button\" directive. Expected ::button[Label]{…}; the line is rendered as text.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 187,
+          "column": 1
+        },
+        {
+          "message": "Malformed \"::badge\" directive. Expected ::badge[Label]{…}; the line is rendered as text.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 189,
+          "column": 1
+        },
+        {
+          "message": "Encountered :::endcol with no open grid.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 80,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered :::endcol with no open grid.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 124,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered ::: with no open layout block.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 131,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered :::endcol with no open grid.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 133,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered :::end or :::endsection with no open section.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 135,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered :::end or :::endsection with no open section.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 137,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered ::: with no open layout block.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 141,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered ::: with no open layout block.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 150,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered ::: with no open layout block.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 154,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered ::: with no open layout block.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 165,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered ::: with no open layout block.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 169,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Auto-closing unclosed layout block: tab",
+          "severity": "warning",
+          "source": "directive",
+          "line": 219,
+          "column": 1,
+          "code": "unclosed-directive"
+        },
+        {
+          "message": "Auto-closing unclosed layout block: tabs",
+          "severity": "warning",
+          "source": "directive",
+          "line": 218,
+          "column": 1,
+          "code": "unclosed-directive"
+        },
+        {
+          "message": "Auto-closing unclosed layout block: card",
+          "severity": "warning",
+          "source": "directive",
+          "line": 215,
+          "column": 1,
+          "code": "unclosed-directive"
+        },
+        {
+          "message": "Auto-closing unclosed layout block: cards",
+          "severity": "warning",
+          "source": "directive",
+          "line": 213,
+          "column": 1,
+          "code": "unclosed-directive"
+        },
+        {
+          "message": "Auto-closing unclosed layout block: section",
+          "severity": "warning",
+          "source": "directive",
+          "line": 211,
+          "column": 1,
+          "code": "unclosed-directive"
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "golden-stress-nesting-grids-closers-and-auto-close",
+          "depth": 1,
+          "text": "Golden stress: nesting, grids, closers and auto-close"
+        },
+        {
+          "id": "deep-nesting",
+          "depth": 2,
+          "text": "Deep nesting"
+        },
+        {
+          "id": "inside-section",
+          "depth": 2,
+          "text": "Inside section"
+        },
+        {
+          "id": "nested-step",
+          "depth": 3,
+          "text": "Nested step"
+        },
+        {
+          "id": "grids-closing-on-headings",
+          "depth": 2,
+          "text": "Grids closing on headings"
+        },
+        {
+          "id": "before-grid",
+          "depth": 3,
+          "text": "Before grid"
+        },
+        {
+          "id": "cell-one",
+          "depth": 4,
+          "text": "Cell one"
+        },
+        {
+          "id": "cell-two",
+          "depth": 4,
+          "text": "Cell two"
+        },
+        {
+          "id": "shallower-heading-closes-the-grid",
+          "depth": 2,
+          "text": "Shallower heading closes the grid"
+        },
+        {
+          "id": "top-level-grid-cell",
+          "depth": 2,
+          "text": "Top-level grid cell"
+        },
+        {
+          "id": "another",
+          "depth": 2,
+          "text": "Another"
+        },
+        {
+          "id": "h1-closes-it",
+          "depth": 1,
+          "text": "H1 closes it"
+        },
+        {
+          "id": "grids-inside-sections",
+          "depth": 2,
+          "text": "Grids inside sections"
+        },
+        {
+          "id": "a",
+          "depth": 2,
+          "text": "A"
+        },
+        {
+          "id": "b",
+          "depth": 2,
+          "text": "B"
+        },
+        {
+          "id": "a-1",
+          "depth": 2,
+          "text": "A"
+        },
+        {
+          "id": "section-closer-closes-grid",
+          "depth": 2,
+          "text": "Section closer closes grid"
+        },
+        {
+          "id": "x",
+          "depth": 3,
+          "text": "X"
+        },
+        {
+          "id": "generic-closers",
+          "depth": 2,
+          "text": "Generic closers"
+        },
+        {
+          "id": "stray-closers",
+          "depth": 2,
+          "text": "Stray closers"
+        },
+        {
+          "id": "markers-that-are-not-directives",
+          "depth": 2,
+          "text": "Markers that are not directives"
+        },
+        {
+          "id": "leaves-in-containers-and-lazy-lines",
+          "depth": 2,
+          "text": "Leaves in containers and lazy lines"
+        },
+        {
+          "id": "auto-closed-at-end-of-document",
+          "depth": 2,
+          "text": "Auto-closed at end of document"
+        }
+      ],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "/nested"
+        },
+        {
+          "kind": "directive",
+          "url": "/in-card"
+        },
+        {
+          "kind": "link",
+          "url": "#x"
+        },
+        {
+          "kind": "directive",
+          "url": "/1"
+        },
+        {
+          "kind": "directive",
+          "url": "/2"
+        }
+      ],
+      "text": "Golden stress: nesting, grids, closers and auto-close\n\nDeep nesting\n\nInside section\n\nCard with tabs\n\nOne\n\nNested callout\n\nNested details\n\nDeep body with markdown.\n\nNested step\n\nBody.\n\nTwo\n\nNested button\n\nSecond\n\nIn card\n\nGrids closing on headings\n\nBefore grid\n\nCell one\n\nOne.\n\nCell two\n\nTwo.\n\nShallower heading closes the grid\n\nAfter the grid.\n\nTop-level grid cell\n\nText.\n\nAnother\n\nText.\n\nH1 closes it\n\nText.\n\nGrids inside sections\n\nA\n\na\n\nB\n\nb\n\nA\n\na\n\nSection closer closes grid\n\nX\n\nx\n\nSection inside grid.\n\nGeneric closers\n\nouter\n\ninner\n\nback in outer\n\ndetails\n\ncallout\n\nafter stray endcol in callout\n\nStray closers\n\ntext\n\nMarkers that are not directives\n\n::::callout\nfour colons\n::::\n\n:::callout extra words after marker\n\n:::callout[unclosed label\ntext\n\ntext\n\n:::callout}\nbody\n\n:::not-real\nunknown container\n\n:::Callout\ncapitalised\n\n:::callout\nescaped marker\n:::\n\n:::callout in inline code.\n\n:::toc in emphasis.\n\n:::toc in a link.\n\n:::callout character reference.\n\n::not-leaf[x]\n\n::button[Go] trailing words\n\n::button[Unclosed{href=\"/x\"}\n\n::badge[unclosed\n\n::: trailing text on closer\n\nText then\n\nmarker in the middle of a paragraph\n\nmore text\n\nLeaves in containers and lazy lines\n\nOne\n\nSome prose between buttons.\n\nTwo\n\nAuto-closed at end of document\n\nUnclosed card\n\nThe document ends here.\n\nUnclosed tab\n\ntext",
+      "warnings": [
+        "Malformed directive marker.",
+        "Malformed directive marker.",
+        "Unexpected text \"extra words after marker\" after \":::callout\". Directive attributes must be wrapped in {…}; the line is rendered as text.",
+        "Malformed directive marker.",
+        "Malformed directive attributes: braces must be balanced.",
+        "Unknown attribute \"unclosed\" on \"callout\".",
+        "Unexpected text \"}\" after \":::callout\". Directive attributes must be wrapped in {…}; the line is rendered as text.",
+        "Unknown directive \"not-real\".",
+        "Unknown directive \"Callout\".",
+        "Malformed directive marker.",
+        "Unknown directive \"not-leaf\".",
+        "Malformed \"::button\" directive. Expected ::button[Label]{…}; the line is rendered as text.",
+        "Malformed \"::button\" directive. Expected ::button[Label]{…}; the line is rendered as text.",
+        "Malformed \"::badge\" directive. Expected ::badge[Label]{…}; the line is rendered as text.",
+        "Encountered :::endcol with no open grid.",
+        "Encountered :::endcol with no open grid.",
+        "Encountered ::: with no open layout block.",
+        "Encountered :::endcol with no open grid.",
+        "Encountered :::end or :::endsection with no open section.",
+        "Encountered :::end or :::endsection with no open section.",
+        "Encountered ::: with no open layout block.",
+        "Encountered ::: with no open layout block.",
+        "Encountered ::: with no open layout block.",
+        "Encountered ::: with no open layout block.",
+        "Encountered ::: with no open layout block.",
+        "Auto-closing unclosed layout block: tab",
+        "Auto-closing unclosed layout block: tabs",
+        "Auto-closing unclosed layout block: card",
+        "Auto-closing unclosed layout block: cards",
+        "Auto-closing unclosed layout block: section"
+      ]
+    }
+  },
+  "default": {
+    "closeLabels": [
+      {
+        "from": 323,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 24,
+        "to": 323
+      },
+      {
+        "from": 328,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 26,
+        "to": 328
+      },
+      {
+        "from": 333,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 28,
+        "to": 333
+      },
+      {
+        "from": 338,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 30,
+        "to": 338
+      },
+      {
+        "from": 394,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 33,
+        "to": 394
+      },
+      {
+        "from": 398,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 34,
+        "to": 398
+      },
+      {
+        "from": 403,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 36,
+        "to": 403
+      },
+      {
+        "from": 470,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 41,
+        "to": 470
+      },
+      {
+        "from": 474,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 42,
+        "to": 474
+      },
+      {
+        "from": 479,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 44,
+        "to": 479
+      },
+      {
+        "from": 484,
+        "kind": "suffix",
+        "label": "endsection",
+        "line": 46,
+        "to": 494
+      },
+      {
+        "from": 734,
+        "kind": "suffix",
+        "label": "endcol",
+        "line": 80,
+        "to": 740
+      },
+      {
+        "from": 812,
+        "kind": "suffix",
+        "label": "endcol",
+        "line": 91,
+        "to": 818
+      },
+      {
+        "from": 822,
+        "kind": "suffix",
+        "label": "endsection",
+        "line": 92,
+        "to": 832
+      },
+      {
+        "from": 863,
+        "kind": "suffix",
+        "label": "endsection",
+        "line": 98,
+        "to": 873
+      },
+      {
+        "from": 957,
+        "kind": "suffix",
+        "label": "endsection",
+        "line": 107,
+        "to": 967
+      },
+      {
+        "from": 971,
+        "kind": "suffix",
+        "label": "endcol",
+        "line": 108,
+        "to": 977
+      },
+      {
+        "from": 1036,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 116,
+        "to": 1036
+      },
+      {
+        "from": 1054,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 118,
+        "to": 1054
+      },
+      {
+        "from": 1097,
+        "kind": "suffix",
+        "label": "endcol",
+        "line": 124,
+        "to": 1103
+      },
+      {
+        "from": 1137,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 126,
+        "to": 1137
+      },
+      {
+        "from": 1141,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 127,
+        "to": 1141
+      },
+      {
+        "from": 1169,
+        "kind": "suffix",
+        "label": "endcol",
+        "line": 133,
+        "to": 1175
+      },
+      {
+        "from": 1180,
+        "kind": "suffix",
+        "label": "end",
+        "line": 135,
+        "to": 1183
+      },
+      {
+        "from": 1188,
+        "kind": "suffix",
+        "label": "endsection",
+        "line": 137,
+        "to": 1198
+      },
+      {
+        "from": 1408,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 161,
+        "to": 1408
+      },
+      {
+        "from": 1755,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 193,
+        "to": 1755
+      },
+      {
+        "from": 1817,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 198,
+        "to": 1817
+      },
+      {
+        "from": 1961,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 207,
+        "to": 1961
+      }
+    ],
+    "lint": [
+      {
+        "from": 731,
+        "line": 80,
+        "message": "Encountered :::endcol with no open grid.",
+        "severity": "warning",
+        "to": 740
+      },
+      {
+        "from": 1094,
+        "line": 124,
+        "message": "Encountered :::endcol with no open grid.",
+        "severity": "warning",
+        "to": 1103
+      },
+      {
+        "from": 1161,
+        "line": 131,
+        "message": "Encountered ::: with no open layout block.",
+        "severity": "warning",
+        "to": 1164
+      },
+      {
+        "from": 1166,
+        "line": 133,
+        "message": "Encountered :::endcol with no open grid.",
+        "severity": "warning",
+        "to": 1175
+      },
+      {
+        "from": 1177,
+        "line": 135,
+        "message": "Encountered :::end or :::endsection with no open section.",
+        "severity": "warning",
+        "to": 1183
+      },
+      {
+        "from": 1185,
+        "line": 137,
+        "message": "Encountered :::end or :::endsection with no open section.",
+        "severity": "warning",
+        "to": 1198
+      },
+      {
+        "from": 1206,
+        "line": 141,
+        "message": "Encountered ::: with no open layout block.",
+        "severity": "warning",
+        "to": 1209
+      },
+      {
+        "from": 1247,
+        "line": 145,
+        "message": "Malformed directive marker.",
+        "severity": "warning",
+        "to": 1258
+      },
+      {
+        "from": 1271,
+        "line": 147,
+        "message": "Malformed directive marker.",
+        "severity": "warning",
+        "to": 1275
+      },
+      {
+        "from": 1277,
+        "line": 149,
+        "message": "Unexpected text \"extra words after marker\" after \":::callout\". Directive attributes must be wrapped in {…}; the line is rendered as text.",
+        "severity": "warning",
+        "to": 1312
+      },
+      {
+        "from": 1313,
+        "line": 150,
+        "message": "Encountered ::: with no open layout block.",
+        "severity": "warning",
+        "to": 1316
+      },
+      {
+        "from": 1318,
+        "line": 152,
+        "message": "Malformed directive marker.",
+        "severity": "warning",
+        "to": 1343
+      },
+      {
+        "from": 1349,
+        "line": 154,
+        "message": "Encountered ::: with no open layout block.",
+        "severity": "warning",
+        "to": 1352
+      },
+      {
+        "from": 1354,
+        "line": 156,
+        "message": "Malformed directive attributes: braces must be balanced.",
+        "severity": "warning",
+        "to": 1381
+      },
+      {
+        "from": 1354,
+        "line": 156,
+        "message": "Unknown attribute \"unclosed\" on \"callout\".",
+        "severity": "warning",
+        "to": 1381
+      },
+      {
+        "from": 1388,
+        "line": 159,
+        "message": "Unexpected text \"}\" after \":::callout\". Directive attributes must be wrapped in {…}; the line is rendered as text.",
+        "severity": "warning",
+        "to": 1399
+      },
+      {
+        "from": 1410,
+        "line": 163,
+        "message": "Unknown directive \"not-real\".",
+        "severity": "warning",
+        "to": 1421
+      },
+      {
+        "from": 1440,
+        "line": 165,
+        "message": "Encountered ::: with no open layout block.",
+        "severity": "warning",
+        "to": 1443
+      },
+      {
+        "from": 1445,
+        "line": 167,
+        "message": "Unknown directive \"Callout\".",
+        "severity": "warning",
+        "to": 1455
+      },
+      {
+        "from": 1468,
+        "line": 169,
+        "message": "Encountered ::: with no open layout block.",
+        "severity": "warning",
+        "to": 1471
+      },
+      {
+        "from": 1621,
+        "line": 183,
+        "message": "Unknown directive \"not-leaf\".",
+        "severity": "warning",
+        "to": 1634
+      },
+      {
+        "from": 1636,
+        "line": 185,
+        "message": "Malformed \"::button\" directive. Expected ::button[Label]{…}; the line is rendered as text.",
+        "severity": "warning",
+        "to": 1663
+      },
+      {
+        "from": 1665,
+        "line": 187,
+        "message": "Malformed \"::button\" directive. Expected ::button[Label]{…}; the line is rendered as text.",
+        "severity": "warning",
+        "to": 1693
+      },
+      {
+        "from": 1695,
+        "line": 189,
+        "message": "Malformed \"::badge\" directive. Expected ::badge[Label]{…}; the line is rendered as text.",
+        "severity": "warning",
+        "to": 1711
+      },
+      {
+        "from": 1724,
+        "line": 192,
+        "message": "Malformed directive marker.",
+        "severity": "warning",
+        "to": 1751
+      },
+      {
+        "from": 1998,
+        "line": 211,
+        "message": "Unclosed directive \"section\".",
+        "severity": "warning",
+        "to": 2008
+      },
+      {
+        "from": 2025,
+        "line": 213,
+        "message": "Unclosed directive \"cards\".",
+        "severity": "warning",
+        "to": 2033
+      },
+      {
+        "from": 2035,
+        "line": 215,
+        "message": "Unclosed directive \"card\".",
+        "severity": "warning",
+        "to": 2042
+      },
+      {
+        "from": 2083,
+        "line": 218,
+        "message": "Unclosed directive \"tabs\".",
+        "severity": "warning",
+        "to": 2090
+      },
+      {
+        "from": 2091,
+        "line": 219,
+        "message": "Unclosed directive \"tab\".",
+        "severity": "warning",
+        "to": 2097
+      }
+    ],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Malformed directive marker.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 145,
+          "column": 1
+        },
+        {
+          "message": "Malformed directive marker.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 147,
+          "column": 1
+        },
+        {
+          "message": "Unexpected text \"extra words after marker\" after \":::callout\". Directive attributes must be wrapped in {…}; the line is rendered as text.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 149,
+          "column": 1
+        },
+        {
+          "message": "Malformed directive marker.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 152,
+          "column": 1
+        },
+        {
+          "message": "Malformed directive attributes: braces must be balanced.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"unclosed\" on \"callout\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "message": "Unexpected text \"}\" after \":::callout\". Directive attributes must be wrapped in {…}; the line is rendered as text.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 159,
+          "column": 1
+        },
+        {
+          "message": "Unknown directive \"not-real\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 163,
+          "column": 1
+        },
+        {
+          "message": "Unknown directive \"Callout\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 167,
+          "column": 1
+        },
+        {
+          "message": "Malformed directive marker.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 192,
+          "column": 1
+        },
+        {
+          "message": "Unknown directive \"not-leaf\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 183,
+          "column": 1
+        },
+        {
+          "message": "Malformed \"::button\" directive. Expected ::button[Label]{…}; the line is rendered as text.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 185,
+          "column": 1
+        },
+        {
+          "message": "Malformed \"::button\" directive. Expected ::button[Label]{…}; the line is rendered as text.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 187,
+          "column": 1
+        },
+        {
+          "message": "Malformed \"::badge\" directive. Expected ::badge[Label]{…}; the line is rendered as text.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 189,
+          "column": 1
+        },
+        {
+          "message": "Encountered :::endcol with no open grid.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 80,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered :::endcol with no open grid.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 124,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered ::: with no open layout block.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 131,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered :::endcol with no open grid.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 133,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered :::end or :::endsection with no open section.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 135,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered :::end or :::endsection with no open section.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 137,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered ::: with no open layout block.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 141,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered ::: with no open layout block.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 150,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered ::: with no open layout block.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 154,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered ::: with no open layout block.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 165,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Encountered ::: with no open layout block.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 169,
+          "column": 1,
+          "code": "stray-directive-close"
+        },
+        {
+          "message": "Auto-closing unclosed layout block: tab",
+          "severity": "warning",
+          "source": "directive",
+          "line": 219,
+          "column": 1,
+          "code": "unclosed-directive"
+        },
+        {
+          "message": "Auto-closing unclosed layout block: tabs",
+          "severity": "warning",
+          "source": "directive",
+          "line": 218,
+          "column": 1,
+          "code": "unclosed-directive"
+        },
+        {
+          "message": "Auto-closing unclosed layout block: card",
+          "severity": "warning",
+          "source": "directive",
+          "line": 215,
+          "column": 1,
+          "code": "unclosed-directive"
+        },
+        {
+          "message": "Auto-closing unclosed layout block: cards",
+          "severity": "warning",
+          "source": "directive",
+          "line": 213,
+          "column": 1,
+          "code": "unclosed-directive"
+        },
+        {
+          "message": "Auto-closing unclosed layout block: section",
+          "severity": "warning",
+          "source": "directive",
+          "line": 211,
+          "column": 1,
+          "code": "unclosed-directive"
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "golden-stress-nesting-grids-closers-and-auto-close",
+          "depth": 1,
+          "text": "Golden stress: nesting, grids, closers and auto-close"
+        },
+        {
+          "id": "deep-nesting",
+          "depth": 2,
+          "text": "Deep nesting"
+        },
+        {
+          "id": "inside-section",
+          "depth": 2,
+          "text": "Inside section"
+        },
+        {
+          "id": "nested-step",
+          "depth": 3,
+          "text": "Nested step"
+        },
+        {
+          "id": "grids-closing-on-headings",
+          "depth": 2,
+          "text": "Grids closing on headings"
+        },
+        {
+          "id": "before-grid",
+          "depth": 3,
+          "text": "Before grid"
+        },
+        {
+          "id": "cell-one",
+          "depth": 4,
+          "text": "Cell one"
+        },
+        {
+          "id": "cell-two",
+          "depth": 4,
+          "text": "Cell two"
+        },
+        {
+          "id": "shallower-heading-closes-the-grid",
+          "depth": 2,
+          "text": "Shallower heading closes the grid"
+        },
+        {
+          "id": "top-level-grid-cell",
+          "depth": 2,
+          "text": "Top-level grid cell"
+        },
+        {
+          "id": "another",
+          "depth": 2,
+          "text": "Another"
+        },
+        {
+          "id": "h1-closes-it",
+          "depth": 1,
+          "text": "H1 closes it"
+        },
+        {
+          "id": "grids-inside-sections",
+          "depth": 2,
+          "text": "Grids inside sections"
+        },
+        {
+          "id": "a",
+          "depth": 2,
+          "text": "A"
+        },
+        {
+          "id": "b",
+          "depth": 2,
+          "text": "B"
+        },
+        {
+          "id": "a-1",
+          "depth": 2,
+          "text": "A"
+        },
+        {
+          "id": "section-closer-closes-grid",
+          "depth": 2,
+          "text": "Section closer closes grid"
+        },
+        {
+          "id": "x",
+          "depth": 3,
+          "text": "X"
+        },
+        {
+          "id": "generic-closers",
+          "depth": 2,
+          "text": "Generic closers"
+        },
+        {
+          "id": "stray-closers",
+          "depth": 2,
+          "text": "Stray closers"
+        },
+        {
+          "id": "markers-that-are-not-directives",
+          "depth": 2,
+          "text": "Markers that are not directives"
+        },
+        {
+          "id": "leaves-in-containers-and-lazy-lines",
+          "depth": 2,
+          "text": "Leaves in containers and lazy lines"
+        },
+        {
+          "id": "auto-closed-at-end-of-document",
+          "depth": 2,
+          "text": "Auto-closed at end of document"
+        }
+      ],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "/nested"
+        },
+        {
+          "kind": "directive",
+          "url": "/in-card"
+        },
+        {
+          "kind": "link",
+          "url": "#x"
+        },
+        {
+          "kind": "directive",
+          "url": "/1"
+        },
+        {
+          "kind": "directive",
+          "url": "/2"
+        }
+      ],
+      "text": "Golden stress: nesting, grids, closers and auto-close\n\nDeep nesting\n\nInside section\n\nCard with tabs\n\nOne\n\nNested callout\n\nNested details\n\nDeep body with markdown.\n\nNested step\n\nBody.\n\nTwo\n\nNested button\n\nSecond\n\nIn card\n\nGrids closing on headings\n\nBefore grid\n\nCell one\n\nOne.\n\nCell two\n\nTwo.\n\nShallower heading closes the grid\n\nAfter the grid.\n\nTop-level grid cell\n\nText.\n\nAnother\n\nText.\n\nH1 closes it\n\nText.\n\nGrids inside sections\n\nA\n\na\n\nB\n\nb\n\nA\n\na\n\nSection closer closes grid\n\nX\n\nx\n\nSection inside grid.\n\nGeneric closers\n\nouter\n\ninner\n\nback in outer\n\ndetails\n\ncallout\n\nafter stray endcol in callout\n\nStray closers\n\ntext\n\nMarkers that are not directives\n\n::::callout\nfour colons\n::::\n\n:::callout extra words after marker\n\n:::callout[unclosed label\ntext\n\ntext\n\n:::callout}\nbody\n\n:::not-real\nunknown container\n\n:::Callout\ncapitalised\n\n:::callout\nescaped marker\n:::\n\n:::callout in inline code.\n\n:::toc in emphasis.\n\n:::toc in a link.\n\n:::callout character reference.\n\n::not-leaf[x]\n\n::button[Go] trailing words\n\n::button[Unclosed{href=\"/x\"}\n\n::badge[unclosed\n\n::: trailing text on closer\n\nText then\n\nmarker in the middle of a paragraph\n\nmore text\n\nLeaves in containers and lazy lines\n\nOne\n\nSome prose between buttons.\n\nTwo\n\nAuto-closed at end of document\n\nUnclosed card\n\nThe document ends here.\n\nUnclosed tab\n\ntext",
+      "warnings": [
+        "Malformed directive marker.",
+        "Malformed directive marker.",
+        "Unexpected text \"extra words after marker\" after \":::callout\". Directive attributes must be wrapped in {…}; the line is rendered as text.",
+        "Malformed directive marker.",
+        "Malformed directive attributes: braces must be balanced.",
+        "Unknown attribute \"unclosed\" on \"callout\".",
+        "Unexpected text \"}\" after \":::callout\". Directive attributes must be wrapped in {…}; the line is rendered as text.",
+        "Unknown directive \"not-real\".",
+        "Unknown directive \"Callout\".",
+        "Malformed directive marker.",
+        "Unknown directive \"not-leaf\".",
+        "Malformed \"::button\" directive. Expected ::button[Label]{…}; the line is rendered as text.",
+        "Malformed \"::button\" directive. Expected ::button[Label]{…}; the line is rendered as text.",
+        "Malformed \"::badge\" directive. Expected ::badge[Label]{…}; the line is rendered as text.",
+        "Encountered :::endcol with no open grid.",
+        "Encountered :::endcol with no open grid.",
+        "Encountered ::: with no open layout block.",
+        "Encountered :::endcol with no open grid.",
+        "Encountered :::end or :::endsection with no open section.",
+        "Encountered :::end or :::endsection with no open section.",
+        "Encountered ::: with no open layout block.",
+        "Encountered ::: with no open layout block.",
+        "Encountered ::: with no open layout block.",
+        "Encountered ::: with no open layout block.",
+        "Encountered ::: with no open layout block.",
+        "Auto-closing unclosed layout block: tab",
+        "Auto-closing unclosed layout block: tabs",
+        "Auto-closing unclosed layout block: card",
+        "Auto-closing unclosed layout block: cards",
+        "Auto-closing unclosed layout block: section"
+      ]
+    }
+  },
+  "source": "dev/golden/stress-structure.md"
+}

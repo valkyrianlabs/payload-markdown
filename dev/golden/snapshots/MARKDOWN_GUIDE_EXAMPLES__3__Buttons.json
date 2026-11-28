@@ -1,0 +1,32 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 160,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 4,
+        "to": 160
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "/docs"
+        },
+        {
+          "kind": "directive",
+          "url": "https://github.com"
+        }
+      ],
+      "text": "Read the docs\n\nGitHub",
+      "warnings": []
+    }
+  },
+  "source": "MARKDOWN_GUIDE_EXAMPLES[3] Buttons"
+}

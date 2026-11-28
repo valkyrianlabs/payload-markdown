@@ -1,0 +1,74 @@
+<hr>
+<p>title: Layout Directives
+navTitle: Layout
+description: Use sections, columns, and cells to structure Markdown without turning content into page-builder data.
+order: 270
+status: published
+tags:</p>
+<ul>
+<li>directives</li>
+<li>layout</li>
+</ul>
+<hr>
+<h1 id="layout-directives" data-heading-anchor="layout-directives">Layout Directives</h1>
+<p>Layout directives are registry-backed Markdown containers for structured content. They preserve Markdown as the source of truth while giving the renderer enough structure to produce sections, columns, and cells.</p>
+<nav data-vl-layout="toc" aria-label="On this page" data-directive="toc" data-theme="compact" data-title="On this page" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-compact my-4 rounded-lg border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-3 py-2 text-sm"><p>On this page</p><ol>
+<li data-toc-level="0"><a href="#layout-directives">Layout Directives</a></li>
+<li data-toc-level="1"><a href="#section">Section</a></li>
+<li data-toc-level="1"><a href="#columns">Columns</a></li>
+<li data-toc-level="1"><a href="#heading-based-cell-grouping">Heading-Based Cell Grouping</a></li>
+<li data-toc-level="1"><a href="#explicit-cells">Explicit Cells</a></li>
+<li data-toc-level="1"><a href="#closing-directives">Closing Directives</a></li>
+<li data-toc-level="1"><a href="#mixed-layout-example">Mixed Layout Example</a></li>
+<li data-toc-level="1"><a href="#related-directives">Related Directives</a></li>
+</ol></nav>
+<h2 id="section" data-heading-anchor="section">Section</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::section{theme="panel"}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>## Interfaces Without Friction</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>Short intro text here.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span>:::</span></span></code></pre>
+<p><code>:::section</code> supports:</p>
+<ul>
+<li><code>theme</code></li>
+<li><code>palette</code>: colour palette for the section surface, border and links (see <a href="/configuration/palettes">Palettes</a>)</li>
+</ul>
+<p>Close a section with <code>:::</code> or <code>:::endsection</code>.</p>
+<h2 id="columns" data-heading-anchor="columns">Columns</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::2col{</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span>  theme="default"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>  cellTheme="panel"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span>}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span>### First column</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span>Content.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span>### Second column</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span>Content.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span>:::</span></span></code></pre>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::3col</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>### First column</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span>Content.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span>### Second column</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span>Content.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span>### Third column</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span>Content.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span>:::</span></span></code></pre>
+<p>Column directives support:</p>
+<ul>
+<li><code>theme</code></li>
+<li><code>cellTheme</code></li>
+</ul>
+<p><code>:::2col</code> and <code>:::3col</code> create heading-aware cells. Explicit <code>:::cell</code> blocks are supported, but normal heading-based grouping does not require them.</p>
+<h2 id="heading-based-cell-grouping" data-heading-anchor="heading-based-cell-grouping">Heading-Based Cell Grouping</h2>
+<p>Grids are heading-aware relative to where they open.</p>
+<p>If a grid opens under a heading of depth <code>N</code>, then:</p>
+<ul>
+<li>headings at depth <code>N + 1</code> start new cells</li>
+<li>deeper headings stay nested inside the current cell</li>
+<li>normal Markdown remains normal Markdown inside each cell</li>
+</ul>
+<h2 id="explicit-cells" data-heading-anchor="explicit-cells">Explicit Cells</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::2col</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>:::cell{theme="panel"}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span>First cell content.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span>:::cell</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span>Second cell content.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span>:::</span></span></code></pre>
+<p><code>:::cell</code> supports:</p>
+<ul>
+<li><code>theme</code></li>
+</ul>
+<h2 id="closing-directives" data-heading-anchor="closing-directives">Closing Directives</h2>
+<ul>
+<li><code>:::</code> closes the current directive scope</li>
+<li><code>:::endcol</code> explicitly closes the active grid</li>
+<li><code>:::end</code> closes the current section and nested grids</li>
+<li><code>:::endsection</code> closes the current section and nested grids</li>
+</ul>
+<h2 id="mixed-layout-example" data-heading-anchor="mixed-layout-example">Mixed Layout Example</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::section{theme="panel"}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>## Product Documentation</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span>:::2col{cellTheme="panel"}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span>### Authoring</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span>:::callout[Plain Markdown]{variant="tip"}</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span>Authors keep readable source.</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span>### Rendering</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span>```tsx</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">16</span><span>&#x3C;MarkdownRenderer markdown={content} /></span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">17</span><span>```</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">18</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">19</span><span>:::</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">20</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">21</span><span>:::</span></span></code></pre>
+<h2 id="related-directives" data-heading-anchor="related-directives">Related Directives</h2>
+<p>For content components built on the same registry, see:</p>
+<ul>
+<li><a href="/directives/callout">Callout</a></li>
+<li><a href="/directives/details">Details</a></li>
+<li><a href="/directives/table-of-contents">Table Of Contents</a></li>
+<li><a href="/directives/steps">Steps</a></li>
+<li><a href="/directives/cards">Cards</a></li>
+<li><a href="/directives/tabs">Tabs</a></li>
+</ul>

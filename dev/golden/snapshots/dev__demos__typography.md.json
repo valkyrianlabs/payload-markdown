@@ -1,0 +1,319 @@
+{
+  "default": {
+    "closeLabels": [],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "typography",
+          "depth": 1,
+          "text": "Typography"
+        },
+        {
+          "id": "headings",
+          "depth": 2,
+          "text": "Headings"
+        },
+        {
+          "id": "heading-level-1",
+          "depth": 1,
+          "text": "Heading level 1"
+        },
+        {
+          "id": "heading-level-2",
+          "depth": 2,
+          "text": "Heading level 2"
+        },
+        {
+          "id": "heading-level-3",
+          "depth": 3,
+          "text": "Heading level 3"
+        },
+        {
+          "id": "heading-level-4",
+          "depth": 4,
+          "text": "Heading level 4"
+        },
+        {
+          "id": "heading-level-5",
+          "depth": 5,
+          "text": "Heading level 5"
+        },
+        {
+          "id": "heading-level-6",
+          "depth": 6,
+          "text": "Heading level 6"
+        },
+        {
+          "id": "headings-followed-by-text",
+          "depth": 2,
+          "text": "Headings Followed By Text"
+        },
+        {
+          "id": "a-level-3-heading-directly-above-a-paragraph",
+          "depth": 3,
+          "text": "A level 3 heading directly above a paragraph"
+        },
+        {
+          "id": "a-level-4-heading-directly-above-a-paragraph",
+          "depth": 4,
+          "text": "A level 4 heading directly above a paragraph"
+        },
+        {
+          "id": "a-level-5-heading-directly-above-a-paragraph",
+          "depth": 5,
+          "text": "A level 5 heading directly above a paragraph"
+        },
+        {
+          "id": "a-level-6-heading-directly-above-a-paragraph",
+          "depth": 6,
+          "text": "A level 6 heading directly above a paragraph"
+        },
+        {
+          "id": "inline-formatting",
+          "depth": 2,
+          "text": "Inline Formatting"
+        },
+        {
+          "id": "long-paragraph",
+          "depth": 2,
+          "text": "Long Paragraph"
+        },
+        {
+          "id": "unordered-list",
+          "depth": 2,
+          "text": "Unordered List"
+        },
+        {
+          "id": "ordered-list",
+          "depth": 2,
+          "text": "Ordered List"
+        },
+        {
+          "id": "ordered-list-starting-at-7",
+          "depth": 2,
+          "text": "Ordered List Starting At 7"
+        },
+        {
+          "id": "nested-lists",
+          "depth": 2,
+          "text": "Nested Lists"
+        },
+        {
+          "id": "loose-list-with-paragraphs",
+          "depth": 2,
+          "text": "Loose List With Paragraphs"
+        },
+        {
+          "id": "list-directly-after-a-paragraph",
+          "depth": 2,
+          "text": "List Directly After A Paragraph"
+        },
+        {
+          "id": "list-directly-after-a-heading",
+          "depth": 2,
+          "text": "List Directly After A Heading"
+        },
+        {
+          "id": "ordered-list-directly-after-a-heading",
+          "depth": 3,
+          "text": "Ordered List Directly After A Heading"
+        },
+        {
+          "id": "task-list",
+          "depth": 2,
+          "text": "Task List"
+        },
+        {
+          "id": "blockquote",
+          "depth": 2,
+          "text": "Blockquote"
+        },
+        {
+          "id": "multi-paragraph-blockquote",
+          "depth": 2,
+          "text": "Multi-Paragraph Blockquote"
+        },
+        {
+          "id": "blockquote-with-nested-content",
+          "depth": 2,
+          "text": "Blockquote With Nested Content"
+        },
+        {
+          "id": "horizontal-rule",
+          "depth": 2,
+          "text": "Horizontal Rule"
+        },
+        {
+          "id": "table",
+          "depth": 2,
+          "text": "Table"
+        },
+        {
+          "id": "table-with-alignment",
+          "depth": 2,
+          "text": "Table With Alignment"
+        },
+        {
+          "id": "wide-table",
+          "depth": 2,
+          "text": "Wide Table"
+        },
+        {
+          "id": "image",
+          "depth": 2,
+          "text": "Image"
+        },
+        {
+          "id": "image-inside-a-paragraph",
+          "depth": 2,
+          "text": "Image Inside A Paragraph"
+        },
+        {
+          "id": "linked-image",
+          "depth": 2,
+          "text": "Linked Image"
+        },
+        {
+          "id": "footnotes",
+          "depth": 2,
+          "text": "Footnotes"
+        },
+        {
+          "id": "code-typescript",
+          "depth": 2,
+          "text": "Code: TypeScript"
+        },
+        {
+          "id": "code-tsx",
+          "depth": 2,
+          "text": "Code: TSX"
+        },
+        {
+          "id": "code-json",
+          "depth": 2,
+          "text": "Code: JSON"
+        },
+        {
+          "id": "code-shell-commands-plain-text-fence",
+          "depth": 2,
+          "text": "Code: Shell Commands (Plain Text Fence)"
+        },
+        {
+          "id": "code-yaml",
+          "depth": 2,
+          "text": "Code: YAML"
+        },
+        {
+          "id": "code-css",
+          "depth": 2,
+          "text": "Code: CSS"
+        },
+        {
+          "id": "code-no-language",
+          "depth": 2,
+          "text": "Code: No Language"
+        },
+        {
+          "id": "code-single-line",
+          "depth": 2,
+          "text": "Code: Single Line"
+        },
+        {
+          "id": "code-ten-or-more-lines-two-digit-line-numbers",
+          "depth": 2,
+          "text": "Code: Ten Or More Lines (Two-Digit Line Numbers)"
+        },
+        {
+          "id": "code-blank-lines-inside-a-block",
+          "depth": 2,
+          "text": "Code: Blank Lines Inside A Block"
+        },
+        {
+          "id": "code-fence-meta-is-ignored",
+          "depth": 2,
+          "text": "Code: Fence Meta Is Ignored"
+        },
+        {
+          "id": "code-very-long-line-horizontal-scroll",
+          "depth": 2,
+          "text": "Code: Very Long Line (Horizontal Scroll)"
+        },
+        {
+          "id": "code-long-unbroken-token",
+          "depth": 2,
+          "text": "Code: Long Unbroken Token"
+        },
+        {
+          "id": "inline-code-with-a-long-token",
+          "depth": 2,
+          "text": "Inline Code With A Long Token"
+        },
+        {
+          "id": "end-of-page",
+          "depth": 2,
+          "text": "End Of Page"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "https://payloadcms.com"
+        },
+        {
+          "kind": "link",
+          "url": "https://github.com/valkyrianlabs/payload-markdown"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "image",
+          "url": "https://picsum.photos/seed/pmd/1200/600"
+        },
+        {
+          "kind": "image",
+          "url": "https://picsum.photos/seed/pmd/120/60"
+        },
+        {
+          "kind": "link",
+          "url": "https://picsum.photos"
+        },
+        {
+          "kind": "image",
+          "url": "https://picsum.photos/seed/pmd/600/300"
+        }
+      ],
+      "text": "Typography\n\nThis page exercises plain Markdown and GFM with no directives, so the base prose styles can be audited on their own. Every section below is labelled with what it tests.\n\nHeadings\n\nHeading level 1\n\nHeading level 2\n\nHeading level 3\n\nHeading level 4\n\nHeading level 5\n\nHeading level 6\n\nHeadings Followed By Text\n\nA level 3 heading directly above a paragraph\n\nThe spacing between a heading and the first paragraph under it should feel tight but not cramped.\n\nA level 4 heading directly above a paragraph\n\nSmaller headings should still separate clearly from body text.\n\nA level 5 heading directly above a paragraph\n\nLevel 5 and 6 headings often end up the same size as body text; check that they still read as headings.\n\nA level 6 heading directly above a paragraph\n\nThe smallest heading level, directly above a paragraph.\n\nInline Formatting\n\nA paragraph with bold text, italic text, bold italic text, strikethrough text, and inline code. It also has a relative link, an external link, and an autolinked URL: https://github.com/valkyrianlabs/payload-markdown.\n\nInline formatting combined: bold with code inside, italic with a link inside, struck with bold inside, and a link with code in its label.\n\nA line ending with two trailing spaces\nforces a hard line break, and this sentence starts on a new line.\n\nEscaped characters stay literal: *not italic*, `not code`, and [not a link](/nowhere).\n\nLong Paragraph\n\nPortable Markdown is valuable precisely because it stays boring: a plain text file that any editor can open, any diff tool can compare, and any reviewer can read without a rendering step. The renderer's job is to make that boring source look deliberate on the page, which means the measure, the line height, the paragraph spacing, and the contrast of the body text all matter far more than any individual component. This paragraph is intentionally long so that the line length, the rhythm of wrapped lines, and the vertical spacing between this paragraph and its neighbours can be judged at desktop and mobile widths. If the measure is too wide the eye loses its place when returning to the start of the next line; if it is too narrow the text feels choppy and the paragraph becomes a tall, thin column. Look for inconsistent word spacing, awkward widows, and any place where inline elements such as code spans, bold phrases, or links disturb the line height of the surrounding text.\n\nA short paragraph follows the long one.\n\nUnordered List\n\nFirst item\n\nSecond item with bold and code\n\nThird item with a link\n\nA longer item that wraps onto multiple lines so the hanging indent and the alignment of the wrapped text with the first line can be checked at narrow widths.\n\nOrdered List\n\nFirst step\n\nSecond step\n\nThird step\n\nFourth step\n\nFifth step\n\nSixth step\n\nSeventh step\n\nEighth step\n\nNinth step\n\nTenth step, where the marker becomes two digits\n\nOrdered List Starting At 7\n\nSeventh\n\nEighth\n\nNinth\n\nNested Lists\n\nLevel one\n\nLevel two\n\nLevel three\n\nLevel four\n\nBack to level two\n\nLevel one again\n\nOrdered inside unordered\n\nSecond ordered child\n\nUnordered inside ordered inside unordered\n\nOrdered level one\n\nOrdered level two\n\nOrdered level three\n\nOrdered level one again\n\nUnordered child\n\nLoose List With Paragraphs\n\nA loose list item with a paragraph.\n\nA second paragraph inside the same list item.\n\nAnother loose item.\n\nconst insideAList = true\n\nA final loose item.\n\nList Directly After A Paragraph\n\nThis paragraph is immediately followed by a list with no heading in between:\n\nItem one\n\nItem two\n\nItem three\n\nAnd an ordered list straight after a paragraph:\n\nOne\n\nTwo\n\nThree\n\nList Directly After A Heading\n\nItem directly under a heading\n\nSecond item\n\nThird item\n\nOrdered List Directly After A Heading\n\nOrdered item directly under a heading\n\nSecond ordered item\n\nTask List\n\nCompleted task\n\nOpen task\n\nOpen task with bold and code\n\nCompleted task with a link\n\nNested open task\n\nNested completed task\n\nBlockquote\n\nA single-paragraph blockquote. Quotes should be visually distinct from body text without overpowering it.\n\nMulti-Paragraph Blockquote\n\nThe first paragraph of a longer quote, which wraps across multiple lines so that the quote border and the text indentation can be compared over several lines of text.\n\nA second paragraph inside the same quote, with bold, italic, and code.\n\n— Attribution line\n\nBlockquote With Nested Content\n\nA heading inside a quote\n\nA list inside a quote\n\nSecond item\n\nA nested blockquote.\n\nconst quoted = 'code inside a quote'\n\nHorizontal Rule\n\nText above the rule.\n\nText below the rule.\n\nText below a second rule written with asterisks.\n\nTable\n\nFeature\tStatus\tNotes\n\nMarkdown field\tStable\tPortable content with live preview\n\nDirectives\tStable\tCallouts, cards, steps, tabs, and layout\n\nCode highlighting\tStable\tShiki, server rendered\n\nTable With Alignment\n\nLeft aligned\tCentered\tRight aligned\n\napple\t1\t$1.00\n\nbanana\t22\t$22.50\n\ncherry with a much longer cell value\t333\t$333.75\n\ninline code\tbold\tlink\n\nWide Table\n\nColumn 1\tColumn 2\tColumn 3\tColumn 4\tColumn 5\tColumn 6\tColumn 7\tColumn 8\n\nA fairly long value\tAnother long value\tMore content here\tEven more content\tKeep going\tStill going\tNearly there\tLast column value\n\nshort\tshort\tshort\tshort\tshort\tshort\tshort\tshort\n\nImage\n\nA placeholder landscape image\n\nImage Inside A Paragraph\n\nText before the image A small inline image and text after it in the same paragraph.\n\nLinked Image\n\nA linked placeholder image\n\nFootnotes\n\nFootnotes are supported through GFM. A second reference uses a named label. Referencing the first note again reuses its number.\n\nThe first footnote, with bold and code.\n\nA named footnote. Footnotes render in a list at the end of the document.\n\nCode: TypeScript\n\nimport { payloadMarkdown } from '@valkyrianlabs/payload-markdown'\n\nexport default buildConfig({\n  plugins: [\n    payloadMarkdown({\n      collections: {\n        posts: true,\n      },\n    }),\n  ],\n})\n\nCode: TSX\n\nimport { MarkdownRenderer } from '@valkyrianlabs/payload-markdown/server'\n\nexport function Post({ post }: { post: { content: string } }) {\n  return <MarkdownRenderer collectionSlug=\"posts\" markdown={post.content} />\n}\n\nCode: JSON\n\n{\n  \"name\": \"@valkyrianlabs/payload-markdown\",\n  \"private\": false,\n  \"version\": \"1.7.2\",\n  \"peerDependencies\": {\n    \"payload\": \"^3.0.0\"\n  },\n  \"keywords\": [\"payload\", \"markdown\", \"directives\"]\n}\n\nCode: Shell Commands (Plain Text Fence)\n\nbash is not in the default Shiki language set, so shell commands use a plain text fence here.\n\npnpm add @valkyrianlabs/payload-markdown\npnpm dev\n\nCode: YAML\n\nname: deploy\non:\n  push:\n    branches: [main]\njobs:\n  build:\n    runs-on: ubuntu-latest\n\nCode: CSS\n\n.vl-md-card {\n  border-radius: 1rem;\n  padding: 1.25rem;\n}\n\nCode: No Language\n\nA fence with no language renders as plain text.\n  Indentation is preserved.\n\nCode: Single Line\n\nexport const answer = 42\n\nCode: Ten Or More Lines (Two-Digit Line Numbers)\n\nconst lines = [\n  'one',\n  'two',\n  'three',\n  'four',\n  'five',\n  'six',\n  'seven',\n  'eight',\n  'nine',\n  'ten',\n  'eleven',\n]\n\nCode: Blank Lines Inside A Block\n\nconst first = 1\n\nconst second = 2\n\n\nconst afterTwoBlankLines = 3\n\nCode: Fence Meta Is Ignored\n\nThe renderer does not read fence meta (titles, highlighted lines), so this block should look identical to a plain ts fence.\n\nconst highlighted = false\nconst titleShown = false\n\nCode: Very Long Line (Horizontal Scroll)\n\nexport const veryLongLine = 'This single line is intentionally far wider than any reasonable content column so the code block must scroll horizontally instead of wrapping or overflowing the page layout; keep going past the edge of the container to be sure the scrollbar appears and the line numbers stay fixed in place while scrolling.'\n\nCode: Long Unbroken Token\n\nhttps://example.com/a/really/long/url/without/any/spaces/that/cannot/wrap/naturally/and/must/scroll/horizontally/inside/the/code/block/container/abcdefghijklmnopqrstuvwxyz0123456789\n\nInline Code With A Long Token\n\nA paragraph with a long inline code token @valkyrianlabs/payload-markdown/server/renderers/MarkdownRendererWithAVeryLongName that may need to wrap on narrow screens.\n\nEnd Of Page\n\nA final paragraph so the spacing after the last block can be checked.",
+      "warnings": []
+    }
+  },
+  "source": "dev/demos/typography.md"
+}

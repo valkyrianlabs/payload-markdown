@@ -1,0 +1,74 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 471,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 18,
+        "to": 471
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 94,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "code-blocks",
+          "depth": 1,
+          "text": "Code Blocks"
+        },
+        {
+          "id": "preferred-code-config",
+          "depth": 2,
+          "text": "Preferred Code Config"
+        },
+        {
+          "id": "options",
+          "depth": 2,
+          "text": "Options"
+        },
+        {
+          "id": "default-languages",
+          "depth": 2,
+          "text": "Default Languages"
+        },
+        {
+          "id": "language-fences",
+          "depth": 2,
+          "text": "Language Fences"
+        },
+        {
+          "id": "enhanced-rendering",
+          "depth": 2,
+          "text": "Enhanced Rendering"
+        },
+        {
+          "id": "full-bleed-code",
+          "depth": 2,
+          "text": "Full-Bleed Code"
+        },
+        {
+          "id": "legacy-aliases",
+          "depth": 2,
+          "text": "Legacy Aliases"
+        }
+      ],
+      "links": [],
+      "text": "title: Code Blocks\nnavTitle: Code Blocks\ndescription: Configure Shiki-powered fenced code rendering, languages, themes, line numbers, and full-bleed code.\norder: 130\nstatus: published\ntags:\n\nconfiguration\n\ncode\n\nshiki\n\nCode Blocks\n\nFenced code blocks are rendered with Shiki during the Markdown compile pipeline. The browser receives finished HTML and does not need a client-side syntax highlighter.\n\nOn this page\n\nPreferred Code Config\n\nUse the top-level code namespace:\n\nimport { DEFAULT_CODE_LANGS, payloadMarkdown } from 'payload-markdown'\n\npayloadMarkdown({\n  code: {\n    enhanced: true,\n    fullBleed: false,\n    langs: [...DEFAULT_CODE_LANGS, 'latex', 'r'],\n    lineNumbers: true,\n    shikiTheme: 'github-dark',\n  },\n})\n\nUse collection-level code when one collection needs different behavior:\n\npayloadMarkdown({\n  code: {\n    lineNumbers: true,\n  },\n  collections: {\n    posts: {\n      code: {\n        langs: [...DEFAULT_CODE_LANGS, 'latex'],\n        lineNumbers: false,\n      },\n    },\n  },\n})\n\nOptions\n\nenhanced: applies the plugin's normalized code block renderer, defaulting to true\n\nfullBleed: lets fenced code blocks extend beyond the normal content width on larger screens\n\nlangs: replaces or extends the Shiki language list\n\nlineNumbers: controls visible line numbers when enhanced rendering is enabled\n\nshikiTheme: selects the Shiki theme, defaulting to github-dark\n\nshikiTheme is intentionally separate from directive themes.\n\nDefault Languages\n\nDEFAULT_CODE_LANGS includes:\n\nbash, cpp, java, js, ts, jsx, tsx, json, python, rust, html, css, yaml, sql\n\nbash also highlights fences tagged sh, shell, zsh, or shellscript.\n\nExtend it when authors need additional Shiki languages:\n\nimport { DEFAULT_CODE_LANGS, payloadMarkdown } from 'payload-markdown'\n\npayloadMarkdown({\n  code: {\n    langs: [...DEFAULT_CODE_LANGS, 'go', 'php', 'vue'],\n  },\n})\n\nIf a fence uses an unknown language, the renderer falls back to plain text highlighting instead of failing the page.\n\nLanguage Fences\n\nUse standard fenced code blocks with a language identifier:\n\n```ts\nexport function sum(a: number, b: number) {\n  return a + b\n}\n```\n\nThe language hint is passed to Shiki during Markdown compilation.\n\nEnhanced Rendering\n\nEnhanced rendering provides:\n\nShiki tokenization\n\nnormalized spacing and layout\n\noptional line numbers\n\nempty-line normalization\n\ncopy button behavior from the renderer client helper\n\nserver-rendered HTML output\n\nDisable it when you want output closer to raw Shiki:\n\npayloadMarkdown({\n  code: {\n    enhanced: false,\n  },\n})\n\nWhen enhanced is false, line numbers are disabled even if lineNumbers is true.\n\nFull-Bleed Code\n\nUse fullBleed when long code examples should visually break out from normal prose width:\n\npayloadMarkdown({\n  code: {\n    fullBleed: true,\n  },\n})\n\nRenderer-level overrides use the same namespace:\n\n<MarkdownRenderer\n  code={{ fullBleed: true }}\n  markdown={content}\n/>\n\nLegacy Aliases\n\nThe old config.options shape still works:\n\npayloadMarkdown({\n  config: {\n    fullBleedCode: true,\n    options: {\n      enhancedCodeBlocks: true,\n      langs: [...DEFAULT_CODE_LANGS],\n      lineNumbers: true,\n      theme: 'github-dark',\n    },\n  },\n})\n\nPrefer:\n\npayloadMarkdown({\n  code: {\n    enhanced: true,\n    fullBleed: true,\n    langs: [...DEFAULT_CODE_LANGS],\n    lineNumbers: true,\n    shikiTheme: 'github-dark',\n  },\n})",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/configuration/code-blocks.md"
+}

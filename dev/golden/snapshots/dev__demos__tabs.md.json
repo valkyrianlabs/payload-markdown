@@ -1,0 +1,1545 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 481,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 15,
+        "to": 481
+      },
+      {
+        "from": 567,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 21,
+        "to": 567
+      },
+      {
+        "from": 652,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 27,
+        "to": 652
+      },
+      {
+        "from": 734,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 33,
+        "to": 734
+      },
+      {
+        "from": 739,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 35,
+        "to": 739
+      },
+      {
+        "from": 873,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 45,
+        "to": 873
+      },
+      {
+        "from": 959,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 51,
+        "to": 959
+      },
+      {
+        "from": 1044,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 57,
+        "to": 1044
+      },
+      {
+        "from": 1126,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 63,
+        "to": 1126
+      },
+      {
+        "from": 1131,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 65,
+        "to": 1131
+      },
+      {
+        "from": 1362,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 73,
+        "to": 1362
+      },
+      {
+        "from": 1439,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 77,
+        "to": 1439
+      },
+      {
+        "from": 1486,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 81,
+        "to": 1486
+      },
+      {
+        "from": 1491,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 83,
+        "to": 1491
+      },
+      {
+        "from": 1681,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 91,
+        "to": 1681
+      },
+      {
+        "from": 1768,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 95,
+        "to": 1768
+      },
+      {
+        "from": 1773,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 97,
+        "to": 1773
+      },
+      {
+        "from": 1953,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 112,
+        "to": 1953
+      },
+      {
+        "from": 2039,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 118,
+        "to": 2039
+      },
+      {
+        "from": 2124,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 124,
+        "to": 2124
+      },
+      {
+        "from": 2206,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 130,
+        "to": 2206
+      },
+      {
+        "from": 2211,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 132,
+        "to": 2211
+      },
+      {
+        "from": 2366,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 145,
+        "to": 2366
+      },
+      {
+        "from": 2452,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 151,
+        "to": 2452
+      },
+      {
+        "from": 2537,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 157,
+        "to": 2537
+      },
+      {
+        "from": 2619,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 163,
+        "to": 2619
+      },
+      {
+        "from": 2624,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 165,
+        "to": 2624
+      },
+      {
+        "from": 2779,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 178,
+        "to": 2779
+      },
+      {
+        "from": 2865,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 184,
+        "to": 2865
+      },
+      {
+        "from": 2950,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 190,
+        "to": 2950
+      },
+      {
+        "from": 3032,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 196,
+        "to": 3032
+      },
+      {
+        "from": 3037,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 198,
+        "to": 3037
+      },
+      {
+        "from": 3200,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 211,
+        "to": 3200
+      },
+      {
+        "from": 3286,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 217,
+        "to": 3286
+      },
+      {
+        "from": 3371,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 223,
+        "to": 3371
+      },
+      {
+        "from": 3453,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 229,
+        "to": 3453
+      },
+      {
+        "from": 3458,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 231,
+        "to": 3458
+      },
+      {
+        "from": 3613,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 244,
+        "to": 3613
+      },
+      {
+        "from": 3699,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 250,
+        "to": 3699
+      },
+      {
+        "from": 3784,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 256,
+        "to": 3784
+      },
+      {
+        "from": 3866,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 262,
+        "to": 3866
+      },
+      {
+        "from": 3871,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 264,
+        "to": 3871
+      },
+      {
+        "from": 4107,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 274,
+        "to": 4107
+      },
+      {
+        "from": 4184,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 278,
+        "to": 4184
+      },
+      {
+        "from": 4231,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 282,
+        "to": 4231
+      },
+      {
+        "from": 4236,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 284,
+        "to": 4236
+      },
+      {
+        "from": 4440,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 292,
+        "to": 4440
+      },
+      {
+        "from": 4517,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 296,
+        "to": 4517
+      },
+      {
+        "from": 4564,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 300,
+        "to": 4564
+      },
+      {
+        "from": 4569,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 302,
+        "to": 4569
+      },
+      {
+        "from": 4773,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 310,
+        "to": 4773
+      },
+      {
+        "from": 4850,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 314,
+        "to": 4850
+      },
+      {
+        "from": 4897,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 318,
+        "to": 4897
+      },
+      {
+        "from": 4902,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 320,
+        "to": 4902
+      },
+      {
+        "from": 5187,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 333,
+        "to": 5187
+      },
+      {
+        "from": 5264,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 337,
+        "to": 5264
+      },
+      {
+        "from": 5311,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 341,
+        "to": 5311
+      },
+      {
+        "from": 5316,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 343,
+        "to": 5316
+      },
+      {
+        "from": 5558,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 354,
+        "to": 5558
+      },
+      {
+        "from": 5635,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 358,
+        "to": 5635
+      },
+      {
+        "from": 5682,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 362,
+        "to": 5682
+      },
+      {
+        "from": 5687,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 364,
+        "to": 5687
+      },
+      {
+        "from": 5925,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 375,
+        "to": 5925
+      },
+      {
+        "from": 6002,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 379,
+        "to": 6002
+      },
+      {
+        "from": 6049,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 383,
+        "to": 6049
+      },
+      {
+        "from": 6054,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 385,
+        "to": 6054
+      },
+      {
+        "from": 6292,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 396,
+        "to": 6292
+      },
+      {
+        "from": 6369,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 400,
+        "to": 6369
+      },
+      {
+        "from": 6416,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 404,
+        "to": 6416
+      },
+      {
+        "from": 6421,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 406,
+        "to": 6421
+      },
+      {
+        "from": 6659,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 417,
+        "to": 6659
+      },
+      {
+        "from": 6736,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 421,
+        "to": 6736
+      },
+      {
+        "from": 6783,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 425,
+        "to": 6783
+      },
+      {
+        "from": 6788,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 427,
+        "to": 6788
+      },
+      {
+        "from": 7026,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 438,
+        "to": 7026
+      },
+      {
+        "from": 7103,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 442,
+        "to": 7103
+      },
+      {
+        "from": 7150,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 446,
+        "to": 7150
+      },
+      {
+        "from": 7155,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 448,
+        "to": 7155
+      },
+      {
+        "from": 7401,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 459,
+        "to": 7401
+      },
+      {
+        "from": 7478,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 463,
+        "to": 7478
+      },
+      {
+        "from": 7525,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 467,
+        "to": 7525
+      },
+      {
+        "from": 7530,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 469,
+        "to": 7530
+      },
+      {
+        "from": 7776,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 480,
+        "to": 7776
+      },
+      {
+        "from": 7853,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 484,
+        "to": 7853
+      },
+      {
+        "from": 7900,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 488,
+        "to": 7900
+      },
+      {
+        "from": 7905,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 490,
+        "to": 7905
+      },
+      {
+        "from": 8143,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 501,
+        "to": 8143
+      },
+      {
+        "from": 8220,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 505,
+        "to": 8220
+      },
+      {
+        "from": 8267,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 509,
+        "to": 8267
+      },
+      {
+        "from": 8272,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 511,
+        "to": 8272
+      },
+      {
+        "from": 8510,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 522,
+        "to": 8510
+      },
+      {
+        "from": 8587,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 526,
+        "to": 8587
+      },
+      {
+        "from": 8634,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 530,
+        "to": 8634
+      },
+      {
+        "from": 8639,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 532,
+        "to": 8639
+      },
+      {
+        "from": 8832,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 543,
+        "to": 8832
+      },
+      {
+        "from": 8935,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 550,
+        "to": 8935
+      },
+      {
+        "from": 9052,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 557,
+        "to": 9052
+      },
+      {
+        "from": 9057,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 559,
+        "to": 9057
+      },
+      {
+        "from": 9248,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 576,
+        "to": 9248
+      },
+      {
+        "from": 9357,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 582,
+        "to": 9357
+      },
+      {
+        "from": 9469,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 588,
+        "to": 9469
+      },
+      {
+        "from": 9701,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 594,
+        "to": 9701
+      },
+      {
+        "from": 9706,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 596,
+        "to": 9706
+      },
+      {
+        "from": 9934,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 613,
+        "to": 9934
+      },
+      {
+        "from": 10088,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 627,
+        "to": 10088
+      },
+      {
+        "from": 10205,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 635,
+        "to": 10205
+      },
+      {
+        "from": 10210,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 637,
+        "to": 10210
+      },
+      {
+        "from": 10402,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 646,
+        "to": 10402
+      },
+      {
+        "from": 10406,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 647,
+        "to": 10406
+      },
+      {
+        "from": 10507,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 652,
+        "to": 10507
+      },
+      {
+        "from": 10511,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 653,
+        "to": 10511
+      },
+      {
+        "from": 10645,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 660,
+        "to": 10645
+      },
+      {
+        "from": 10733,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 667,
+        "to": 10733
+      },
+      {
+        "from": 10738,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 669,
+        "to": 10738
+      },
+      {
+        "from": 10742,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 670,
+        "to": 10742
+      },
+      {
+        "from": 10882,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 687,
+        "to": 10882
+      },
+      {
+        "from": 10886,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 688,
+        "to": 10886
+      },
+      {
+        "from": 10891,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 690,
+        "to": 10891
+      },
+      {
+        "from": 10988,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 698,
+        "to": 10988
+      },
+      {
+        "from": 11102,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 710,
+        "to": 11102
+      },
+      {
+        "from": 11107,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 712,
+        "to": 11107
+      },
+      {
+        "from": 11240,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 722,
+        "to": 11240
+      },
+      {
+        "from": 11352,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 729,
+        "to": 11352
+      },
+      {
+        "from": 11415,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 733,
+        "to": 11415
+      },
+      {
+        "from": 11420,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 735,
+        "to": 11420
+      },
+      {
+        "from": 11595,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 746,
+        "to": 11595
+      },
+      {
+        "from": 11697,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 753,
+        "to": 11697
+      },
+      {
+        "from": 11702,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 755,
+        "to": 11702
+      },
+      {
+        "from": 11897,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 766,
+        "to": 11897
+      },
+      {
+        "from": 11983,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 770,
+        "to": 11983
+      },
+      {
+        "from": 11988,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 772,
+        "to": 11988
+      },
+      {
+        "from": 12120,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 782,
+        "to": 12120
+      },
+      {
+        "from": 12178,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 786,
+        "to": 12178
+      },
+      {
+        "from": 12238,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 790,
+        "to": 12238
+      },
+      {
+        "from": 12296,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 794,
+        "to": 12296
+      },
+      {
+        "from": 12356,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 798,
+        "to": 12356
+      },
+      {
+        "from": 12420,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 802,
+        "to": 12420
+      },
+      {
+        "from": 12492,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 806,
+        "to": 12492
+      },
+      {
+        "from": 12560,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 810,
+        "to": 12560
+      },
+      {
+        "from": 12618,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 814,
+        "to": 12618
+      },
+      {
+        "from": 12677,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 818,
+        "to": 12677
+      },
+      {
+        "from": 12762,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 822,
+        "to": 12762
+      },
+      {
+        "from": 12837,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 826,
+        "to": 12837
+      },
+      {
+        "from": 12842,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 828,
+        "to": 12842
+      },
+      {
+        "from": 12967,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 836,
+        "to": 12967
+      },
+      {
+        "from": 13025,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 840,
+        "to": 13025
+      },
+      {
+        "from": 13085,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 844,
+        "to": 13085
+      },
+      {
+        "from": 13143,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 848,
+        "to": 13143
+      },
+      {
+        "from": 13203,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 852,
+        "to": 13203
+      },
+      {
+        "from": 13267,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 856,
+        "to": 13267
+      },
+      {
+        "from": 13339,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 860,
+        "to": 13339
+      },
+      {
+        "from": 13407,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 864,
+        "to": 13407
+      },
+      {
+        "from": 13465,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 868,
+        "to": 13465
+      },
+      {
+        "from": 13524,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 872,
+        "to": 13524
+      },
+      {
+        "from": 13609,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 876,
+        "to": 13609
+      },
+      {
+        "from": 13684,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 880,
+        "to": 13684
+      },
+      {
+        "from": 13689,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 882,
+        "to": 13689
+      },
+      {
+        "from": 13822,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 890,
+        "to": 13822
+      },
+      {
+        "from": 13880,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 894,
+        "to": 13880
+      },
+      {
+        "from": 13940,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 898,
+        "to": 13940
+      },
+      {
+        "from": 13998,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 902,
+        "to": 13998
+      },
+      {
+        "from": 14058,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 906,
+        "to": 14058
+      },
+      {
+        "from": 14122,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 910,
+        "to": 14122
+      },
+      {
+        "from": 14194,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 914,
+        "to": 14194
+      },
+      {
+        "from": 14262,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 918,
+        "to": 14262
+      },
+      {
+        "from": 14320,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 922,
+        "to": 14320
+      },
+      {
+        "from": 14379,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 926,
+        "to": 14379
+      },
+      {
+        "from": 14464,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 930,
+        "to": 14464
+      },
+      {
+        "from": 14539,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 934,
+        "to": 14539
+      },
+      {
+        "from": 14544,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 936,
+        "to": 14544
+      },
+      {
+        "from": 14672,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 944,
+        "to": 14672
+      },
+      {
+        "from": 14752,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 948,
+        "to": 14752
+      },
+      {
+        "from": 14831,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 952,
+        "to": 14831
+      },
+      {
+        "from": 14836,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 954,
+        "to": 14836
+      },
+      {
+        "from": 14932,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 962,
+        "to": 14932
+      },
+      {
+        "from": 14937,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 964,
+        "to": 14937
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "tabs",
+          "depth": 1,
+          "text": "Tabs"
+        },
+        {
+          "id": "basics",
+          "depth": 2,
+          "text": "Basics"
+        },
+        {
+          "id": "tabs-no-attributes-first-tab-selected",
+          "depth": 3,
+          "text": "Tabs: no attributes (first tab selected)"
+        },
+        {
+          "id": "tabs-default-npm",
+          "depth": 3,
+          "text": "Tabs: default=\"npm\""
+        },
+        {
+          "id": "tabs-default-matches-a-label-instead-of-a-value",
+          "depth": 3,
+          "text": "Tabs: default matches a label instead of a value"
+        },
+        {
+          "id": "tabs-labels-from-the-label-attribute-and-derived-values",
+          "depth": 3,
+          "text": "Tabs: labels from the label attribute and derived values"
+        },
+        {
+          "id": "container-themes",
+          "depth": 2,
+          "text": "Container Themes"
+        },
+        {
+          "id": "tabs-theme-default",
+          "depth": 3,
+          "text": "Tabs: theme=\"default\""
+        },
+        {
+          "id": "tabs-theme-muted",
+          "depth": 3,
+          "text": "Tabs: theme=\"muted\""
+        },
+        {
+          "id": "tabs-theme-glass",
+          "depth": 3,
+          "text": "Tabs: theme=\"glass\""
+        },
+        {
+          "id": "tabs-theme-underline",
+          "depth": 3,
+          "text": "Tabs: theme=\"underline\""
+        },
+        {
+          "id": "tabs-theme-pills",
+          "depth": 3,
+          "text": "Tabs: theme=\"pills\""
+        },
+        {
+          "id": "panel-themes-tabtheme",
+          "depth": 2,
+          "text": "Panel Themes (tabTheme)"
+        },
+        {
+          "id": "tabs-tabtheme-default",
+          "depth": 3,
+          "text": "Tabs: tabTheme=\"default\""
+        },
+        {
+          "id": "tabs-tabtheme-muted",
+          "depth": 3,
+          "text": "Tabs: tabTheme=\"muted\""
+        },
+        {
+          "id": "tabs-tabtheme-glass",
+          "depth": 3,
+          "text": "Tabs: tabTheme=\"glass\""
+        },
+        {
+          "id": "container-and-panel-theme-combinations",
+          "depth": 2,
+          "text": "Container And Panel Theme Combinations"
+        },
+        {
+          "id": "tabs-theme-default-tabtheme-muted",
+          "depth": 3,
+          "text": "Tabs: theme=\"default\" tabTheme=\"muted\""
+        },
+        {
+          "id": "tabs-theme-default-tabtheme-glass",
+          "depth": 3,
+          "text": "Tabs: theme=\"default\" tabTheme=\"glass\""
+        },
+        {
+          "id": "tabs-theme-muted-tabtheme-muted",
+          "depth": 3,
+          "text": "Tabs: theme=\"muted\" tabTheme=\"muted\""
+        },
+        {
+          "id": "tabs-theme-muted-tabtheme-glass",
+          "depth": 3,
+          "text": "Tabs: theme=\"muted\" tabTheme=\"glass\""
+        },
+        {
+          "id": "tabs-theme-glass-tabtheme-muted",
+          "depth": 3,
+          "text": "Tabs: theme=\"glass\" tabTheme=\"muted\""
+        },
+        {
+          "id": "tabs-theme-glass-tabtheme-glass",
+          "depth": 3,
+          "text": "Tabs: theme=\"glass\" tabTheme=\"glass\""
+        },
+        {
+          "id": "tabs-theme-underline-tabtheme-muted",
+          "depth": 3,
+          "text": "Tabs: theme=\"underline\" tabTheme=\"muted\""
+        },
+        {
+          "id": "tabs-theme-underline-tabtheme-glass",
+          "depth": 3,
+          "text": "Tabs: theme=\"underline\" tabTheme=\"glass\""
+        },
+        {
+          "id": "tabs-theme-pills-tabtheme-muted",
+          "depth": 3,
+          "text": "Tabs: theme=\"pills\" tabTheme=\"muted\""
+        },
+        {
+          "id": "tabs-theme-pills-tabtheme-glass",
+          "depth": 3,
+          "text": "Tabs: theme=\"pills\" tabTheme=\"glass\""
+        },
+        {
+          "id": "tabs-per-tab-theme-overrides-tabtheme",
+          "depth": 3,
+          "text": "Tabs: per-tab theme overrides tabTheme"
+        },
+        {
+          "id": "content",
+          "depth": 2,
+          "text": "Content"
+        },
+        {
+          "id": "tabs-code-in-several-languages",
+          "depth": 3,
+          "text": "Tabs: code in several languages"
+        },
+        {
+          "id": "tabs-lists-paragraphs-and-code-mixed",
+          "depth": 3,
+          "text": "Tabs: lists, paragraphs, and code mixed"
+        },
+        {
+          "id": "tabs-nested-directives-in-panels",
+          "depth": 3,
+          "text": "Tabs: nested directives in panels"
+        },
+        {
+          "id": "first",
+          "depth": 3,
+          "text": "First"
+        },
+        {
+          "id": "second",
+          "depth": 3,
+          "text": "Second"
+        },
+        {
+          "id": "tabs-panels-of-very-different-heights",
+          "depth": 3,
+          "text": "Tabs: panels of very different heights"
+        },
+        {
+          "id": "disabled-tabs",
+          "depth": 2,
+          "text": "Disabled Tabs"
+        },
+        {
+          "id": "tabs-a-disabled-tab-bare-attribute",
+          "depth": 3,
+          "text": "Tabs: a disabled tab (bare attribute)"
+        },
+        {
+          "id": "tabs-disabled-true-and-disabled-false",
+          "depth": 3,
+          "text": "Tabs: disabled=\"true\" and disabled=\"false\""
+        },
+        {
+          "id": "tabs-first-tab-disabled-second-is-selected",
+          "depth": 3,
+          "text": "Tabs: first tab disabled (second is selected)"
+        },
+        {
+          "id": "many-tabs",
+          "depth": 2,
+          "text": "Many Tabs"
+        },
+        {
+          "id": "tabs-twelve-tabs-that-wrap-default-theme",
+          "depth": 3,
+          "text": "Tabs: twelve tabs that wrap (default theme)"
+        },
+        {
+          "id": "tabs-twelve-tabs-that-wrap-pills",
+          "depth": 3,
+          "text": "Tabs: twelve tabs that wrap (pills)"
+        },
+        {
+          "id": "tabs-twelve-tabs-that-wrap-underline",
+          "depth": 3,
+          "text": "Tabs: twelve tabs that wrap (underline)"
+        },
+        {
+          "id": "tabs-long-tab-labels",
+          "depth": 3,
+          "text": "Tabs: long tab labels"
+        },
+        {
+          "id": "tabs-a-single-tab",
+          "depth": 3,
+          "text": "Tabs: a single tab"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        },
+        {
+          "kind": "link",
+          "url": "/posts"
+        }
+      ],
+      "text": "Tabs\n\nTabs in every container theme (default, muted, glass, underline, pills) and every panel theme (default, muted, glass), with default selection, code, lists, nested directives, disabled tabs, and enough tabs to wrap. Shell commands use text fences because bash is not in the default Shiki language set.\n\nBasics\n\nTabs: no attributes (first tab selected)\n\npnpm\n\npnpm add @valkyrianlabs/payload-markdown\n\nnpm\n\nnpm install @valkyrianlabs/payload-markdown\n\nyarn\n\nyarn add @valkyrianlabs/payload-markdown\n\nbun\n\nbun add @valkyrianlabs/payload-markdown\n\nTabs: default=\"npm\"\n\npnpm\n\npnpm add @valkyrianlabs/payload-markdown\n\nnpm\n\nnpm install @valkyrianlabs/payload-markdown\n\nyarn\n\nyarn add @valkyrianlabs/payload-markdown\n\nbun\n\nbun add @valkyrianlabs/payload-markdown\n\nTabs: default matches a label instead of a value\n\nOverview\n\nTabs render accessible server HTML. The selected panel holds prose, a link, and inline code.\n\nDetails\n\nA second panel with different content.\n\nMore\n\nA third panel.\n\nTabs: labels from the label attribute and derived values\n\nLegacy label attribute\n\nUses label=\"\" instead of [Label]; the value is derived from the label.\n\nDerived Value\n\nNo value attribute: the renderer derives derived-value.\n\nContainer Themes\n\nTabs: theme=\"default\"\n\npnpm\n\npnpm add @valkyrianlabs/payload-markdown\n\nnpm\n\nnpm install @valkyrianlabs/payload-markdown\n\nyarn\n\nyarn add @valkyrianlabs/payload-markdown\n\nbun\n\nbun add @valkyrianlabs/payload-markdown\n\nTabs: theme=\"muted\"\n\npnpm\n\npnpm add @valkyrianlabs/payload-markdown\n\nnpm\n\nnpm install @valkyrianlabs/payload-markdown\n\nyarn\n\nyarn add @valkyrianlabs/payload-markdown\n\nbun\n\nbun add @valkyrianlabs/payload-markdown\n\nTabs: theme=\"glass\"\n\npnpm\n\npnpm add @valkyrianlabs/payload-markdown\n\nnpm\n\nnpm install @valkyrianlabs/payload-markdown\n\nyarn\n\nyarn add @valkyrianlabs/payload-markdown\n\nbun\n\nbun add @valkyrianlabs/payload-markdown\n\nTabs: theme=\"underline\"\n\npnpm\n\npnpm add @valkyrianlabs/payload-markdown\n\nnpm\n\nnpm install @valkyrianlabs/payload-markdown\n\nyarn\n\nyarn add @valkyrianlabs/payload-markdown\n\nbun\n\nbun add @valkyrianlabs/payload-markdown\n\nTabs: theme=\"pills\"\n\npnpm\n\npnpm add @valkyrianlabs/payload-markdown\n\nnpm\n\nnpm install @valkyrianlabs/payload-markdown\n\nyarn\n\nyarn add @valkyrianlabs/payload-markdown\n\nbun\n\nbun add @valkyrianlabs/payload-markdown\n\nPanel Themes (tabTheme)\n\nTabs: tabTheme=\"default\"\n\nOverview\n\nTabs render accessible server HTML. The selected panel holds prose, a link, and inline code.\n\nDetails\n\nA second panel with different content.\n\nMore\n\nA third panel.\n\nTabs: tabTheme=\"muted\"\n\nOverview\n\nTabs render accessible server HTML. The selected panel holds prose, a link, and inline code.\n\nDetails\n\nA second panel with different content.\n\nMore\n\nA third panel.\n\nTabs: tabTheme=\"glass\"\n\nOverview\n\nTabs render accessible server HTML. The selected panel holds prose, a link, and inline code.\n\nDetails\n\nA second panel with different content.\n\nMore\n\nA third panel.\n\nContainer And Panel Theme Combinations\n\nTabs: theme=\"default\" tabTheme=\"muted\"\n\nOverview\n\nTabs render accessible server HTML. The selected panel holds prose, a link, and inline code.\n\nDetails\n\nA second panel with different content.\n\nMore\n\nA third panel.\n\nTabs: theme=\"default\" tabTheme=\"glass\"\n\nOverview\n\nTabs render accessible server HTML. The selected panel holds prose, a link, and inline code.\n\nDetails\n\nA second panel with different content.\n\nMore\n\nA third panel.\n\nTabs: theme=\"muted\" tabTheme=\"muted\"\n\nOverview\n\nTabs render accessible server HTML. The selected panel holds prose, a link, and inline code.\n\nDetails\n\nA second panel with different content.\n\nMore\n\nA third panel.\n\nTabs: theme=\"muted\" tabTheme=\"glass\"\n\nOverview\n\nTabs render accessible server HTML. The selected panel holds prose, a link, and inline code.\n\nDetails\n\nA second panel with different content.\n\nMore\n\nA third panel.\n\nTabs: theme=\"glass\" tabTheme=\"muted\"\n\nOverview\n\nTabs render accessible server HTML. The selected panel holds prose, a link, and inline code.\n\nDetails\n\nA second panel with different content.\n\nMore\n\nA third panel.\n\nTabs: theme=\"glass\" tabTheme=\"glass\"\n\nOverview\n\nTabs render accessible server HTML. The selected panel holds prose, a link, and inline code.\n\nDetails\n\nA second panel with different content.\n\nMore\n\nA third panel.\n\nTabs: theme=\"underline\" tabTheme=\"muted\"\n\nOverview\n\nTabs render accessible server HTML. The selected panel holds prose, a link, and inline code.\n\nDetails\n\nA second panel with different content.\n\nMore\n\nA third panel.\n\nTabs: theme=\"underline\" tabTheme=\"glass\"\n\nOverview\n\nTabs render accessible server HTML. The selected panel holds prose, a link, and inline code.\n\nDetails\n\nA second panel with different content.\n\nMore\n\nA third panel.\n\nTabs: theme=\"pills\" tabTheme=\"muted\"\n\nOverview\n\nTabs render accessible server HTML. The selected panel holds prose, a link, and inline code.\n\nDetails\n\nA second panel with different content.\n\nMore\n\nA third panel.\n\nTabs: theme=\"pills\" tabTheme=\"glass\"\n\nOverview\n\nTabs render accessible server HTML. The selected panel holds prose, a link, and inline code.\n\nDetails\n\nA second panel with different content.\n\nMore\n\nA third panel.\n\nTabs: per-tab theme overrides tabTheme\n\nInherits muted\n\nThis panel takes tabTheme=\"muted\" from the container.\n\nGlass override\n\nThis panel sets theme=\"glass\" itself.\n\nDefault override\n\nThis panel sets theme=\"default\" itself.\n\nContent\n\nTabs: code in several languages\n\nTypeScript\n\npayloadMarkdown({\n  collections: { posts: true },\n})\n\nTSX\n\n<MarkdownRenderer collectionSlug=\"posts\" markdown={post.content} />\n\nJSON\n\n{ \"dependencies\": { \"@valkyrianlabs/payload-markdown\": \"^1.7.2\" } }\n\nLong line\n\nexport const aVeryLongLineInsideATabPanel = 'This line is wider than the tab panel so the code block should scroll horizontally inside the panel without stretching the tabs container.'\n\nTabs: lists, paragraphs, and code mixed\n\nChecklist\n\nBefore you publish:\n\nWrite the post\n\nAdd a cover image\n\nProofread\n\nSave\n\nPreview\n\nPublish\n\nMixed\n\nA paragraph, then a list, then code.\n\nOne\n\nTwo\n\nNested\n\nconst mixed = true\n\nA paragraph after the code.\n\nTable\n\nManager\tCommand\n\npnpm\tpnpm add\n\nnpm\tnpm install\n\nTabs: nested directives in panels\n\nCallout\n\nPortable content\n\nTabs still store as plain Markdown directives.\n\nDetails\n\nTab details\n\nNative details still work inside tabs.\n\nCards\n\nTab card\n\nCards render inside tab panels.\n\nAnother card\n\nA second card.\n\nSteps\n\nFirst\n\nStep one.\n\nSecond\n\nStep two.\n\nTabs: panels of very different heights\n\nShort\n\nOne line.\n\nTall\n\nA tall panel.\n\nParagraph two.\n\nParagraph three.\n\nParagraph four.\n\nParagraph five.\n\nDisabled Tabs\n\nTabs: a disabled tab (bare attribute)\n\nAvailable\n\nThis tab is enabled.\n\nComing soon\n\nContent can stay in source while the trigger is disabled.\n\nAlso available\n\nAnother enabled tab.\n\nTabs: disabled=\"true\" and disabled=\"false\"\n\nEnabled\n\ndisabled=\"false\" keeps the tab enabled.\n\nDisabled\n\ndisabled=\"true\" disables the trigger.\n\nTabs: first tab disabled (second is selected)\n\nDisabled first\n\nHidden because the first enabled tab is selected instead.\n\nSelected\n\nThe first enabled tab is selected by default.\n\nMany Tabs\n\nTabs: twelve tabs that wrap (default theme)\n\npnpm\n\nInstructions for pnpm.\n\nnpm\n\nInstructions for npm.\n\nyarn\n\nInstructions for yarn.\n\nbun\n\nInstructions for bun.\n\ndeno\n\nInstructions for deno.\n\nDocker\n\nInstructions for Docker.\n\nKubernetes\n\nInstructions for Kubernetes.\n\nHomebrew\n\nInstructions for Homebrew.\n\napt\n\nInstructions for apt.\n\nNix\n\nInstructions for Nix.\n\nWindows (winget)\n\nInstructions for Windows (winget).\n\nFrom source\n\nInstructions for From source.\n\nTabs: twelve tabs that wrap (pills)\n\npnpm\n\nInstructions for pnpm.\n\nnpm\n\nInstructions for npm.\n\nyarn\n\nInstructions for yarn.\n\nbun\n\nInstructions for bun.\n\ndeno\n\nInstructions for deno.\n\nDocker\n\nInstructions for Docker.\n\nKubernetes\n\nInstructions for Kubernetes.\n\nHomebrew\n\nInstructions for Homebrew.\n\napt\n\nInstructions for apt.\n\nNix\n\nInstructions for Nix.\n\nWindows (winget)\n\nInstructions for Windows (winget).\n\nFrom source\n\nInstructions for From source.\n\nTabs: twelve tabs that wrap (underline)\n\npnpm\n\nInstructions for pnpm.\n\nnpm\n\nInstructions for npm.\n\nyarn\n\nInstructions for yarn.\n\nbun\n\nInstructions for bun.\n\ndeno\n\nInstructions for deno.\n\nDocker\n\nInstructions for Docker.\n\nKubernetes\n\nInstructions for Kubernetes.\n\nHomebrew\n\nInstructions for Homebrew.\n\napt\n\nInstructions for apt.\n\nNix\n\nInstructions for Nix.\n\nWindows (winget)\n\nInstructions for Windows (winget).\n\nFrom source\n\nInstructions for From source.\n\nTabs: long tab labels\n\nA deliberately long tab label number one\n\nFirst.\n\nAnother rather long tab label for wrapping\n\nSecond.\n\nThird long label to force a wrap on mobile\n\nThird.\n\nTabs: a single tab\n\nOnly tab\n\nA tabs block with one tab.",
+      "warnings": [
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\"."
+      ]
+    }
+  },
+  "source": "dev/demos/tabs.md"
+}

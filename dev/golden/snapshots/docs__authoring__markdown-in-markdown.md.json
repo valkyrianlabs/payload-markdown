@@ -1,0 +1,94 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 502,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 18,
+        "to": 502
+      },
+      {
+        "from": 1757,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 98,
+        "to": 1757
+      },
+      {
+        "from": 1895,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 102,
+        "to": 1895
+      },
+      {
+        "from": 2033,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 106,
+        "to": 2033
+      },
+      {
+        "from": 2154,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 110,
+        "to": 2154
+      },
+      {
+        "from": 2159,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 112,
+        "to": 2159
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 24,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "markdown-in-markdown",
+          "depth": 1,
+          "text": "Markdown In Markdown"
+        },
+        {
+          "id": "showing-a-directive",
+          "depth": 2,
+          "text": "Showing A Directive"
+        },
+        {
+          "id": "showing-nested-directives",
+          "depth": 2,
+          "text": "Showing Nested Directives"
+        },
+        {
+          "id": "showing-tabs",
+          "depth": 2,
+          "text": "Showing Tabs"
+        },
+        {
+          "id": "common-mistakes",
+          "depth": 2,
+          "text": "Common Mistakes"
+        }
+      ],
+      "links": [],
+      "text": "title: Markdown In Markdown\nnavTitle: Markdown In Markdown\ndescription: Document directive syntax and nested code fences using Markdown-in-Markdown fenced examples.\norder: 330\nstatus: published\ntags:\n\nauthoring\n\nexamples\n\ndirectives\n\nMarkdown In Markdown\n\nWhen documenting Markdown syntax, the examples often contain both directive markers and fenced code blocks. Use a fence with more backticks than any fence inside the example.\n\nOn this page\n\nShowing A Directive\n\nUse four backticks around an example that contains a normal triple-backtick code fence:\n\n````md\n:::callout[Use the server renderer]{variant=\"tip\"}\nRender fields with:\n\n```tsx\n<MarkdownRenderer markdown={post.content} />\n```\n:::\n````\n\nThe rendered documentation shows the directive syntax instead of executing it.\n\nShowing Nested Directives\n\nUse the same approach for a directive inside another directive:\n\n````md\n:::steps{\n  variant=\"cards\"\n  stepTheme=\"glass\"\n}\n\n### Configure\n\n:::callout[Collection scope]{variant=\"warning\"}\nPass `collectionSlug` when collection-scoped config should apply.\n:::\n\n### Render\n\n```tsx\n<MarkdownRenderer collectionSlug=\"posts\" markdown={content} />\n```\n\n:::\n````\n\nShowing Tabs\n\nTabs examples usually contain directive nesting and package-manager code fences:\n\n````md\n:::tabs{default=\"pnpm\"}\n\n:::tab[pnpm]{value=\"pnpm\"}\n```bash\npnpm add payload-markdown\n```\n:::\n\n:::tab[npm]{value=\"npm\"}\n```bash\nnpm install payload-markdown\n```\n:::\n\n:::\n````\n\nCommon Mistakes\n\nOuter fence too short\n\nIf the outer example fence is also triple backticks, the first inner code block closes the example early.\n\nUnclosed directive\n\nEvery container directive needs a closing ::: or the specific closer documented for layout directives.\n\nRaw classes in content\n\nPrefer named themes from config. Keep Tailwind class strings in source where Tailwind can scan them.\n\nAbsolute internal links\n\nUse docs-root relative links such as /directives/cards, not a production domain.",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/authoring/markdown-in-markdown.md"
+}

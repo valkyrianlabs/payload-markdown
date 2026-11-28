@@ -1,0 +1,45 @@
+<hr>
+<p>title: Table Of Contents
+navTitle: TOC
+description: Generate a table of contents from headings in the current Markdown document.
+order: 230
+status: published
+tags:</p>
+<ul>
+<li>directives</li>
+<li>toc</li>
+</ul>
+<hr>
+<h1 id="table-of-contents" data-heading-anchor="table-of-contents">Table Of Contents</h1>
+<p>Use <code>:::toc</code> to render a table of contents from headings in the current Markdown document.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::toc[On this page]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  depth="3"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  theme="compact"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>:::</span></span></code></pre>
+<h2 id="attributes" data-heading-anchor="attributes">Attributes</h2>
+<ul>
+<li><code>[Label]</code>: visible TOC title and aria label, preferred for new Markdown</li>
+<li><code>title</code>: visible TOC title retained for existing Markdown</li>
+<li><code>depth</code>: maximum heading depth from <code>1</code> to <code>6</code></li>
+<li><code>theme</code>: TOC theme name</li>
+</ul>
+<p>Defaults:</p>
+<ul>
+<li><code>title="On this page"</code></li>
+<li><code>depth="3"</code></li>
+<li><code>theme="default"</code></li>
+</ul>
+<p>Invalid <code>depth</code> values fall back to <code>3</code> and produce a non-fatal diagnostic where diagnostics are available.</p>
+<h2 id="heading-anchors" data-heading-anchor="heading-anchors">Heading Anchors</h2>
+<p>The renderer gives headings stable IDs:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>## Install</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>## Install</span></span></code></pre>
+<p>Conceptual output:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">h2</span><span style="color:#B392F0"> id</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"install"</span><span style="color:#E1E4E8">>Install&#x3C;/</span><span style="color:#85E89D">h2</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">h2</span><span style="color:#B392F0"> id</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"install-1"</span><span style="color:#E1E4E8">>Install&#x3C;/</span><span style="color:#85E89D">h2</span><span style="color:#E1E4E8">></span></span></code></pre>
+<p><code>:::toc</code> links to the same IDs, so heading anchors and TOC entries stay aligned.</p>
+<h2 id="placement" data-heading-anchor="placement">Placement</h2>
+<p>Place <code>:::toc</code> after the H1 and introductory paragraph on long reference pages:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span># Configuration</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>Short introduction.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>:::toc[On this page]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>  depth="3"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span>  theme="compact"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">8</span><span>}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">9</span><span>:::</span></span></code></pre>
+<h2 id="themes" data-heading-anchor="themes">Themes</h2>
+<p>Built-in TOC themes:</p>
+<ul>
+<li><code>default</code></li>
+<li><code>compact</code></li>
+<li><code>sidebar</code></li>
+</ul>

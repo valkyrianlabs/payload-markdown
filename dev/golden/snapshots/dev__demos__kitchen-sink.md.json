@@ -1,0 +1,379 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 600,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 28,
+        "to": 600
+      },
+      {
+        "from": 958,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 36,
+        "to": 958
+      },
+      {
+        "from": 1520,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 57,
+        "to": 1520
+      },
+      {
+        "from": 1717,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 65,
+        "to": 1717
+      },
+      {
+        "from": 1913,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 73,
+        "to": 1913
+      },
+      {
+        "from": 1918,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 75,
+        "to": 1918
+      },
+      {
+        "from": 1923,
+        "kind": "widget",
+        "label": "endsection",
+        "line": 77,
+        "to": 1923
+      },
+      {
+        "from": 2456,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 93,
+        "to": 2456
+      },
+      {
+        "from": 2844,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 114,
+        "to": 2844
+      },
+      {
+        "from": 2937,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 120,
+        "to": 2937
+      },
+      {
+        "from": 3029,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 126,
+        "to": 3029
+      },
+      {
+        "from": 3118,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 132,
+        "to": 3118
+      },
+      {
+        "from": 3123,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 134,
+        "to": 3123
+      },
+      {
+        "from": 3794,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 171,
+        "to": 3794
+      },
+      {
+        "from": 3799,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 173,
+        "to": 3799
+      },
+      {
+        "from": 4014,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 180,
+        "to": 4014
+      },
+      {
+        "from": 4542,
+        "kind": "widget",
+        "label": "endcol",
+        "line": 208,
+        "to": 4542
+      },
+      {
+        "from": 5509,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 246,
+        "to": 5509
+      },
+      {
+        "from": 5677,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 252,
+        "to": 5677
+      },
+      {
+        "from": 5843,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 256,
+        "to": 5843
+      },
+      {
+        "from": 6099,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 272,
+        "to": 6099
+      },
+      {
+        "from": 6246,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 279,
+        "to": 6246
+      },
+      {
+        "from": 6389,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 286,
+        "to": 6389
+      },
+      {
+        "from": 6488,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 290,
+        "to": 6488
+      },
+      {
+        "from": 6493,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 292,
+        "to": 6493
+      },
+      {
+        "from": 6766,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 304,
+        "to": 6766
+      },
+      {
+        "from": 7362,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 334,
+        "to": 7362
+      },
+      {
+        "from": 7367,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 336,
+        "to": 7367
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "kitchen-sink-payload-markdown-1-8",
+          "depth": 1,
+          "text": "Kitchen Sink: Payload Markdown 1.8"
+        },
+        {
+          "id": "everything-you-need-to-ship-docs",
+          "depth": 2,
+          "text": "Everything You Need To Ship Docs"
+        },
+        {
+          "id": "what-changed",
+          "depth": 2,
+          "text": "What Changed"
+        },
+        {
+          "id": "get-started",
+          "depth": 2,
+          "text": "Get Started"
+        },
+        {
+          "id": "register-the-plugin",
+          "depth": 3,
+          "text": "Register the plugin"
+        },
+        {
+          "id": "render-a-post",
+          "depth": 3,
+          "text": "Render a post"
+        },
+        {
+          "id": "write-your-first-directive",
+          "depth": 3,
+          "text": "Write your first directive"
+        },
+        {
+          "id": "fields-or-blocks",
+          "depth": 2,
+          "text": "Fields Or Blocks"
+        },
+        {
+          "id": "markdown-field",
+          "depth": 3,
+          "text": "Markdown Field"
+        },
+        {
+          "id": "markdown-block",
+          "depth": 3,
+          "text": "Markdown Block"
+        },
+        {
+          "id": "under-the-hood",
+          "depth": 2,
+          "text": "Under The Hood"
+        },
+        {
+          "id": "what-people-are-building",
+          "depth": 2,
+          "text": "What People Are Building"
+        },
+        {
+          "id": "thanks",
+          "depth": 2,
+          "text": "Thanks"
+        }
+      ],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "https://www.npmjs.com/package/@valkyrianlabs/payload-markdown"
+        },
+        {
+          "kind": "directive",
+          "url": "https://github.com/valkyrianlabs/payload-markdown/actions"
+        },
+        {
+          "kind": "image",
+          "url": "https://picsum.photos/seed/pmd/1200/600"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "https://github.com/valkyrianlabs/payload-markdown"
+        }
+      ],
+      "text": "Kitchen Sink: Payload Markdown 1.8\n\nnpm\n\nlicense\n\nbuild\n\nrelease\n\nA realistic product announcement that mixes every directive with ordinary prose, the way a real blog post or landing page would. Today we are announcing Payload Markdown 1.8: faster server rendering, richer directives, and an editor that finally knows what you meant to type.\n\nIn this announcement\n\nRelease banner\n\nEverything You Need To Ship Docs\n\nPayload Markdown keeps your content as portable Markdown while the renderer handles presentation. Version 1.8 focuses on the parts authors touch every day.\n\nServer Rendered\n\nDirectives, Shiki highlighting, and heading anchors render on the server. No client hydration beyond tabs and copy buttons.\n\nSmarter Autocomplete\n\nSnippets with placeholders, attribute value completion, and inline diagnostics in the editor.\n\nPortable Content\n\nEverything stays plain Markdown. Move it to Git, another CMS, or a static site whenever you like.\n\nWhat Changed\n\nThe headline changes in this release:\n\nCard icons now sit below an eyebrow with proper spacing.\n\nTabs resolve default against labels as well as values.\n\nBadges gained curated resolvers for Debian and apt packages.\n\nDiagnostics report the exact line and column of malformed directives.\n\nUpgrading from 1.7\n\nThere are no breaking changes. Update the package, restart the dev server, and existing content renders exactly as before.\n\nArea\t1.7\t1.8\n\nCold render (100 directives)\t180 ms\t95 ms\n\nBundle size (client)\t14 kB\t11 kB\n\nDirective count\t15\t16\n\nEditor diagnostics\tBasic\tLine and column\n\nGet Started\n\npnpm\n\npnpm add @valkyrianlabs/payload-markdown@latest\n\nnpm\n\nnpm install @valkyrianlabs/payload-markdown@latest\n\nyarn\n\nyarn add @valkyrianlabs/payload-markdown@latest\n\nbun\n\nbun add @valkyrianlabs/payload-markdown@latest\n\nRegister the plugin\n\nimport { payloadMarkdown } from '@valkyrianlabs/payload-markdown'\n\nexport default buildConfig({\n  plugins: [\n    payloadMarkdown({\n      collections: { posts: true },\n    }),\n  ],\n})\n\nRender a post\n\nimport { MarkdownRenderer } from '@valkyrianlabs/payload-markdown/server'\n\nexport default function Post({ post }) {\n  return <MarkdownRenderer collectionSlug=\"posts\" markdown={post.content} />\n}\n\nWrite your first directive\n\nTry it\n\nType ::: in the editor and pick a directive from the autocomplete list.\n\nPass collectionSlug\n\nCollection-scoped config (code languages, themes, class names) only applies when MarkdownRenderer receives collectionSlug.\n\nFields Or Blocks\n\nMarkdown Field\n\nUse a direct Markdown field for articles, posts, docs, and release notes.\n\nOne body per document\n\nBest for long-form writing\n\n<MarkdownRenderer collectionSlug=\"posts\" markdown={post.content} />\n\nMarkdown Block\n\nUse the Markdown block inside a layout builder when Markdown is one section among others.\n\nMany blocks per page\n\nPer-block size and heading options\n\n<MarkdownBlockComponent {...block} collectionSlug=\"pages\" />\n\n\"We moved four hundred docs pages from MDX to Payload Markdown in an afternoon. The source barely changed.\"\n\n— A happy early adopter\n\nUnder The Hood\n\nRendering is a remark and rehype pipeline. Directives compile into layout tokens, are validated against the directive registry, and are themed by name, so authors never write Tailwind classes:\n\npayloadMarkdown({\n  themes: {\n    callout: {\n      items: [\n        {\n          name: 'blueprint',\n          classes: 'rounded-xl border border-cyan-400/40 bg-cyan-950/30 px-4 py-3',\n        },\n      ],\n    },\n  },\n})\n\nAdvanced: rendering without React\n\nUse the headless renderer to get sanitized HTML, diagnostics, headings, plain text, and links:\n\nimport { renderMarkdown } from '@valkyrianlabs/payload-markdown/render'\n\nconst { html, diagnostics, headings } = await renderMarkdown(markdown)\n\nRender at build time.\n\nStore the HTML.\n\nServe it from a CDN.\n\nKnown limitations\n\nFence meta such as titles and highlighted lines is not read.\n\nDirective markers must start at the beginning of a top-level line.\n\nRemoved in 2.0\n\nThe legacy config.options block will be removed in 2.0. Move langs, theme, and lineNumbers into code now.\n\nWhat People Are Building\n\nDeveloper Docs\n\nGit-backed docs sites with tables of contents, steps, and tabs.\n\nChangelogs\n\nRelease notes with badges, callouts, and collapsible migration notes.\n\nLanding Pages\n\nSections, card grids, and call-to-action buttons without a page builder.\n\nInternal Wikis\n\nPlain Markdown that survives the next migration.\n\nThanks\n\nThank you to everyone who filed issues and tested the preview builds. The full list of changes is in the release notes.\n\nReleased\n\nPayload Markdown 1.8 is available on npm today.\n\nReady to build better docs?\n\nUse rich Markdown directives, icon packs, buttons, cards, and clean autocomplete without turning docs into a page builder.\n\nGet Started\n\nView on GitHub\n\nPosted by the Payload Markdown team.\n\nVersion numbers and benchmarks on this page are illustrative demo content.",
+      "warnings": [
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\"."
+      ]
+    }
+  },
+  "source": "dev/demos/kitchen-sink.md"
+}

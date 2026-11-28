@@ -1,0 +1,80 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 484,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 17,
+        "to": 484
+      },
+      {
+        "from": 4032,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 118,
+        "to": 4032
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "rendering",
+          "depth": 1,
+          "text": "Rendering"
+        },
+        {
+          "id": "render-a-markdown-field",
+          "depth": 2,
+          "text": "Render A Markdown Field"
+        },
+        {
+          "id": "renderer-props",
+          "depth": 2,
+          "text": "Renderer Props"
+        },
+        {
+          "id": "local-overrides",
+          "depth": 2,
+          "text": "Local Overrides"
+        },
+        {
+          "id": "render-blocks",
+          "depth": 2,
+          "text": "Render Blocks"
+        },
+        {
+          "id": "sanitized-html-and-gfm",
+          "depth": 2,
+          "text": "Sanitized HTML And GFM"
+        },
+        {
+          "id": "headless-rendering",
+          "depth": 2,
+          "text": "Headless Rendering"
+        },
+        {
+          "id": "stylesheet",
+          "depth": 2,
+          "text": "Stylesheet"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/configuration/styling#light-and-dark"
+        },
+        {
+          "kind": "link",
+          "url": "/configuration/plugin-config#where-settings-live"
+        }
+      ],
+      "text": "title: Rendering\nnavTitle: Rendering\ndescription: Render Markdown fields and blocks with server-first components and scoped configuration.\norder: 40\nstatus: published\ntags:\n\ngetting-started\n\nrendering\n\nRendering\n\nMarkdown rendering is server-friendly and centralized in the plugin renderer. The same pipeline handles Markdown, GFM, Shiki code blocks, heading anchors, sanitized HTML, and registry-backed directives.\n\nOn this page\n\nRender A Markdown Field\n\nimport { MarkdownRenderer } from 'payload-markdown/server'\n\nexport function PostBody({ content }: { content?: string | null }) {\n  return (\n    <MarkdownRenderer\n      collectionSlug=\"posts\"\n      markdown={content}\n      scope=\"field\"\n    />\n  )\n}\n\nSet collectionSlug when you want collection-scoped code, themes, or config to apply.\n\nRenderer Props\n\nCommon props:\n\nmarkdown: Markdown source string\n\ncollectionSlug: collection key used for config resolution\n\nscope: field or blocks\n\nvariant: blog, docs, compact, or unstyled\n\nsize: lg, md, or sm\n\nas: HTML tag for the rendered Markdown container, defaulting to article\n\nclassName: class names for the Markdown element\n\nwrapperClassName: class names for the outer wrapper\n\nenableGutter: adds horizontal wrapper padding\n\nmutedHeadings: slightly reduces heading contrast\n\ncolorScheme: auto (follow the site's dark mode), light, or dark; see Light And Dark\n\nemptyFallback: returned for empty or whitespace-only Markdown\n\nerrorFallback: returned when compilation fails (the result has errors); warnings alone do not trigger it\n\ncode: local Shiki and code fence overrides\n\nicons: local SVG icon pack overrides\n\nthemes: local directive theme overrides\n\nLocal Overrides\n\nDirect component props are the final override layer:\n\n<MarkdownRenderer\n  as=\"section\"\n  code={{\n    fullBleed: true,\n    lineNumbers: true,\n  }}\n  collectionSlug=\"posts\"\n  emptyFallback={<p>No content yet.</p>}\n  markdown={post.content}\n  scope=\"field\"\n  size=\"lg\"\n  themes={{\n    card: {\n      items: [\n        {\n          name: 'localFeature',\n          classes: 'rounded-2xl border border-cyan-400/40 bg-cyan-950/30 p-5',\n        },\n      ],\n    },\n  }}\n  variant=\"blog\"\n  wrapperClassName=\"max-w-4xl\"\n/>\n\nMost applications should prefer plugin-level or collection-level config. Renderer-level overrides are useful for previews, one-off marketing pages, and admin-only rendering surfaces.\n\nRender Blocks\n\nimport { MarkdownBlockComponent } from 'payload-markdown/server'\n\nexport function MarkdownLayoutBlock({\n  block,\n  collectionSlug,\n}: {\n  block: {\n    blockType: 'vlMdBlock'\n    content: string\n  }\n  collectionSlug?: string\n}) {\n  return <MarkdownBlockComponent {...block} collectionSlug={collectionSlug} />\n}\n\nMarkdownBlockComponent resolves block scoped defaults with resolveMarkdownBlockDefaults(collectionSlug) and passes scope=\"blocks\" to MarkdownRenderer.\n\nSanitized HTML And GFM\n\nThe render pipeline uses remark-gfm, rehype-raw, and rehype-sanitize. Markdown tables, task lists, strikethrough, and raw HTML are parsed, but unsupported or unsafe HTML is sanitized. Authored inline style attributes are stripped before final output. Raw HTML cannot use the renderer's internal data-* markers (such as data-vl-layout) to impersonate directives, and id/name values in raw HTML receive the standard user-content- prefix to prevent DOM clobbering. Heading, footnote, and tab ids generated by the renderer are not prefixed.\n\nWhen warnings matter\n\nRendering reports warnings for malformed directives, invalid directive attributes, unknown themes, and renderer failures. Fatal failures are also listed in errors and logged on the server. MarkdownRenderer returns errorFallback only when compilation fails and errorFallback is provided; non-fatal warnings still render the HTML.\n\nHeadless Rendering\n\npayload-markdown/render renders Markdown without React, Next.js or CSS imports, so it works in plain Node scripts, search indexers, feeds, emails and docs tooling:\n\nimport { renderMarkdown } from 'payload-markdown/render'\n\nconst result = await renderMarkdown(markdown)\n\nresult.html // sanitized HTML, identical to MarkdownRenderer's inner HTML\nresult.headings // [{ depth, id, text }]: the heading ids emitted in html\nresult.text // plain text without directive markup or raw HTML\nresult.links // [{ url, kind: 'link' | 'image' | 'definition' | 'directive' }]\nresult.diagnostics // [{ message, severity, source, line?, column?, code? }]\nresult.warnings // diagnostic messages, as before\nresult.errors // fatal errors; html is a placeholder when non-empty\n\nrenderMarkdown(markdown, config) applies the same plugin defaults as MarkdownRenderer: pass scope, collectionSlug and, when a process builds several Payload configs, settings (a Payload config or instance). See Where Settings Live.\n\ndiagnostics carry a source (directive, theme, icon, code or render), a severity (error, warning or info) and, when the pipeline knows it, the 1-based line and column in the Markdown source. The same entry also exports compileMarkdown ({ html, warnings, errors }) and the heading anchor helpers extractHeadingAnchors, slugifyHeading and createHeadingSlugger.\n\nStylesheet\n\nMarkdownRenderer imports its stylesheet for Next.js apps. Other consumers of the HTML, such as headless renders, can import the same file explicitly:\n\nimport 'payload-markdown/styles.css'",
+      "warnings": []
+    }
+  },
+  "source": "docs/getting-started/rendering.md"
+}

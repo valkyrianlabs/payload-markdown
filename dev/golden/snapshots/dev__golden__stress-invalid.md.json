@@ -1,0 +1,3256 @@
+{
+  "configured": {
+    "lint": [
+      {
+        "from": 87,
+        "line": 5,
+        "message": "Unknown attribute \"titel\" on \"callout\". Did you mean \"title\"?",
+        "severity": "warning",
+        "to": 138
+      },
+      {
+        "from": 87,
+        "line": 5,
+        "message": "Unknown attribute \"colour\" on \"callout\".",
+        "severity": "warning",
+        "to": 138
+      },
+      {
+        "from": 193,
+        "line": 9,
+        "message": "Unknown attribute \"them\" on \"section\". Did you mean \"theme\"?",
+        "severity": "warning",
+        "to": 217
+      },
+      {
+        "from": 240,
+        "line": 13,
+        "message": "Unknown attribute \"column\" on \"cards\". Did you mean \"columns\"?",
+        "severity": "warning",
+        "to": 277
+      },
+      {
+        "from": 240,
+        "line": 13,
+        "message": "Unknown attribute \"cardThem\" on \"cards\". Did you mean \"cardTheme\"?",
+        "severity": "warning",
+        "to": 277
+      },
+      {
+        "from": 278,
+        "line": 14,
+        "message": "Unknown attribute \"hrf\" on \"card\". Did you mean \"href\"?",
+        "severity": "warning",
+        "to": 309
+      },
+      {
+        "from": 278,
+        "line": 14,
+        "message": "Unknown attribute \"eyebrw\" on \"card\". Did you mean \"eyebrow\"?",
+        "severity": "warning",
+        "to": 309
+      },
+      {
+        "from": 322,
+        "line": 19,
+        "message": "Unknown attribute \"varient\" on \"button\". Did you mean \"variant\"?",
+        "severity": "warning",
+        "to": 374
+      },
+      {
+        "from": 322,
+        "line": 19,
+        "message": "Unknown attribute \"sise\" on \"button\". Did you mean \"size\"?",
+        "severity": "warning",
+        "to": 374
+      },
+      {
+        "from": 376,
+        "line": 21,
+        "message": "Unknown attribute \"packge\" on \"badge\". Did you mean \"package\"?",
+        "severity": "warning",
+        "to": 438
+      },
+      {
+        "from": 464,
+        "line": 25,
+        "message": "Unsupported callout variant \"caution\". Falling back to \"note\".",
+        "severity": "warning",
+        "to": 493
+      },
+      {
+        "from": 516,
+        "line": 29,
+        "message": "Invalid buttons align \"middle\". Falling back to \"left\".",
+        "severity": "warning",
+        "to": 569
+      },
+      {
+        "from": 516,
+        "line": 29,
+        "message": "Invalid buttons stack \"sometimes\". Falling back to \"mobile\".",
+        "severity": "warning",
+        "to": 569
+      },
+      {
+        "from": 516,
+        "line": 29,
+        "message": "Invalid buttons gap \"xl\". Falling back to \"md\".",
+        "severity": "warning",
+        "to": 569
+      },
+      {
+        "from": 570,
+        "line": 30,
+        "message": "Invalid button variant \"huge\". Falling back to \"primary\".",
+        "severity": "warning",
+        "to": 663
+      },
+      {
+        "from": 570,
+        "line": 30,
+        "message": "Invalid button size \"xxl\". Falling back to \"md\".",
+        "severity": "warning",
+        "to": 663
+      },
+      {
+        "from": 570,
+        "line": 30,
+        "message": "Invalid button iconPosition \"top\". Falling back to \"left\".",
+        "severity": "warning",
+        "to": 663
+      },
+      {
+        "from": 669,
+        "line": 33,
+        "message": "Invalid badges align \"top\". Falling back to \"left\".",
+        "severity": "warning",
+        "to": 714
+      },
+      {
+        "from": 669,
+        "line": 33,
+        "message": "Invalid badges gap \"xxl\". Falling back to \"md\".",
+        "severity": "warning",
+        "to": 714
+      },
+      {
+        "from": 669,
+        "line": 33,
+        "message": "Invalid badges wrap \"maybe\". Falling back to \"true\".",
+        "severity": "warning",
+        "to": 714
+      },
+      {
+        "from": 786,
+        "line": 37,
+        "message": "Unsupported steps variant \"timeline\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 862
+      },
+      {
+        "from": 786,
+        "line": 37,
+        "message": "Unsupported steps layout \"masonry\". Falling back to \"stack\".",
+        "severity": "warning",
+        "to": 862
+      },
+      {
+        "from": 786,
+        "line": 37,
+        "message": "Invalid steps columns \"7\". Falling back to \"2\".",
+        "severity": "warning",
+        "to": 862
+      },
+      {
+        "from": 786,
+        "line": 37,
+        "message": "Invalid steps numbered value \"perhaps\". Falling back to \"true\".",
+        "severity": "warning",
+        "to": 862
+      },
+      {
+        "from": 882,
+        "line": 42,
+        "message": "Invalid cards columns \"9\". Falling back to \"3\".",
+        "severity": "warning",
+        "to": 926
+      },
+      {
+        "from": 882,
+        "line": 42,
+        "message": "Invalid cards linkScope \"everywhere\". Falling back to \"card\".",
+        "severity": "warning",
+        "to": 926
+      },
+      {
+        "from": 927,
+        "line": 43,
+        "message": "Invalid card linkScope \"nowhere\". Falling back to \"full\".",
+        "severity": "warning",
+        "to": 958
+      },
+      {
+        "from": 971,
+        "line": 48,
+        "message": "Invalid toc depth \"0\". Falling back to \"3\".",
+        "severity": "warning",
+        "to": 988
+      },
+      {
+        "from": 994,
+        "line": 51,
+        "message": "Invalid toc depth \"9\". Falling back to \"3\".",
+        "severity": "warning",
+        "to": 1011
+      },
+      {
+        "from": 1017,
+        "line": 54,
+        "message": "Invalid toc depth \"two\". Falling back to \"3\".",
+        "severity": "warning",
+        "to": 1036
+      },
+      {
+        "from": 1061,
+        "line": 59,
+        "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+        "severity": "warning",
+        "to": 1088
+      },
+      {
+        "from": 1134,
+        "line": 63,
+        "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
+        "severity": "warning",
+        "to": 1187
+      },
+      {
+        "from": 1296,
+        "line": 71,
+        "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+        "severity": "warning",
+        "to": 1320
+      },
+      {
+        "from": 1341,
+        "line": 75,
+        "message": "Unknown theme \"loud\" on \"callout\". Falling back to \"soft\".",
+        "severity": "warning",
+        "to": 1365
+      },
+      {
+        "from": 1409,
+        "line": 79,
+        "message": "Unknown theme \"Warning\" on \"callout\". Falling back to \"soft\".",
+        "severity": "warning",
+        "to": 1436
+      },
+      {
+        "from": 1479,
+        "line": 83,
+        "message": "Unknown theme \"nope\" on \"section\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1503
+      },
+      {
+        "from": 1532,
+        "line": 87,
+        "message": "Unknown cellTheme \"nope\" on \"2col\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1570
+      },
+      {
+        "from": 1532,
+        "line": 87,
+        "message": "Unknown theme \"nope\" on \"2col\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1570
+      },
+      {
+        "from": 1598,
+        "line": 94,
+        "message": "Unknown theme \"nope\" on \"cell\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1619
+      },
+      {
+        "from": 1645,
+        "line": 98,
+        "message": "Unknown theme \"nope\" on \"details\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1669
+      },
+      {
+        "from": 1698,
+        "line": 102,
+        "message": "Unknown theme \"nope\" on \"toc\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1718
+      },
+      {
+        "from": 1724,
+        "line": 105,
+        "message": "Unknown stepTheme \"nope\" on \"steps\". Falling back to \"flat\".",
+        "severity": "warning",
+        "to": 1763
+      },
+      {
+        "from": 1724,
+        "line": 105,
+        "message": "Unknown theme \"nope\" on \"steps\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1763
+      },
+      {
+        "from": 1784,
+        "line": 110,
+        "message": "Unknown cardTheme \"nope\" on \"cards\". Falling back to \"flat\".",
+        "severity": "warning",
+        "to": 1823
+      },
+      {
+        "from": 1784,
+        "line": 110,
+        "message": "Unknown theme \"nope\" on \"cards\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1823
+      },
+      {
+        "from": 1824,
+        "line": 111,
+        "message": "Unknown theme \"nope\" on \"card\". Falling back to \"flat\".",
+        "severity": "warning",
+        "to": 1848
+      },
+      {
+        "from": 1861,
+        "line": 116,
+        "message": "Unknown tabTheme \"nope\" on \"tabs\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1898
+      },
+      {
+        "from": 1861,
+        "line": 116,
+        "message": "Unknown theme \"nope\" on \"tabs\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1898
+      },
+      {
+        "from": 1899,
+        "line": 117,
+        "message": "Unknown theme \"nope\" on \"tab\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1922
+      },
+      {
+        "from": 1966,
+        "line": 124,
+        "message": "Unknown palette \"nope\" on \"callout\". It renders without that palette. Known palettes: emerald, forest, ocean, sky.",
+        "severity": "warning",
+        "to": 2050
+      },
+      {
+        "from": 1966,
+        "line": 124,
+        "message": "Unknown palette \"nope2\" on \"callout\". It renders without that palette. Known palettes: emerald, forest, ocean, sky.",
+        "severity": "warning",
+        "to": 2050
+      },
+      {
+        "from": 1966,
+        "line": 124,
+        "message": "Unknown palette \"nope3\" on \"callout\". It renders without that palette. Known palettes: emerald, forest, ocean, sky.",
+        "severity": "warning",
+        "to": 2050
+      },
+      {
+        "from": 2074,
+        "line": 128,
+        "message": "\"callout\" shows one icon; \"@fa-duotone/rocket\" is ignored. Only cards show a list of icons.",
+        "severity": "warning",
+        "to": 2129
+      },
+      {
+        "from": 2173,
+        "line": 132,
+        "message": "Unknown icon option \"size=2\" on \"@fa-duotone/home\". Write options as key=value; supported: palette.",
+        "severity": "warning",
+        "to": 2227
+      },
+      {
+        "from": 2260,
+        "line": 136,
+        "message": "Unknown icon pack \"unknown-pack\".",
+        "severity": "warning",
+        "to": 2340
+      },
+      {
+        "from": 2387,
+        "line": 140,
+        "message": "\"button\" shows one icon; \"@fa-duotone/rocket\" is ignored. Only cards show a list of icons.",
+        "severity": "warning",
+        "to": 2461
+      },
+      {
+        "from": 2463,
+        "line": 142,
+        "message": "Malformed icon ref \"nope\". Expected \"@pack/name\".",
+        "severity": "warning",
+        "to": 2504
+      },
+      {
+        "from": 2506,
+        "line": 144,
+        "message": "Icon-only button requires an ariaLabel attribute.",
+        "severity": "warning",
+        "to": 2525
+      },
+      {
+        "from": 2527,
+        "line": 146,
+        "message": "Directive \"button\" requires an href attribute.",
+        "severity": "warning",
+        "to": 2544
+      },
+      {
+        "from": 2546,
+        "line": 148,
+        "message": "Unsafe href on \"button\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "severity": "warning",
+        "to": 2590
+      },
+      {
+        "from": 2608,
+        "line": 152,
+        "message": "Unsafe href on \"card\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "severity": "warning",
+        "to": 2651
+      },
+      {
+        "from": 2663,
+        "line": 156,
+        "message": "Unsafe href on \"cards\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "severity": "warning",
+        "to": 2696
+      },
+      {
+        "from": 2720,
+        "line": 162,
+        "message": "Unsafe href on \"badge\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "severity": "warning",
+        "to": 2790
+      },
+      {
+        "from": 2720,
+        "line": 162,
+        "message": "Directive \"badge\" requires label, message, and color for type=\"static\".",
+        "severity": "warning",
+        "to": 2790
+      },
+      {
+        "from": 2792,
+        "line": 164,
+        "message": "Directive \"badge\" src must use https://img.shields.io/.",
+        "severity": "warning",
+        "to": 2838
+      },
+      {
+        "from": 2868,
+        "line": 168,
+        "message": "Directive \"badge\" requires type, path, or src.",
+        "severity": "warning",
+        "to": 2919
+      },
+      {
+        "from": 2921,
+        "line": 170,
+        "message": "Unsupported badge type \"pypi\".",
+        "severity": "warning",
+        "to": 2984
+      },
+      {
+        "from": 2986,
+        "line": 172,
+        "message": "Directive \"badge\" requires package for type=\"npm\".",
+        "severity": "warning",
+        "to": 3039
+      },
+      {
+        "from": 3041,
+        "line": 174,
+        "message": "Unsupported badge target \"stars\" for type=\"debian\".",
+        "severity": "warning",
+        "to": 3107
+      },
+      {
+        "from": 3109,
+        "line": 176,
+        "message": "Unsupported badge type \"constructor\".",
+        "severity": "warning",
+        "to": 3149
+      },
+      {
+        "from": 3151,
+        "line": 178,
+        "message": "Unsupported badge type \"__proto__\".",
+        "severity": "warning",
+        "to": 3183
+      },
+      {
+        "from": 3185,
+        "line": 180,
+        "message": "Invalid badge interval \"weekly\". Falling back to \"dw\".",
+        "severity": "warning",
+        "to": 3263
+      },
+      {
+        "from": 3265,
+        "line": 182,
+        "message": "Directive \"badge\" requires label, message, and color for type=\"static\".",
+        "severity": "warning",
+        "to": 3316
+      },
+      {
+        "from": 3338,
+        "line": 186,
+        "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "severity": "warning",
+        "to": 3380
+      },
+      {
+        "from": 3396,
+        "line": 190,
+        "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "severity": "warning",
+        "to": 3428
+      },
+      {
+        "from": 3444,
+        "line": 194,
+        "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "severity": "warning",
+        "to": 3473
+      },
+      {
+        "from": 3489,
+        "line": 198,
+        "message": "Directive has both [Label] and label. [Label] is preferred; remove one to avoid ambiguity.",
+        "severity": "warning",
+        "to": 3517
+      },
+      {
+        "from": 3489,
+        "line": 198,
+        "message": "Directive \"tab\" is usually intended inside \"tabs\".",
+        "severity": "warning",
+        "to": 3517
+      },
+      {
+        "from": 3557,
+        "line": 202,
+        "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "severity": "warning",
+        "to": 3585
+      },
+      {
+        "from": 3634,
+        "line": 209,
+        "message": "Directive \"tabs\" has no child \"tab\" directives.",
+        "severity": "warning",
+        "to": 3637
+      },
+      {
+        "from": 3682,
+        "line": 215,
+        "message": "Invalid tabs default \"missing\". Falling back to the first tab.",
+        "severity": "warning",
+        "to": 3685
+      },
+      {
+        "from": 3760,
+        "line": 227,
+        "message": "Duplicate tab value \"same\" in \"tabs\".",
+        "severity": "warning",
+        "to": 3763
+      },
+      {
+        "from": 3832,
+        "line": 232,
+        "message": "Directive \"cards\" with linkScope=\"section\" ignores child \"card\" link overrides.",
+        "severity": "warning",
+        "to": 3862
+      },
+      {
+        "from": 3885,
+        "line": 235,
+        "message": "Directive \"cards\" with linkScope=\"section\" ignores child \"card\" link overrides.",
+        "severity": "warning",
+        "to": 3927
+      },
+      {
+        "from": 3950,
+        "line": 238,
+        "message": "Directive \"cards\" with linkScope=\"section\" ignores child \"card\" link overrides.",
+        "severity": "warning",
+        "to": 3989
+      },
+      {
+        "from": 4074,
+        "line": 247,
+        "message": "Directive \"toc\" contains authored content; it is rendered after the generated table of contents. Close \":::toc\" with \":::\" on the next line.",
+        "severity": "warning",
+        "to": 4077
+      }
+    ],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Unknown attribute \"titel\" on \"callout\". Did you mean \"title\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"colour\" on \"callout\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"them\" on \"section\". Did you mean \"theme\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"column\" on \"cards\". Did you mean \"columns\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"cardThem\" on \"cards\". Did you mean \"cardTheme\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"hrf\" on \"card\". Did you mean \"href\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"eyebrw\" on \"card\". Did you mean \"eyebrow\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "message": "Unsupported callout variant \"caution\". Falling back to \"note\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "message": "Invalid buttons align \"middle\". Falling back to \"left\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "message": "Invalid buttons stack \"sometimes\". Falling back to \"mobile\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "message": "Invalid buttons gap \"xl\". Falling back to \"md\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "message": "Invalid badges align \"top\". Falling back to \"left\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "message": "Invalid badges gap \"xxl\". Falling back to \"md\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "message": "Invalid badges wrap \"maybe\". Falling back to \"true\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "message": "Unsupported steps variant \"timeline\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "message": "Unsupported steps layout \"masonry\". Falling back to \"stack\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "message": "Invalid steps columns \"7\". Falling back to \"2\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "message": "Invalid steps numbered value \"perhaps\". Falling back to \"true\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "message": "Invalid cards columns \"9\". Falling back to \"3\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "message": "Invalid cards linkScope \"everywhere\". Falling back to \"card\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "message": "Invalid card linkScope \"nowhere\". Falling back to \"full\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "message": "Invalid toc depth \"0\". Falling back to \"3\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 48,
+          "column": 1
+        },
+        {
+          "message": "Invalid toc depth \"9\". Falling back to \"3\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 51,
+          "column": 1
+        },
+        {
+          "message": "Invalid toc depth \"two\". Falling back to \"3\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 54,
+          "column": 1
+        },
+        {
+          "message": "Unsafe href on \"card\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 152,
+          "column": 1
+        },
+        {
+          "message": "Unsafe href on \"cards\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 186,
+          "column": 1
+        },
+        {
+          "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 190,
+          "column": 1
+        },
+        {
+          "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 194,
+          "column": 1
+        },
+        {
+          "message": "Directive has both [Label] and label. [Label] is preferred; remove one to avoid ambiguity.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 202,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"varient\" on \"button\". Did you mean \"variant\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"sise\" on \"button\". Did you mean \"size\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "message": "Invalid button variant \"huge\". Falling back to \"primary\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "message": "Invalid button size \"xxl\". Falling back to \"md\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "message": "Invalid button iconPosition \"top\". Falling back to \"left\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "message": "\"button\" shows one icon; \"@fa-duotone/rocket\" is ignored. Only cards show a list of icons.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 140,
+          "column": 1
+        },
+        {
+          "message": "Malformed icon ref \"nope\". Expected \"@pack/name\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 142,
+          "column": 1
+        },
+        {
+          "message": "Icon-only button requires an ariaLabel attribute.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 144,
+          "column": 1
+        },
+        {
+          "message": "Directive \"button\" requires an href attribute.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 146,
+          "column": 1
+        },
+        {
+          "message": "Unsafe href on \"button\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 148,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"packge\" on \"badge\". Did you mean \"package\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "message": "Unsafe href on \"badge\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 162,
+          "column": 1
+        },
+        {
+          "message": "Directive \"badge\" requires label, message, and color for type=\"static\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 162,
+          "column": 1
+        },
+        {
+          "message": "Directive \"badge\" src must use https://img.shields.io/.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 164,
+          "column": 1
+        },
+        {
+          "message": "Directive \"badge\" requires type, path, or src.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 168,
+          "column": 1
+        },
+        {
+          "message": "Unsupported badge type \"pypi\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 170,
+          "column": 1
+        },
+        {
+          "message": "Directive \"badge\" requires package for type=\"npm\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 172,
+          "column": 1
+        },
+        {
+          "message": "Unsupported badge target \"stars\" for type=\"debian\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 174,
+          "column": 1
+        },
+        {
+          "message": "Unsupported badge type \"constructor\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 176,
+          "column": 1
+        },
+        {
+          "message": "Unsupported badge type \"__proto__\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 178,
+          "column": 1
+        },
+        {
+          "message": "Invalid badge interval \"weekly\". Falling back to \"dw\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 180,
+          "column": 1
+        },
+        {
+          "message": "Directive \"badge\" requires label, message, and color for type=\"static\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 182,
+          "column": 1
+        },
+        {
+          "message": "Directive \"tabs\" has no child \"tab\" directives.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 207,
+          "column": 1
+        },
+        {
+          "message": "Invalid tabs default \"missing\". Falling back to the first tab.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 211,
+          "column": 1
+        },
+        {
+          "message": "Duplicate tab value \"same\" in \"tabs\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 217,
+          "column": 1
+        },
+        {
+          "message": "Directive \"cards\" with linkScope=\"section\" ignores child \"card\" link overrides.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 231,
+          "column": 1
+        },
+        {
+          "message": "Directive \"toc\" contains authored content; it is rendered after the generated table of contents. Close \":::toc\" with \":::\" on the next line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 245,
+          "column": 1
+        },
+        {
+          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 59,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 63,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 71,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"loud\" on \"callout\". Falling back to \"soft\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 75,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"Warning\" on \"callout\". Falling back to \"soft\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 79,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"section\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 83,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown cellTheme \"nope\" on \"2col\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 87,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"2col\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 87,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"cell\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 94,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"details\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 98,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"toc\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 102,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown stepTheme \"nope\" on \"steps\". Falling back to \"flat\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 105,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"steps\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 105,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown cardTheme \"nope\" on \"cards\". Falling back to \"flat\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 110,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"cards\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 110,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"card\". Falling back to \"flat\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 111,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown tabTheme \"nope\" on \"tabs\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 116,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"tabs\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 116,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"tab\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 117,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown palette \"nope\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, forest, fuchsia, green, indigo, lime, neutral, ocean, orange, … (21 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 124,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"nope2\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, forest, fuchsia, green, indigo, lime, neutral, ocean, orange, … (21 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 124,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"nope3\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, forest, fuchsia, green, indigo, lime, neutral, ocean, orange, … (21 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 124,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "\"callout\" shows one icon; \"@fa-duotone/rocket\" is ignored. Only cards show a list of icons.",
+          "severity": "warning",
+          "source": "icon",
+          "line": 128,
+          "column": 1,
+          "code": "icon-option"
+        },
+        {
+          "message": "Unknown icon option \"size=2\" on \"@fa-duotone/home\". Write options as key=value; supported: palette.",
+          "severity": "warning",
+          "source": "icon",
+          "line": 132,
+          "column": 1,
+          "code": "icon-option"
+        },
+        {
+          "message": "Unknown icon \"fa-duotone/missing\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Malformed icon ref \"not-an-icon-ref\". Expected \"@pack/name\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Malformed icon ref \"nope\". Expected \"@pack/name\".",
+          "severity": "warning",
+          "source": "icon"
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "golden-stress-invalid-values-unknown-attributes-and-themes",
+          "depth": 1,
+          "text": "Golden stress: invalid values, unknown attributes and themes"
+        },
+        {
+          "id": "unknown-attributes",
+          "depth": 2,
+          "text": "Unknown attributes"
+        },
+        {
+          "id": "invalid-enum-values",
+          "depth": 2,
+          "text": "Invalid enum values"
+        },
+        {
+          "id": "one",
+          "depth": 3,
+          "text": "One"
+        },
+        {
+          "id": "unknown-themes",
+          "depth": 2,
+          "text": "Unknown themes"
+        },
+        {
+          "id": "a",
+          "depth": 3,
+          "text": "A"
+        },
+        {
+          "id": "b",
+          "depth": 3,
+          "text": "B"
+        },
+        {
+          "id": "step",
+          "depth": 3,
+          "text": "Step"
+        },
+        {
+          "id": "unknown-palettes-and-icons",
+          "depth": 2,
+          "text": "Unknown palettes and icons"
+        },
+        {
+          "id": "unsafe-urls",
+          "depth": 2,
+          "text": "Unsafe URLs"
+        },
+        {
+          "id": "badge-resolver-problems",
+          "depth": 2,
+          "text": "Badge resolver problems"
+        },
+        {
+          "id": "label-conflicts",
+          "depth": 2,
+          "text": "Label conflicts"
+        },
+        {
+          "id": "tabs-problems",
+          "depth": 2,
+          "text": "Tabs problems"
+        },
+        {
+          "id": "cards-link-overrides",
+          "depth": 2,
+          "text": "Cards link overrides"
+        },
+        {
+          "id": "toc-with-content",
+          "depth": 2,
+          "text": "Toc with content"
+        }
+      ],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "/go"
+        },
+        {
+          "kind": "directive",
+          "url": "/go"
+        },
+        {
+          "kind": "directive",
+          "url": "/x"
+        },
+        {
+          "kind": "directive",
+          "url": "/x"
+        },
+        {
+          "kind": "directive",
+          "url": "/x"
+        },
+        {
+          "kind": "directive",
+          "url": "javascript:alert(1)"
+        },
+        {
+          "kind": "directive",
+          "url": "javascript:alert(1)"
+        },
+        {
+          "kind": "directive",
+          "url": "data:text/html,x"
+        },
+        {
+          "kind": "directive",
+          "url": "/all"
+        },
+        {
+          "kind": "directive",
+          "url": "/own"
+        }
+      ],
+      "text": "Golden stress: invalid values, unknown attributes and themes\n\nUnknown attributes\n\nUnknown attributes with and without suggestions.\n\nTypo on section.\n\nA\n\nA.\n\nGo\n\nx\n\nInvalid enum values\n\nInvalid variant.\n\nGo\n\nx\n\nOne\n\nBody.\n\nA\n\nA.\n\nUnknown themes\n\nA callout variant name used as a theme.\n\nInfo as theme\n\nAnother variant name as a theme, with a real variant.\n\nDanger as theme.\n\nNote as theme.\n\nA theme that is not a variant either.\n\nCapitalised variant name as a theme.\n\nUnknown section theme.\n\nA\n\na\n\nB\n\nb\n\nUnknown cell theme.\n\nUnknown details theme.\n\nStep\n\nBody.\n\nA\n\nA.\n\nA\n\nA.\n\nUnknown palettes and icons\n\nUnknown palettes.\n\nTwo icons on a single-icon directive.\n\nUnknown icon entry option.\n\nIcons\n\nMissing icon, unknown pack, invalid ref.\n\nTwo icons\n\nBad icon\n\nNo href\n\nUnsafe\n\nUnsafe URLs\n\nUnsafe\n\nBody.\n\nA\n\nA.\n\n::badge[unsafe]{type=\"static\" label=\"a\" message=\"b\" href=\"vbscript:x\"}\n\n::badge[unsafe src]{src=\"javascript:alert(1)\"}\n\nBadge resolver problems\n\n::badge[missing type]{target=\"version\" package=\"p\"}\n\n::badge[unknown type]{type=\"pypi\" target=\"version\" package=\"p\"}\n\n::badge[missing package]{type=\"npm\" target=\"version\"}\n\n::badge[wrong target]{type=\"debian\" target=\"stars\" package=\"curl\"}\n\n::badge[constructor]{type=\"constructor\"}\n\n::badge[proto]{type=\"proto\"}\n\ninterval\n\n::badge[static no message]{type=\"static\" label=\"a\"}\n\nLabel conflicts\n\nLabel\n\nConflict.\n\nLabel\n\nConflict.\n\nLabel\n\nConflict.\n\nLabel\n\nTab outside tabs with a conflict.\n\nLabel\n\nTabs problems\n\nNo tab children.\n\nA\n\na\n\nSame\n\n1\n\nsame\n\n2\n\n3\n\nCards link overrides\n\nOverride\n\nIgnored override.\n\nScope override\n\nIgnored override.\n\nNewTab override\n\nIgnored override.\n\nToc with content\n\nAuthored content inside toc.",
+      "warnings": [
+        "Unknown attribute \"titel\" on \"callout\". Did you mean \"title\"?",
+        "Unknown attribute \"colour\" on \"callout\".",
+        "Unknown attribute \"them\" on \"section\". Did you mean \"theme\"?",
+        "Unknown attribute \"column\" on \"cards\". Did you mean \"columns\"?",
+        "Unknown attribute \"cardThem\" on \"cards\". Did you mean \"cardTheme\"?",
+        "Unknown attribute \"hrf\" on \"card\". Did you mean \"href\"?",
+        "Unknown attribute \"eyebrw\" on \"card\". Did you mean \"eyebrow\"?",
+        "Unsupported callout variant \"caution\". Falling back to \"note\".",
+        "Invalid buttons align \"middle\". Falling back to \"left\".",
+        "Invalid buttons stack \"sometimes\". Falling back to \"mobile\".",
+        "Invalid buttons gap \"xl\". Falling back to \"md\".",
+        "Invalid badges align \"top\". Falling back to \"left\".",
+        "Invalid badges gap \"xxl\". Falling back to \"md\".",
+        "Invalid badges wrap \"maybe\". Falling back to \"true\".",
+        "Unsupported steps variant \"timeline\". Falling back to \"default\".",
+        "Unsupported steps layout \"masonry\". Falling back to \"stack\".",
+        "Invalid steps columns \"7\". Falling back to \"2\".",
+        "Invalid steps numbered value \"perhaps\". Falling back to \"true\".",
+        "Invalid cards columns \"9\". Falling back to \"3\".",
+        "Invalid cards linkScope \"everywhere\". Falling back to \"card\".",
+        "Invalid card linkScope \"nowhere\". Falling back to \"full\".",
+        "Invalid toc depth \"0\". Falling back to \"3\".",
+        "Invalid toc depth \"9\". Falling back to \"3\".",
+        "Invalid toc depth \"two\". Falling back to \"3\".",
+        "Unsafe href on \"card\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "Unsafe href on \"cards\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "Directive has both [Label] and label. [Label] is preferred; remove one to avoid ambiguity.",
+        "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "Unknown attribute \"varient\" on \"button\". Did you mean \"variant\"?",
+        "Unknown attribute \"sise\" on \"button\". Did you mean \"size\"?",
+        "Invalid button variant \"huge\". Falling back to \"primary\".",
+        "Invalid button size \"xxl\". Falling back to \"md\".",
+        "Invalid button iconPosition \"top\". Falling back to \"left\".",
+        "\"button\" shows one icon; \"@fa-duotone/rocket\" is ignored. Only cards show a list of icons.",
+        "Malformed icon ref \"nope\". Expected \"@pack/name\".",
+        "Icon-only button requires an ariaLabel attribute.",
+        "Directive \"button\" requires an href attribute.",
+        "Unsafe href on \"button\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "Unknown attribute \"packge\" on \"badge\". Did you mean \"package\"?",
+        "Unsafe href on \"badge\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "Directive \"badge\" requires label, message, and color for type=\"static\".",
+        "Directive \"badge\" src must use https://img.shields.io/.",
+        "Directive \"badge\" requires type, path, or src.",
+        "Unsupported badge type \"pypi\".",
+        "Directive \"badge\" requires package for type=\"npm\".",
+        "Unsupported badge target \"stars\" for type=\"debian\".",
+        "Unsupported badge type \"constructor\".",
+        "Unsupported badge type \"__proto__\".",
+        "Invalid badge interval \"weekly\". Falling back to \"dw\".",
+        "Directive \"badge\" requires label, message, and color for type=\"static\".",
+        "Directive \"tabs\" has no child \"tab\" directives.",
+        "Invalid tabs default \"missing\". Falling back to the first tab.",
+        "Duplicate tab value \"same\" in \"tabs\".",
+        "Directive \"cards\" with linkScope=\"section\" ignores child \"card\" link overrides.",
+        "Directive \"toc\" contains authored content; it is rendered after the generated table of contents. Close \":::toc\" with \":::\" on the next line.",
+        "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+        "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
+        "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+        "Unknown theme \"loud\" on \"callout\". Falling back to \"soft\".",
+        "Unknown theme \"Warning\" on \"callout\". Falling back to \"soft\".",
+        "Unknown theme \"nope\" on \"section\". Falling back to \"default\".",
+        "Unknown cellTheme \"nope\" on \"2col\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"2col\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"cell\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"details\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"toc\". Falling back to \"default\".",
+        "Unknown stepTheme \"nope\" on \"steps\". Falling back to \"flat\".",
+        "Unknown theme \"nope\" on \"steps\". Falling back to \"default\".",
+        "Unknown cardTheme \"nope\" on \"cards\". Falling back to \"flat\".",
+        "Unknown theme \"nope\" on \"cards\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"card\". Falling back to \"flat\".",
+        "Unknown tabTheme \"nope\" on \"tabs\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"tabs\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"tab\". Falling back to \"default\".",
+        "Unknown palette \"nope\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, forest, fuchsia, green, indigo, lime, neutral, ocean, orange, … (21 in total).",
+        "Unknown palette \"nope2\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, forest, fuchsia, green, indigo, lime, neutral, ocean, orange, … (21 in total).",
+        "Unknown palette \"nope3\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, forest, fuchsia, green, indigo, lime, neutral, ocean, orange, … (21 in total).",
+        "\"callout\" shows one icon; \"@fa-duotone/rocket\" is ignored. Only cards show a list of icons.",
+        "Unknown icon option \"size=2\" on \"@fa-duotone/home\". Write options as key=value; supported: palette.",
+        "Unknown icon \"fa-duotone/missing\".",
+        "Malformed icon ref \"not-an-icon-ref\". Expected \"@pack/name\".",
+        "Malformed icon ref \"nope\". Expected \"@pack/name\"."
+      ]
+    }
+  },
+  "default": {
+    "closeLabels": [
+      {
+        "from": 191,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 7,
+        "to": 191
+      },
+      {
+        "from": 238,
+        "kind": "widget",
+        "label": "endsection",
+        "line": 11,
+        "to": 238
+      },
+      {
+        "from": 316,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 16,
+        "to": 316
+      },
+      {
+        "from": 320,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 17,
+        "to": 320
+      },
+      {
+        "from": 514,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 27,
+        "to": 514
+      },
+      {
+        "from": 667,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 31,
+        "to": 667
+      },
+      {
+        "from": 784,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 35,
+        "to": 784
+      },
+      {
+        "from": 880,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 40,
+        "to": 880
+      },
+      {
+        "from": 965,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 45,
+        "to": 965
+      },
+      {
+        "from": 969,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 46,
+        "to": 969
+      },
+      {
+        "from": 992,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 49,
+        "to": 992
+      },
+      {
+        "from": 1015,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 52,
+        "to": 1015
+      },
+      {
+        "from": 1040,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 55,
+        "to": 1040
+      },
+      {
+        "from": 1132,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 61,
+        "to": 1132
+      },
+      {
+        "from": 1245,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 65,
+        "to": 1245
+      },
+      {
+        "from": 1294,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 69,
+        "to": 1294
+      },
+      {
+        "from": 1339,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 73,
+        "to": 1339
+      },
+      {
+        "from": 1407,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 77,
+        "to": 1407
+      },
+      {
+        "from": 1477,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 81,
+        "to": 1477
+      },
+      {
+        "from": 1530,
+        "kind": "widget",
+        "label": "endsection",
+        "line": 85,
+        "to": 1530
+      },
+      {
+        "from": 1590,
+        "kind": "suffix",
+        "label": "endcol",
+        "line": 92,
+        "to": 1596
+      },
+      {
+        "from": 1643,
+        "kind": "widget",
+        "label": "endcell",
+        "line": 96,
+        "to": 1643
+      },
+      {
+        "from": 1696,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 100,
+        "to": 1696
+      },
+      {
+        "from": 1722,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 103,
+        "to": 1722
+      },
+      {
+        "from": 1782,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 108,
+        "to": 1782
+      },
+      {
+        "from": 1855,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 113,
+        "to": 1855
+      },
+      {
+        "from": 1859,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 114,
+        "to": 1859
+      },
+      {
+        "from": 1929,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 119,
+        "to": 1929
+      },
+      {
+        "from": 1933,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 120,
+        "to": 1933
+      },
+      {
+        "from": 2072,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 126,
+        "to": 2072
+      },
+      {
+        "from": 2171,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 130,
+        "to": 2171
+      },
+      {
+        "from": 2258,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 134,
+        "to": 2258
+      },
+      {
+        "from": 2385,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 138,
+        "to": 2385
+      },
+      {
+        "from": 2661,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 154,
+        "to": 2661
+      },
+      {
+        "from": 2714,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 159,
+        "to": 2714
+      },
+      {
+        "from": 2718,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 160,
+        "to": 2718
+      },
+      {
+        "from": 3394,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 188,
+        "to": 3394
+      },
+      {
+        "from": 3442,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 192,
+        "to": 3442
+      },
+      {
+        "from": 3487,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 196,
+        "to": 3487
+      },
+      {
+        "from": 3555,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 200,
+        "to": 3555
+      },
+      {
+        "from": 3589,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 203,
+        "to": 3589
+      },
+      {
+        "from": 3637,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 209,
+        "to": 3637
+      },
+      {
+        "from": 3681,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 214,
+        "to": 3681
+      },
+      {
+        "from": 3685,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 215,
+        "to": 3685
+      },
+      {
+        "from": 3713,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 220,
+        "to": 3713
+      },
+      {
+        "from": 3732,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 223,
+        "to": 3732
+      },
+      {
+        "from": 3759,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 226,
+        "to": 3759
+      },
+      {
+        "from": 3763,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 227,
+        "to": 3763
+      },
+      {
+        "from": 3884,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 234,
+        "to": 3884
+      },
+      {
+        "from": 3949,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 237,
+        "to": 3949
+      },
+      {
+        "from": 4011,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 240,
+        "to": 4011
+      },
+      {
+        "from": 4015,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 241,
+        "to": 4015
+      },
+      {
+        "from": 4077,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 247,
+        "to": 4077
+      }
+    ],
+    "lint": [
+      {
+        "from": 87,
+        "line": 5,
+        "message": "Unknown attribute \"titel\" on \"callout\". Did you mean \"title\"?",
+        "severity": "warning",
+        "to": 138
+      },
+      {
+        "from": 87,
+        "line": 5,
+        "message": "Unknown attribute \"colour\" on \"callout\".",
+        "severity": "warning",
+        "to": 138
+      },
+      {
+        "from": 193,
+        "line": 9,
+        "message": "Unknown attribute \"them\" on \"section\". Did you mean \"theme\"?",
+        "severity": "warning",
+        "to": 217
+      },
+      {
+        "from": 240,
+        "line": 13,
+        "message": "Unknown attribute \"column\" on \"cards\". Did you mean \"columns\"?",
+        "severity": "warning",
+        "to": 277
+      },
+      {
+        "from": 240,
+        "line": 13,
+        "message": "Unknown attribute \"cardThem\" on \"cards\". Did you mean \"cardTheme\"?",
+        "severity": "warning",
+        "to": 277
+      },
+      {
+        "from": 278,
+        "line": 14,
+        "message": "Unknown attribute \"hrf\" on \"card\". Did you mean \"href\"?",
+        "severity": "warning",
+        "to": 309
+      },
+      {
+        "from": 278,
+        "line": 14,
+        "message": "Unknown attribute \"eyebrw\" on \"card\". Did you mean \"eyebrow\"?",
+        "severity": "warning",
+        "to": 309
+      },
+      {
+        "from": 322,
+        "line": 19,
+        "message": "Unknown attribute \"varient\" on \"button\". Did you mean \"variant\"?",
+        "severity": "warning",
+        "to": 374
+      },
+      {
+        "from": 322,
+        "line": 19,
+        "message": "Unknown attribute \"sise\" on \"button\". Did you mean \"size\"?",
+        "severity": "warning",
+        "to": 374
+      },
+      {
+        "from": 376,
+        "line": 21,
+        "message": "Unknown attribute \"packge\" on \"badge\". Did you mean \"package\"?",
+        "severity": "warning",
+        "to": 438
+      },
+      {
+        "from": 464,
+        "line": 25,
+        "message": "Unsupported callout variant \"caution\". Falling back to \"note\".",
+        "severity": "warning",
+        "to": 493
+      },
+      {
+        "from": 516,
+        "line": 29,
+        "message": "Invalid buttons align \"middle\". Falling back to \"left\".",
+        "severity": "warning",
+        "to": 569
+      },
+      {
+        "from": 516,
+        "line": 29,
+        "message": "Invalid buttons stack \"sometimes\". Falling back to \"mobile\".",
+        "severity": "warning",
+        "to": 569
+      },
+      {
+        "from": 516,
+        "line": 29,
+        "message": "Invalid buttons gap \"xl\". Falling back to \"md\".",
+        "severity": "warning",
+        "to": 569
+      },
+      {
+        "from": 570,
+        "line": 30,
+        "message": "Invalid button variant \"huge\". Falling back to \"primary\".",
+        "severity": "warning",
+        "to": 663
+      },
+      {
+        "from": 570,
+        "line": 30,
+        "message": "Invalid button size \"xxl\". Falling back to \"md\".",
+        "severity": "warning",
+        "to": 663
+      },
+      {
+        "from": 570,
+        "line": 30,
+        "message": "Invalid button iconPosition \"top\". Falling back to \"left\".",
+        "severity": "warning",
+        "to": 663
+      },
+      {
+        "from": 669,
+        "line": 33,
+        "message": "Invalid badges align \"top\". Falling back to \"left\".",
+        "severity": "warning",
+        "to": 714
+      },
+      {
+        "from": 669,
+        "line": 33,
+        "message": "Invalid badges gap \"xxl\". Falling back to \"md\".",
+        "severity": "warning",
+        "to": 714
+      },
+      {
+        "from": 669,
+        "line": 33,
+        "message": "Invalid badges wrap \"maybe\". Falling back to \"true\".",
+        "severity": "warning",
+        "to": 714
+      },
+      {
+        "from": 786,
+        "line": 37,
+        "message": "Unsupported steps variant \"timeline\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 862
+      },
+      {
+        "from": 786,
+        "line": 37,
+        "message": "Unsupported steps layout \"masonry\". Falling back to \"stack\".",
+        "severity": "warning",
+        "to": 862
+      },
+      {
+        "from": 786,
+        "line": 37,
+        "message": "Invalid steps columns \"7\". Falling back to \"2\".",
+        "severity": "warning",
+        "to": 862
+      },
+      {
+        "from": 786,
+        "line": 37,
+        "message": "Invalid steps numbered value \"perhaps\". Falling back to \"true\".",
+        "severity": "warning",
+        "to": 862
+      },
+      {
+        "from": 882,
+        "line": 42,
+        "message": "Invalid cards columns \"9\". Falling back to \"3\".",
+        "severity": "warning",
+        "to": 926
+      },
+      {
+        "from": 882,
+        "line": 42,
+        "message": "Invalid cards linkScope \"everywhere\". Falling back to \"card\".",
+        "severity": "warning",
+        "to": 926
+      },
+      {
+        "from": 927,
+        "line": 43,
+        "message": "Invalid card linkScope \"nowhere\". Falling back to \"full\".",
+        "severity": "warning",
+        "to": 958
+      },
+      {
+        "from": 971,
+        "line": 48,
+        "message": "Invalid toc depth \"0\". Falling back to \"3\".",
+        "severity": "warning",
+        "to": 988
+      },
+      {
+        "from": 994,
+        "line": 51,
+        "message": "Invalid toc depth \"9\". Falling back to \"3\".",
+        "severity": "warning",
+        "to": 1011
+      },
+      {
+        "from": 1017,
+        "line": 54,
+        "message": "Invalid toc depth \"two\". Falling back to \"3\".",
+        "severity": "warning",
+        "to": 1036
+      },
+      {
+        "from": 1061,
+        "line": 59,
+        "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+        "severity": "warning",
+        "to": 1088
+      },
+      {
+        "from": 1134,
+        "line": 63,
+        "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
+        "severity": "warning",
+        "to": 1187
+      },
+      {
+        "from": 1247,
+        "line": 67,
+        "message": "Unknown theme \"danger\" on \"callout\". Falling back to \"soft\".",
+        "severity": "warning",
+        "to": 1273
+      },
+      {
+        "from": 1296,
+        "line": 71,
+        "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+        "severity": "warning",
+        "to": 1320
+      },
+      {
+        "from": 1341,
+        "line": 75,
+        "message": "Unknown theme \"loud\" on \"callout\". Falling back to \"soft\".",
+        "severity": "warning",
+        "to": 1365
+      },
+      {
+        "from": 1409,
+        "line": 79,
+        "message": "Unknown theme \"Warning\" on \"callout\". Falling back to \"soft\".",
+        "severity": "warning",
+        "to": 1436
+      },
+      {
+        "from": 1479,
+        "line": 83,
+        "message": "Unknown theme \"nope\" on \"section\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1503
+      },
+      {
+        "from": 1532,
+        "line": 87,
+        "message": "Unknown cellTheme \"nope\" on \"2col\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1570
+      },
+      {
+        "from": 1532,
+        "line": 87,
+        "message": "Unknown theme \"nope\" on \"2col\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1570
+      },
+      {
+        "from": 1598,
+        "line": 94,
+        "message": "Unknown theme \"nope\" on \"cell\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1619
+      },
+      {
+        "from": 1645,
+        "line": 98,
+        "message": "Unknown theme \"nope\" on \"details\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1669
+      },
+      {
+        "from": 1698,
+        "line": 102,
+        "message": "Unknown theme \"nope\" on \"toc\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1718
+      },
+      {
+        "from": 1724,
+        "line": 105,
+        "message": "Unknown stepTheme \"nope\" on \"steps\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1763
+      },
+      {
+        "from": 1724,
+        "line": 105,
+        "message": "Unknown theme \"nope\" on \"steps\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1763
+      },
+      {
+        "from": 1784,
+        "line": 110,
+        "message": "Unknown cardTheme \"nope\" on \"cards\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1823
+      },
+      {
+        "from": 1784,
+        "line": 110,
+        "message": "Unknown theme \"nope\" on \"cards\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1823
+      },
+      {
+        "from": 1824,
+        "line": 111,
+        "message": "Unknown theme \"nope\" on \"card\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1848
+      },
+      {
+        "from": 1861,
+        "line": 116,
+        "message": "Unknown tabTheme \"nope\" on \"tabs\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1898
+      },
+      {
+        "from": 1861,
+        "line": 116,
+        "message": "Unknown theme \"nope\" on \"tabs\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1898
+      },
+      {
+        "from": 1899,
+        "line": 117,
+        "message": "Unknown theme \"nope\" on \"tab\". Falling back to \"default\".",
+        "severity": "warning",
+        "to": 1922
+      },
+      {
+        "from": 2074,
+        "line": 128,
+        "message": "\"callout\" shows one icon; \"@fa-duotone/rocket\" is ignored. Only cards show a list of icons.",
+        "severity": "warning",
+        "to": 2129
+      },
+      {
+        "from": 2173,
+        "line": 132,
+        "message": "Unknown icon option \"size=2\" on \"@fa-duotone/home\". Write options as key=value; supported: palette.",
+        "severity": "warning",
+        "to": 2227
+      },
+      {
+        "from": 2387,
+        "line": 140,
+        "message": "\"button\" shows one icon; \"@fa-duotone/rocket\" is ignored. Only cards show a list of icons.",
+        "severity": "warning",
+        "to": 2461
+      },
+      {
+        "from": 2463,
+        "line": 142,
+        "message": "Malformed icon ref \"nope\". Expected \"@pack/name\".",
+        "severity": "warning",
+        "to": 2504
+      },
+      {
+        "from": 2506,
+        "line": 144,
+        "message": "Icon-only button requires an ariaLabel attribute.",
+        "severity": "warning",
+        "to": 2525
+      },
+      {
+        "from": 2527,
+        "line": 146,
+        "message": "Directive \"button\" requires an href attribute.",
+        "severity": "warning",
+        "to": 2544
+      },
+      {
+        "from": 2546,
+        "line": 148,
+        "message": "Unsafe href on \"button\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "severity": "warning",
+        "to": 2590
+      },
+      {
+        "from": 2608,
+        "line": 152,
+        "message": "Unsafe href on \"card\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "severity": "warning",
+        "to": 2651
+      },
+      {
+        "from": 2663,
+        "line": 156,
+        "message": "Unsafe href on \"cards\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "severity": "warning",
+        "to": 2696
+      },
+      {
+        "from": 2720,
+        "line": 162,
+        "message": "Unsafe href on \"badge\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "severity": "warning",
+        "to": 2790
+      },
+      {
+        "from": 2720,
+        "line": 162,
+        "message": "Directive \"badge\" requires label, message, and color for type=\"static\".",
+        "severity": "warning",
+        "to": 2790
+      },
+      {
+        "from": 2792,
+        "line": 164,
+        "message": "Directive \"badge\" src must use https://img.shields.io/.",
+        "severity": "warning",
+        "to": 2838
+      },
+      {
+        "from": 2868,
+        "line": 168,
+        "message": "Directive \"badge\" requires type, path, or src.",
+        "severity": "warning",
+        "to": 2919
+      },
+      {
+        "from": 2921,
+        "line": 170,
+        "message": "Unsupported badge type \"pypi\".",
+        "severity": "warning",
+        "to": 2984
+      },
+      {
+        "from": 2986,
+        "line": 172,
+        "message": "Directive \"badge\" requires package for type=\"npm\".",
+        "severity": "warning",
+        "to": 3039
+      },
+      {
+        "from": 3041,
+        "line": 174,
+        "message": "Unsupported badge target \"stars\" for type=\"debian\".",
+        "severity": "warning",
+        "to": 3107
+      },
+      {
+        "from": 3109,
+        "line": 176,
+        "message": "Unsupported badge type \"constructor\".",
+        "severity": "warning",
+        "to": 3149
+      },
+      {
+        "from": 3151,
+        "line": 178,
+        "message": "Unsupported badge type \"__proto__\".",
+        "severity": "warning",
+        "to": 3183
+      },
+      {
+        "from": 3185,
+        "line": 180,
+        "message": "Invalid badge interval \"weekly\". Falling back to \"dw\".",
+        "severity": "warning",
+        "to": 3263
+      },
+      {
+        "from": 3265,
+        "line": 182,
+        "message": "Directive \"badge\" requires label, message, and color for type=\"static\".",
+        "severity": "warning",
+        "to": 3316
+      },
+      {
+        "from": 3338,
+        "line": 186,
+        "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "severity": "warning",
+        "to": 3380
+      },
+      {
+        "from": 3396,
+        "line": 190,
+        "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "severity": "warning",
+        "to": 3428
+      },
+      {
+        "from": 3444,
+        "line": 194,
+        "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "severity": "warning",
+        "to": 3473
+      },
+      {
+        "from": 3489,
+        "line": 198,
+        "message": "Directive has both [Label] and label. [Label] is preferred; remove one to avoid ambiguity.",
+        "severity": "warning",
+        "to": 3517
+      },
+      {
+        "from": 3489,
+        "line": 198,
+        "message": "Directive \"tab\" is usually intended inside \"tabs\".",
+        "severity": "warning",
+        "to": 3517
+      },
+      {
+        "from": 3557,
+        "line": 202,
+        "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "severity": "warning",
+        "to": 3585
+      },
+      {
+        "from": 3634,
+        "line": 209,
+        "message": "Directive \"tabs\" has no child \"tab\" directives.",
+        "severity": "warning",
+        "to": 3637
+      },
+      {
+        "from": 3682,
+        "line": 215,
+        "message": "Invalid tabs default \"missing\". Falling back to the first tab.",
+        "severity": "warning",
+        "to": 3685
+      },
+      {
+        "from": 3760,
+        "line": 227,
+        "message": "Duplicate tab value \"same\" in \"tabs\".",
+        "severity": "warning",
+        "to": 3763
+      },
+      {
+        "from": 3832,
+        "line": 232,
+        "message": "Directive \"cards\" with linkScope=\"section\" ignores child \"card\" link overrides.",
+        "severity": "warning",
+        "to": 3862
+      },
+      {
+        "from": 3885,
+        "line": 235,
+        "message": "Directive \"cards\" with linkScope=\"section\" ignores child \"card\" link overrides.",
+        "severity": "warning",
+        "to": 3927
+      },
+      {
+        "from": 3950,
+        "line": 238,
+        "message": "Directive \"cards\" with linkScope=\"section\" ignores child \"card\" link overrides.",
+        "severity": "warning",
+        "to": 3989
+      },
+      {
+        "from": 4074,
+        "line": 247,
+        "message": "Directive \"toc\" contains authored content; it is rendered after the generated table of contents. Close \":::toc\" with \":::\" on the next line.",
+        "severity": "warning",
+        "to": 4077
+      }
+    ],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Unknown attribute \"titel\" on \"callout\". Did you mean \"title\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"colour\" on \"callout\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"them\" on \"section\". Did you mean \"theme\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"column\" on \"cards\". Did you mean \"columns\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"cardThem\" on \"cards\". Did you mean \"cardTheme\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"hrf\" on \"card\". Did you mean \"href\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"eyebrw\" on \"card\". Did you mean \"eyebrow\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "message": "Unsupported callout variant \"caution\". Falling back to \"note\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "message": "Invalid buttons align \"middle\". Falling back to \"left\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "message": "Invalid buttons stack \"sometimes\". Falling back to \"mobile\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "message": "Invalid buttons gap \"xl\". Falling back to \"md\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "message": "Invalid badges align \"top\". Falling back to \"left\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "message": "Invalid badges gap \"xxl\". Falling back to \"md\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "message": "Invalid badges wrap \"maybe\". Falling back to \"true\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "message": "Unsupported steps variant \"timeline\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "message": "Unsupported steps layout \"masonry\". Falling back to \"stack\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "message": "Invalid steps columns \"7\". Falling back to \"2\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "message": "Invalid steps numbered value \"perhaps\". Falling back to \"true\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "message": "Invalid cards columns \"9\". Falling back to \"3\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "message": "Invalid cards linkScope \"everywhere\". Falling back to \"card\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "message": "Invalid card linkScope \"nowhere\". Falling back to \"full\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "message": "Invalid toc depth \"0\". Falling back to \"3\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 48,
+          "column": 1
+        },
+        {
+          "message": "Invalid toc depth \"9\". Falling back to \"3\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 51,
+          "column": 1
+        },
+        {
+          "message": "Invalid toc depth \"two\". Falling back to \"3\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 54,
+          "column": 1
+        },
+        {
+          "message": "Unsafe href on \"card\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 152,
+          "column": 1
+        },
+        {
+          "message": "Unsafe href on \"cards\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 186,
+          "column": 1
+        },
+        {
+          "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 190,
+          "column": 1
+        },
+        {
+          "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 194,
+          "column": 1
+        },
+        {
+          "message": "Directive has both [Label] and label. [Label] is preferred; remove one to avoid ambiguity.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "message": "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 202,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"varient\" on \"button\". Did you mean \"variant\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"sise\" on \"button\". Did you mean \"size\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "message": "Invalid button variant \"huge\". Falling back to \"primary\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "message": "Invalid button size \"xxl\". Falling back to \"md\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "message": "Invalid button iconPosition \"top\". Falling back to \"left\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "message": "\"button\" shows one icon; \"@fa-duotone/rocket\" is ignored. Only cards show a list of icons.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 140,
+          "column": 1
+        },
+        {
+          "message": "Malformed icon ref \"nope\". Expected \"@pack/name\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 142,
+          "column": 1
+        },
+        {
+          "message": "Icon-only button requires an ariaLabel attribute.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 144,
+          "column": 1
+        },
+        {
+          "message": "Directive \"button\" requires an href attribute.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 146,
+          "column": 1
+        },
+        {
+          "message": "Unsafe href on \"button\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 148,
+          "column": 1
+        },
+        {
+          "message": "Unknown attribute \"packge\" on \"badge\". Did you mean \"package\"?",
+          "severity": "warning",
+          "source": "directive",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "message": "Unsafe href on \"badge\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 162,
+          "column": 1
+        },
+        {
+          "message": "Directive \"badge\" requires label, message, and color for type=\"static\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 162,
+          "column": 1
+        },
+        {
+          "message": "Directive \"badge\" src must use https://img.shields.io/.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 164,
+          "column": 1
+        },
+        {
+          "message": "Directive \"badge\" requires type, path, or src.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 168,
+          "column": 1
+        },
+        {
+          "message": "Unsupported badge type \"pypi\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 170,
+          "column": 1
+        },
+        {
+          "message": "Directive \"badge\" requires package for type=\"npm\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 172,
+          "column": 1
+        },
+        {
+          "message": "Unsupported badge target \"stars\" for type=\"debian\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 174,
+          "column": 1
+        },
+        {
+          "message": "Unsupported badge type \"constructor\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 176,
+          "column": 1
+        },
+        {
+          "message": "Unsupported badge type \"__proto__\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 178,
+          "column": 1
+        },
+        {
+          "message": "Invalid badge interval \"weekly\". Falling back to \"dw\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 180,
+          "column": 1
+        },
+        {
+          "message": "Directive \"badge\" requires label, message, and color for type=\"static\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 182,
+          "column": 1
+        },
+        {
+          "message": "Directive \"tabs\" has no child \"tab\" directives.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 207,
+          "column": 1
+        },
+        {
+          "message": "Invalid tabs default \"missing\". Falling back to the first tab.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 211,
+          "column": 1
+        },
+        {
+          "message": "Duplicate tab value \"same\" in \"tabs\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 217,
+          "column": 1
+        },
+        {
+          "message": "Directive \"cards\" with linkScope=\"section\" ignores child \"card\" link overrides.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 231,
+          "column": 1
+        },
+        {
+          "message": "Directive \"toc\" contains authored content; it is rendered after the generated table of contents. Close \":::toc\" with \":::\" on the next line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 245,
+          "column": 1
+        },
+        {
+          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 59,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 63,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"danger\" on \"callout\". Falling back to \"soft\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 67,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 71,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"loud\" on \"callout\". Falling back to \"soft\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 75,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"Warning\" on \"callout\". Falling back to \"soft\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 79,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"section\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 83,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown cellTheme \"nope\" on \"2col\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 87,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"2col\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 87,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"cell\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 94,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"details\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 98,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"toc\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 102,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown stepTheme \"nope\" on \"steps\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 105,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"steps\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 105,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown cardTheme \"nope\" on \"cards\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 110,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"cards\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 110,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"card\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 111,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown tabTheme \"nope\" on \"tabs\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 116,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"tabs\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 116,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown theme \"nope\" on \"tab\". Falling back to \"default\".",
+          "severity": "warning",
+          "source": "theme",
+          "line": 117,
+          "column": 1,
+          "code": "unknown-theme"
+        },
+        {
+          "message": "Unknown palette \"nope\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 124,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"nope2\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 124,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "Unknown palette \"nope3\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+          "severity": "warning",
+          "source": "theme",
+          "line": 124,
+          "column": 1,
+          "code": "unknown-palette"
+        },
+        {
+          "message": "\"callout\" shows one icon; \"@fa-duotone/rocket\" is ignored. Only cards show a list of icons.",
+          "severity": "warning",
+          "source": "icon",
+          "line": 128,
+          "column": 1,
+          "code": "icon-option"
+        },
+        {
+          "message": "Unknown icon option \"size=2\" on \"@fa-duotone/home\". Write options as key=value; supported: palette.",
+          "severity": "warning",
+          "source": "icon",
+          "line": 132,
+          "column": 1,
+          "code": "icon-option"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Malformed icon ref \"not-an-icon-ref\". Expected \"@pack/name\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Malformed icon ref \"nope\". Expected \"@pack/name\".",
+          "severity": "warning",
+          "source": "icon"
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "golden-stress-invalid-values-unknown-attributes-and-themes",
+          "depth": 1,
+          "text": "Golden stress: invalid values, unknown attributes and themes"
+        },
+        {
+          "id": "unknown-attributes",
+          "depth": 2,
+          "text": "Unknown attributes"
+        },
+        {
+          "id": "invalid-enum-values",
+          "depth": 2,
+          "text": "Invalid enum values"
+        },
+        {
+          "id": "one",
+          "depth": 3,
+          "text": "One"
+        },
+        {
+          "id": "unknown-themes",
+          "depth": 2,
+          "text": "Unknown themes"
+        },
+        {
+          "id": "a",
+          "depth": 3,
+          "text": "A"
+        },
+        {
+          "id": "b",
+          "depth": 3,
+          "text": "B"
+        },
+        {
+          "id": "step",
+          "depth": 3,
+          "text": "Step"
+        },
+        {
+          "id": "unknown-palettes-and-icons",
+          "depth": 2,
+          "text": "Unknown palettes and icons"
+        },
+        {
+          "id": "unsafe-urls",
+          "depth": 2,
+          "text": "Unsafe URLs"
+        },
+        {
+          "id": "badge-resolver-problems",
+          "depth": 2,
+          "text": "Badge resolver problems"
+        },
+        {
+          "id": "label-conflicts",
+          "depth": 2,
+          "text": "Label conflicts"
+        },
+        {
+          "id": "tabs-problems",
+          "depth": 2,
+          "text": "Tabs problems"
+        },
+        {
+          "id": "cards-link-overrides",
+          "depth": 2,
+          "text": "Cards link overrides"
+        },
+        {
+          "id": "toc-with-content",
+          "depth": 2,
+          "text": "Toc with content"
+        }
+      ],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "/go"
+        },
+        {
+          "kind": "directive",
+          "url": "/go"
+        },
+        {
+          "kind": "directive",
+          "url": "/x"
+        },
+        {
+          "kind": "directive",
+          "url": "/x"
+        },
+        {
+          "kind": "directive",
+          "url": "/x"
+        },
+        {
+          "kind": "directive",
+          "url": "javascript:alert(1)"
+        },
+        {
+          "kind": "directive",
+          "url": "javascript:alert(1)"
+        },
+        {
+          "kind": "directive",
+          "url": "data:text/html,x"
+        },
+        {
+          "kind": "directive",
+          "url": "/all"
+        },
+        {
+          "kind": "directive",
+          "url": "/own"
+        }
+      ],
+      "text": "Golden stress: invalid values, unknown attributes and themes\n\nUnknown attributes\n\nUnknown attributes with and without suggestions.\n\nTypo on section.\n\nA\n\nA.\n\nGo\n\nx\n\nInvalid enum values\n\nInvalid variant.\n\nGo\n\nx\n\nOne\n\nBody.\n\nA\n\nA.\n\nUnknown themes\n\nA callout variant name used as a theme.\n\nInfo as theme\n\nAnother variant name as a theme, with a real variant.\n\nDanger as theme.\n\nNote as theme.\n\nA theme that is not a variant either.\n\nCapitalised variant name as a theme.\n\nUnknown section theme.\n\nA\n\na\n\nB\n\nb\n\nUnknown cell theme.\n\nUnknown details theme.\n\nStep\n\nBody.\n\nA\n\nA.\n\nA\n\nA.\n\nUnknown palettes and icons\n\nUnknown palettes.\n\nTwo icons on a single-icon directive.\n\nUnknown icon entry option.\n\nIcons\n\nMissing icon, unknown pack, invalid ref.\n\nTwo icons\n\nBad icon\n\nNo href\n\nUnsafe\n\nUnsafe URLs\n\nUnsafe\n\nBody.\n\nA\n\nA.\n\n::badge[unsafe]{type=\"static\" label=\"a\" message=\"b\" href=\"vbscript:x\"}\n\n::badge[unsafe src]{src=\"javascript:alert(1)\"}\n\nBadge resolver problems\n\n::badge[missing type]{target=\"version\" package=\"p\"}\n\n::badge[unknown type]{type=\"pypi\" target=\"version\" package=\"p\"}\n\n::badge[missing package]{type=\"npm\" target=\"version\"}\n\n::badge[wrong target]{type=\"debian\" target=\"stars\" package=\"curl\"}\n\n::badge[constructor]{type=\"constructor\"}\n\n::badge[proto]{type=\"proto\"}\n\ninterval\n\n::badge[static no message]{type=\"static\" label=\"a\"}\n\nLabel conflicts\n\nLabel\n\nConflict.\n\nLabel\n\nConflict.\n\nLabel\n\nConflict.\n\nLabel\n\nTab outside tabs with a conflict.\n\nLabel\n\nTabs problems\n\nNo tab children.\n\nA\n\na\n\nSame\n\n1\n\nsame\n\n2\n\n3\n\nCards link overrides\n\nOverride\n\nIgnored override.\n\nScope override\n\nIgnored override.\n\nNewTab override\n\nIgnored override.\n\nToc with content\n\nAuthored content inside toc.",
+      "warnings": [
+        "Unknown attribute \"titel\" on \"callout\". Did you mean \"title\"?",
+        "Unknown attribute \"colour\" on \"callout\".",
+        "Unknown attribute \"them\" on \"section\". Did you mean \"theme\"?",
+        "Unknown attribute \"column\" on \"cards\". Did you mean \"columns\"?",
+        "Unknown attribute \"cardThem\" on \"cards\". Did you mean \"cardTheme\"?",
+        "Unknown attribute \"hrf\" on \"card\". Did you mean \"href\"?",
+        "Unknown attribute \"eyebrw\" on \"card\". Did you mean \"eyebrow\"?",
+        "Unsupported callout variant \"caution\". Falling back to \"note\".",
+        "Invalid buttons align \"middle\". Falling back to \"left\".",
+        "Invalid buttons stack \"sometimes\". Falling back to \"mobile\".",
+        "Invalid buttons gap \"xl\". Falling back to \"md\".",
+        "Invalid badges align \"top\". Falling back to \"left\".",
+        "Invalid badges gap \"xxl\". Falling back to \"md\".",
+        "Invalid badges wrap \"maybe\". Falling back to \"true\".",
+        "Unsupported steps variant \"timeline\". Falling back to \"default\".",
+        "Unsupported steps layout \"masonry\". Falling back to \"stack\".",
+        "Invalid steps columns \"7\". Falling back to \"2\".",
+        "Invalid steps numbered value \"perhaps\". Falling back to \"true\".",
+        "Invalid cards columns \"9\". Falling back to \"3\".",
+        "Invalid cards linkScope \"everywhere\". Falling back to \"card\".",
+        "Invalid card linkScope \"nowhere\". Falling back to \"full\".",
+        "Invalid toc depth \"0\". Falling back to \"3\".",
+        "Invalid toc depth \"9\". Falling back to \"3\".",
+        "Invalid toc depth \"two\". Falling back to \"3\".",
+        "Unsafe href on \"card\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "Unsafe href on \"cards\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "Directive has both [Label] and label. [Label] is preferred; remove one to avoid ambiguity.",
+        "Directive has both [Label] and title. [Label] is preferred; remove one to avoid ambiguity.",
+        "Unknown attribute \"varient\" on \"button\". Did you mean \"variant\"?",
+        "Unknown attribute \"sise\" on \"button\". Did you mean \"size\"?",
+        "Invalid button variant \"huge\". Falling back to \"primary\".",
+        "Invalid button size \"xxl\". Falling back to \"md\".",
+        "Invalid button iconPosition \"top\". Falling back to \"left\".",
+        "\"button\" shows one icon; \"@fa-duotone/rocket\" is ignored. Only cards show a list of icons.",
+        "Malformed icon ref \"nope\". Expected \"@pack/name\".",
+        "Icon-only button requires an ariaLabel attribute.",
+        "Directive \"button\" requires an href attribute.",
+        "Unsafe href on \"button\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "Unknown attribute \"packge\" on \"badge\". Did you mean \"package\"?",
+        "Unsafe href on \"badge\": only relative URLs and http, https, irc, ircs, mailto, xmpp links are allowed. The link was removed.",
+        "Directive \"badge\" requires label, message, and color for type=\"static\".",
+        "Directive \"badge\" src must use https://img.shields.io/.",
+        "Directive \"badge\" requires type, path, or src.",
+        "Unsupported badge type \"pypi\".",
+        "Directive \"badge\" requires package for type=\"npm\".",
+        "Unsupported badge target \"stars\" for type=\"debian\".",
+        "Unsupported badge type \"constructor\".",
+        "Unsupported badge type \"__proto__\".",
+        "Invalid badge interval \"weekly\". Falling back to \"dw\".",
+        "Directive \"badge\" requires label, message, and color for type=\"static\".",
+        "Directive \"tabs\" has no child \"tab\" directives.",
+        "Invalid tabs default \"missing\". Falling back to the first tab.",
+        "Duplicate tab value \"same\" in \"tabs\".",
+        "Directive \"cards\" with linkScope=\"section\" ignores child \"card\" link overrides.",
+        "Directive \"toc\" contains authored content; it is rendered after the generated table of contents. Close \":::toc\" with \":::\" on the next line.",
+        "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+        "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
+        "Unknown theme \"danger\" on \"callout\". Falling back to \"soft\".",
+        "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+        "Unknown theme \"loud\" on \"callout\". Falling back to \"soft\".",
+        "Unknown theme \"Warning\" on \"callout\". Falling back to \"soft\".",
+        "Unknown theme \"nope\" on \"section\". Falling back to \"default\".",
+        "Unknown cellTheme \"nope\" on \"2col\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"2col\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"cell\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"details\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"toc\". Falling back to \"default\".",
+        "Unknown stepTheme \"nope\" on \"steps\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"steps\". Falling back to \"default\".",
+        "Unknown cardTheme \"nope\" on \"cards\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"cards\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"card\". Falling back to \"default\".",
+        "Unknown tabTheme \"nope\" on \"tabs\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"tabs\". Falling back to \"default\".",
+        "Unknown theme \"nope\" on \"tab\". Falling back to \"default\".",
+        "Unknown palette \"nope\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"nope2\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "Unknown palette \"nope3\" on \"callout\". It renders without that palette. Known palettes: amber, blue, cyan, emerald, fuchsia, green, indigo, lime, neutral, orange, pink, purple, … (19 in total).",
+        "\"callout\" shows one icon; \"@fa-duotone/rocket\" is ignored. Only cards show a list of icons.",
+        "Unknown icon option \"size=2\" on \"@fa-duotone/home\". Write options as key=value; supported: palette.",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Malformed icon ref \"not-an-icon-ref\". Expected \"@pack/name\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Malformed icon ref \"nope\". Expected \"@pack/name\"."
+      ]
+    }
+  },
+  "source": "dev/golden/stress-invalid.md"
+}

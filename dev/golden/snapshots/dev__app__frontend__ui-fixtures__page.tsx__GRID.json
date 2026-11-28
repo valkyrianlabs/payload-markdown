@@ -1,0 +1,51 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 41,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 5,
+        "to": 41
+      },
+      {
+        "from": 60,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 8,
+        "to": 60
+      },
+      {
+        "from": 81,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 11,
+        "to": 81
+      },
+      {
+        "from": 101,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 14,
+        "to": 101
+      },
+      {
+        "from": 105,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 15,
+        "to": 105
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [],
+      "links": [],
+      "text": "One\n\n1\n\nTwo\n\n2\n\nThree\n\n3\n\nFour\n\n4",
+      "warnings": []
+    }
+  },
+  "source": "dev/app/(frontend)/ui-fixtures/page.tsx#GRID"
+}

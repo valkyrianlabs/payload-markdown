@@ -1,0 +1,54 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 510,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 17,
+        "to": 510
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "custom-agents",
+          "depth": 1,
+          "text": "Custom Agents"
+        },
+        {
+          "id": "the-operations",
+          "depth": 2,
+          "text": "The Operations"
+        },
+        {
+          "id": "example-a-server-endpoint",
+          "depth": 2,
+          "text": "Example: A Server Endpoint"
+        },
+        {
+          "id": "example-tools-for-an-llm",
+          "depth": 2,
+          "text": "Example: Tools For An LLM"
+        },
+        {
+          "id": "building-blocks",
+          "depth": 2,
+          "text": "Building Blocks"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/agents/mcp-tools#error-codes"
+        }
+      ],
+      "text": "title: Custom Agents\nnavTitle: Custom Agents\ndescription: Use the payload-markdown agent operations in your own chat, dashboard or automation without MCP.\norder: 370\nstatus: published\ntags:\n\nagents\n\napi\n\nCustom Agents\n\nThe MCP tools are thin wrappers around plain server functions. Use the functions directly to build an in-admin chat, a scheduled content job, or an agent on any LLM SDK, with the same validation, draft and access behavior.\n\nOn this page\n\nThe Operations\n\nimport {\n  getMarkdownGuide,\n  publishMarkdown,\n  readMarkdownDocuments,\n  validateMarkdown,\n  writeMarkdown,\n} from 'payload-markdown/mcp'\n\nFunction\tMCP tool\tReturns\n\ngetMarkdownGuide({ payload, collection? })\tmarkdownGuide\tGuide Markdown string.\n\nreadMarkdownDocuments({ req, collection, id | search | where })\tmarkdownRead\t{ docs, totalDocs }\n\nvalidateMarkdown(markdown, { payload, collection?, scope? })\tmarkdownValidate\t{ ok, counts, diagnostics, errors, headings }\n\nwriteMarkdown({ req, collection, id, edits, … })\tmarkdownWrite\t{ saved, status, edits, adminUrl, … }\n\npublishMarkdown({ req, collection, id })\tmarkdownPublish\t{ saved, status, … }\n\nThe document operations take a PayloadRequest with a user and always run with overrideAccess: false, so they act exactly as that user could in the admin. They throw MarkdownAgentError with a code (see error codes).\n\nExample: A Server Endpoint\n\nA Payload endpoint that applies an agent's edits for the logged-in user:\n\nimport type { Endpoint } from 'payload'\n\nimport { MarkdownAgentError, writeMarkdown } from 'payload-markdown/mcp'\n\nexport const applyAgentEdits: Endpoint = {\n  path: '/agent/markdown',\n  method: 'post',\n  handler: async (req) => {\n    const { collection, edits, id, ifUpdatedAt } = await req.json?.()\n\n    try {\n      const result = await writeMarkdown({ collection, edits, id, ifUpdatedAt, req })\n      return Response.json(result)\n    } catch (error) {\n      if (error instanceof MarkdownAgentError)\n        return Response.json({ code: error.code, details: error.details, message: error.message }, { status: 400 })\n      throw error\n    }\n  },\n}\n\nExample: Tools For An LLM\n\nGive your model the guide as context and expose read, validate and write as tools. A minimal loop with any SDK:\n\nconst guide = getMarkdownGuide({ collection: 'pages', payload: req.payload })\n\nconst tools = {\n  read: (args) => readMarkdownDocuments({ ...args, req }),\n  validate: (args) => validateMarkdown(args.markdown, { collection: 'pages', payload: req.payload, scope: args.scope }),\n  write: (args) => writeMarkdown({ ...args, req }),\n}\n\nKeep publish out of the model's tools and publish from your UI after review, or call publishMarkdown only on an explicit user action.\n\nBuilding Blocks\n\nFor lower-level work the export also includes:\n\ncollectMarkdownTargets(fields, data, payload): markdown targets and blocks outlines of any document data.\n\ndescribeMarkdownLocations(fields, payload): where markdown can live in a collection or global config.\n\nisMarkdownField(field): detects fields created by markdownField().\n\nMARKDOWN_GUIDE_EXAMPLES: the guide's examples, each validated in the package tests.",
+      "warnings": []
+    }
+  },
+  "source": "docs/agents/custom-agents.md"
+}

@@ -1,0 +1,56 @@
+<hr>
+<p>title: Callout
+navTitle: Callout
+description: Use callouts for emphasized notes, warnings, tips, and status messages.
+order: 210
+status: published
+tags:</p>
+<ul>
+<li>directives</li>
+<li>callout</li>
+</ul>
+<hr>
+<h1 id="callout" data-heading-anchor="callout">Callout</h1>
+<p>Use <code>:::callout</code> for emphasized notes, warnings, tips, and status messages.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::callout[Read this first]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  variant="warning"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  theme="soft"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>Content stays Markdown.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>:::</span></span></code></pre>
+<h2 id="attributes" data-heading-anchor="attributes">Attributes</h2>
+<ul>
+<li><code>variant</code>: <code>note</code>, <code>info</code>, <code>tip</code>, <code>warning</code>, <code>danger</code>, or <code>success</code></li>
+<li><code>theme</code>: callout theme name</li>
+<li><code>[Label]</code>: optional title displayed above the body, preferred for new Markdown</li>
+<li><code>title</code>: optional title retained for existing Markdown</li>
+<li><code>icon</code>: local icon reference such as <code>@fa-duotone/triangle-exclamation</code>, optionally with its own palette: <code>@fa-duotone/triangle-exclamation palette=amber</code></li>
+<li><code>palette</code>: colour palette for the callout's surface, border, links and icon (see <a href="/configuration/palettes">Palettes</a>)</li>
+<li><code>iconPalette</code>: palette for the icon when it sets none</li>
+</ul>
+<p>Defaults:</p>
+<ul>
+<li><code>variant="note"</code></li>
+<li><code>theme="soft"</code></li>
+</ul>
+<p>Unknown variants fall back to <code>note</code> and produce a non-fatal diagnostic where diagnostics are available.</p>
+<p>Existing <code>title=""</code> content remains valid. If <code>[Label]</code> and <code>title</code> are both present, <code>[Label]</code> is used. Differing values produce a non-fatal diagnostic.</p>
+<h2 id="markdown-content" data-heading-anchor="markdown-content">Markdown Content</h2>
+<p>Callouts support nested Markdown:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::callout[Use the server renderer]{variant="tip"}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>Render fields with:</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>```tsx</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>&#x3C;MarkdownRenderer markdown={post.content} /></span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>```</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span>:::</span></span></code></pre>
+<h2 id="variants" data-heading-anchor="variants">Variants</h2>
+<p>Use variants semantically:</p>
+<ul>
+<li><code>note</code>: neutral supporting context</li>
+<li><code>info</code>: explanatory context</li>
+<li><code>tip</code>: recommended usage or helpful shortcut</li>
+<li><code>warning</code>: important caveat</li>
+<li><code>danger</code>: destructive or breaking behavior</li>
+<li><code>success</code>: confirmation or completed state</li>
+</ul>
+<h2 id="themes" data-heading-anchor="themes">Themes</h2>
+<p>Built-in callout themes:</p>
+<ul>
+<li><code>soft</code></li>
+<li><code>solid</code></li>
+<li><code>glass</code></li>
+</ul>
+<p>Register custom callout themes in config:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span style="color:#B392F0">payloadMarkdown</span><span style="color:#E1E4E8">({</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">  themes: {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">    callout: {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">      items: [</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span style="color:#E1E4E8">        {</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span style="color:#E1E4E8">          name: </span><span style="color:#9ECBFF">'blueprint'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span style="color:#E1E4E8">          classes: </span><span style="color:#9ECBFF">'rounded-xl border border-cyan-400/40 bg-cyan-950/30 px-4 py-3'</span><span style="color:#E1E4E8">,</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span style="color:#E1E4E8">        },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span style="color:#E1E4E8">      ],</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span style="color:#E1E4E8">    },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span style="color:#E1E4E8">  },</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span style="color:#E1E4E8">})</span></span></code></pre>
+<p>Then select it in Markdown:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:::callout[Blueprint]{</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>  variant="info"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  theme="blueprint"</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>This callout uses a source-defined theme.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>:::</span></span></code></pre>

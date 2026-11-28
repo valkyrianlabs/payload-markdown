@@ -1,0 +1,71 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 502,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 18,
+        "to": 502
+      },
+      {
+        "from": 3145,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 129,
+        "to": 3145
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "fields-and-blocks",
+          "depth": 1,
+          "text": "Fields And Blocks"
+        },
+        {
+          "id": "automatic-install-behavior",
+          "depth": 2,
+          "text": "Automatic Install Behavior"
+        },
+        {
+          "id": "explicit-install-options",
+          "depth": 2,
+          "text": "Explicit Install Options"
+        },
+        {
+          "id": "manual-markdown-field",
+          "depth": 2,
+          "text": "Manual Markdown Field"
+        },
+        {
+          "id": "manual-block-registration",
+          "depth": 2,
+          "text": "Manual Block Registration"
+        },
+        {
+          "id": "render-block-entries",
+          "depth": 2,
+          "text": "Render Block Entries"
+        },
+        {
+          "id": "field-and-block-presentation",
+          "depth": 2,
+          "text": "Field And Block Presentation"
+        },
+        {
+          "id": "per-block-params",
+          "depth": 2,
+          "text": "Per-Block Params"
+        }
+      ],
+      "links": [],
+      "text": "title: Fields And Blocks\nnavTitle: Fields & Blocks\ndescription: Understand automatic field and block installation, manual schema control, and block rendering requirements.\norder: 30\nstatus: published\ntags:\n\ngetting-started\n\npayload\n\nblocks\n\nFields And Blocks\n\nPayload Markdown supports both direct Markdown fields and reusable Payload blocks. Both store Markdown source; the difference is how the content is placed in your schema.\n\nOn this page\n\nAutomatic Install Behavior\n\npayloadMarkdown({\n  collections: {\n    pages: true,\n    posts: true,\n  },\n})\n\nFor each enabled collection:\n\nif the collection has no blocks field, the plugin adds a Markdown text field\n\nif the collection has a blocks field, the plugin installs MarkdownBlock into that field\n\nif both are disabled explicitly, the collection is recorded in plugin settings but no schema field is added\n\nExplicit Install Options\n\nUse installField and installIntoBlocks when inference is not what you want.\n\npayloadMarkdown({\n  collections: {\n    pages: {\n      fieldName: 'body',\n      installField: true,\n      installIntoBlocks: true,\n    },\n  },\n})\n\nThis is useful for page collections that have a layout builder but also need a primary Markdown body.\n\nManual Markdown Field\n\nUse markdownField() when you want direct schema ownership.\n\nimport { markdownField } from 'payload-markdown'\n\nexport const Posts = {\n  slug: 'posts',\n  fields: [\n    markdownField({\n      name: 'body',\n      label: 'Body Markdown',\n      localized: true,\n      required: true,\n    }),\n  ],\n}\n\nmarkdownField() returns a Payload text field with the admin field component already wired to PayloadMarkdownField.\n\nManual Block Registration\n\nUse MarkdownBlock when you want to place the block yourself.\n\nimport { MarkdownBlock } from 'payload-markdown'\n\nexport const Pages = {\n  slug: 'pages',\n  fields: [\n    {\n      name: 'layout',\n      type: 'blocks',\n      blocks: [MarkdownBlock],\n    },\n  ],\n}\n\nThe block slug is vlMdBlock. Generated Payload types use that value as the block type discriminator.\n\nRender Block Entries\n\nMarkdownBlockComponent accepts the block data fields directly. In a block renderer, pass the block object through as props and include collectionSlug when collection-scoped config should apply.\n\nimport { MarkdownBlockComponent } from 'payload-markdown/server'\n\nconst blockComponents = {\n  vlMdBlock: MarkdownBlockComponent,\n}\n\nexport function RenderBlocks({\n  blocks,\n  collectionSlug,\n}: {\n  blocks?: Array<{ blockType?: string }>\n  collectionSlug?: string\n}) {\n  if (!blocks?.length) return null\n\n  return blocks.map((block, index) => {\n    const Block = block.blockType ? blockComponents[block.blockType] : undefined\n    if (!Block) return null\n\n    return <Block {...block} collectionSlug={collectionSlug} key={index} />\n  })\n}\n\nDo not wrap the block in a block prop\n\nMarkdownBlockComponent accepts block data as direct props and renders the content field. Pass {...block}, not block={block}.\n\nField And Block Presentation\n\nUse a split config object when fields and blocks need different typography or wrappers:\n\npayloadMarkdown({\n  collections: {\n    pages: {\n      config: {\n        blocks: {\n          size: 'md',\n          variant: 'docs',\n        },\n        field: {\n          size: 'lg',\n          variant: 'blog',\n        },\n      },\n    },\n  },\n})\n\nMarkdownBlockComponent resolves block scope internally. Direct field rendering should use scope=\"field\" or omit scope, since field is the default.\n\nPer-Block Params\n\nEach markdown block has a Markdown Blocks Params group. While Enable Blocks Params is unchecked, the block renders with the global and collection block settings above.\n\nChecking it fills the block's fields with exactly those effective values: the global config, then the collection's config.blocks and code, then the renderer's defaults. Enabling therefore changes nothing until you edit a field, and you only change the values you need. Unchecking clears the fields again.\n\nFor a block with params enabled, the block's values are the highest-precedence layer for that block:\n\nLayer\tPrecedence\n\nBlock params (enabled)\thighest\n\nCollection config.blocks and collection code\t\n\nGlobal config (blocks) and global code\t\n\nRenderer defaults\tlowest\n\nA set block value replaces the inherited one (class names included). An empty or unset value inherits, so clearing a field never removes global or collection settings. The fields map to renderer options: showLineNumbers → code.lineNumbers, theme → code.shikiTheme, enhancedCodeBlocks → code.enhanced and fullBleedCode → code.fullBleed.\n\nPass every block field to MarkdownBlockComponent (<Block {...block} />, as shown above) so md-params reaches it. The \"Enable Blocks Params\" checkbox is an admin component: run payload generate:importmap after upgrading so it appears in your import map.",
+      "warnings": []
+    }
+  },
+  "source": "docs/getting-started/fields-and-blocks.md"
+}

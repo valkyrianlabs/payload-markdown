@@ -1,0 +1,74 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 322,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 17,
+        "to": 322
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 21,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "steps",
+          "depth": 1,
+          "text": "Steps"
+        },
+        {
+          "id": "default-steps",
+          "depth": 2,
+          "text": "Default Steps"
+        },
+        {
+          "id": "card-steps",
+          "depth": 2,
+          "text": "Card Steps"
+        },
+        {
+          "id": "attributes",
+          "depth": 2,
+          "text": "Attributes"
+        },
+        {
+          "id": "nested-markdown",
+          "depth": 2,
+          "text": "Nested Markdown"
+        },
+        {
+          "id": "step-grouping",
+          "depth": 2,
+          "text": "Step Grouping"
+        },
+        {
+          "id": "themes",
+          "depth": 2,
+          "text": "Themes"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/configuration/palettes"
+        }
+      ],
+      "text": "title: Steps\nnavTitle: Steps\ndescription: Use steps for tutorials, install flows, procedural docs, and card-based task lists.\norder: 240\nstatus: published\ntags:\n\ndirectives\n\nsteps\n\nSteps\n\nUse :::steps for tutorials, install flows, and procedural docs.\n\nOn this page\n\nDefault Steps\n\n:::steps\n\n### Install\n\nContent.\n\n### Configure\n\nContent.\n\n:::\n\n:::steps without a variant renders the default ordered docs flow.\n\nThis is equivalent:\n\n:::steps{variant=\"default\"}\n\n### Install\n\nContent.\n\n:::\n\nCard Steps\n\nCard steps are for richer procedural sections. They render as a vertical numbered stack by default:\n\n:::steps{\n  variant=\"cards\"\n  layout=\"stack\"\n  numbered\n  stepTheme=\"cyan\"\n}\n\n### Install\n\nContent.\n\n### Configure\n\nContent.\n\n:::\n\nGrid mode is explicit:\n\n:::steps{\n  variant=\"cards\"\n  layout=\"grid\"\n  columns=\"2\"\n  numbered\n}\n\n### Install\n\nContent.\n\n### Configure\n\nContent.\n\n:::\n\nAttributes\n\nvariant: default or cards\n\nlayout: stack or grid for card steps\n\ncolumns: 1, 2, 3, 4, or auto for card-step grid layout\n\nnumbered: visible generated numbers for card steps\n\ntheme: steps wrapper theme\n\npalette: colour palette for the wrapper and step cards (see Palettes)\n\nstepTheme: card theme applied to individual step cards\n\nDefaults:\n\nvariant=\"default\"\n\nlayout=\"stack\" when variant=\"cards\"\n\ncolumns=\"2\" when variant=\"cards\" and layout=\"grid\"\n\nnumbered=\"true\" when variant=\"cards\"\n\nInvalid values fall back safely and produce non-fatal diagnostics where diagnostics are available.\n\nNested Markdown\n\nCode fences, callouts, details, and normal Markdown render inside steps:\n\n:::steps{\n  variant=\"cards\"\n  stepTheme=\"glass\"\n}\n\n### Install\n\n```bash\npnpm add payload-markdown\n```\n\n### Configure\n\n:::callout[Use scoped config]{variant=\"tip\"}\nUse collection-scoped config for posts.\n:::\n\n:::\n\nStep Grouping\n\nThe renderer groups step content by h2, h3, or h4 headings. Start each step with a heading and keep subheadings below that level inside the step content.\n\nThemes\n\nBuilt-in steps wrapper themes:\n\ndefault\n\nmuted\n\nglass\n\ncyan\n\nstepTheme uses card themes, so values such as default, glass, cyan, violet, emerald, amber, and danger are available by default.",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/directives/steps.md"
+}

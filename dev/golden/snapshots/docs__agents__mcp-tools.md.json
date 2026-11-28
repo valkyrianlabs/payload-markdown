@@ -1,0 +1,107 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 488,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 18,
+        "to": 488
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "mcp-tools-reference",
+          "depth": 1,
+          "text": "MCP Tools Reference"
+        },
+        {
+          "id": "addressing-documents",
+          "depth": 2,
+          "text": "Addressing Documents"
+        },
+        {
+          "id": "refs",
+          "depth": 2,
+          "text": "Refs"
+        },
+        {
+          "id": "markdownguide",
+          "depth": 2,
+          "text": "markdownGuide"
+        },
+        {
+          "id": "markdownread",
+          "depth": 2,
+          "text": "markdownRead"
+        },
+        {
+          "id": "markdownvalidate",
+          "depth": 2,
+          "text": "markdownValidate"
+        },
+        {
+          "id": "markdownwrite",
+          "depth": 2,
+          "text": "markdownWrite"
+        },
+        {
+          "id": "markdownpublish",
+          "depth": 2,
+          "text": "markdownPublish"
+        },
+        {
+          "id": "markdownpalettes",
+          "depth": 2,
+          "text": "markdownPalettes"
+        },
+        {
+          "id": "markdownpalettesave",
+          "depth": 2,
+          "text": "markdownPaletteSave"
+        },
+        {
+          "id": "markdownpalettedelete",
+          "depth": 2,
+          "text": "markdownPaletteDelete"
+        },
+        {
+          "id": "markdowneditdocument-prompt",
+          "depth": 2,
+          "text": "markdownEditDocument Prompt"
+        },
+        {
+          "id": "error-codes",
+          "depth": 2,
+          "text": "Error Codes"
+        },
+        {
+          "id": "plugin-options",
+          "depth": 2,
+          "text": "Plugin Options"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "#addressing-documents"
+        },
+        {
+          "kind": "link",
+          "url": "#addressing-documents"
+        },
+        {
+          "kind": "link",
+          "url": "#addressing-documents"
+        }
+      ],
+      "text": "title: MCP Tools Reference\nnavTitle: MCP Tools\ndescription: Arguments, results, errors and options of the payload-markdown MCP tools and prompt.\norder: 360\nstatus: published\ntags:\n\nagents\n\nmcp\n\nreference\n\nMCP Tools Reference\n\nThe tools registered by withPayloadMarkdownMcp() from payload-markdown/mcp. Results are JSON text; failures set the MCP isError flag and return { \"error\": \"<code>\", \"message\": \"…\" }.\n\nOn this page\n\nAddressing Documents\n\nTools that work on one document take either a collection document or a global:\n\nArgument\tType\tNotes\n\ncollection\tstring\tCollection slug, with id (or search / where in markdownRead).\n\nid\tstring or number\tDocument id.\n\nglobal\tstring\tGlobal slug, instead of collection + id.\n\nlocale\tstring\tLocale for localized content. Defaults to the default locale.\n\nDraft-enabled collections and globals are always read at their latest draft.\n\nRefs\n\nmarkdownRead returns a targets list. Each target is one piece of markdown:\n\nA markdown block (vlMdBlock) in a blocks field: ref is the block id, scope is blocks.\n\nA markdown field (markdownField()), at any depth: ref is the data path, for example content or about.body; scope is field.\n\nEdits address targets by ref. Block ids stay stable when rows move; paths such as layout.2.content are also accepted.\n\nmarkdownGuide\n\nReturns the authoring guide as Markdown. Agents should read it first.\n\nArgument\tType\tNotes\n\ncollection\tstring\tShow this collection's settings (its themes, icons and code languages).\n\nThe guide contains the workflow, every collection and global that holds markdown (with draft support, title field and whether the key may write), the directive themes, icon names and highlighted code languages configured for the site, every directive with its attributes and close markers, syntax rules, and examples. It is generated from the live config and directive registry.\n\nmarkdownRead\n\nArgument\tType\tNotes\n\ncollection, id, global, locale\t\tSee Addressing Documents.\n\nsearch\tstring\tMatches the title field (contains), slug (equals) or id.\n\nwhere\tobject\tPayload where query, combined with search.\n\nlimit\tnumber\tDocuments for search / where, 1 to 25 (default 5).\n\nincludeMarkdown\tboolean\tInclude each target's markdown (default true).\n\nResult:\n\n{\n  \"totalDocs\": 1,\n  \"docs\": [\n    {\n      \"collection\": \"pages\",\n      \"id\": 1,\n      \"title\": \"Home\",\n      \"status\": \"published\",\n      \"drafts\": true,\n      \"updatedAt\": \"2026-10-05T20:23:00.522Z\",\n      \"adminUrl\": \"/admin/collections/pages/1\",\n      \"previewUrl\": \"/next/preview?slug=home\",\n      \"blocks\": [\n        {\n          \"path\": \"layout\",\n          \"acceptsMarkdownBlocks\": true,\n          \"rows\": [\n            { \"id\": \"6ac4…294d\", \"type\": \"vlMdBlock\", \"name\": \"Intro\", \"markdownRef\": \"6ac4…294d\" },\n            { \"id\": \"6ac4…294e\", \"type\": \"archive\" }\n          ]\n        }\n      ],\n      \"targets\": [\n        {\n          \"ref\": \"6ac4…294d\",\n          \"path\": \"layout.0.content\",\n          \"label\": \"Intro\",\n          \"scope\": \"blocks\",\n          \"block\": { \"field\": \"layout\", \"id\": \"6ac4…294d\", \"index\": 0, \"name\": \"Intro\", \"type\": \"vlMdBlock\" },\n          \"chars\": 42,\n          \"markdown\": \"# Welcome…\"\n        }\n      ]\n    }\n  ]\n}\n\npreviewUrl comes from the collection's admin.preview, when configured.\n\nmarkdownValidate\n\nArgument\tType\tNotes\n\nmarkdown\tstring\tRequired.\n\ncollection\tstring\tCollection whose settings apply.\n\nscope\tfield or blocks\tblocks for markdown blocks, field for markdown fields (default).\n\nResult: { ok, counts: { error, warning, info }, diagnostics: [{ severity, source, message, line, column, code }], errors, headings }. ok is true only with no errors and no warnings; info diagnostics (for example a code language without highlighting) never fail validation.\n\nmarkdownWrite\n\nArgument\tType\tNotes\n\ncollection, id, global, locale\t\tSee Addressing Documents.\n\nedits\tarray\tRequired. Applied together in one save.\n\nifUpdatedAt\tstring\tupdatedAt from markdownRead; the write fails with conflict if the document changed since.\n\npublish\tboolean\tPublish instead of saving a draft.\n\ndryRun\tboolean\tValidate and report without saving.\n\nallowWarnings\tboolean\tSave despite validation warnings. Errors always block.\n\noverrideLock\tboolean\tWrite while someone has the document open.\n\nEdits:\n\naction\tFields\tEffect\n\nreplace\ttarget, markdown\tNew markdown for a field or block.\n\ninsert\tfield, markdown, optional after / before (row id), blockName\tNew markdown block in a blocks field; appended when no anchor is given. Anchors can be any block type.\n\nremove\ttarget\tRemoves a markdown block. Fields cannot be removed.\n\nEvery new markdown is validated with its target's scope, collection settings and per-block params. If any edit fails, nothing is saved and the error lists each edit's diagnostics. Only the top-level fields that contain edits are sent to Payload.\n\nResult: { saved, status, updatedAt, adminUrl, previewUrl, edits: [{ index, action, target, path, blockId, validation }] }. status is draft, published, or live for collections without drafts. Inserted blocks report their new blockId.\n\nmarkdownPublish\n\nArgument\tType\tNotes\n\ncollection, id, global, locale\t\tSee Addressing Documents.\n\nallowWarnings\tboolean\tPublish despite warnings in the draft. Errors always block.\n\noverrideLock\tboolean\tPublish while someone has the document open.\n\nPublishes the latest draft after validating every markdown target in it. Fails with no_drafts for collections and globals without drafts.\n\nmarkdownPalettes\n\nArgument\tType\tNotes\n\ncollection\tstring\tInclude palettes configured for this collection.\n\nLists every palette markdown can use, each with its colours and source: built-in, config (plugin or collection code) or admin (the Markdown Appearance global). appearance says whether runtime palettes are enabled and readable by this connection; usage shows the syntax. Admin palettes are read as the key's user; without read access the built-in and configured palettes are still listed.\n\nmarkdownPaletteSave\n\nArgument\tType\tNotes\n\npalette\tobject\tname (lowercase letters, digits, dashes), optional label, color, secondaryColor, secondaryOpacity (0–1), background, border, accent, and dark with any of the colours.\n\npreviousName\tstring\tRename: the palette's current name. Markdown using the old name then reports an unknown palette.\n\nCreates or replaces a palette in the Markdown Appearance global, by name. Colours are validated (hex, numeric colour functions, CSS colour names, currentColor, transparent, var(--token)); nothing is saved if any is invalid. The result has the saved palette, created, ready-to-use usage lines, and advisory contrast notes when the icon colour has less than 3:1 contrast in a scheme. Markdown can use the palette immediately; the site picks it up without a rebuild. Requires appearance in the plugin and the key's Update permission on the global.\n\nmarkdownPaletteDelete\n\nArgument\tType\tNotes\n\nname\tstring\tAn admin palette. Built-in and configured palettes cannot be deleted here.\n\nMarkdown that still uses the palette renders without it and reports an unknown palette.\n\nmarkdownEditDocument Prompt\n\nArguments document, request and optional source. Produces a user message with the full workflow (guide, read, validate, write a draft, report, publish only on request). Clients such as Claude Code list prompts as slash commands.\n\nError Codes\n\nCode\tMeaning\n\nforbidden\tNo user, or the API key lacks Find / Update for the collection or global.\n\nnot_found\tUnknown collection, global or document.\n\ninvalid_edit\tMalformed edit, unknown ref, or a blocks field that does not accept markdown blocks.\n\nvalidation_failed\tMarkdown did not validate; nothing was saved. details holds the diagnostics.\n\nconflict\tifUpdatedAt did not match: read again and reapply.\n\nlocked\tSomeone has the document open. Ask before retrying with overrideLock.\n\nno_drafts\tpublish on a collection or global without drafts.\n\ninvalid_palette\tA palette failed validation; details.errors lists why. Nothing was saved.\n\nnot_enabled\tPalette tools need the plugin's appearance option.\n\nPlugin Options\n\nwithPayloadMarkdownMcp(mcpOptions, options?) returns mcpPlugin options with the tools and prompt added. Existing mcp.tools, mcp.prompts and overrideAuth are kept.\n\nOption\tDefault\tNotes\n\ntools\tall\tAny of guide, validate, read, write, publish, palettes, savePalette, deletePalette. Drop the write tools for read-only connections.\n\nprompts\ttrue\tRegister markdownEditDocument.\n\naccess\tmcpApiKey\tmcpApiKey honors the key's per-collection checkboxes; user relies on Payload access control only.\n\nTo compose manually, payloadMarkdownMcpTools(options) and payloadMarkdownMcpPrompts() return the raw definitions. With access: 'mcpApiKey' they need the key settings on req.context, which withPayloadMarkdownMcp records.",
+      "warnings": []
+    }
+  },
+  "source": "docs/agents/mcp-tools.md"
+}

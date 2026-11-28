@@ -1,0 +1,81 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 394,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 17,
+        "to": 394
+      },
+      {
+        "from": 5776,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 229,
+        "to": 5776
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 54,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "editor-autocomplete-and-diagnostics",
+          "depth": 1,
+          "text": "Editor Autocomplete And Diagnostics"
+        },
+        {
+          "id": "directive-autocomplete",
+          "depth": 2,
+          "text": "Directive Autocomplete"
+        },
+        {
+          "id": "snippet-examples",
+          "depth": 2,
+          "text": "Snippet Examples"
+        },
+        {
+          "id": "syntax-highlighting",
+          "depth": 2,
+          "text": "Syntax Highlighting"
+        },
+        {
+          "id": "closing-labels",
+          "depth": 2,
+          "text": "Closing Labels"
+        },
+        {
+          "id": "attribute-completion",
+          "depth": 2,
+          "text": "Attribute Completion"
+        },
+        {
+          "id": "theme-completion-limits",
+          "depth": 2,
+          "text": "Theme Completion Limits"
+        },
+        {
+          "id": "diagnostics",
+          "depth": 2,
+          "text": "Diagnostics"
+        }
+      ],
+      "links": [],
+      "text": "title: Editor Autocomplete And Diagnostics\nnavTitle: Editor\ndescription: Understand CodeMirror directive autocomplete, snippets, attribute completion, and non-fatal diagnostics.\norder: 310\nstatus: published\ntags:\n\nauthoring\n\neditor\n\nEditor Autocomplete And Diagnostics\n\nThe Payload field uses CodeMirror for Markdown editing.\n\nOn this page\n\nDirective Autocomplete\n\nTyping or invoking completion around ::: offers public directives from the directive registry:\n\n:::section\n\n:::2col\n\n:::3col\n\n:::cell\n\n:::callout\n\n:::details\n\n:::toc\n\n:::steps\n\n:::cards\n\n:::card\n\n:::buttons\n\n:::badges\n\n:::tabs\n\n:::tab\n\nTyping or invoking completion around ::button or ::badge offers the leaf directive and its attributes.\n\nButton completion may also show shortcut labels such as ::button_icon and ::button_full. These are autocomplete variants only. Selecting them inserts canonical ::button[...] Markdown; ::button_icon and ::button_full are not valid directive names in source.\n\nCommon button completions:\n\n::button inserts a compact button with href and variant\n\n::button_icon inserts canonical ::button with an icon attribute included\n\n::button_full inserts canonical ::button with the common button attributes filled in\n\nSnippets insert directive skeletons and use CodeMirror placeholders/tabstops, so placeholder content such as Content can be overwritten immediately.\n\nSnippet Examples\n\nSteps snippets include normal and card-based layouts:\n\n:::steps\n\n### Step title\n\nContent\n\n:::\n\n:::steps{\n  variant=\"cards\"\n  layout=\"grid\"\n  columns=\"2\"\n  numbered\n}\n\n### First step\n\nContent\n\n### Second step\n\nContent\n\n:::\n\nTabs snippets include child tab panels and code fences:\n\n:::tabs{\n  default=\"pnpm\"\n}\n\n:::tab[pnpm]{value=\"pnpm\"}\n```bash\npnpm add package-name\n```\n:::\n\n:::tab[npm]{value=\"npm\"}\n```bash\nnpm install package-name\n```\n:::\n\n:::\n\nButton snippets use the leaf directive form:\n\n::button[Label]{\n  href=\"/docs\"\n  variant=\"primary\"\n}\n\nBadge snippets use the same leaf directive form:\n\n::badge[npm version]{\n  type=\"npm\"\n  target=\"version\"\n  package=\"package-name\"\n}\n\nExpanded multiline attributes are preferred for readability:\n\n:::card[Fast Setup]{\n  icon=\"@fa-duotone/bolt\"\n  theme=\"glass\"\n}\nInstall, configure, ship.\n:::\n\nFor visible directive headings, [Label] is preferred over title=\"\". Existing title=\"\" content remains compatible.\n\nIf both [Label] and title are present, the renderer uses [Label]. Matching values do not warn; differing values produce a non-fatal diagnostic so authors can remove the ambiguity.\n\nSyntax Highlighting\n\nDirective highlighting distinguishes supported pieces where the active theme can style them:\n\nleaf directives such as ::button and ::badge\n\ncontainer directives such as :::card\n\ndirective labels such as [Fast Setup]\n\nargument names such as href=\n\nargument values such as \"/docs\" or true\n\nnested directive boundaries and closing markers\n\nThe editor now handles directive highlighting more robustly across nested blocks and after partially edited or non-clean previous lines.\n\nClosing Labels\n\nNested directives can be hard to scan when several ::: closers appear in a row. The editor adds lightweight visual labels beside plain closers, such as endcard or endbuttons, without changing the stored Markdown.\n\n:::cards{\n  columns=\"2\"\n}\n\n:::card[First Card]\nContent.\n:::\n\n:::card[Second Card]\nContent.\n:::\n\n:::\n\nThe source remains plain Markdown. In the editor, the three closing markers are decorated so authors can see which card or cards block each closer ends. Explicit layout closers such as :::endcol and :::endsection are also highlighted as closing labels.\n\nAttribute Completion\n\nInside directive attribute braces, the editor suggests valid attributes where the registry knows them:\n\n:::card[Fast Setup]{\n  theme=\"\"\n}\n\nTheme-aware attributes include:\n\ntheme\n\ncardTheme\n\ncellTheme\n\nstepTheme\n\ntabTheme\n\nKnown attribute values are suggested for supported attributes such as:\n\ncallout variant\n\ntoc depth\n\nsteps variant\n\nsteps layout\n\nsteps columns\n\nsteps numbered\n\ncard and container theme names\n\ntabs and tab panel theme names\n\nTheme Completion Limits\n\nTheme value completions are registry-backed. Built-in theme names are available in the editor.\n\nCustom theme names can still be typed manually. Editor-side completion and linting may not know collection-scoped custom themes in every context, so treat editor suggestions as assistance rather than the source of truth. Render-time theme resolution uses the resolved plugin and collection config and falls back safely when unknown values are used.\n\nDiagnostics\n\nThe editor provides lightweight, non-fatal directive diagnostics for issues such as:\n\nunknown directive names\n\nmalformed directive attributes\n\nunknown attributes\n\nunsupported callout variants\n\ninvalid TOC depth\n\ninvalid steps variant, layout, columns, or numbered value\n\ninvalid cards columns\n\ninvalid tabs defaults or duplicate tab values\n\ninvalid badge types, targets, or required Shields attributes\n\nunknown theme, cardTheme, cellTheme, stepTheme, or tabTheme\n\nobvious unclosed directives\n\nDiagnostics do not block rendering. The renderer falls back to safe defaults where possible.\n\nAttribute parser notes\n\nThe parser understands quoted values and shorthand markers such as .class, #id, and boolean attributes. Directive definitions still control which attributes are valid for each directive; unknown attributes can warn even if the attribute parser can read them.",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/authoring/editor.md"
+}

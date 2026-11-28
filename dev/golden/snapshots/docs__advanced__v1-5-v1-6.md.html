@@ -1,0 +1,83 @@
+<hr>
+<p>title: v1.5 To v1.6
+navTitle: v1.5 to v1.6
+description: Upgrade notes for v1.6.0 — no stored-data or schema migration, plus the behavior fixes authors may notice.
+order: 431
+status: published
+tags:</p>
+<ul>
+<li>advanced</li>
+<li>migrations</li>
+</ul>
+<hr>
+<h1 id="v1-5-to-v1-6" data-heading-anchor="v1-5-to-v1-6">v1.5 To v1.6</h1>
+<p>v1.6.0 is a stabilization release. It does <strong>not</strong> change stored content or Payload schema fields, so no database migration is required. Normal rendered output for valid Markdown is unchanged.</p>
+<nav data-vl-layout="toc" aria-label="On this page" data-directive="toc" data-theme="compact" data-title="On this page" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-compact my-4 rounded-lg border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-3 py-2 text-sm"><p>On this page</p><ol>
+<li data-toc-level="0"><a href="#v1-5-to-v1-6">v1.5 To v1.6</a></li>
+<li data-toc-level="1"><a href="#requirements">Requirements</a></li>
+<li data-toc-level="1"><a href="#directive-parsing">Directive Parsing</a></li>
+<li data-toc-level="1"><a href="#links-and-raw-html">Links And Raw HTML</a></li>
+<li data-toc-level="1"><a href="#icons">Icons</a></li>
+<li data-toc-level="1"><a href="#ids-and-anchors">Ids And Anchors</a></li>
+<li data-toc-level="1"><a href="#code-blocks">Code Blocks</a></li>
+<li data-toc-level="1"><a href="#rendering-api">Rendering API</a></li>
+<li data-toc-level="1"><a href="#plugin-settings">Plugin Settings</a></li>
+<li data-toc-level="1"><a href="#markdown-field">Markdown Field</a></li>
+<li data-toc-level="1"><a href="#per-block-params">Per-Block Params</a></li>
+<li data-toc-level="1"><a href="#editor-themes">Editor Themes</a></li>
+</ol></nav>
+<h2 id="requirements" data-heading-anchor="requirements">Requirements</h2>
+<ul>
+<li>Node.js <code>>=20.9.0</code>. Shiki 4 and Next.js 16 already required it; the package metadata now says so.</li>
+</ul>
+<h2 id="directive-parsing" data-heading-anchor="directive-parsing">Directive Parsing</h2>
+<p>A directive now opens only when the source line itself starts with the marker (<code>:::name</code> or <code>::button</code> / <code>::badge</code>). Text that merely looks like a marker is prose:</p>
+<ul>
+<li>A paragraph that starts with inline code, emphasis or a link, such as <code> `:::toc` links to the same IDs</code>, no longer opens a directive. Earlier releases could silently swallow or delete the rest of the page.</li>
+<li>Words after a marker that are not <code>key=value</code>, <code>#id</code> or <code>.class</code> (for example <code>:::callout this is my title</code>) produce an "Unexpected text" diagnostic and the line stays text. Put the title in a label or attribute instead: <code>:::callout[This is my title]</code> or <code>:::callout{title="This is my title"}</code>.</li>
+<li>A <code>:::</code> / <code>::</code> marker inside a list item, blockquote or table now produces a warning instead of rendering as literal text with no message.</li>
+</ul>
+<p>The editor linter uses the same scanner as the renderer, so the admin field shows the same diagnostics the renderer reports.</p>
+<h2 id="links-and-raw-html" data-heading-anchor="links-and-raw-html">Links And Raw HTML</h2>
+<ul>
+<li><code>href</code> values on <code>:::card</code>, <code>:::cards</code>, <code>::button</code> and <code>::badge</code> are checked against the same protocol allowlist as Markdown links. <code>javascript:</code> and similar URLs are dropped and reported.</li>
+<li>Raw HTML can no longer imitate directive markup (<code>data-vl-layout</code>, <code>data-href</code>, icon markers and similar internal attributes are removed from authored HTML).</li>
+<li><code>id</code> and <code>name</code> attributes written in raw HTML get the <code>user-content-</code> prefix, which prevents DOM clobbering. Link to an anchor you wrote in raw HTML as <code>#user-content-&#x3C;id></code>. Generated heading, footnote and tab ids are unchanged.</li>
+</ul>
+<h2 id="icons" data-heading-anchor="icons">Icons</h2>
+<p>Icon SVG files are parsed and filtered through a strict allowlist instead of regular expressions. Scripts, event handlers, external references and foreign content are removed. <code>&#x3C;style></code> blocks are no longer inlined into the page (they applied to the whole document). Instead, class rules in an icon's own <code>&#x3C;style></code> block have their safe presentation declarations (<code>fill</code>, <code>stroke</code>, stroke line settings, <code>opacity</code>, gradient stops, fill and clip rules, basic text settings) applied to the matching elements of that icon. Font Awesome duotone icons (<code>.fa-secondary{opacity:.4}</code>) and Illustrator, Figma or Sketch exports (<code>.cls-1{fill:#0a84ff;stroke-miterlimit:10}</code>) therefore look the same. Values that could load or reference anything (<code>url()</code>, <code>var()</code>, <code>calc()</code>, escapes) are dropped.</p>
+<h2 id="ids-and-anchors" data-heading-anchor="ids-and-anchors">Ids And Anchors</h2>
+<ul>
+<li>Heading ids are unique even when a generated suffix collides with a real heading (<code>Foo</code>, <code>Foo</code>, <code>Foo 1</code> no longer produce two <code>foo-1</code> ids). Non-colliding ids are unchanged.</li>
+<li>Tab labels without ASCII letters (for example <code>日本語</code>) get <code>tab-1</code>, <code>tab-2</code>, … values instead of all colliding on <code>default</code>.</li>
+<li>A second tabs block with the same tab names in one document gets suffixed ids.</li>
+<li><code>slugifyHeading</code>, <code>createHeadingSlugger</code> and <code>extractHeadingAnchors</code> are exported from <code>@valkyrianlabs/payload-markdown/advanced</code> so other tools can compute the same anchors.</li>
+</ul>
+<h2 id="code-blocks" data-heading-anchor="code-blocks">Code Blocks</h2>
+<ul>
+<li>An invalid <code>code.shikiTheme</code> or an unknown entry in <code>code.langs</code> falls back with a warning instead of making every page with a code block render "Failed to render markdown."</li>
+<li>Highlighting is deterministic under load. Earlier releases could render a code line partly unhighlighted when the server was busy (Shiki's per-line time budget ran out during the first tokenization).</li>
+<li>Fence languages match case-insensitively and by alias (<code>JS</code>, <code>TypeScript</code>). A fence whose language is not loaded renders as plain text, as before, and now reports a diagnostic. Add the language to <code>code.langs</code> to highlight it.</li>
+</ul>
+<h2 id="rendering-api" data-heading-anchor="rendering-api">Rendering API</h2>
+<ul>
+<li><code>errorFallback</code> is shown only when rendering fails, not for warnings. Render results carry <code>errors</code> next to <code>warnings</code>.</li>
+<li>New CSS-free entry point <code>@valkyrianlabs/payload-markdown/render</code> exports <code>renderMarkdown()</code> (HTML plus headings, positioned diagnostics, plain text and links) and <code>compileMarkdown()</code>. It works in plain Node without a bundler.</li>
+<li><code>@valkyrianlabs/payload-markdown/client</code> now exports the client components, and <code>@valkyrianlabs/payload-markdown/styles.css</code> exports the stylesheet. Existing import paths, including <code>@valkyrianlabs/payload-markdown/server#PayloadMarkdownField</code> in import maps, keep working.</li>
+<li>A generated directive specification ships as <code>@valkyrianlabs/payload-markdown/directive-spec.json</code> and through <code>getDirectiveSpec()</code> from <code>/render</code>.</li>
+</ul>
+<h2 id="plugin-settings" data-heading-anchor="plugin-settings">Plugin Settings</h2>
+<ul>
+<li>Plugin settings are shared by every installed copy of the package in a process. If two different versions are installed, a single warning names both versions. Install one version (packages that build on this one, such as <code>payload-markdown-docs</code>, list it as a peer dependency).</li>
+<li><code>payloadMarkdown({ enabled: false })</code> clears previously registered settings, and the plugin no longer mutates the collection objects you pass in.</li>
+</ul>
+<h2 id="markdown-field" data-heading-anchor="markdown-field">Markdown Field</h2>
+<ul>
+<li>The field accepts up to 1,000,000 characters by default (Payload text fields default to 40,000). Set <code>maxLength</code> on <code>markdownField()</code> to change it. This is validation only; no schema change.</li>
+<li>The field shows Payload's label, required marker, description and validation errors, and respects read-only access.</li>
+</ul>
+<h2 id="per-block-params" data-heading-anchor="per-block-params">Per-Block Params</h2>
+<p>The markdown block's <strong>Markdown Blocks Params</strong> are now applied. Earlier releases stored them but never used them when rendering. When <strong>Enable Blocks Params</strong> is checked, a block's set values override the global and collection block settings for that block, and empty values inherit them. Checking the box fills the fields with the block's current effective values, so enabling it changes nothing until a field is edited. No schema change; blocks whose params were never enabled render as before.</p>
+<p>Run <code>payload generate:importmap</code> after upgrading: the checkbox uses a new admin component (<code>@valkyrianlabs/payload-markdown/client#MarkdownBlockParamsEnableField</code>). See <a href="/getting-started/fields-and-blocks">Fields And Blocks</a>.</p>
+<h2 id="editor-themes" data-heading-anchor="editor-themes">Editor Themes</h2>
+<p>The admin editor receives your configured directive themes and icon packs, so custom themes no longer show "Unknown theme" warnings and icon references complete in the editor.</p>

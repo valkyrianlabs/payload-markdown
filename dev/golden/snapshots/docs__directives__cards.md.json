@@ -1,0 +1,75 @@
+{
+  "default": {
+    "closeLabels": [],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 16,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "cards",
+          "depth": 1,
+          "text": "Cards"
+        },
+        {
+          "id": "cards-1",
+          "depth": 2,
+          "text": ":::cards"
+        },
+        {
+          "id": "card",
+          "depth": 2,
+          "text": ":::card"
+        },
+        {
+          "id": "parent-and-child-themes",
+          "depth": 2,
+          "text": "Parent And Child Themes"
+        },
+        {
+          "id": "link-behavior",
+          "depth": 2,
+          "text": "Link Behavior"
+        },
+        {
+          "id": "cta-composition",
+          "depth": 2,
+          "text": "CTA Composition"
+        },
+        {
+          "id": "dense-grids",
+          "depth": 2,
+          "text": "Dense Grids"
+        },
+        {
+          "id": "themes",
+          "depth": 2,
+          "text": "Themes"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/configuration/palettes"
+        },
+        {
+          "kind": "link",
+          "url": "/configuration/palettes"
+        }
+      ],
+      "text": "title: Cards\nnavTitle: Cards\ndescription: Use card grids and individual cards for overview pages, feature lists, and related links.\norder: 250\nstatus: published\ntags:\n\ndirectives\n\ncards\n\nCards\n\nUse :::cards for card grids and :::card for individual cards.\n\n:::cards{\n  columns=\"3\"\n  theme=\"spacious\"\n  cardTheme=\"glass\"\n}\n\n:::card[Markdown Field]{\n  eyebrow=\"Core\"\n  href=\"/getting-started/fields-and-blocks\"\n}\nPortable Markdown content.\n:::\n\n:::card[Cyan Card]{\n  eyebrow=\"Custom\"\n  theme=\"cyan\"\n}\nOverrides parent `cardTheme`.\n:::\n\n:::\n\n:::cards\n\nAttributes:\n\ncolumns: 1, 2, 3, 4, or auto\n\nhref: optional link applied according to linkScope\n\nlinkScope: section, card, or title\n\nnewTab: open href in a new tab when true\n\ntheme: cards container theme\n\ncardTheme: default child card theme\n\npalette: colour palette for the grid; child cards inherit its surface and border, and their icons use it unless they set their own (see Palettes)\n\niconPalette: palette for the icons of child cards that set no palette\n\nDefaults:\n\ncolumns=\"3\"\n\nlinkScope=\"section\"\n\nnewTab=\"false\"\n\ntheme=\"default\"\n\nInvalid columns fall back to 3 and produce a non-fatal diagnostic where diagnostics are available.\n\ncolumns is a maximum. The grid fits as many columns as its own width allows, up to that number, keeping each card at least 14rem wide. So columns=\"4\" shows four cards across in a wide layout, steps down to three or two in a narrower content column or sidebar, and one on a phone. It responds to the space the grid actually has, not the viewport.\n\nCards-level href, linkScope, and newTab can provide defaults for child cards. Supported linkScope values are:\n\nsection: one overlay link covers the whole cards section; child card link overrides are ignored\n\ncard: child cards inherit the parent href as full-card links unless they override it\n\ntitle: child card titles inherit the parent href unless a child card overrides it\n\n:::card\n\nAttributes:\n\n[Label]: optional card title, preferred for new Markdown\n\ntitle: optional card title retained for existing Markdown\n\neyebrow: optional small label above the title\n\nicon: local icon reference such as @fa-duotone/bolt, or a comma-separated list such as @fa-brands/debian, @fa-brands/ubuntu to show several icons in a row. Each entry can carry its own palette: @fa-brands/debian palette=debian, @fa-brands/ubuntu palette=ubuntu (see Palettes)\n\npalette: colour palette for the card's surface, border, links and icons\n\niconPalette: palette for the card's icons that set none\n\nhref: optional card link\n\nlinkScope: full or title\n\nnewTab: open href in a new tab when true\n\ntheme: card theme\n\nCards support nested Markdown and render safely inside or outside a :::cards container.\n\nUse expanded attributes and [Label] for new content:\n\n:::card[Fast Setup]{\n  icon=\"@fa-duotone/bolt\"\n  theme=\"glass\"\n}\nInstall, configure, ship.\n:::\n\nExisting title=\"\" content remains valid. If [Label] and title are both present, [Label] is used. Differing values produce a non-fatal diagnostic.\n\nParent And Child Themes\n\ncardTheme on :::cards applies to child cards that do not set their own theme:\n\n:::cards{\n  columns=\"2\"\n  cardTheme=\"glass\"\n}\n\n:::card[Inherits Glass]\nContent.\n:::\n\n:::card[Overrides Parent]{theme=\"cyan\"}\nContent.\n:::\n\n:::\n\nLink Behavior\n\nWhen href is present on :::cards, linkScope=\"section\" is the default. The whole cards section becomes one link:\n\n:::cards{href=\"/getting-started/fields-and-blocks\"}\n\n:::card[Markdown Field]\nPortable Markdown content.\n:::\n\n:::card[Rendering]\nServer-rendered output.\n:::\n\n:::\n\nSection-scoped links do not support child card link overrides. Set linkScope=\"card\" when each child card should inherit the parent link as a full-card link:\n\n:::cards{\n  href=\"/getting-started/fields-and-blocks\"\n  linkScope=\"card\"\n}\n\n:::card[Markdown Field]\nPortable Markdown content.\n:::\n\n:::card[Custom Target]{href=\"/directives/cards\"}\nThis card overrides the parent `href`.\n:::\n\n:::\n\nSet linkScope=\"title\" on :::cards when child card titles should inherit the parent link:\n\n:::cards{\n  href=\"/getting-started/fields-and-blocks\"\n  linkScope=\"title\"\n}\n\n:::card[Markdown Field]\nPortable Markdown content.\n:::\n\n:::\n\nChild cards can override card-level defaults:\n\n:::cards{\n  columns=\"3\"\n  href=\"/docs\"\n  linkScope=\"title\"\n}\n\n:::card[Install]\nInstall the plugin.\n:::\n\n:::card[Configure]\nConfigure the editor and renderer.\n:::\n\n:::card[Customize]{\n  href=\"/configuration/directive-themes\"\n  linkScope=\"full\"\n}\nThis card overrides the parent default and links the full card.\n:::\n\n:::\n\nWhen href is present on an individual :::card, the whole card is clickable by default:\n\n:::card[Markdown Field]{href=\"/getting-started/fields-and-blocks\"}\nPortable Markdown content.\n:::\n\nSet linkScope=\"title\" on :::card to keep the link on the title only:\n\n:::card[Markdown Field]{\n  href=\"/getting-started/fields-and-blocks\"\n  linkScope=\"title\"\n}\nPortable Markdown content.\n:::\n\nSet newTab or newTab=\"true\" on :::cards or :::card to open links in a new tab. Child cards can override a parent value with newTab=\"false\":\n\n:::card[External Guide]{\n  href=\"https://example.com\"\n  linkScope=\"full\"\n  newTab=true\n}\nPortable Markdown content.\n:::\n\nFull-card links should not contain nested buttons or other links. Use linkScope=\"title\" when the card body contains links:\n\n:::card[Read the Docs]{\n  href=\"/docs\"\n  linkScope=\"title\"\n  icon=\"@fa-duotone/book-open\"\n}\nOnly the card title is linked. This keeps buttons and other links in the card body valid.\n:::\n\nCTA Composition\n\nA dedicated CTA directive is not required for common calls to action. Compose a :::card with :::buttons, and keep the card link scoped to the title when the body contains buttons:\n\n:::card[Ready to build better docs?]{\n  href=\"/docs\"\n  icon=\"@fa-duotone/rocket\"\n  linkScope=\"title\"\n}\nUse rich Markdown directives, icon packs, buttons, cards, and clean autocomplete without turning docs into a page builder.\n\n:::buttons{\n  align=\"center\"\n  stack=\"mobile\"\n  gap=\"md\"\n}\n::button[Get Started]{\n  href=\"/docs\"\n  variant=\"primary\"\n  icon=\"@fa-duotone/book-open\"\n}\n\n::button[View GitHub]{\n  href=\"https://github.com/valkyrianlabs/payload-markdown\"\n  variant=\"secondary\"\n  icon=\"@brand/github\"\n  newTab=true\n}\n:::\n\n:::\n\nDense Grids\n\nUse columns=\"auto\" when you want as many 16rem columns as fit, with no maximum:\n\n:::cards{\n  columns=\"auto\"\n  cardTheme=\"muted\"\n}\n\n:::card[Short]\nSmall note.\n:::\n\n:::card[Longer]\nLonger content can wrap without forcing every card into a rigid column.\n:::\n\n:::\n\nThemes\n\nBuilt-in card themes:\n\ndefault\n\nmuted\n\nglass\n\ncyan\n\nviolet\n\nemerald\n\namber\n\ndanger\n\nBuilt-in cards container themes:\n\ndefault\n\ncompact\n\nspacious\n\nfeature-grid",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/directives/cards.md"
+}

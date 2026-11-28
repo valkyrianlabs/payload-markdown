@@ -1,0 +1,61 @@
+{
+  "default": {
+    "closeLabels": [],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 16,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "details",
+          "depth": 1,
+          "text": "Details"
+        },
+        {
+          "id": "attributes",
+          "depth": 2,
+          "text": "Attributes"
+        },
+        {
+          "id": "native-behavior",
+          "depth": 2,
+          "text": "Native Behavior"
+        },
+        {
+          "id": "markdown-content",
+          "depth": 2,
+          "text": "Markdown Content"
+        },
+        {
+          "id": "good-uses",
+          "depth": 2,
+          "text": "Good Uses"
+        },
+        {
+          "id": "themes",
+          "depth": 2,
+          "text": "Themes"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/configuration/palettes"
+        }
+      ],
+      "text": "title: Details\nnavTitle: Details\ndescription: Use native disclosure blocks for optional or advanced content.\norder: 220\nstatus: published\ntags:\n\ndirectives\n\ndetails\n\nDetails\n\nUse :::details for optional or advanced content. It renders native <details> and <summary> markup.\n\n:::details[Advanced notes]{\n  theme=\"glass\"\n  open=\"true\"\n}\nThese steps are only needed when running from source.\n:::\n\nAttributes\n\n[Label]: summary text, preferred for new Markdown\n\ntitle: summary text retained for existing Markdown\n\nopen: use open=\"true\" to render initially open\n\ntheme: details theme name\n\npalette: colour palette for the surface, border and links (see Palettes)\n\nDefaults:\n\ntitle=\"Details\"\n\ntheme=\"default\"\n\nNative Behavior\n\nThe directive uses browser-native disclosure behavior. It does not require client-side hydration.\n\nMarkdown Content\n\n:::details[Install from source]\n1. Clone the repository.\n2. Install dependencies.\n3. Run:\n\n```bash\npnpm build\n```\n:::\n\nGood Uses\n\nmigration notes that only apply to older versions\n\nadvanced configuration branches\n\nlong generated examples\n\ncaveats that should be available without interrupting a quick-start flow\n\nThemes\n\nBuilt-in details themes:\n\ndefault\n\nmuted\n\nglass",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/directives/details.md"
+}

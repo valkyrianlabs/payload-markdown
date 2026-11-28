@@ -1,0 +1,203 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 984,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 39,
+        "to": 984
+      },
+      {
+        "from": 1631,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 47,
+        "to": 1631
+      },
+      {
+        "from": 1880,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 59,
+        "to": 1880
+      },
+      {
+        "from": 2078,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 66,
+        "to": 2078
+      },
+      {
+        "from": 2265,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 73,
+        "to": 2265
+      },
+      {
+        "from": 2270,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 75,
+        "to": 2270
+      },
+      {
+        "from": 2625,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 79,
+        "to": 2625
+      },
+      {
+        "from": 4271,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 135,
+        "to": 4271
+      },
+      {
+        "from": 4415,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 139,
+        "to": 4415
+      },
+      {
+        "from": 4547,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 143,
+        "to": 4547
+      },
+      {
+        "from": 4669,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 147,
+        "to": 4669
+      },
+      {
+        "from": 4785,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 151,
+        "to": 4785
+      },
+      {
+        "from": 4876,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 155,
+        "to": 4876
+      },
+      {
+        "from": 5011,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 159,
+        "to": 5011
+      },
+      {
+        "from": 5016,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 161,
+        "to": 5016
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "payload-markdown",
+          "depth": 1,
+          "text": "Payload Markdown"
+        },
+        {
+          "id": "quick-install",
+          "depth": 2,
+          "text": "Quick Install"
+        },
+        {
+          "id": "what-it-covers",
+          "depth": 2,
+          "text": "What It Covers"
+        },
+        {
+          "id": "documentation-map",
+          "depth": 2,
+          "text": "Documentation Map"
+        }
+      ],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "https://github.com/valkyrianlabs/payload-markdown/actions"
+        },
+        {
+          "kind": "directive",
+          "url": "https://www.npmjs.com/package/@valkyrianlabs/payload-markdown"
+        },
+        {
+          "kind": "directive",
+          "url": "https://www.npmjs.com/package/@valkyrianlabs/payload-markdown"
+        },
+        {
+          "kind": "directive",
+          "url": "https://github.com/valkyrianlabs/payload-markdown?tab=MIT-1-ov-file"
+        },
+        {
+          "kind": "directive",
+          "url": "/getting-started/installation"
+        },
+        {
+          "kind": "directive",
+          "url": "/getting-started/fields-and-blocks"
+        },
+        {
+          "kind": "directive",
+          "url": "/directives"
+        },
+        {
+          "kind": "link",
+          "url": "/agents"
+        },
+        {
+          "kind": "directive",
+          "url": "/getting-started"
+        },
+        {
+          "kind": "directive",
+          "url": "/configuration"
+        },
+        {
+          "kind": "directive",
+          "url": "/directives"
+        },
+        {
+          "kind": "directive",
+          "url": "/authoring"
+        },
+        {
+          "kind": "directive",
+          "url": "/agents"
+        },
+        {
+          "kind": "directive",
+          "url": "/advanced"
+        },
+        {
+          "kind": "directive",
+          "url": "/reference/api"
+        }
+      ],
+      "text": "title: Payload Markdown\nnavTitle: Overview\ndescription: Structured Markdown editing and rendering for Payload CMS with CodeMirror, Shiki, directives, themes, and server-first output.\norder: 0\nstatus: published\ntags:\n\noverview\n\nPayload Markdown\n\nGitHub Workflow Status\n\nnpm\n\nnpm downloads\n\nlicense\n\n@valkyrianlabs/payload-markdown adds portable Markdown authoring to Payload CMS. It provides a CodeMirror-backed admin field, an optional reusable Payload block, server-rendered Markdown output, Shiki code highlighting, heading anchors, GFM support, and registry-backed content directives.\n\nThe stored value remains Markdown. Configuration, presentation, directive themes, and code rendering stay in source-controlled Payload config instead of being baked into CMS-authored content.\n\nStart here\n\nInstall the plugin, enable it for a collection, then render the stored field or block content with the server export.\n\nInstall and Configure\n\nRegister payloadMarkdown() in Payload and choose whether collections receive a field, a block, or both.\n\nFields and Blocks\n\nUse the server renderer for Markdown fields and the block component for vlMdBlock layout entries.\n\nDirectives\n\nUse readable directives for callouts, details, TOCs, steps, cards, buttons, badges, tabs, sections, columns, and cells.\n\nNew: AI agents manage your content\n\nConnect Claude, Cursor or any MCP client to your Payload app and ask for changes in plain language. Agents read your pages, write payload-markdown with the directives your site supports, validate it with your renderer, and save drafts for review. Set it up in four steps →\n\nQuick Install\n\npnpm add @valkyrianlabs/payload-markdown\n\nimport { payloadMarkdown } from '@valkyrianlabs/payload-markdown'\nimport type { Config } from 'payload'\n\nconst config: Config = {\n  plugins: [\n    payloadMarkdown({\n      collections: {\n        posts: true,\n      },\n    }),\n  ],\n}\n\nexport default config\n\nimport { MarkdownRenderer } from '@valkyrianlabs/payload-markdown/server'\n\nexport function PostBody({ content }: { content?: string | null }) {\n  return <MarkdownRenderer collectionSlug=\"posts\" markdown={content} />\n}\n\nWhat It Covers\n\nPlain Markdown storage for portable content.\n\nAutomatic Markdown field installation for field-first collections.\n\nAutomatic vlMdBlock installation for collections with blocks fields.\n\nManual markdownField() and MarkdownBlock exports for explicit schemas.\n\nServer-rendered Markdown with Shiki, GFM, heading anchors, and sanitized HTML.\n\nDirective rendering for content patterns that should stay readable in Git.\n\nCodeMirror autocomplete, snippet variants, syntax highlighting, closing labels, and non-fatal diagnostics.\n\nLocal SVG icon packs for buttons, cards, and callouts.\n\nTop-level and collection-scoped code, themes, and config namespaces.\n\nStable hook classes and data-* attributes for styling and tests.\n\nMCP tools that let AI agents read, edit, validate and publish markdown content with drafts and API key permissions.\n\nDocumentation Map\n\nGetting Started\n\nInstallation, collection setup, field and block behavior, and basic rendering.\n\nConfiguration\n\nPlugin options, scoping rules, Shiki code behavior, styling, and directive theme registries.\n\nDirectives\n\nSupported directive syntax, attributes, defaults, diagnostics, and rendering behavior.\n\nAuthoring\n\nEditor behavior, Markdown-in-Markdown examples, and copyable content patterns.\n\nAI Agents\n\nMCP setup, agent tools, safety model, and building your own content agents.\n\nAdvanced\n\nTroubleshooting, migration notes, and edge cases.\n\nAPI Reference\n\nExports, option shapes, renderer props, directive names, and default theme exports.",
+      "warnings": []
+    }
+  },
+  "source": "docs/Index.md"
+}

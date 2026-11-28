@@ -1,0 +1,90 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 759,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 35,
+        "to": 759
+      },
+      {
+        "from": 960,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 46,
+        "to": 960
+      },
+      {
+        "from": 1107,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 50,
+        "to": 1107
+      },
+      {
+        "from": 1249,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 54,
+        "to": 1249
+      },
+      {
+        "from": 1254,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 56,
+        "to": 1254
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "getting-started",
+          "depth": 1,
+          "text": "Getting Started"
+        },
+        {
+          "id": "install",
+          "depth": 3,
+          "text": "Install"
+        },
+        {
+          "id": "configure",
+          "depth": 3,
+          "text": "Configure"
+        },
+        {
+          "id": "render",
+          "depth": 3,
+          "text": "Render"
+        },
+        {
+          "id": "pages-in-this-section",
+          "depth": 2,
+          "text": "Pages In This Section"
+        }
+      ],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "/getting-started/installation"
+        },
+        {
+          "kind": "directive",
+          "url": "/getting-started/fields-and-blocks"
+        },
+        {
+          "kind": "directive",
+          "url": "/getting-started/rendering"
+        }
+      ],
+      "text": "title: Getting Started\nnavTitle: Getting Started\ndescription: Install Payload Markdown, enable it for collections, and render Markdown content.\norder: 10\nstatus: published\ntags:\n\ngetting-started\n\nGetting Started\n\nUse this section when wiring the plugin into a Payload project for the first time.\n\nInstall\n\nAdd payload-markdown (or the scoped @valkyrianlabs/payload-markdown) to the Payload app.\n\nConfigure\n\nRegister payloadMarkdown() in payload.config.ts and enable the collections that should receive Markdown support.\n\nRender\n\nRender fields and blocks with the server exports so collection-scoped settings can resolve correctly.\n\nPages In This Section\n\nInstallation\n\nPlugin registration, package installation, and Tailwind setup.\n\nFields and Blocks\n\nAutomatic install behavior, manual schema control, and block rendering.\n\nRendering\n\nServer renderer usage, renderer props, empty fallbacks, and block component usage.",
+      "warnings": []
+    }
+  },
+  "source": "docs/getting-started/index.md"
+}

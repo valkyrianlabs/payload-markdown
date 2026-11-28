@@ -1,0 +1,1521 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 735,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 34,
+        "to": 735
+      },
+      {
+        "from": 1219,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 68,
+        "to": 1219
+      },
+      {
+        "from": 1819,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 107,
+        "to": 1819
+      },
+      {
+        "from": 2206,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 134,
+        "to": 2206
+      },
+      {
+        "from": 2588,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 159,
+        "to": 2588
+      },
+      {
+        "from": 2956,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 184,
+        "to": 2956
+      },
+      {
+        "from": 3310,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 209,
+        "to": 3310
+      },
+      {
+        "from": 3657,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 234,
+        "to": 3657
+      },
+      {
+        "from": 4272,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 275,
+        "to": 4272
+      },
+      {
+        "from": 4619,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 300,
+        "to": 4619
+      },
+      {
+        "from": 4948,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 323,
+        "to": 4948
+      },
+      {
+        "from": 5252,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 344,
+        "to": 5252
+      },
+      {
+        "from": 5554,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 365,
+        "to": 5554
+      },
+      {
+        "from": 5869,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 388,
+        "to": 5869
+      },
+      {
+        "from": 6161,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 409,
+        "to": 6161
+      },
+      {
+        "from": 6453,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 430,
+        "to": 6453
+      },
+      {
+        "from": 6844,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 455,
+        "to": 6844
+      },
+      {
+        "from": 7148,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 476,
+        "to": 7148
+      },
+      {
+        "from": 7450,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 497,
+        "to": 7450
+      },
+      {
+        "from": 7810,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 522,
+        "to": 7810
+      },
+      {
+        "from": 8166,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 547,
+        "to": 8166
+      },
+      {
+        "from": 8965,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 613,
+        "to": 8965
+      },
+      {
+        "from": 9258,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 629,
+        "to": 9258
+      },
+      {
+        "from": 9555,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 646,
+        "to": 9555
+      },
+      {
+        "from": 10028,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 674,
+        "to": 10028
+      },
+      {
+        "from": 10306,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 691,
+        "to": 10306
+      },
+      {
+        "from": 10648,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 716,
+        "to": 10648
+      },
+      {
+        "from": 11478,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 755,
+        "to": 11478
+      },
+      {
+        "from": 12019,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 782,
+        "to": 12019
+      },
+      {
+        "from": 12211,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 797,
+        "to": 12211
+      },
+      {
+        "from": 12432,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 809,
+        "to": 12432
+      },
+      {
+        "from": 13094,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 851,
+        "to": 13094
+      },
+      {
+        "from": 13576,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 880,
+        "to": 13576
+      },
+      {
+        "from": 13774,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 892,
+        "to": 13774
+      },
+      {
+        "from": 13950,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 904,
+        "to": 13950
+      },
+      {
+        "from": 14218,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 918,
+        "to": 14218
+      },
+      {
+        "from": 14560,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 939,
+        "to": 14560
+      },
+      {
+        "from": 14878,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 958,
+        "to": 14878
+      },
+      {
+        "from": 15194,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 977,
+        "to": 15194
+      },
+      {
+        "from": 15522,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 998,
+        "to": 15522
+      },
+      {
+        "from": 15828,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 1017,
+        "to": 15828
+      },
+      {
+        "from": 16134,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 1036,
+        "to": 16134
+      },
+      {
+        "from": 18010,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 1155,
+        "to": 18010
+      },
+      {
+        "from": 19883,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 1272,
+        "to": 19883
+      },
+      {
+        "from": 21769,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 1393,
+        "to": 21769
+      },
+      {
+        "from": 23523,
+        "kind": "widget",
+        "label": "endbadges",
+        "line": 1437,
+        "to": 23523
+      },
+      {
+        "from": 23768,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 1451,
+        "to": 23768
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        },
+        {
+          "message": "Unknown icon pack \"fa-duotone\".",
+          "severity": "warning",
+          "source": "icon"
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "buttons-and-badges",
+          "depth": 1,
+          "text": "Buttons And Badges"
+        },
+        {
+          "id": "buttons-variants",
+          "depth": 2,
+          "text": "Buttons: Variants"
+        },
+        {
+          "id": "buttons-every-variant-at-the-default-size",
+          "depth": 3,
+          "text": "Buttons: every variant at the default size"
+        },
+        {
+          "id": "buttons-every-variant-with-a-left-icon",
+          "depth": 3,
+          "text": "Buttons: every variant with a left icon"
+        },
+        {
+          "id": "buttons-every-variant-with-a-right-icon",
+          "depth": 3,
+          "text": "Buttons: every variant with a right icon"
+        },
+        {
+          "id": "buttons-sizes",
+          "depth": 2,
+          "text": "Buttons: Sizes"
+        },
+        {
+          "id": "buttons-primary-in-sm-md-lg",
+          "depth": 3,
+          "text": "Buttons: primary in sm, md, lg"
+        },
+        {
+          "id": "buttons-secondary-in-sm-md-lg",
+          "depth": 3,
+          "text": "Buttons: secondary in sm, md, lg"
+        },
+        {
+          "id": "buttons-outline-in-sm-md-lg",
+          "depth": 3,
+          "text": "Buttons: outline in sm, md, lg"
+        },
+        {
+          "id": "buttons-ghost-in-sm-md-lg",
+          "depth": 3,
+          "text": "Buttons: ghost in sm, md, lg"
+        },
+        {
+          "id": "buttons-link-in-sm-md-lg",
+          "depth": 3,
+          "text": "Buttons: link in sm, md, lg"
+        },
+        {
+          "id": "buttons-icon-only",
+          "depth": 2,
+          "text": "Buttons: Icon-Only"
+        },
+        {
+          "id": "buttons-icon-only-in-every-variant-arialabel",
+          "depth": 3,
+          "text": "Buttons: icon-only in every variant (ariaLabel)"
+        },
+        {
+          "id": "buttons-icon-only-in-every-size",
+          "depth": 3,
+          "text": "Buttons: icon-only in every size"
+        },
+        {
+          "id": "buttons-group-alignment",
+          "depth": 2,
+          "text": "Buttons: Group Alignment"
+        },
+        {
+          "id": "buttons-align-left",
+          "depth": 3,
+          "text": "Buttons: align=\"left\""
+        },
+        {
+          "id": "buttons-align-center",
+          "depth": 3,
+          "text": "Buttons: align=\"center\""
+        },
+        {
+          "id": "buttons-align-right",
+          "depth": 3,
+          "text": "Buttons: align=\"right\""
+        },
+        {
+          "id": "buttons-group-gap",
+          "depth": 2,
+          "text": "Buttons: Group Gap"
+        },
+        {
+          "id": "buttons-gap-sm",
+          "depth": 3,
+          "text": "Buttons: gap=\"sm\""
+        },
+        {
+          "id": "buttons-gap-md",
+          "depth": 3,
+          "text": "Buttons: gap=\"md\""
+        },
+        {
+          "id": "buttons-gap-lg",
+          "depth": 3,
+          "text": "Buttons: gap=\"lg\""
+        },
+        {
+          "id": "buttons-group-stacking",
+          "depth": 2,
+          "text": "Buttons: Group Stacking"
+        },
+        {
+          "id": "buttons-stack-mobile",
+          "depth": 3,
+          "text": "Buttons: stack=\"mobile\""
+        },
+        {
+          "id": "buttons-stack-always",
+          "depth": 3,
+          "text": "Buttons: stack=\"always\""
+        },
+        {
+          "id": "buttons-stack-never",
+          "depth": 3,
+          "text": "Buttons: stack=\"never\""
+        },
+        {
+          "id": "buttons-stack-always-align-center-gap-lg",
+          "depth": 3,
+          "text": "Buttons: stack=\"always\" align=\"center\" gap=\"lg\""
+        },
+        {
+          "id": "buttons-stack-never-align-right-gap-sm",
+          "depth": 3,
+          "text": "Buttons: stack=\"never\" align=\"right\" gap=\"sm\""
+        },
+        {
+          "id": "buttons-other-cases",
+          "depth": 2,
+          "text": "Buttons: Other Cases"
+        },
+        {
+          "id": "buttons-many-buttons-that-wrap",
+          "depth": 3,
+          "text": "Buttons: many buttons that wrap"
+        },
+        {
+          "id": "buttons-long-labels",
+          "depth": 3,
+          "text": "Buttons: long labels"
+        },
+        {
+          "id": "buttons-external-links-with-newtab",
+          "depth": 3,
+          "text": "Buttons: external links with newTab"
+        },
+        {
+          "id": "button-standalone-outside-a-group",
+          "depth": 3,
+          "text": "Button: standalone, outside a group"
+        },
+        {
+          "id": "buttons-standalone-buttons-back-to-back-no-group",
+          "depth": 3,
+          "text": "Buttons: standalone buttons back to back (no group)"
+        },
+        {
+          "id": "buttons-group-directly-after-a-paragraph",
+          "depth": 3,
+          "text": "Buttons: group directly after a paragraph"
+        },
+        {
+          "id": "buttons-non-button-markdown-inside-a-group",
+          "depth": 3,
+          "text": "Buttons: non-button Markdown inside a group"
+        },
+        {
+          "id": "badges-curated-resolvers",
+          "depth": 2,
+          "text": "Badges: Curated Resolvers"
+        },
+        {
+          "id": "badge-static",
+          "depth": 3,
+          "text": "Badge: static"
+        },
+        {
+          "id": "badge-npm-version-downloads-license",
+          "depth": 3,
+          "text": "Badge: npm version, downloads, license"
+        },
+        {
+          "id": "badge-github-workflow-release-license-stars",
+          "depth": 3,
+          "text": "Badge: GitHub workflow, release, license, stars"
+        },
+        {
+          "id": "badge-debian-and-apt-alias",
+          "depth": 3,
+          "text": "Badge: Debian and apt alias"
+        },
+        {
+          "id": "badge-path-and-src-escape-hatches",
+          "depth": 3,
+          "text": "Badge: path and src escape hatches"
+        },
+        {
+          "id": "badges-styles-and-query-attributes",
+          "depth": 2,
+          "text": "Badges: Styles And Query Attributes"
+        },
+        {
+          "id": "badge-every-style",
+          "depth": 3,
+          "text": "Badge: every style"
+        },
+        {
+          "id": "badge-logo-logocolor-labelcolor",
+          "depth": 3,
+          "text": "Badge: logo, logoColor, labelColor"
+        },
+        {
+          "id": "badge-custom-label-on-a-curated-badge",
+          "depth": 3,
+          "text": "Badge: custom label on a curated badge"
+        },
+        {
+          "id": "badge-alt-overrides-the-label",
+          "depth": 3,
+          "text": "Badge: alt overrides the label"
+        },
+        {
+          "id": "badge-links-and-newtab",
+          "depth": 3,
+          "text": "Badge: links and newTab"
+        },
+        {
+          "id": "badges-group-alignment",
+          "depth": 2,
+          "text": "Badges: Group Alignment"
+        },
+        {
+          "id": "badges-align-left",
+          "depth": 3,
+          "text": "Badges: align=\"left\""
+        },
+        {
+          "id": "badges-align-center",
+          "depth": 3,
+          "text": "Badges: align=\"center\""
+        },
+        {
+          "id": "badges-align-right",
+          "depth": 3,
+          "text": "Badges: align=\"right\""
+        },
+        {
+          "id": "badges-group-gap",
+          "depth": 2,
+          "text": "Badges: Group Gap"
+        },
+        {
+          "id": "badges-gap-sm",
+          "depth": 3,
+          "text": "Badges: gap=\"sm\""
+        },
+        {
+          "id": "badges-gap-md",
+          "depth": 3,
+          "text": "Badges: gap=\"md\""
+        },
+        {
+          "id": "badges-gap-lg",
+          "depth": 3,
+          "text": "Badges: gap=\"lg\""
+        },
+        {
+          "id": "badges-wrapping",
+          "depth": 2,
+          "text": "Badges: Wrapping"
+        },
+        {
+          "id": "badges-wrap-true-with-many-badges",
+          "depth": 3,
+          "text": "Badges: wrap=\"true\" with many badges"
+        },
+        {
+          "id": "badges-wrap-false-with-many-badges-should-not-wrap",
+          "depth": 3,
+          "text": "Badges: wrap=\"false\" with many badges (should not wrap)"
+        },
+        {
+          "id": "badges-center-gap-sm-wrap-true",
+          "depth": 3,
+          "text": "Badges: center, gap=\"sm\", wrap=\"true\""
+        },
+        {
+          "id": "badges-outside-a-group-and-inline",
+          "depth": 2,
+          "text": "Badges: Outside A Group And Inline"
+        },
+        {
+          "id": "badge-standalone-outside-a-group",
+          "depth": 3,
+          "text": "Badge: standalone, outside a group"
+        },
+        {
+          "id": "badge-standalone-directly-after-a-paragraph",
+          "depth": 3,
+          "text": "Badge: standalone directly after a paragraph"
+        },
+        {
+          "id": "badges-inline-markdown-images-in-a-paragraph",
+          "depth": 3,
+          "text": "Badges: inline Markdown images in a paragraph"
+        },
+        {
+          "id": "badges-a-row-of-markdown-image-badges-in-a-paragraph",
+          "depth": 3,
+          "text": "Badges: a row of Markdown image badges in a paragraph"
+        },
+        {
+          "id": "badges-and-buttons-together-readme-header",
+          "depth": 3,
+          "text": "Badges and buttons together (README header)"
+        }
+      ],
+      "links": [
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "https://payloadcms.com"
+        },
+        {
+          "kind": "directive",
+          "url": "https://github.com/valkyrianlabs/payload-markdown"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "https://www.npmjs.com/package/@valkyrianlabs/payload-markdown"
+        },
+        {
+          "kind": "directive",
+          "url": "https://github.com/valkyrianlabs/payload-markdown/actions"
+        },
+        {
+          "kind": "directive",
+          "url": "https://img.shields.io/badge/license-MIT-blue"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "https://img.shields.io/badge/link-same%20tab-blue"
+        },
+        {
+          "kind": "directive",
+          "url": "https://shields.io"
+        },
+        {
+          "kind": "directive",
+          "url": "https://img.shields.io/badge/link-new%20tab-blue"
+        },
+        {
+          "kind": "directive",
+          "url": "https://img.shields.io/badge/license-MIT-blue"
+        },
+        {
+          "kind": "directive",
+          "url": "https://img.shields.io/badge/license-MIT-blue"
+        },
+        {
+          "kind": "directive",
+          "url": "https://img.shields.io/badge/license-MIT-blue"
+        },
+        {
+          "kind": "directive",
+          "url": "https://img.shields.io/badge/license-MIT-blue"
+        },
+        {
+          "kind": "directive",
+          "url": "https://img.shields.io/badge/license-MIT-blue"
+        },
+        {
+          "kind": "directive",
+          "url": "https://img.shields.io/badge/license-MIT-blue"
+        },
+        {
+          "kind": "directive",
+          "url": "https://img.shields.io/badge/standalone-badge-blue"
+        },
+        {
+          "kind": "directive",
+          "url": "https://img.shields.io/badge/after-paragraph-orange"
+        },
+        {
+          "kind": "image",
+          "url": "https://img.shields.io/badge/license-MIT-blue"
+        },
+        {
+          "kind": "image",
+          "url": "https://img.shields.io/badge/types-TypeScript-3178c6"
+        },
+        {
+          "kind": "image",
+          "url": "https://img.shields.io/badge/status-stable-brightgreen"
+        },
+        {
+          "kind": "link",
+          "url": "https://www.npmjs.com/package/@valkyrianlabs/payload-markdown"
+        },
+        {
+          "kind": "image",
+          "url": "https://img.shields.io/npm/v/@valkyrianlabs/payload-markdown"
+        },
+        {
+          "kind": "link",
+          "url": "https://github.com/valkyrianlabs/payload-markdown"
+        },
+        {
+          "kind": "image",
+          "url": "https://img.shields.io/badge/license-MIT-blue"
+        },
+        {
+          "kind": "link",
+          "url": "https://github.com/valkyrianlabs/payload-markdown/actions"
+        },
+        {
+          "kind": "image",
+          "url": "https://img.shields.io/github/actions/workflow/status/valkyrianlabs/payload-markdown/deploy.yml"
+        },
+        {
+          "kind": "directive",
+          "url": "/posts"
+        },
+        {
+          "kind": "directive",
+          "url": "https://github.com/valkyrianlabs/payload-markdown"
+        }
+      ],
+      "text": "Buttons And Badges\n\nLink buttons (::button) and button groups (:::buttons) in every variant, size, icon position, alignment, gap, and stack mode; then Shields badges (::badge) and badge groups (:::badges) with every curated resolver, style, alignment, gap, and wrap mode. Only two icons exist in the dev pack: @fa-duotone/server and @fa-duotone/laptop.\n\nButtons: Variants\n\nButtons: every variant at the default size\n\nPrimary\n\nSecondary\n\nOutline\n\nGhost\n\nLink\n\nButtons: every variant with a left icon\n\nPrimary\n\nSecondary\n\nOutline\n\nGhost\n\nLink\n\nButtons: every variant with a right icon\n\nPrimary\n\nSecondary\n\nOutline\n\nGhost\n\nLink\n\nButtons: Sizes\n\nButtons: primary in sm, md, lg\n\nPrimary sm\n\nPrimary md\n\nPrimary lg\n\nButtons: secondary in sm, md, lg\n\nSecondary sm\n\nSecondary md\n\nSecondary lg\n\nButtons: outline in sm, md, lg\n\nOutline sm\n\nOutline md\n\nOutline lg\n\nButtons: ghost in sm, md, lg\n\nGhost sm\n\nGhost md\n\nGhost lg\n\nButtons: link in sm, md, lg\n\nLink sm\n\nLink md\n\nLink lg\n\nButtons: Icon-Only\n\nButtons: icon-only in every variant (ariaLabel)\n\nButtons: icon-only in every size\n\nButtons: Group Alignment\n\nButtons: align=\"left\"\n\nGet Started\n\nDocumentation\n\nGitHub\n\nButtons: align=\"center\"\n\nGet Started\n\nDocumentation\n\nGitHub\n\nButtons: align=\"right\"\n\nGet Started\n\nDocumentation\n\nGitHub\n\nButtons: Group Gap\n\nButtons: gap=\"sm\"\n\nGet Started\n\nDocumentation\n\nGitHub\n\nButtons: gap=\"md\"\n\nGet Started\n\nDocumentation\n\nGitHub\n\nButtons: gap=\"lg\"\n\nGet Started\n\nDocumentation\n\nGitHub\n\nButtons: Group Stacking\n\nResize to a phone width to compare mobile with never.\n\nButtons: stack=\"mobile\"\n\nGet Started\n\nDocumentation\n\nGitHub\n\nButtons: stack=\"always\"\n\nGet Started\n\nDocumentation\n\nGitHub\n\nButtons: stack=\"never\"\n\nGet Started\n\nDocumentation\n\nGitHub\n\nButtons: stack=\"always\" align=\"center\" gap=\"lg\"\n\nGet Started\n\nDocumentation\n\nGitHub\n\nButtons: stack=\"never\" align=\"right\" gap=\"sm\"\n\nGet Started\n\nDocumentation\n\nGitHub\n\nButtons: Other Cases\n\nButtons: many buttons that wrap\n\nButton 1\n\nButton 2\n\nButton 3\n\nButton 4\n\nButton 5\n\nButton 6\n\nButton 7\n\nButton 8\n\nButton 9\n\nButton 10\n\nButton 11\n\nButton 12\n\nButtons: long labels\n\nA deliberately long button label that may need to wrap\n\nAnother long secondary button label\n\nButtons: external links with newTab\n\nPayload CMS\n\nGitHub\n\nButton: standalone, outside a group\n\nStandalone primary\n\nButtons: standalone buttons back to back (no group)\n\nFirst standalone\n\nSecond standalone\n\nButtons: group directly after a paragraph\n\nA paragraph directly above a button group, to check the vertical gap.\n\nAfter a paragraph\n\nA paragraph directly below a button group.\n\nButtons: non-button Markdown inside a group\n\nPrimary\n\nSecondary\n\nA plain paragraph inside the group renders normally.\n\nBadges: Curated Resolvers\n\nBadge: static\n\ndocs ready\n\nlicense MIT\n\nstatus stable\n\nBadge: npm version, downloads, license\n\nnpm version\n\nnpm downloads (weekly)\n\nnpm downloads (monthly)\n\nnpm downloads (yearly)\n\nnpm downloads (total)\n\nnpm license\n\nBadge: GitHub workflow, release, license, stars\n\nbuild\n\nrelease\n\nGitHub license\n\nstars\n\nBadge: Debian and apt alias\n\ndebian curl\n\napt git\n\nBadge: path and src escape hatches\n\ncoverage\n\nlicense from src\n\nBadges: Styles And Query Attributes\n\nBadge: every style\n\nstyle flat\n\nstyle flat-square\n\nstyle plastic\n\nstyle for-the-badge\n\nstyle social\n\nBadge: logo, logoColor, labelColor\n\nGitHub logo\n\nnpm logo\n\nTypeScript\n\nBadge: custom label on a curated badge\n\npackage version\n\nBadge: alt overrides the label\n\nvisible label\n\nBadge: links and newTab\n\nlinked badge\n\nnew tab badge\n\nBadges: Group Alignment\n\nBadges: align=\"left\"\n\nlicense\n\nstatus\n\nnpm\n\nBadges: align=\"center\"\n\nlicense\n\nstatus\n\nnpm\n\nBadges: align=\"right\"\n\nlicense\n\nstatus\n\nnpm\n\nBadges: Group Gap\n\nBadges: gap=\"sm\"\n\nlicense\n\nstatus\n\nnpm\n\nBadges: gap=\"md\"\n\nlicense\n\nstatus\n\nnpm\n\nBadges: gap=\"lg\"\n\nlicense\n\nstatus\n\nnpm\n\nBadges: Wrapping\n\nBadges: wrap=\"true\" with many badges\n\ntypescript\n\nreact\n\nnextdotjs\n\ntailwindcss\n\nmarkdown\n\ngithub\n\nnpm\n\npnpm\n\ndocker\n\nnode.js\n\nvercel\n\neslint\n\nprettier\n\nvitest\n\nplaywright\n\npostgresql\n\nBadges: wrap=\"false\" with many badges (should not wrap)\n\ntypescript\n\nreact\n\nnextdotjs\n\ntailwindcss\n\nmarkdown\n\ngithub\n\nnpm\n\npnpm\n\ndocker\n\nnode.js\n\nvercel\n\neslint\n\nprettier\n\nvitest\n\nplaywright\n\npostgresql\n\nBadges: center, gap=\"sm\", wrap=\"true\"\n\ntypescript\n\nreact\n\nnextdotjs\n\ntailwindcss\n\nmarkdown\n\ngithub\n\nnpm\n\npnpm\n\ndocker\n\nnode.js\n\nvercel\n\neslint\n\nprettier\n\nvitest\n\nplaywright\n\npostgresql\n\nBadges: Outside A Group And Inline\n\nBadge: standalone, outside a group\n\nstandalone\n\nBadge: standalone directly after a paragraph\n\nA paragraph with a standalone badge on the very next line.\n\nafter paragraph\n\nBadges: inline Markdown images in a paragraph\n\n::badge is a leaf directive and must start its own line. To put a badge inside running text, use a normal Markdown image: this project is license MIT licensed, ships types TypeScript types, and is currently status stable for production use. The line height of the surrounding text should not jump around the images.\n\nBadges: a row of Markdown image badges in a paragraph\n\nnpm license build\n\nBadges and buttons together (README header)\n\nnpm\n\nlicense\n\nbuild\n\nGet Started\n\nGitHub",
+      "warnings": [
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\".",
+        "Unknown icon pack \"fa-duotone\"."
+      ]
+    }
+  },
+  "source": "dev/demos/buttons-badges.md"
+}

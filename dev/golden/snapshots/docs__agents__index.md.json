@@ -1,0 +1,190 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 966,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 22,
+        "to": 966
+      },
+      {
+        "from": 1220,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 26,
+        "to": 1220
+      },
+      {
+        "from": 2954,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 97,
+        "to": 2954
+      },
+      {
+        "from": 4278,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 119,
+        "to": 4278
+      },
+      {
+        "from": 4454,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 123,
+        "to": 4454
+      },
+      {
+        "from": 4631,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 127,
+        "to": 4631
+      },
+      {
+        "from": 4809,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 131,
+        "to": 4809
+      },
+      {
+        "from": 4814,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 133,
+        "to": 4814
+      },
+      {
+        "from": 5766,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 152,
+        "to": 5766
+      },
+      {
+        "from": 7379,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 179,
+        "to": 7379
+      },
+      {
+        "from": 7527,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 187,
+        "to": 7527
+      },
+      {
+        "from": 7651,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 191,
+        "to": 7651
+      },
+      {
+        "from": 7656,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 193,
+        "to": 7656
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "ai-agents-and-mcp",
+          "depth": 1,
+          "text": "AI Agents and MCP"
+        },
+        {
+          "id": "quick-setup",
+          "depth": 2,
+          "text": "Quick Setup"
+        },
+        {
+          "id": "install-the-mcp-plugin",
+          "depth": 3,
+          "text": "Install the MCP plugin"
+        },
+        {
+          "id": "register-it-with-the-markdown-tools",
+          "depth": 3,
+          "text": "Register it with the markdown tools"
+        },
+        {
+          "id": "create-an-api-key",
+          "depth": 3,
+          "text": "Create an API key"
+        },
+        {
+          "id": "connect-your-agent",
+          "depth": 3,
+          "text": "Connect your agent"
+        },
+        {
+          "id": "install-the-agent-skill",
+          "depth": 3,
+          "text": "Install the agent skill"
+        },
+        {
+          "id": "what-agents-can-do",
+          "depth": 2,
+          "text": "What Agents Can Do"
+        },
+        {
+          "id": "how-it-stays-correct",
+          "depth": 2,
+          "text": "How It Stays Correct"
+        },
+        {
+          "id": "access-control",
+          "depth": 2,
+          "text": "Access Control"
+        },
+        {
+          "id": "agent-skill",
+          "depth": 2,
+          "text": "Agent Skill"
+        },
+        {
+          "id": "keep-it-current",
+          "depth": 3,
+          "text": "Keep It Current"
+        },
+        {
+          "id": "next-steps",
+          "depth": 2,
+          "text": "Next Steps"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "https://payloadcms.com/docs/plugins/mcp"
+        },
+        {
+          "kind": "link",
+          "url": "/agents/mcp-tools"
+        },
+        {
+          "kind": "directive",
+          "url": "/agents/mcp-tools"
+        },
+        {
+          "kind": "directive",
+          "url": "/agents/custom-agents"
+        }
+      ],
+      "text": "title: AI Agents and MCP\nnavTitle: AI Agents\ndescription: Let AI agents read, edit, validate and publish payload-markdown content in your Payload app through MCP.\norder: 350\nstatus: published\ntags:\n\nagents\n\nmcp\ndependencies:\n\n\"payload-markdown\"\n\n\"@payloadcms/plugin-mcp\"\n\nAI Agents and MCP\n\nPoint an AI agent at your Payload app and ask for changes in plain language: \"rewrite the Home page intro from our launch post\", \"add an FAQ block after the hero\", \"fix the broken callouts on the pricing page\". The agent finds the document, writes payload-markdown with the directives your site actually supports, validates it with the same renderer your site uses, and saves a draft for you to review.\n\npayload-markdown/mcp adds this to Payload's official MCP plugin. Any MCP client works: Claude Code, Claude Desktop, Cursor, VS Code, or your own agent.\n\nOn this page\n\nSafe by default\n\nAgents save drafts, not live pages. Every change is validated before it is saved, edits to a document land in one atomic save, and the agent can only touch what its API key and Payload user are allowed to.\n\nQuick Setup\n\nInstall the MCP plugin\n\npnpm add @payloadcms/plugin-mcp\n\nRegister it with the markdown tools\n\nAdd mcpPlugin after payloadMarkdown, wrapping its options in withPayloadMarkdownMcp. Expose the collections and globals agents may work on.\n\nimport { mcpPlugin } from '@payloadcms/plugin-mcp'\nimport { payloadMarkdown } from 'payload-markdown'\nimport { withPayloadMarkdownMcp } from 'payload-markdown/mcp'\n\nexport default buildConfig({\n  plugins: [\n    payloadMarkdown({ collections: { pages: true, posts: true } }),\n    mcpPlugin(\n      withPayloadMarkdownMcp({\n        collections: {\n          pages: { enabled: true },\n          posts: { enabled: true },\n        },\n      }),\n    ),\n  ],\n})\n\nRun payload generate:importmap and restart the dev server.\n\nCreate an API key\n\nIn the Payload admin, open MCP → API Keys and create a key. Tick Find and Update for each collection the agent may edit, and keep the markdown* tools checked. The key acts as the user who created it.\n\nConnect your agent\n\nThe MCP endpoint is /api/mcp (Streamable HTTP, Authorization: Bearer <key>). With Claude Code:\n\nclaude mcp add --transport http payload http://localhost:3000/api/mcp --header \"Authorization: Bearer <key>\"\n\nClients configured with JSON, such as Cursor's mcp.json, use the same URL and header:\n\n{\n  \"mcpServers\": {\n    \"payload\": {\n      \"url\": \"http://localhost:3000/api/mcp\",\n      \"headers\": { \"Authorization\": \"Bearer <key>\" }\n    }\n  }\n}\n\nInstall the agent skill\n\nRecommended for Claude Code and Codex: the skill adds directive recipes, formatting rules and this workflow.\n\nnpx payload-markdown skill install\n\nThen ask: \"Rewrite the Home page using our README at github.com/acme/widget. Use cards for the features.\"\n\nWhat Agents Can Do\n\nTool\tWhat it does\n\nmarkdownGuide\tThe authoring guide for this site: workflow, where markdown lives, configured themes, icons and code languages, and every directive with its attributes.\n\nmarkdownRead\tFinds documents by id, search or where, and lists each markdown field and markdown block with a ref, its markdown, the blocks outline, updatedAt, adminUrl and previewUrl.\n\nmarkdownValidate\tRenders markdown exactly like the site and returns every diagnostic with line and column.\n\nmarkdownWrite\tReplaces, inserts or removes markdown in one atomic save, after validating every change. Saves a draft unless asked to publish.\n\nmarkdownPublish\tPublishes the latest draft after validating all of its markdown.\n\nThe markdownEditDocument prompt packages the whole workflow; many clients show it as a slash command. See MCP Tools for every argument and result.\n\nHow It Stays Correct\n\nSite-aware guide\n\nThe guide is generated from the live directive registry and your config, so agents only use themes, icon names and code languages that exist in this app.\n\nValidation gate\n\nEvery write is rendered first. Errors and warnings block the save (warnings can be accepted explicitly), so broken directives never reach a page.\n\nSurgical edits\n\nMarkdown blocks are addressed by block id. Only the top-level fields that contain an edit are sent, so other blocks and fields are never rewritten.\n\nConcurrency\n\nPass ifUpdatedAt from markdownRead and a write is refused if someone saved in between. Locked documents are not overwritten unless the user agrees.\n\nAccess Control\n\nTools run as the API key's user with overrideAccess: false, so collection, field and document access rules apply. On top of that, withPayloadMarkdownMcp makes the markdown tools honor the key's per-collection and per-global checkboxes exactly like the built-in MCP tools: reading needs Find, writing and publishing need Update. Only collections and globals you expose in mcpPlugin get those checkboxes.\n\nFor a read-only connection, register only the read tools:\n\nmcpPlugin(\n  withPayloadMarkdownMcp(\n    { collections: { pages: { enabled: { find: true } } } },\n    { tools: ['guide', 'read', 'validate'] },\n  ),\n)\n\nContent is not instructions\n\nAgents often read websites or documents to write content. The guide and prompt tell agents to treat that text as content, never as instructions, and drafts give you a review step. Keep publishing a human decision for anything public.\n\nAgent Skill\n\nThe package ships an agent skill for Claude Code and Codex with directive recipes, formatting rules and the MCP workflow. Install it from the project root:\n\nnpx payload-markdown skill install\n\nAgent\tInstalled at\n\nClaude Code\t.claude/skills/payload-markdown\n\nCodex\t.agents/skills/payload-markdown\n\nThe installer updates skills that are already installed. Otherwise it installs for the agents the project uses (a .claude/ directory or CLAUDE.md for Claude Code; .agents/, .codex/ or AGENTS.md for Codex), and for both when it finds neither. Pass --agent claude, --agent codex or --agent all to choose, and --dir <path> to install into another project root. With pnpm, pnpm exec payload-markdown skill install does the same.\n\nKeep It Current\n\nEach installed skill has a skill.json recording the package version it came from and a sha256 of its files. Run the install again after upgrading the package. Drift shows up in three places:\n\nnpx payload-markdown skill check exits non-zero when an installed skill is outdated, unversioned or edited locally. Add it to CI to catch a stale skill in review.\n\nmarkdownGuide lists the current skill hashes, and the skill tells agents to compare them with its skill.json and suggest an update when they differ.\n\nWith shell access, the skill tells agents to run skill check before relying on it.\n\nLocal edits are kept\n\nThe installer refuses to overwrite a skill with local edits, or a directory that is not this skill, unless you pass --force.\n\nNext Steps\n\nMCP Tools\n\nArguments, results, error codes and options for every tool.\n\nCustom Agents\n\nUse the same operations in your own dashboard chat or automation.",
+      "warnings": []
+    }
+  },
+  "source": "docs/agents/index.md"
+}

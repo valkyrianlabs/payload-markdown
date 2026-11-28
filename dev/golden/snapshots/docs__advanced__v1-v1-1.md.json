@@ -1,0 +1,84 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 1629,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 79,
+        "to": 1629
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "v1-0-0-to-v1-1-0",
+          "depth": 1,
+          "text": "v1.0.0 To v1.1.0"
+        },
+        {
+          "id": "summary",
+          "depth": 2,
+          "text": "Summary"
+        },
+        {
+          "id": "what-changed",
+          "depth": 2,
+          "text": "What Changed"
+        },
+        {
+          "id": "who-is-affected",
+          "depth": 2,
+          "text": "Who Is Affected"
+        },
+        {
+          "id": "migration-steps",
+          "depth": 2,
+          "text": "Migration Steps"
+        },
+        {
+          "id": "back-up-data",
+          "depth": 3,
+          "text": "Back Up Data"
+        },
+        {
+          "id": "test-locally",
+          "depth": 3,
+          "text": "Test Locally"
+        },
+        {
+          "id": "open-a-markdown-block",
+          "depth": 3,
+          "text": "Open A Markdown Block"
+        },
+        {
+          "id": "reconcile-if-prompted",
+          "depth": 3,
+          "text": "Reconcile If Prompted"
+        },
+        {
+          "id": "repeat",
+          "depth": 3,
+          "text": "Repeat"
+        },
+        {
+          "id": "result",
+          "depth": 2,
+          "text": "Result"
+        },
+        {
+          "id": "newer-config-migration",
+          "depth": 2,
+          "text": "Newer Config Migration"
+        }
+      ],
+      "links": [],
+      "text": "title: v1.0.0 To v1.1.0\nnavTitle: v1.0 to v1.1\ndescription: Migrate older Markdown block code parameter fields removed after v1.0.0.\norder: 430\nstatus: published\ntags:\n\nadvanced\n\nmigrations\n\nv1.0.0 To v1.1.0\n\nSummary\n\nThis release simplified code block configuration and removed legacy fields that are no longer used by the renderer.\n\nA small schema reconciliation may be required if you previously customized code block behavior inside stored block config.\n\nWhat Changed\n\nRemoved fields:\n\nprettyCodeBlocks\n\nhighlightLines\n\nReplaced by:\n\nenhancedCodeBlocks\n\nenhancedCodeBlocks is now also a deprecated config alias in the newer public API. For current plugin configuration, prefer:\n\npayloadMarkdown({\n  code: {\n    enhanced: true,\n  },\n})\n\nWho Is Affected\n\nYou are only affected if:\n\nyou customized Markdown block config, and\n\nyou used prettyCodeBlocks or highlightLines\n\nIf you did not modify code block settings, no action is required.\n\nMigration Steps\n\nBack Up Data\n\nBack up production data before applying schema migrations or accepting field reconciliation prompts.\n\nTest Locally\n\nRun the app in development mode against a local or backup database.\n\nOpen A Markdown Block\n\nOpen a page or post that uses Markdown block config.\n\nReconcile If Prompted\n\nIf Payload prompts you to reconcile fields, replace prettyCodeBlocks with enhancedCodeBlocks and remove highlightLines.\n\nRepeat\n\nRepeat for additional instances if Payload reports more stored block configs.\n\nResult\n\nAfter completing these steps:\n\nyour schema is aligned with v1.1.0\n\ncode block rendering behaves as expected\n\nlegacy removed fields are gone from stored block config\n\nNewer Config Migration\n\nFor current plugin configuration, migrate from config.options to top-level or collection-level code:\n\npayloadMarkdown({\n  code: {\n    enhanced: true,\n    lineNumbers: true,\n    shikiTheme: 'github-dark',\n  },\n})",
+      "warnings": []
+    }
+  },
+  "source": "docs/advanced/v1-v1-1.md"
+}

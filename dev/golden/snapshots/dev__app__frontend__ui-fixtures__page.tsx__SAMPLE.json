@@ -1,0 +1,188 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 92,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 7,
+        "to": 92
+      },
+      {
+        "from": 214,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 13,
+        "to": 214
+      },
+      {
+        "from": 268,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 17,
+        "to": 268
+      },
+      {
+        "from": 273,
+        "kind": "widget",
+        "label": "endcards",
+        "line": 19,
+        "to": 273
+      },
+      {
+        "from": 333,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 23,
+        "to": 333
+      },
+      {
+        "from": 393,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 27,
+        "to": 393
+      },
+      {
+        "from": 477,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 31,
+        "to": 477
+      },
+      {
+        "from": 546,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 35,
+        "to": 546
+      },
+      {
+        "from": 612,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 39,
+        "to": 612
+      },
+      {
+        "from": 681,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 43,
+        "to": 681
+      },
+      {
+        "from": 731,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 49,
+        "to": 731
+      },
+      {
+        "from": 774,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 53,
+        "to": 774
+      },
+      {
+        "from": 817,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 57,
+        "to": 817
+      },
+      {
+        "from": 822,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 59,
+        "to": 822
+      },
+      {
+        "from": 912,
+        "kind": "widget",
+        "label": "enddetails",
+        "line": 67,
+        "to": 912
+      },
+      {
+        "from": 1039,
+        "kind": "widget",
+        "label": "endsteps",
+        "line": 79,
+        "to": 1039
+      },
+      {
+        "from": 1380,
+        "kind": "widget",
+        "label": "endbuttons",
+        "line": 95,
+        "to": 1380
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [
+        {
+          "id": "fixture-heading",
+          "depth": 2,
+          "text": "Fixture heading"
+        },
+        {
+          "id": "step-title",
+          "depth": 3,
+          "text": "Step title"
+        },
+        {
+          "id": "second-step",
+          "depth": 3,
+          "text": "Second step"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "#body"
+        },
+        {
+          "kind": "directive",
+          "url": "#card"
+        },
+        {
+          "kind": "link",
+          "url": "#card-link"
+        },
+        {
+          "kind": "link",
+          "url": "#callout"
+        },
+        {
+          "kind": "directive",
+          "url": "#primary"
+        },
+        {
+          "kind": "directive",
+          "url": "#secondary"
+        },
+        {
+          "kind": "directive",
+          "url": "#outline"
+        },
+        {
+          "kind": "directive",
+          "url": "#ghost"
+        },
+        {
+          "kind": "directive",
+          "url": "#link"
+        }
+      ],
+      "text": "Fixture heading\n\nBody paragraph with a body link and inline code.\n\nCard title\n\nCard body with a card link.\n\nCyan card\n\nCyan body text.\n\nNote title\n\nNote body text.\n\nInfo title\n\nInfo body text.\n\nTip title\n\nTip body with a callout link.\n\nWarning title\n\nWarning body text.\n\nDanger title\n\nDanger body text.\n\nSuccess title\n\nSuccess body text.\n\nFirst tab\n\nFirst panel text.\n\nSecond tab\n\nSecond panel text.\n\nOff\n\nDisabled panel.\n\nDetails summary\n\nDetails body text.\n\necho nested\n\nStep title\n\nStep body text.\n\nSecond step\n\nSecond step text.\n\nColumn\tValue\n\nCell\t1\n\npnpm add payload-markdown\n\nPrimary\n\nSecondary\n\nOutline\n\nGhost\n\nLink",
+      "warnings": []
+    }
+  },
+  "source": "dev/app/(frontend)/ui-fixtures/page.tsx#SAMPLE"
+}
