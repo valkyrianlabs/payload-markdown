@@ -228,6 +228,11 @@ export type LayoutDirectiveDefinition<Name extends string = string, Kind extends
     node: ContainerDirective,
     context: LayoutDirectiveTransformContext,
   ) => void
+  /**
+   * Extra sentence for an "Unknown theme" diagnostic, for a value that is
+   * likely a mix-up (a callout variant given as its theme, say).
+   */
+  unknownThemeHint?: (attribute: string, value: string) => string | undefined
   validateAttributes?: (context: DirectiveValidationContext) => string[]
   validateMdast?: (node: ContainerDirective) => string[]
 }

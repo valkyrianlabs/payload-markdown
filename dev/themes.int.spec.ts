@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { compileMarkdown } from '../src/core/renderMarkdown'
+import { lintMarkdownDirectives } from '../src/directives/diagnostics'
 import { getDirectiveThemeNames, mergeMarkdownDirectiveThemes } from '../src/directives/themes'
 
 describe('CORE-17: directive theme merging and fallbacks', () => {
@@ -90,5 +91,37 @@ Explicit themed cell.
     expect(result.warnings).toEqual([])
     expect(result.html.match(/vl-md-cell--theme-panel/g)).toHaveLength(3)
     expect(result.html.match(/vl-md-cell--theme-default/g)).toHaveLength(1)
+  })
+})
+
+describe('callout variant given as a theme', () => {
+  const hint = (variant: string) =>
+    `Unknown theme "${variant}" on "callout". Falling back to "soft". "${variant}" is a callout variant; use variant="${variant}".`
+
+  it('says so in the unknown-theme diagnostic, in the renderer and the editor alike', async () => {
+    const markdown = ':::callout{theme="warning"}\nCareful.\n:::'
+    const rendered = await compileMarkdown(markdown)
+
+    expect(rendered.warnings).toEqual([hint('warning')])
+    expect(lintMarkdownDirectives(markdown).map((diagnostic) => diagnostic.message)).toEqual([hint('warning')])
+  })
+
+  it('still renders with the fallback theme and the default variant', async () => {
+    const withTheme = await compileMarkdown(':::callout{theme="warning"}\nCareful.\n:::')
+    const plain = await compileMarkdown(':::callout\nCareful.\n:::')
+
+    expect(withTheme.html).toBe(plain.html)
+    expect(withTheme.html).toContain('data-variant="note"')
+  })
+
+  it('keeps the plain message for other unknown themes and for configured themes named like a variant', async () => {
+    const other = await compileMarkdown(':::callout{theme="loud"}\nx\n:::')
+    const configured = await compileMarkdown(':::callout{theme="warning"}\nx\n:::', {
+      themes: { callout: [{ name: 'warning', classes: 'brand-warning' }] },
+    })
+
+    expect(other.warnings).toEqual(['Unknown theme "loud" on "callout". Falling back to "soft".'])
+    expect(configured.warnings).toEqual([])
+    expect(configured.html).toContain('brand-warning')
   })
 })

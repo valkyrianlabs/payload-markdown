@@ -214,21 +214,21 @@
       {
         "from": 1061,
         "line": 59,
-        "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+        "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
         "severity": "warning",
         "to": 1088
       },
       {
         "from": 1134,
         "line": 63,
-        "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
+        "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\". \"info\" is a callout variant; use variant=\"info\".",
         "severity": "warning",
         "to": 1187
       },
       {
         "from": 1296,
         "line": 71,
-        "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+        "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\". \"note\" is a callout variant; use variant=\"note\".",
         "severity": "warning",
         "to": 1320
       },
@@ -1013,7 +1013,7 @@
           "column": 1
         },
         {
-          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
           "severity": "warning",
           "source": "theme",
           "line": 59,
@@ -1021,7 +1021,7 @@
           "code": "unknown-theme"
         },
         {
-          "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\". \"info\" is a callout variant; use variant=\"info\".",
           "severity": "warning",
           "source": "theme",
           "line": 63,
@@ -1029,7 +1029,7 @@
           "code": "unknown-theme"
         },
         {
-          "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\". \"note\" is a callout variant; use variant=\"note\".",
           "severity": "warning",
           "source": "theme",
           "line": 71,
@@ -1400,9 +1400,9 @@
         "Duplicate tab value \"same\" in \"tabs\".",
         "Directive \"cards\" with linkScope=\"section\" ignores child \"card\" link overrides.",
         "Directive \"toc\" contains authored content; it is rendered after the generated table of contents. Close \":::toc\" with \":::\" on the next line.",
-        "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
-        "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
-        "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+        "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
+        "Unknown theme \"info\" on \"callout\". Falling back to \"soft\". \"info\" is a callout variant; use variant=\"info\".",
+        "Unknown theme \"note\" on \"callout\". Falling back to \"soft\". \"note\" is a callout variant; use variant=\"note\".",
         "Unknown theme \"loud\" on \"callout\". Falling back to \"soft\".",
         "Unknown theme \"Warning\" on \"callout\". Falling back to \"soft\".",
         "Unknown theme \"nope\" on \"section\". Falling back to \"default\".",
@@ -2018,28 +2018,28 @@
       {
         "from": 1061,
         "line": 59,
-        "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+        "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
         "severity": "warning",
         "to": 1088
       },
       {
         "from": 1134,
         "line": 63,
-        "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
+        "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\". \"info\" is a callout variant; use variant=\"info\".",
         "severity": "warning",
         "to": 1187
       },
       {
         "from": 1247,
         "line": 67,
-        "message": "Unknown theme \"danger\" on \"callout\". Falling back to \"soft\".",
+        "message": "Unknown theme \"danger\" on \"callout\". Falling back to \"soft\". \"danger\" is a callout variant; use variant=\"danger\".",
         "severity": "warning",
         "to": 1273
       },
       {
         "from": 1296,
         "line": 71,
-        "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+        "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\". \"note\" is a callout variant; use variant=\"note\".",
         "severity": "warning",
         "to": 1320
       },
@@ -2796,7 +2796,7 @@
           "column": 1
         },
         {
-          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
           "severity": "warning",
           "source": "theme",
           "line": 59,
@@ -2804,7 +2804,7 @@
           "code": "unknown-theme"
         },
         {
-          "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\". \"info\" is a callout variant; use variant=\"info\".",
           "severity": "warning",
           "source": "theme",
           "line": 63,
@@ -2812,7 +2812,7 @@
           "code": "unknown-theme"
         },
         {
-          "message": "Unknown theme \"danger\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"danger\" on \"callout\". Falling back to \"soft\". \"danger\" is a callout variant; use variant=\"danger\".",
           "severity": "warning",
           "source": "theme",
           "line": 67,
@@ -2820,7 +2820,7 @@
           "code": "unknown-theme"
         },
         {
-          "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\". \"note\" is a callout variant; use variant=\"note\".",
           "severity": "warning",
           "source": "theme",
           "line": 71,
@@ -3216,10 +3216,10 @@
         "Duplicate tab value \"same\" in \"tabs\".",
         "Directive \"cards\" with linkScope=\"section\" ignores child \"card\" link overrides.",
         "Directive \"toc\" contains authored content; it is rendered after the generated table of contents. Close \":::toc\" with \":::\" on the next line.",
-        "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
-        "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
-        "Unknown theme \"danger\" on \"callout\". Falling back to \"soft\".",
-        "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+        "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
+        "Unknown theme \"info\" on \"callout\". Falling back to \"soft\". \"info\" is a callout variant; use variant=\"info\".",
+        "Unknown theme \"danger\" on \"callout\". Falling back to \"soft\". \"danger\" is a callout variant; use variant=\"danger\".",
+        "Unknown theme \"note\" on \"callout\". Falling back to \"soft\". \"note\" is a callout variant; use variant=\"note\".",
         "Unknown theme \"loud\" on \"callout\". Falling back to \"soft\".",
         "Unknown theme \"Warning\" on \"callout\". Falling back to \"soft\".",
         "Unknown theme \"nope\" on \"section\". Falling back to \"default\".",

@@ -169,6 +169,13 @@ export const calloutDirective = defineDirective({
   themeAttributes: {
     theme: 'callout',
   },
+  // `theme` picks the surface and `variant` the colour; a variant name given
+  // as the theme is a common mix-up. It still falls back like any unknown theme.
+  unknownThemeHint(attribute, value) {
+    return attribute === 'theme' && isCalloutVariant(value)
+      ? `"${value}" is a callout variant; use variant="${value}".`
+      : undefined
+  },
   validateAttributes({ attributes }) {
     const warnings: string[] = []
 

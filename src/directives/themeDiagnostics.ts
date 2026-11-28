@@ -25,9 +25,10 @@ export function getUnknownThemeDiagnostics(
     if (hasDirectiveTheme(groupName, value, themes)) continue
 
     const label = attribute === 'theme' ? 'theme' : attribute
+    const hint = definition.unknownThemeHint?.(attribute, value)
 
     diagnostics.push(
-      `Unknown ${label} "${value}" on "${definition.name}". Falling back to "${getDirectiveFallbackThemeName(groupName, themes)}".`,
+      `Unknown ${label} "${value}" on "${definition.name}". Falling back to "${getDirectiveFallbackThemeName(groupName, themes)}".${hint ? ` ${hint}` : ''}`,
     )
   }
 

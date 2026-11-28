@@ -2335,42 +2335,42 @@
         {
           "from": 0,
           "line": 1,
-          "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\". \"note\" is a callout variant; use variant=\"note\".",
           "severity": "warning",
           "to": 30
         },
         {
           "from": 42,
           "line": 5,
-          "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\". \"info\" is a callout variant; use variant=\"info\".",
           "severity": "warning",
           "to": 72
         },
         {
           "from": 84,
           "line": 9,
-          "message": "Unknown theme \"tip\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"tip\" on \"callout\". Falling back to \"soft\". \"tip\" is a callout variant; use variant=\"tip\".",
           "severity": "warning",
           "to": 112
         },
         {
           "from": 124,
           "line": 13,
-          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
           "severity": "warning",
           "to": 160
         },
         {
           "from": 172,
           "line": 17,
-          "message": "Unknown theme \"danger\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"danger\" on \"callout\". Falling back to \"soft\". \"danger\" is a callout variant; use variant=\"danger\".",
           "severity": "warning",
           "to": 206
         },
         {
           "from": 218,
           "line": 21,
-          "message": "Unknown theme \"success\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"success\" on \"callout\". Falling back to \"soft\". \"success\" is a callout variant; use variant=\"success\".",
           "severity": "warning",
           "to": 254
         }
@@ -2378,7 +2378,7 @@
       "render": {
         "diagnostics": [
           {
-            "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+            "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\". \"note\" is a callout variant; use variant=\"note\".",
             "severity": "warning",
             "source": "theme",
             "line": 1,
@@ -2386,7 +2386,7 @@
             "code": "unknown-theme"
           },
           {
-            "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
+            "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\". \"info\" is a callout variant; use variant=\"info\".",
             "severity": "warning",
             "source": "theme",
             "line": 5,
@@ -2394,7 +2394,7 @@
             "code": "unknown-theme"
           },
           {
-            "message": "Unknown theme \"tip\" on \"callout\". Falling back to \"soft\".",
+            "message": "Unknown theme \"tip\" on \"callout\". Falling back to \"soft\". \"tip\" is a callout variant; use variant=\"tip\".",
             "severity": "warning",
             "source": "theme",
             "line": 9,
@@ -2402,7 +2402,7 @@
             "code": "unknown-theme"
           },
           {
-            "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+            "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
             "severity": "warning",
             "source": "theme",
             "line": 13,
@@ -2410,7 +2410,7 @@
             "code": "unknown-theme"
           },
           {
-            "message": "Unknown theme \"danger\" on \"callout\". Falling back to \"soft\".",
+            "message": "Unknown theme \"danger\" on \"callout\". Falling back to \"soft\". \"danger\" is a callout variant; use variant=\"danger\".",
             "severity": "warning",
             "source": "theme",
             "line": 17,
@@ -2418,7 +2418,7 @@
             "code": "unknown-theme"
           },
           {
-            "message": "Unknown theme \"success\" on \"callout\". Falling back to \"soft\".",
+            "message": "Unknown theme \"success\" on \"callout\". Falling back to \"soft\". \"success\" is a callout variant; use variant=\"success\".",
             "severity": "warning",
             "source": "theme",
             "line": 21,
@@ -2432,12 +2432,12 @@
         "links": [],
         "text": "note\n\nBody.\n\ninfo\n\nBody.\n\ntip\n\nBody.\n\nwarning\n\nBody.\n\ndanger\n\nBody.\n\nsuccess\n\nBody.",
         "warnings": [
-          "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
-          "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
-          "Unknown theme \"tip\" on \"callout\". Falling back to \"soft\".",
-          "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
-          "Unknown theme \"danger\" on \"callout\". Falling back to \"soft\".",
-          "Unknown theme \"success\" on \"callout\". Falling back to \"soft\"."
+          "Unknown theme \"note\" on \"callout\". Falling back to \"soft\". \"note\" is a callout variant; use variant=\"note\".",
+          "Unknown theme \"info\" on \"callout\". Falling back to \"soft\". \"info\" is a callout variant; use variant=\"info\".",
+          "Unknown theme \"tip\" on \"callout\". Falling back to \"soft\". \"tip\" is a callout variant; use variant=\"tip\".",
+          "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
+          "Unknown theme \"danger\" on \"callout\". Falling back to \"soft\". \"danger\" is a callout variant; use variant=\"danger\".",
+          "Unknown theme \"success\" on \"callout\". Falling back to \"soft\". \"success\" is a callout variant; use variant=\"success\"."
         ]
       }
     },
@@ -2446,35 +2446,35 @@
         {
           "from": 0,
           "line": 1,
-          "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\". \"note\" is a callout variant; use variant=\"note\".",
           "severity": "warning",
           "to": 30
         },
         {
           "from": 42,
           "line": 5,
-          "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\". \"info\" is a callout variant; use variant=\"info\".",
           "severity": "warning",
           "to": 72
         },
         {
           "from": 84,
           "line": 9,
-          "message": "Unknown theme \"tip\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"tip\" on \"callout\". Falling back to \"soft\". \"tip\" is a callout variant; use variant=\"tip\".",
           "severity": "warning",
           "to": 112
         },
         {
           "from": 124,
           "line": 13,
-          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
           "severity": "warning",
           "to": 160
         },
         {
           "from": 218,
           "line": 21,
-          "message": "Unknown theme \"success\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"success\" on \"callout\". Falling back to \"soft\". \"success\" is a callout variant; use variant=\"success\".",
           "severity": "warning",
           "to": 254
         }
@@ -2482,7 +2482,7 @@
       "render": {
         "diagnostics": [
           {
-            "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
+            "message": "Unknown theme \"note\" on \"callout\". Falling back to \"soft\". \"note\" is a callout variant; use variant=\"note\".",
             "severity": "warning",
             "source": "theme",
             "line": 1,
@@ -2490,7 +2490,7 @@
             "code": "unknown-theme"
           },
           {
-            "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
+            "message": "Unknown theme \"info\" on \"callout\". Falling back to \"soft\". \"info\" is a callout variant; use variant=\"info\".",
             "severity": "warning",
             "source": "theme",
             "line": 5,
@@ -2498,7 +2498,7 @@
             "code": "unknown-theme"
           },
           {
-            "message": "Unknown theme \"tip\" on \"callout\". Falling back to \"soft\".",
+            "message": "Unknown theme \"tip\" on \"callout\". Falling back to \"soft\". \"tip\" is a callout variant; use variant=\"tip\".",
             "severity": "warning",
             "source": "theme",
             "line": 9,
@@ -2506,7 +2506,7 @@
             "code": "unknown-theme"
           },
           {
-            "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+            "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
             "severity": "warning",
             "source": "theme",
             "line": 13,
@@ -2514,7 +2514,7 @@
             "code": "unknown-theme"
           },
           {
-            "message": "Unknown theme \"success\" on \"callout\". Falling back to \"soft\".",
+            "message": "Unknown theme \"success\" on \"callout\". Falling back to \"soft\". \"success\" is a callout variant; use variant=\"success\".",
             "severity": "warning",
             "source": "theme",
             "line": 21,
@@ -2528,11 +2528,11 @@
         "links": [],
         "text": "note\n\nBody.\n\ninfo\n\nBody.\n\ntip\n\nBody.\n\nwarning\n\nBody.\n\ndanger\n\nBody.\n\nsuccess\n\nBody.",
         "warnings": [
-          "Unknown theme \"note\" on \"callout\". Falling back to \"soft\".",
-          "Unknown theme \"info\" on \"callout\". Falling back to \"soft\".",
-          "Unknown theme \"tip\" on \"callout\". Falling back to \"soft\".",
-          "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
-          "Unknown theme \"success\" on \"callout\". Falling back to \"soft\"."
+          "Unknown theme \"note\" on \"callout\". Falling back to \"soft\". \"note\" is a callout variant; use variant=\"note\".",
+          "Unknown theme \"info\" on \"callout\". Falling back to \"soft\". \"info\" is a callout variant; use variant=\"info\".",
+          "Unknown theme \"tip\" on \"callout\". Falling back to \"soft\". \"tip\" is a callout variant; use variant=\"tip\".",
+          "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
+          "Unknown theme \"success\" on \"callout\". Falling back to \"soft\". \"success\" is a callout variant; use variant=\"success\"."
         ]
       }
     }
@@ -2660,7 +2660,7 @@
         {
           "from": 0,
           "line": 1,
-          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
           "severity": "warning",
           "to": 44
         }
@@ -2668,7 +2668,7 @@
       "render": {
         "diagnostics": [
           {
-            "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+            "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
             "severity": "warning",
             "source": "theme",
             "line": 1,
@@ -2682,7 +2682,7 @@
         "links": [],
         "text": "Both.",
         "warnings": [
-          "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\"."
+          "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\"."
         ]
       }
     },
@@ -2691,7 +2691,7 @@
         {
           "from": 0,
           "line": 1,
-          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
           "severity": "warning",
           "to": 44
         }
@@ -2699,7 +2699,7 @@
       "render": {
         "diagnostics": [
           {
-            "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+            "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
             "severity": "warning",
             "source": "theme",
             "line": 1,
@@ -2713,7 +2713,7 @@
         "links": [],
         "text": "Both.",
         "warnings": [
-          "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\"."
+          "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\"."
         ]
       }
     }
@@ -2733,7 +2733,7 @@
         {
           "from": 0,
           "line": 1,
-          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
           "severity": "warning",
           "to": 27
         }
@@ -2741,7 +2741,7 @@
       "render": {
         "diagnostics": [
           {
-            "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+            "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
             "severity": "warning",
             "source": "theme",
             "line": 1,
@@ -2755,7 +2755,7 @@
         "links": [],
         "text": "Careful.",
         "warnings": [
-          "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\"."
+          "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\"."
         ]
       }
     },
@@ -2764,7 +2764,7 @@
         {
           "from": 0,
           "line": 1,
-          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+          "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
           "severity": "warning",
           "to": 27
         }
@@ -2772,7 +2772,7 @@
       "render": {
         "diagnostics": [
           {
-            "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\".",
+            "message": "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\".",
             "severity": "warning",
             "source": "theme",
             "line": 1,
@@ -2786,7 +2786,7 @@
         "links": [],
         "text": "Careful.",
         "warnings": [
-          "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\"."
+          "Unknown theme \"warning\" on \"callout\". Falling back to \"soft\". \"warning\" is a callout variant; use variant=\"warning\"."
         ]
       }
     }
