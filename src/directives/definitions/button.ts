@@ -301,6 +301,8 @@ export const buttonDirective = defineDirective({
   leaf: {
     build: (line, sink, config) => makeButtonDirective(line, sink, config),
     lint: (line, options) => lintButtonLine(line, options),
+    // applyHast sets the variant classes and the palette on the link.
+    marker: true,
   },
   public: true,
   sanitize: {

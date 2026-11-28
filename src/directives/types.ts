@@ -158,6 +158,12 @@ export type DirectiveLeafForm = {
   build: (line: string, sink: DirectiveMessageSink, config: MarkdownRenderConfig) => LeafDirective | undefined
   /** Editor diagnostics for the same line; must cover what `build` reports. */
   lint: (line: string, options: LintMarkdownDirectivesOptions) => string[]
+  /**
+   * Give the built element the layout marker (`data-vl-layout`), so the
+   * definition's `applyHast` runs on it after sanitizing. Leave it off when
+   * `build` emits the final element.
+   */
+  marker?: boolean
 }
 
 /** A container directive the editor linter is tracking. */

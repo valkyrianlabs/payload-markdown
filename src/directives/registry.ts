@@ -117,10 +117,10 @@ function getDefinitionCloseMarkers(definition: LayoutDirectiveDefinition): reado
 /**
  * Whether the directive's element carries the `data-vl-layout` marker that
  * runs its `applyHast` after sanitizing: every container, and leaves that
- * style themselves at the hast stage.
+ * ask for it (`leaf.marker`).
  */
 function receivesLayoutMarker(definition: LayoutDirectiveDefinition, form: 'container' | 'leaf'): boolean {
-  return form === 'container' ? Boolean(definition.container) : Boolean(definition.leaf && definition.applyHast)
+  return form === 'container' ? Boolean(definition.container) : Boolean(definition.leaf?.marker)
 }
 
 function getLabelConflictDiagnostics(

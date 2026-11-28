@@ -169,8 +169,7 @@ export const badgeDirective = defineDirective({
       '::badge[${npm version}]{\n  type="${npm}"\n  target="${version}"\n  package="${package-name}"\n}\n${}',
   },
   kind: 'badge',
-  // No applyHast: the builder emits the final <img> (or <a><img></a>), so the
-  // leaf carries no layout marker.
+  // No marker: the builder emits the final <img> (or <a><img></a>).
   leaf: {
     build: (line, sink) => makeBadgeDirective(line, sink),
     lint: (line) => lintBadgeLine(line),

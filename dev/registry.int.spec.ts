@@ -176,6 +176,8 @@ describe('directive definitions', () => {
 
       expect(typeof leaf?.build, name).toBe('function')
       expect(typeof leaf?.lint, name).toBe('function')
+      // The marker only exists to run applyHast.
+      if (leaf?.marker) expect(typeof layoutDirectiveRegistry.get(name)?.applyHast, name).toBe('function')
     }
   })
 })
