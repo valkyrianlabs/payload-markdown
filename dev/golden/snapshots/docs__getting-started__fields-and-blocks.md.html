@@ -55,31 +55,31 @@ tags:</p>
 <p>Each markdown block has a <strong>Markdown Blocks Params</strong> group. While <strong>Enable Blocks Params</strong> is unchecked, the block renders with the global and collection block settings above.</p>
 <p>Checking it fills the block's fields with exactly those effective values: the global <code>config</code>, then the collection's <code>config.blocks</code> and <code>code</code>, then the renderer's defaults. Enabling therefore changes nothing until you edit a field, and you only change the values you need. Unchecking clears the fields again.</p>
 <p>For a block with params enabled, the block's values are the highest-precedence layer for that block:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Layer</th><th>Precedence</th></tr></thead><tbody><tr><td>Block params (enabled)</td><td>highest</td></tr><tr><td>Collection <code>config.blocks</code> and collection <code>code</code></td><td></td></tr><tr><td>Global <code>config</code> (blocks) and global <code>code</code></td><td></td></tr><tr><td>Renderer defaults</td><td>lowest</td></tr></tbody></table></div>
+<div class="pmd-table overflow-x-auto"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Precedence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block params (enabled)</td>
+<td>highest</td>
+</tr>
+<tr>
+<td>Collection <code>config.blocks</code> and collection <code>code</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Global <code>config</code> (blocks) and global <code>code</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Renderer defaults</td>
+<td>lowest</td>
+</tr>
+</tbody>
+</table></div>
 <p>A set block value replaces the inherited one (class names included). An empty or unset value inherits, so clearing a field never removes global or collection settings. The fields map to renderer options: <code>showLineNumbers</code> → <code>code.lineNumbers</code>, <code>theme</code> → <code>code.shikiTheme</code>, <code>enhancedCodeBlocks</code> → <code>code.enhanced</code> and <code>fullBleedCode</code> → <code>code.fullBleed</code>.</p>
 <p>Pass every block field to <code>MarkdownBlockComponent</code> (<code>&#x3C;Block {...block} /></code>, as shown above) so <code>md-params</code> reaches it. The "Enable Blocks Params" checkbox is an admin component: run <code>payload generate:importmap</code> after upgrading so it appears in your import map.</p>

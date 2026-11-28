@@ -76,40 +76,40 @@ tags:</p>
 <p>It can also be set per collection, per block scope, or on <code>MarkdownRenderer</code> directly. Code blocks keep their Shiki theme's surface in both schemes.</p>
 <h3 id="design-tokens" data-heading-anchor="design-tokens">Design tokens</h3>
 <p>Every directive colour reads a public CSS custom property first. The plugin never sets these, so a value you set on any ancestor (<code>:root</code>, a layout wrapper, <code>config.className</code>) always wins:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Token</th><th>Used for</th></tr></thead><tbody><tr><td><code>--pmd-surface</code></td><td>Card, panel, and callout surfaces</td></tr><tr><td><code>--pmd-surface-muted</code></td><td><code>muted</code> themes</td></tr><tr><td><code>--pmd-border</code></td><td>Panel borders and dividers</td></tr><tr><td><code>--pmd-accent</code></td><td>Links, hovered titles, focus rings</td></tr><tr><td><code>--pmd-accent-hover</code></td><td>Hovered links and titles</td></tr><tr><td><code>--pmd-code-bg</code></td><td>Code block background, including code inside directives</td></tr></tbody></table></div>
+<div class="pmd-table overflow-x-auto"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--pmd-surface</code></td>
+<td>Card, panel, and callout surfaces</td>
+</tr>
+<tr>
+<td><code>--pmd-surface-muted</code></td>
+<td><code>muted</code> themes</td>
+</tr>
+<tr>
+<td><code>--pmd-border</code></td>
+<td>Panel borders and dividers</td>
+</tr>
+<tr>
+<td><code>--pmd-accent</code></td>
+<td>Links, hovered titles, focus rings</td>
+</tr>
+<tr>
+<td><code>--pmd-accent-hover</code></td>
+<td>Hovered links and titles</td>
+</tr>
+<tr>
+<td><code>--pmd-code-bg</code></td>
+<td>Code block background, including code inside directives</td>
+</tr>
+</tbody>
+</table></div>
 <p>When a token is unset, surfaces and borders use your Tailwind theme's <code>--color-card</code> and <code>--color-border</code> if it defines them (as shadcn-style themes do), so directives match your app's cards. Otherwise they use the plugin palette for the active scheme.</p>
 <p>Tokens apply to both schemes, so set them per scheme:</p>
 <pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#B392F0">:root</span><span style="color:#E1E4E8"> {</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#FFAB70">  --pmd-surface</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#fdf2f8</span><span style="color:#E1E4E8">;</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#FFAB70">  --pmd-accent</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#be185d</span><span style="color:#E1E4E8">;</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span style="color:#B392F0">.dark</span><span style="color:#E1E4E8"> {</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span style="color:#FFAB70">  --pmd-surface</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#2a0f1d</span><span style="color:#E1E4E8">;</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">8</span><span style="color:#FFAB70">  --pmd-accent</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#f9a8d4</span><span style="color:#E1E4E8">;</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">9</span><span style="color:#E1E4E8">}</span></span></code></pre>
