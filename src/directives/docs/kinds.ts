@@ -22,11 +22,11 @@ export type ResolvedDocsKindField = {
 
 export type ResolvedDocsKind = {
   columns?: string[]
+  description?: string
   empty: string[]
   entry: string
-  entryKinds: Array<{ kind: string; pattern: RegExp; source: string }>
+  entryKinds: Array<{ kind: string; prefix: string }>
   fields: Record<string, ResolvedDocsKindField>
-  label?: string
   layout: 'list' | 'table' | 'tree'
   name: string
   tree?: string
@@ -64,62 +64,63 @@ const DEFAULT_EMPTY_MARKS = ['—', '–', '-']
 export const BUILT_IN_DOCS_KINDS: Record<string, MarkdownDocsKind> = {
   commands: {
     columns: ['name', 'summary'],
+    description: 'Commands with their arguments; options nest under them.',
     entry: 'command',
-    entryKinds: [{ kind: 'option', pattern: '^-' }],
+    entryKinds: [{ kind: 'option', prefix: '-' }],
     fields: { name: { label: 'Command' } },
-    label: 'Commands with their arguments; options nest under them.',
     layout: 'tree',
   },
   env: {
     columns: ['name', 'default', 'summary'],
+    description: 'Environment variables.',
     entry: 'env',
     fields: { name: { label: 'Variable' } },
-    label: 'Environment variables.',
   },
   errors: {
     columns: ['name', 'summary'],
+    description: 'Error codes.',
     entry: 'error',
     fields: { name: { label: 'Code' } },
-    label: 'Error codes.',
   },
   'exit-codes': {
     columns: ['name', 'summary'],
+    description: 'Process exit codes.',
     entry: 'exit-code',
     fields: { name: { label: 'Code' } },
-    label: 'Process exit codes.',
   },
   fields: {
     columns: ['name', 'type', 'default', 'summary'],
+    description: 'Configuration keys and structure fields, nested by ".".',
     entry: 'field',
     fields: { name: { label: 'Key' } },
-    label: 'Configuration keys and structure fields, nested by ".".',
     layout: 'tree',
     tree: '.',
   },
   generic: {
+    description: 'Columns exactly as authored.',
     empty: DEFAULT_EMPTY_MARKS,
     entry: 'entry',
     fields: COMMON_FIELDS,
-    label: 'Columns exactly as authored.',
     layout: 'table',
   },
   matrix: {
+    description: 'Support matrices: yes, no and partial cells become labelled marks.',
     entry: 'row',
     fields: { name: { label: 'Name', render: 'markdown' }, '*': { render: 'boolean' } },
-    label: 'Support matrices: yes, no and partial cells become labelled marks.',
   },
   options: {
     columns: ['name', 'type', 'default', 'summary'],
+    description: 'Command-line options and flags.',
     entry: 'option',
-    label: 'Command-line options and flags.',
   },
   params: {
     columns: ['name', 'type', 'required', 'summary'],
+    description: 'Positional and API parameters.',
     entry: 'param',
-    label: 'Positional and API parameters.',
   },
   paths: {
     columns: ['name', 'owner', 'mode', 'summary'],
+    description: 'Files and directories, nested by "/".',
     entry: 'path',
     fields: {
       name: { label: 'Path' },
@@ -127,35 +128,34 @@ export const BUILT_IN_DOCS_KINDS: Record<string, MarkdownDocsKind> = {
       owner: { aliases: ['owner'], label: 'Owner', render: 'code' },
       summary: { aliases: ['purpose'], label: 'Purpose' },
     },
-    label: 'Files and directories, nested by "/".',
     layout: 'tree',
     tree: '/',
   },
   problems: {
     columns: ['name', 'cause', 'fix'],
+    description: 'Symptoms with their cause and fix.',
     entry: 'problem',
     fields: {
       name: { aliases: ['symptom', 'problem'], label: 'Symptom', render: 'markdown' },
       cause: { aliases: ['cause', 'reason'], label: 'Cause', render: 'markdown' },
       fix: { aliases: ['fix', 'solution', 'resolution'], label: 'Fix', render: 'markdown' },
     },
-    label: 'Symptoms with their cause and fix.',
     layout: 'list',
   },
   returns: {
     columns: ['name', 'summary'],
+    description: 'Return values.',
     entry: 'return',
     fields: { name: { label: 'Value' } },
-    label: 'Return values.',
   },
   terms: {
     columns: ['name', 'summary'],
+    description: 'Glossary terms and definitions.',
     entry: 'term',
     fields: {
       name: { label: 'Term', render: 'markdown' },
       summary: { aliases: ['definition'], label: 'Definition' },
     },
-    label: 'Glossary terms and definitions.',
     layout: 'list',
   },
 }
@@ -226,20 +226,13 @@ export function normalizeHeader(text: string): string {
   return text.trim().replace(/\s+/g, ' ').toLowerCase()
 }
 
-function compilePattern(source: string): RegExp | undefined {
-  try {
-    return new RegExp(source, 'u')
-  } catch {
-    return undefined
-  }
-}
-
 /** The kinds a render knows: built-ins, then the configured layers (`docs.kinds`). */
 export function getDocsKindDefinitions(docs?: MarkdownDocsConfig): Record<string, MarkdownDocsKind> {
   return mergeDocsKinds(BUILT_IN_DOCS_KINDS, docs?.kinds)
 }
 
-const resolvedCache = new WeakMap<object, Map<string, null | ResolvedDocsKind>>()
+// Only names a layer defines are cached (never misses), so authored text cannot grow it.
+const resolvedCache = new WeakMap<object, Map<string, ResolvedDocsKind>>()
 const NO_CONFIG = {}
 
 /**
@@ -255,7 +248,8 @@ export function resolveDocsKind(name: string, docs?: MarkdownDocsConfig): Resolv
     resolvedCache.set(cacheKey, cache)
   }
 
-  if (cache.has(name)) return cache.get(name) ?? undefined
+  const cached = cache.get(name)
+  if (cached) return cached
 
   const definitions = getDocsKindDefinitions(docs)
   const chain: MarkdownDocsKind[] = []
@@ -273,10 +267,7 @@ export function resolveDocsKind(name: string, docs?: MarkdownDocsConfig): Resolv
     current = current === GENERIC_DOCS_KIND ? undefined : (definition.extends ?? GENERIC_DOCS_KIND)
   }
 
-  if (!seen.has(name)) {
-    cache.set(name, null)
-    return undefined
-  }
+  if (!seen.has(name)) return undefined
 
   const flat = chain.reduce<MarkdownDocsKind>(
     (merged, layer) => ({ ...merged, ...layer, fields: mergeFields(merged.fields, layer.fields) }),
@@ -293,13 +284,13 @@ export function resolveDocsKind(name: string, docs?: MarkdownDocsConfig): Resolv
     ...(flat.columns ? { columns: [...flat.columns] } : {}),
     empty: [...(flat.empty ?? DEFAULT_EMPTY_MARKS)],
     entry: flat.entry ?? 'entry',
-    entryKinds: (flat.entryKinds ?? []).flatMap((rule) => {
-      const pattern = typeof rule?.pattern === 'string' ? compilePattern(rule.pattern) : undefined
-
-      return pattern && typeof rule.kind === 'string' ? [{ kind: rule.kind, pattern, source: rule.pattern }] : []
-    }),
+    entryKinds: (flat.entryKinds ?? []).flatMap((rule) =>
+      rule && typeof rule.kind === 'string' && typeof rule.prefix === 'string' && rule.prefix
+        ? [{ kind: rule.kind, prefix: rule.prefix }]
+        : [],
+    ),
     fields,
-    ...(flat.label ? { label: flat.label } : {}),
+    ...(flat.description ? { description: flat.description } : {}),
     name,
     layout: flat.layout && DOCS_LAYOUTS.includes(flat.layout) ? flat.layout : 'table',
     ...(flat.tree ? { tree: flat.tree } : {}),
@@ -308,6 +299,11 @@ export function resolveDocsKind(name: string, docs?: MarkdownDocsConfig): Resolv
   cache.set(name, resolved)
 
   return resolved
+}
+
+/** Number of cached resolved kinds for a config (tests: misses are never cached). */
+export function getResolvedDocsKindCacheSize(docs?: MarkdownDocsConfig): number {
+  return resolvedCache.get(docs?.kinds ?? NO_CONFIG)?.size ?? 0
 }
 
 /** Names of every known kind, built-ins first. */
@@ -338,9 +334,9 @@ export function mapHeaderToField(kind: ResolvedDocsKind, headerText: string, ind
   return slug && slug !== 'name' ? slug : `column-${index + 1}`
 }
 
-/** The kind of one row: an `entryKinds` rule matching the name, else the kind's `entry`. */
+/** The kind of one row: the first `entryKinds` rule whose prefix starts the name, else the kind's `entry`. */
 export function getDocsRowKind(kind: ResolvedDocsKind, name: string): string {
-  return kind.entryKinds.find((rule) => rule.pattern.test(name))?.kind ?? kind.entry
+  return kind.entryKinds.find((rule) => name.startsWith(rule.prefix))?.kind ?? kind.entry
 }
 
 /**
@@ -368,12 +364,12 @@ export function describeDocsKinds(docs?: MarkdownDocsConfig) {
       return [
         name,
         {
-          ...(kind.label ? { description: kind.label } : {}),
+          ...(kind.description ? { description: kind.description } : {}),
           ...(kind.columns ? { columns: kind.columns } : {}),
           empty: kind.empty,
           entry: kind.entry,
           ...(kind.entryKinds.length
-            ? { entryKinds: kind.entryKinds.map((rule) => ({ kind: rule.kind, pattern: rule.source })) }
+            ? { entryKinds: kind.entryKinds.map((rule) => ({ kind: rule.kind, prefix: rule.prefix })) }
             : {}),
           fields: Object.fromEntries(
             Object.entries(kind.fields)

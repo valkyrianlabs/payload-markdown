@@ -306,6 +306,127 @@ export const DOCS_TABLE_VECTOR_INPUTS: DocsTableVectorInput[] = [
     markdown: [':::docs-table', '| A | B |', '| - | - |', '| ::: | x |', '', '- item', '  :::', ''].join('\n'),
   },
   {
+    name: 'pipe-in-code-span',
+    description:
+      'GFM splits cells at an unescaped | even inside a code span: the row gets an extra cell (ignored beyond the header). Write \\| for a pipe in a cell.',
+    markdown: ['::docs-table{kind="options"}', '| Option | Type | Summary |', '| --- | --- | --- |', '| `--mode` | `off|on` | Mode. |', '| `--level` | `low\\|high` | Level. |', ''].join('\n'),
+  },
+  {
+    name: 'positional-in-cell',
+    description:
+      'An un-coded <positional> in a name cell is literal text, as in an :::entry label, so the two join; the key drops it.',
+    markdown: [
+      ':::docs-table[vh vault]{kind="commands" from="cli:vault"}',
+      '| Command | Summary |',
+      '| --- | --- |',
+      '| set <vault> | Change a vault. |',
+      '| status <vault> | Show a vault. |',
+      '',
+      ':::entry[set <vault>]{perm="vault.manage"}',
+      'Change a vault.',
+      '',
+      'Prints the new settings.',
+      ':::',
+      '',
+      ':::',
+      '',
+    ].join('\n'),
+  },
+  {
+    name: 'empty-header-cells',
+    description: 'A blank header cell maps to column-<n>; a blank first header still names the name column.',
+    markdown: ['::docs-table', '| | Type | |', '| --- | --- | --- |', '| `a` | `string` | Note. |', ''].join('\n'),
+  },
+  {
+    name: 'tabs-and-trailing-whitespace',
+    description: 'Tabs and trailing spaces around cells are not part of the value; inner whitespace collapses to one space.',
+    markdown: ['::docs-table{kind="env"}', '| Variable |\tDefault | Meaning |   ', '| --- | --- | --- |', '|\t`VH_HOME`\t| `~/.vh`   |  State\t  directory.   |  ', ''].join('\n'),
+  },
+  {
+    name: 'tree-empty-segments',
+    description:
+      'With tree=".", empty segments are dropped: a..b is a > b, a trailing separator is ignored, and a leading one stays on the first segment.',
+    markdown: ['::docs-table{kind="fields"}', '| Key | Meaning |', '| --- | --- |', '| `a..b` | Double dot. |', '| `c.` | Trailing dot. |', '| `.d.e` | Leading dot. |', ''].join('\n'),
+  },
+  {
+    name: 'slug-collisions',
+    description:
+      'Names that slug alike get -1, -2 in order (--force and force), and names without ASCII letters or digits slug to entry.',
+    markdown: ['::docs-table{kind="options"}', '| Option | Summary |', '| --- | --- |', '| `--force` | Force. |', '| `force` | Also force. |', '| `日本` | Japanese. |', '| `中文` | Chinese. |', ''].join('\n'),
+  },
+  {
+    name: 'same-caption-twice',
+    description: 'Two tables with the same caption share the id prefix; the second table\'s rows are made unique.',
+    markdown: ['::docs-table[Flags]', '| Name | Summary |', '| --- | --- |', '| `a` | First table. |', '', '::docs-table[Flags]', '| Name | Summary |', '| --- | --- |', '| `a` | Second table. |', ''].join('\n'),
+  },
+  {
+    name: 'id-overrides-are-slugged',
+    description:
+      'An #id is slugged and must start with a letter (invalid-id when it changes): #T-A--detail becomes t-a-detail, so an authored id can never take a generated --detail id; __next_f and 2fa are made safe too.',
+    markdown: [
+      ':::docs-table[T]',
+      '',
+      ':::entry[a]',
+      'Summary.',
+      '',
+      'Detail of a.',
+      ':::',
+      '',
+      ':::entry[b]{#T-A--detail}',
+      'B.',
+      ':::',
+      '',
+      ':::entry[c]{#__next_f}',
+      'C.',
+      ':::',
+      '',
+      ':::entry[d]{#2fa}',
+      'D.',
+      ':::',
+      '',
+      ':::',
+      '',
+    ].join('\n'),
+  },
+  {
+    name: 'depth-limit',
+    description:
+      'Paths deeper than 16 levels are cut: segments past the 15th join the 16th, and docs-table-too-deep is reported once.',
+    markdown: ['::docs-table{kind="fields"}', '| Key | Meaning |', '| --- | --- |', `| \`${Array.from({ length: 20 }, (_, index) => `k${index + 1}`).join('.')}\` | Deep. |`, ''].join('\n'),
+  },
+  {
+    name: 'duplicate-keys',
+    description:
+      'In a table with from, rows without a fact that share a key (positionals are ignored) are duplicate-key; an explicit fact on one resolves it.',
+    markdown: [
+      '::docs-table{kind="commands" from="cli:vault"}',
+      '| Command | Summary | fact |',
+      '| --- | --- | --- |',
+      '| `set <vault>` | Change one vault. | |',
+      '| `set <pattern>` | Change matching vaults. | |',
+      '| `get <vault>` | Show one vault. | |',
+      '| `get <pattern>` | Show matching vaults. | get-many |',
+      '',
+    ].join('\n'),
+  },
+  {
+    name: 'entry-summary-attribute-and-typos',
+    description:
+      'summary="…" is the summary when the body has no first paragraph; an attribute one edit away from a reserved one is entry-attribute-typo (info); an entry matching no row is entry-unmatched (info).',
+    markdown: [
+      ':::docs-table{kind="options"}',
+      '| Option | Summary |',
+      '| --- | --- |',
+      '| `--yes` | Skip the prompt. |',
+      '',
+      ':::entry[--yse]{summary="A typo of --yes." kidn="option"}',
+      ':::',
+      '',
+      ':::',
+      '',
+    ].join('\n'),
+  },
+  {
     name: 'duplicates',
     description: 'The same name twice is duplicate-entry: both render, joins use the first.',
     markdown: [

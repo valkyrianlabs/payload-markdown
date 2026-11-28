@@ -506,6 +506,11 @@
       {
         "type": "property",
         "detail": ":::docs-table attribute",
+        "label": "details"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
         "label": "dense"
       },
       {
@@ -579,6 +584,11 @@
         "type": "property",
         "detail": ":::entry attribute",
         "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "summary"
       },
       {
         "type": "property",
@@ -3594,6 +3604,32 @@
           }
         ]
       },
+      "details": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::docs-table details",
+            "label": "closed"
+          },
+          {
+            "type": "constant",
+            "detail": ":::docs-table details",
+            "label": "open"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::docs-table details",
+            "label": "closed"
+          },
+          {
+            "type": "constant",
+            "detail": ":::docs-table details",
+            "label": "open"
+          }
+        ]
+      },
       "dense": {
         "configured": [],
         "default": []
@@ -3990,6 +4026,10 @@
         ]
       },
       "open": {
+        "configured": [],
+        "default": []
+      },
+      "summary": {
         "configured": [],
         "default": []
       },

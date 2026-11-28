@@ -883,6 +883,14 @@
           ]
         },
         {
+          "name": "details",
+          "type": "enum",
+          "values": [
+            "closed",
+            "open"
+          ]
+        },
+        {
           "name": "expand",
           "type": "string"
         },
@@ -1030,6 +1038,10 @@
           "type": "string"
         },
         {
+          "name": "summary",
+          "type": "string"
+        },
+        {
           "name": "theme",
           "type": "string",
           "themeGroup": "entry"
@@ -1083,10 +1095,11 @@
       },
       "factColumn": "A table column headed \"fact\" (case-insensitive) holds explicit ids, full or relative to from. It is never rendered; a blank fact cell leaves the row to implicit binding.",
       "implicit": [
-        "A row of a table with from binds to from + joiner + key unless it has an explicit fact.",
+        "A row of a table with from binds to from + joiner + key unless it has an explicit fact. Synthetic tree parents (rows the table creates for a tree but does not write) are never bound.",
         "joiner is \"\" when from ends with \":\", else the table's tree separator when it has one, else a single space.",
         "key is the row's path with \"<…>\" positionals removed from each segment and whitespace collapsed, joined with the tree separator (or a space).",
-        "Bindings are optional at every level: a table without from is not bound, a bound table may hold rows without a fact, and a bound row may have blank cells."
+        "Bindings are optional at every level: a table without from is not bound, a bound table may hold rows without a fact, and a bound row may have blank cells.",
+        "Rows of one table without an explicit fact that share a key (for example \"set <a>\" and \"set <b>\") are duplicate-key; an explicit fact on one of them resolves it."
       ]
     },
     "defaultKind": "generic",
@@ -1098,7 +1111,12 @@
       "unknown-kind",
       "unknown-column",
       "invalid-binding",
-      "entry-outside-table-with-children"
+      "entry-outside-table-with-children",
+      "docs-table-too-deep",
+      "duplicate-key",
+      "entry-unmatched",
+      "invalid-id",
+      "entry-attribute-typo"
     ],
     "entry": {
       "reservedAttributes": [
@@ -1122,7 +1140,8 @@
       "A row id is slug(prefix) + \"-\" + slug(path joined by spaces); prefix is the table's #id, else its caption; without either the id is slug(path). A path with no ASCII letters or digits slugs to \"entry\".",
       "slug: lowercase; remove quotes; replace runs of characters other than a-z and 0-9 with \"-\"; trim \"-\".",
       "Ids are made unique per render like heading ids (-1, -2, … on collision, ids already in the document are taken). #id on an :::entry overrides its id; ids never depend on row position or on fact.",
-      "A row with a detail has a detail row with id \"<row id>--detail\"; in layout list, a block with children has a children container \"<row id>--children\"."
+      "#id on a docs-table or an :::entry is slugged like generated ids and must start with a letter (\"id-\" is put in front otherwise); when the authored value had to change, invalid-id is reported. A value with no letters or digits is ignored (invalid-id).",
+      "A row with a detail has a detail row with id \"<row id>--detail\" and a row header with id \"<row id>--name\"; in layout list, a block with children has a children container \"<row id>--children\". Rows without a detail (or without children) reserve no companion ids."
     ],
     "kinds": {
       "commands": {
@@ -1140,7 +1159,7 @@
         "entryKinds": [
           {
             "kind": "option",
-            "pattern": "^-"
+            "prefix": "-"
           }
         ],
         "fields": {
@@ -2566,7 +2585,12 @@
       "tree=\"<sep>\" splits names into a path and creates missing parents (synthetic rows). Nested :::entry blocks are child rows; a nested entry's path is its parent's path plus its own split name. Both combine.",
       "The same path twice in one table is duplicate-entry; both render, joins and links use the first.",
       "Column order: columns=\"a,b\" (name always first; unknown keys are unknown-column), else the table's headers as authored, else (entries only) the kind's default columns that some entry fills.",
-      "expand=\"all|none|N\": in layout tree, rows deeper than N are rendered hidden (none = 0). Details are hidden unless the entry has open. Hidden rows are shown when scripting is unavailable and when printing.",
+      "expand=\"all|none|N\" governs child rows only: in layout tree, rows deeper than N are rendered hidden (none = 0); the default is all. details=\"closed|open\" sets whether detail rows start collapsed (closed, the default) or expanded; open (bare or true) or open=\"false\" on an :::entry overrides it for that row. Hidden rows are shown when scripting is unavailable and when printing; with scripting, the client component (MarkdownRendererClient) and the stylesheet are needed to toggle them, as for tabs. details=\"open\" with the default expand gives fully static output.",
+      "A type field splits into alternatives at every \"|\" (a type cannot hold a literal \"|\"); blank alternatives are dropped.",
+      "A summary=\"…\" attribute on an :::entry (inline Markdown) is its summary when its body does not start with a paragraph.",
+      "Paths deeper than 16 levels are cut: segments past the 15th are joined (with the tree separator, else a space) into the 16th, so the row attaches under its deepest allowed ancestor; docs-table-too-deep is reported once per table.",
+      "In a name cell, inline HTML shaped like a placeholder (<word> or <word-word>) is literal text, as in an :::entry label, so \"set <vault>\" names the same row in both forms.",
+      "An :::entry directly inside a docs-table whose pipe table has rows, matching none of them, is still added as a new row and reported as entry-unmatched (info). An entry attribute one edit away from kind, fact, open, theme or palette that the kind does not know as a field is entry-attribute-typo (info). Info diagnostics never fail a strict check.",
       "An :::entry outside a docs-table is a reference block of its own; one with child entries is entry-outside-table-with-children (they render as separate blocks)."
     ]
   },
@@ -2597,6 +2621,10 @@
   },
   "package": "@valkyrianlabs/payload-markdown",
   "presets": {},
+  "notes": [
+    "specVersion changes only on incompatible shape changes; new keys, directives, attributes and values are added without a bump.",
+    "Readers must ignore keys they do not know, attribute format values they do not know (treat the attribute as a string), and the optional forms, leaf and openAttributes fields of a directive when they do not support them."
+  ],
   "specVersion": 1,
   "tabs": {
     "examples": [

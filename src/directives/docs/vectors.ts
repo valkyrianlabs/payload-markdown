@@ -126,7 +126,9 @@ function describeTable(model: DocsTableModel, headers: Array<{ field: string; te
         cells,
         depth: entry.depth,
         ...(entry.factRaw !== undefined ? { fact: { ...(entry.fact ? { id: entry.fact } : {}), raw: entry.factRaw } } : {}),
-        ...(model.from && entry.factRaw === undefined ? { implicit: joinFactId(model.from, entry.key, model.tree) } : {}),
+        ...(model.from && entry.factRaw === undefined && !entry.synthetic
+          ? { implicit: joinFactId(model.from, entry.key, model.tree) }
+          : {}),
         key: entry.key,
         ...(entry.place ? { line: entry.place.line } : {}),
         name: entry.name,
@@ -178,7 +180,7 @@ export async function buildDocsTableVectors(
       'tables[] are the docs-table blocks in source order; rows[] are in tree order (parent is an index into rows).',
       'cells[field].raw is the field as authored (a cell\'s Markdown source, or an attribute value); value is its comparable value; blank means value is ""; empty also counts the kind\'s empty marks (for explicit null).',
       'A field missing from cells is absent (the row has no such column or attribute), which is not the same as blank.',
-      'implicit is the id implicit binding gives a row without an explicit fact in a table with from; fact.id is the resolved explicit binding.',
+      'implicit is the id implicit binding gives a row without an explicit fact in a table with from (never a synthetic row); fact.id is the resolved explicit binding.',
       'entries[] is RenderedMarkdown.entries; diagnostics[] are every renderer diagnostic with its code and line.',
     ],
     specVersion: DIRECTIVE_SPEC_VERSION,

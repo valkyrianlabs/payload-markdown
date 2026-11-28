@@ -348,18 +348,18 @@ export type MarkdownDocsKindField = {
 export type MarkdownDocsKind = {
   /** Default columns of an entries-only table (field keys; `name` comes first). */
   columns?: string[]
+  /** One-sentence description for editors, agents and the spec. */
+  description?: string
   /** Values that mean "no value" in a cell, besides a blank cell (for fact checks). */
   empty?: string[]
   /** Kind of each row (`data-kind`), e.g. `option`. */
   entry?: string
-  /** Row kinds chosen by name: the first pattern (a regular expression) that matches the name wins. */
-  entryKinds?: Array<{ kind: string; pattern: string }>
+  /** Row kinds chosen by name: the first rule whose `prefix` the name starts with wins (`{ kind: 'option', prefix: '-' }`). */
+  entryKinds?: Array<{ kind: string; prefix: string }>
   /** Kind whose definition this one starts from (default `generic`). */
   extends?: string
   /** Fields by key, merged over the inherited ones. */
   fields?: Record<string, MarkdownDocsKindField>
-  /** Short description for editors, agents and the spec. */
-  label?: string
   /** Default `layout`. */
   layout?: 'list' | 'table' | 'tree'
   /** Default `tree` separator. */

@@ -88,8 +88,17 @@ export function resolveFactReference(
   return { id: joinFactId(from, trimmed, separator), ok: true, relative: true }
 }
 
+/** Shape of the binding rules in the directive spec (prose and lists, not literal types). */
+export type DocsBindingSpec = {
+  attributes: Record<string, string>
+  comparison: { absent: string; booleans: { false: string[]; true: string[] }; null: string; prose: string; value: string }
+  factColumn: string
+  id: { full: string; relative: string }
+  implicit: string[]
+}
+
 /** The binding grammar and comparison rules, as published in the directive spec. */
-export const BINDING_SPEC = {
+export const BINDING_SPEC: DocsBindingSpec = {
   id: {
     full: `^${FACT_SOURCE_PATTERN}:\\S(.*\\S)?$`,
     relative: 'A value without ":" is relative: from + joiner + value.',
@@ -112,9 +121,10 @@ export const BINDING_SPEC = {
   factColumn:
     'A table column headed "fact" (case-insensitive) holds explicit ids, full or relative to from. It is never rendered; a blank fact cell leaves the row to implicit binding.',
   implicit: [
-    'A row of a table with from binds to from + joiner + key unless it has an explicit fact.',
+    'A row of a table with from binds to from + joiner + key unless it has an explicit fact. Synthetic tree parents (rows the table creates for a tree but does not write) are never bound.',
     'joiner is "" when from ends with ":", else the table\'s tree separator when it has one, else a single space.',
     'key is the row\'s path with "<…>" positionals removed from each segment and whitespace collapsed, joined with the tree separator (or a space).',
     'Bindings are optional at every level: a table without from is not bound, a bound table may hold rows without a fact, and a bound row may have blank cells.',
+    'Rows of one table without an explicit fact that share a key (for example "set <a>" and "set <b>") are duplicate-key; an explicit fact on one of them resolves it.',
   ],
-} as const
+}

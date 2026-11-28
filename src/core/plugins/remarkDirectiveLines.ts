@@ -245,7 +245,7 @@ export const remarkDirectiveLines: Plugin<[MarkdownRenderConfig?], Root> = (
     tree.children = children
 
     for (const reason of getDirectivePresetWarnings(config.directives, layoutDirectiveRegistry.isSupportedDirectiveName))
-      reportDiagnostic(file, reason, { code: 'preset-config', source: 'directive' })
+      reportDiagnostic(file, reason, { code: 'preset-config', source: 'config' })
 
     for (const { code, place, reason } of [...warnings.layout, ...[...warnings.leaf.values()].flat()])
       reportDiagnostic(file, reason, { ...(code ? { code } : {}), place, source: 'directive' })

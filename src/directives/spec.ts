@@ -1,4 +1,5 @@
 import type { MarkdownDirectivesConfig, MarkdownDocsConfig } from '../types/core.js'
+import type { DocsBindingSpec } from './docs/binding.js'
 import type { DirectiveThemeGroupName } from './themes.js'
 import type { LayoutDirectiveDefinition } from './types.js'
 
@@ -88,7 +89,8 @@ export type DirectiveSpecDocsKind = {
   description?: string
   empty: string[]
   entry: string
-  entryKinds?: Array<{ kind: string; pattern: string }>
+  /** Row kinds by name: the first rule whose prefix the name starts with (plain string comparison). */
+  entryKinds?: Array<{ kind: string; prefix: string }>
   fields: Record<string, DirectiveSpecDocsKindField>
   layout: string
   tree?: string
@@ -96,7 +98,7 @@ export type DirectiveSpecDocsKind = {
 
 /** Reference documentation: kinds, the entry model, ids, bindings and diagnostics. */
 export type DirectiveSpecDocsTable = {
-  bindings: typeof BINDING_SPEC
+  bindings: DocsBindingSpec
   defaultKind: string
   diagnostics: string[]
   entry: { reservedAttributes: string[] }
@@ -122,6 +124,8 @@ export type DirectiveSpec = {
   directives: DirectiveSpecDirective[]
   docsTable: DirectiveSpecDocsTable
   headings: { examples: Array<[string, string]>; slug: string[] }
+  /** How to read this file across versions (readers must ignore what they do not know). */
+  notes: string[]
   package: string
   /** Short directive names (`directives.presets`); empty in the published file. */
   presets: Record<string, { attributes: Record<string, string>; use: string }>
@@ -205,7 +209,12 @@ const DOCS_ROWS = [
   'tree="<sep>" splits names into a path and creates missing parents (synthetic rows). Nested :::entry blocks are child rows; a nested entry\'s path is its parent\'s path plus its own split name. Both combine.',
   'The same path twice in one table is duplicate-entry; both render, joins and links use the first.',
   'Column order: columns="a,b" (name always first; unknown keys are unknown-column), else the table\'s headers as authored, else (entries only) the kind\'s default columns that some entry fills.',
-  'expand="all|none|N": in layout tree, rows deeper than N are rendered hidden (none = 0). Details are hidden unless the entry has open. Hidden rows are shown when scripting is unavailable and when printing.',
+  'expand="all|none|N" governs child rows only: in layout tree, rows deeper than N are rendered hidden (none = 0); the default is all. details="closed|open" sets whether detail rows start collapsed (closed, the default) or expanded; open (bare or true) or open="false" on an :::entry overrides it for that row. Hidden rows are shown when scripting is unavailable and when printing; with scripting, the client component (MarkdownRendererClient) and the stylesheet are needed to toggle them, as for tabs. details="open" with the default expand gives fully static output.',
+  'A type field splits into alternatives at every "|" (a type cannot hold a literal "|"); blank alternatives are dropped.',
+  'A summary="…" attribute on an :::entry (inline Markdown) is its summary when its body does not start with a paragraph.',
+  'Paths deeper than 16 levels are cut: segments past the 15th are joined (with the tree separator, else a space) into the 16th, so the row attaches under its deepest allowed ancestor; docs-table-too-deep is reported once per table.',
+  'In a name cell, inline HTML shaped like a placeholder (<word> or <word-word>) is literal text, as in an :::entry label, so "set <vault>" names the same row in both forms.',
+  'An :::entry directly inside a docs-table whose pipe table has rows, matching none of them, is still added as a new row and reported as entry-unmatched (info). An entry attribute one edit away from kind, fact, open, theme or palette that the kind does not know as a field is entry-attribute-typo (info). Info diagnostics never fail a strict check.',
   'An :::entry outside a docs-table is a reference block of its own; one with child entries is entry-outside-table-with-children (they render as separate blocks).',
 ]
 
@@ -213,7 +222,8 @@ const DOCS_IDS = [
   'A row id is slug(prefix) + "-" + slug(path joined by spaces); prefix is the table\'s #id, else its caption; without either the id is slug(path). A path with no ASCII letters or digits slugs to "entry".',
   'slug: lowercase; remove quotes; replace runs of characters other than a-z and 0-9 with "-"; trim "-".',
   'Ids are made unique per render like heading ids (-1, -2, … on collision, ids already in the document are taken). #id on an :::entry overrides its id; ids never depend on row position or on fact.',
-  'A row with a detail has a detail row with id "<row id>--detail"; in layout list, a block with children has a children container "<row id>--children".',
+  '#id on a docs-table or an :::entry is slugged like generated ids and must start with a letter ("id-" is put in front otherwise); when the authored value had to change, invalid-id is reported. A value with no letters or digits is ignored (invalid-id).',
+  'A row with a detail has a detail row with id "<row id>--detail" and a row header with id "<row id>--name"; in layout list, a block with children has a children container "<row id>--children". Rows without a detail (or without children) reserve no companion ids.',
 ]
 
 const DOCS_OUTPUT = [
@@ -283,6 +293,11 @@ const CONSTRAINTS = [
   'Directive href attributes accept relative URLs and http, https, irc, ircs, mailto and xmpp URLs; other links are removed and reported.',
 ]
 
+const SPEC_NOTES = [
+  'specVersion changes only on incompatible shape changes; new keys, directives, attributes and values are added without a bump.',
+  'Readers must ignore keys they do not know, attribute format values they do not know (treat the attribute as a string), and the optional forms, leaf and openAttributes fields of a directive when they do not support them.',
+]
+
 const TAB_EXAMPLES: Array<[string, number]> = [
   ['Install', 0],
   ['npmInstall', 1],
@@ -342,6 +357,7 @@ export function getDirectiveSpec(options: DirectiveSpecOptions = {}): DirectiveS
       ],
       examples: HEADING_EXAMPLES.map((text) => [text, slugifyHeading(text)]),
     },
+    notes: SPEC_NOTES,
     package: '@valkyrianlabs/payload-markdown',
     presets: describePresets(options.directives),
     specVersion: DIRECTIVE_SPEC_VERSION,

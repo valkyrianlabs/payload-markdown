@@ -52,6 +52,7 @@ function transformDirective(
         reportDiagnostic(file, warning.message, {
           ...(warning.code ? { code: warning.code } : {}),
           place: warning.place ?? node.data?.vlPlace,
+          ...(warning.severity ? { severity: warning.severity } : {}),
           source: 'directive',
         })
 

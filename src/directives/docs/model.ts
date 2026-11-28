@@ -41,7 +41,18 @@ export const DOCS_DIAGNOSTIC_CODES = [
   'unknown-column',
   'invalid-binding',
   'entry-outside-table-with-children',
+  'docs-table-too-deep',
+  'duplicate-key',
+  'entry-unmatched',
+  'invalid-id',
+  'entry-attribute-typo',
 ] as const
+
+/** Codes reported with `info` severity: they never fail a strict check. */
+export const DOCS_INFO_CODES: readonly DocsDiagnosticCode[] = ['entry-unmatched', 'entry-attribute-typo']
+
+/** Deepest tree level (depth 0 is the first). Deeper paths are cut, see `capEntryPath`. */
+export const DOCS_MAX_DEPTH = 16
 
 export type DocsDiagnosticCode = (typeof DOCS_DIAGNOSTIC_CODES)[number]
 
@@ -49,6 +60,8 @@ export type DocsReport = {
   code: DocsDiagnosticCode
   message: string
   place?: DiagnosticPlace
+  /** `info` for hints (`DOCS_INFO_CODES`); warnings otherwise. */
+  severity?: 'info'
 }
 
 /** One table cell: its Markdown source and its comparable text. */
@@ -70,6 +83,9 @@ export type DocsSourceEntry = {
   /** The first paragraph's Markdown source, when the body starts with one (renderer only). */
   summary?: string
 }
+
+/** Detail rows: collapsed (`closed`, the default) or expanded (`open`) on load. */
+export type DocsDetails = 'closed' | 'open'
 
 export type DocsTableSource = {
   attributes: Record<string, string>
@@ -132,6 +148,7 @@ export type DocsTableModel = {
   columns: DocsColumn[]
   complete: boolean
   dense: boolean
+  details: DocsDetails
   diagnostics: DocsReport[]
   entries: DocsModelEntry[]
   expand: 'all' | number
@@ -203,14 +220,95 @@ export function getEntryKey(path: readonly string[], separator: string | undefin
 }
 
 /**
- * An authored `#id`, reduced to characters that are safe and unambiguous in
- * an id and a URL fragment (letters, digits, `-`, `_`, `.`, `:`). Empty
- * means no override.
+ * An authored `#id`, slugged like generated ids (lowercase `a-z`, `0-9` and
+ * `-`) and starting with a letter (`id-` is put in front otherwise), so an
+ * override can never clobber a global such as `__next_f` or `dataLayer`.
+ * `changed` says the authored value was not already in that form.
  */
-export function sanitizeIdOverride(value: string | undefined): string | undefined {
-  const cleaned = value?.trim().replace(/[^\w.:-]/g, '')
+export function sanitizeIdOverride(value: string | undefined): { changed: boolean; id: string } | undefined {
+  const authored = value?.trim()
+  if (!authored) return undefined
 
-  return cleaned ? cleaned : undefined
+  const slug = slugPart(authored)
+  if (!slug) return undefined
+
+  const id = /^[a-z]/.test(slug) ? slug : `id-${slug}`
+
+  return { id, changed: id !== authored }
+}
+
+/** The id override of a table or entry, reporting `invalid-id` when it had to change. */
+function readIdOverride(
+  value: string | undefined,
+  directive: string,
+  place: DiagnosticPlace | undefined,
+  diagnostics: DocsReport[],
+): string | undefined {
+  const override = sanitizeIdOverride(value)
+
+  if (value !== undefined && value.trim() && !override)
+    diagnostics.push({
+      code: 'invalid-id',
+      message: `The id ${quote(value.trim())} on "${directive}" has no letters or digits; a generated id is used.`,
+      place,
+    })
+  else if (override?.changed)
+    diagnostics.push({
+      code: 'invalid-id',
+      message: `The id ${quote(value!.trim())} on "${directive}" is used as "${override.id}": ids are lowercase letters, digits and "-", starting with a letter.`,
+      place,
+    })
+
+  return override?.id
+}
+
+const RESERVED_TYPO_TARGETS = ['kind', 'fact', 'open', 'theme', 'palette'] as const
+
+/** Optimal-string-alignment distance, stopping early above 1. */
+function isOneEditAway(left: string, right: string): boolean {
+  if (left === right || Math.abs(left.length - right.length) > 1) return false
+
+  const previous2: number[] = []
+  let previous = Array.from({ length: right.length + 1 }, (_, index) => index)
+
+  for (let i = 1; i <= left.length; ++i) {
+    const current = [i]
+
+    for (let j = 1; j <= right.length; ++j) {
+      const cost = left[i - 1] === right[j - 1] ? 0 : 1
+      let value = Math.min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + cost)
+
+      if (i > 1 && j > 1 && left[i - 1] === right[j - 2] && left[i - 2] === right[j - 1])
+        value = Math.min(value, previous2[j - 2] + 1)
+      current.push(value)
+    }
+
+    previous2.splice(0, previous2.length, ...previous)
+    previous = current
+  }
+
+  return previous[right.length] === 1
+}
+
+/** `entry-attribute-typo` hints: an attribute one edit away from a reserved one, that the kind does not know as a field. */
+export function getEntryAttributeTypos(entry: DocsSourceEntry, kind: ResolvedDocsKind): DocsReport[] {
+  const reports: DocsReport[] = []
+
+  for (const key of Object.keys(entry.attributes)) {
+    if (RESERVED.has(key) || key === 'summary' || Object.prototype.hasOwnProperty.call(kind.fields, key)) continue
+
+    const target = RESERVED_TYPO_TARGETS.find((name) => isOneEditAway(key, name))
+
+    if (target)
+      reports.push({
+        code: 'entry-attribute-typo',
+        message: `Entry ${quote(entry.name)} has "${key}", which is rendered as a field. Did you mean "${target}"?`,
+        place: entry.place,
+        severity: 'info',
+      })
+  }
+
+  return reports
 }
 
 function parseExpand(value: string | undefined): 'all' | number {
@@ -225,6 +323,28 @@ function parseExpand(value: string | undefined): 'all' | number {
 
 function parseFlag(value: string | undefined): boolean {
   return value !== undefined && parseBindingBoolean(value) === true
+}
+
+/** An entry's `open` (bare or true opens, false closes), else the table's `details`. */
+function readOpen(entry: DocsSourceEntry | undefined, details: DocsDetails): boolean {
+  const value = entry ? attribute(entry.attributes, 'open') : undefined
+  const parsed = value === undefined ? undefined : parseBindingBoolean(value)
+
+  return parsed ?? details === 'open'
+}
+
+/**
+ * A path at most `DOCS_MAX_DEPTH` segments long: segments past the cap are
+ * joined (with the tree separator, else a space) into the last allowed one,
+ * so the row attaches under its deepest allowed ancestor.
+ */
+export function capEntryPath(path: string[], separator: string | undefined): { capped: boolean; path: string[] } {
+  if (path.length <= DOCS_MAX_DEPTH) return { capped: false, path }
+
+  return {
+    capped: true,
+    path: [...path.slice(0, DOCS_MAX_DEPTH - 1), path.slice(DOCS_MAX_DEPTH - 1).join(separator ?? ' ')],
+  }
 }
 
 function resolveTree(value: string | undefined, kind: ResolvedDocsKind): string | undefined {
@@ -368,6 +488,8 @@ type Builder = {
   entries: DocsModelEntry[]
   /** Children of the virtual root. */
   roots: number[]
+  /** A path was cut at `DOCS_MAX_DEPTH` (reported once per table). */
+  tooDeep?: DiagnosticPlace | true
 }
 
 const PATH_SEPARATOR = '\u0000'
@@ -396,13 +518,17 @@ function createNode(builder: Builder, path: string[], parent: number, init: Part
   return node
 }
 
-/** Parent node for `path`, creating synthetic parents as needed. */
+/**
+ * Parent node for `path`, creating synthetic parents as needed. Prefix keys
+ * are built incrementally; paths are at most `DOCS_MAX_DEPTH` long.
+ */
 function ensureParent(builder: Builder, path: string[]): number {
   let parent = -1
+  let key = ''
 
   for (let length = 1; length < path.length; ++length) {
-    const prefix = path.slice(0, length)
-    const key = prefix.join(PATH_SEPARATOR)
+    key = length === 1 ? path[0] : `${key}${PATH_SEPARATOR}${path[length - 1]}`
+
     const existing = builder.byPath.get(key)
 
     if (existing !== undefined) {
@@ -410,12 +536,20 @@ function ensureParent(builder: Builder, path: string[]): number {
       continue
     }
 
-    const node = createNode(builder, prefix, parent, { synthetic: true })
+    const node = createNode(builder, path.slice(0, length), parent, { synthetic: true })
     builder.byPath.set(key, node.index)
     parent = node.index
   }
 
   return parent
+}
+
+function cappedPath(builder: Builder, path: string[], separator: string | undefined, place: DiagnosticPlace | undefined): string[] {
+  const result = capEntryPath(path, separator)
+
+  if (result.capped && builder.tooDeep === undefined) builder.tooDeep = place ?? true
+
+  return result.path
 }
 
 function applyEntryFields(
@@ -442,8 +576,15 @@ function applyEntryFields(
   }
 }
 
+/** The entry's summary: its first paragraph, else its `summary` attribute (inline Markdown). */
 function getSummaryFromBody(entry: DocsSourceEntry): DocsField | undefined {
-  return entry.summary === undefined ? undefined : makeField('body', entry.summary, '', { entry })
+  if (entry.summary !== undefined) return makeField('body', entry.summary, '', { entry })
+
+  const value = attribute(entry.attributes, 'summary')
+
+  return value === undefined || !value.trim()
+    ? undefined
+    : makeField('attribute', value, attributeToComparable(value), { entry })
 }
 
 /** Builds the model of one `docs-table`. */
@@ -457,7 +598,8 @@ export function buildDocsTableModel(source: DocsTableSource, docs?: MarkdownDocs
   const tree = resolveTree(attribute(attributes, 'tree'), kind)
   const bindings = parseTableBindings(attributes, place, diagnostics)
   const caption = source.caption?.trim() || undefined
-  const id = sanitizeIdOverride(attribute(attributes, 'id'))
+  const id = readIdOverride(attribute(attributes, 'id'), directive, place, diagnostics)
+  const details: DocsDetails = attribute(attributes, 'details')?.trim().toLowerCase() === 'open' ? 'open' : 'closed'
   const filter = attribute(attributes, 'filter')
   const builder: Builder = { byPath: new Map(), entries: [], roots: [] }
   const [table, ...extraTables] = source.tables
@@ -488,7 +630,7 @@ export function buildDocsTableModel(source: DocsTableSource, docs?: MarkdownDocs
 
     if (!name && cells.every((cell) => !cell.text)) return
 
-    const path = splitEntryName(name, tree)
+    const path = cappedPath(builder, splitEntryName(name, tree), tree, row.place)
     const key = path.join(PATH_SEPARATOR)
     const existing = builder.byPath.get(key)
     const reuse = existing !== undefined && builder.entries[existing].synthetic ? builder.entries[existing] : undefined
@@ -526,13 +668,24 @@ export function buildDocsTableModel(source: DocsTableSource, docs?: MarkdownDocs
   })
 
   // Entry blocks, joined to rows by path.
+  const hasRows = Boolean(table && table.rows.length > 0)
   const addEntry = (entry: DocsSourceEntry, parentPath: string[]) => {
     const name = normalizeEntryName(entry.name)
-    const path = [...parentPath, ...splitEntryName(name, tree)]
+    const path = cappedPath(builder, [...parentPath, ...splitEntryName(name, tree)], tree, entry.place)
     const key = path.join(PATH_SEPARATOR)
     const existing = builder.byPath.get(key)
     const existingNode = existing === undefined ? undefined : builder.entries[existing]
     let node: DocsModelEntry
+
+    diagnostics.push(...getEntryAttributeTypos(entry, kind))
+
+    if (hasRows && parentPath.length === 0 && !existingNode)
+      diagnostics.push({
+        code: 'entry-unmatched',
+        message: `Entry ${quote(name)} matches no row of the table in "${directive}"; it is added as a new row. Check the name if it was meant to join a row.`,
+        place: entry.place,
+        severity: 'info',
+      })
 
     if (existingNode && !existingNode.entry) {
       // A table row or a synthetic parent: the entry joins it.
@@ -596,8 +749,10 @@ export function buildDocsTableModel(source: DocsTableSource, docs?: MarkdownDocs
     if (node.synthetic) node.name = tree ? node.path.join(tree) : node.segment
     node.key = getEntryKey(node.path, tree)
     node.kind = (node.entry && attribute(node.entry.attributes, 'kind')?.trim()) || getDocsRowKind(kind, node.name)
-    node.open = node.entry ? parseFlag(attribute(node.entry.attributes, 'open')) : false
-    node.idOverride = node.entry ? sanitizeIdOverride(attribute(node.entry.attributes, 'id')) : undefined
+    node.open = readOpen(node.entry, details)
+    node.idOverride = node.entry
+      ? readIdOverride(attribute(node.entry.attributes, 'id'), 'entry', node.entry.place, diagnostics)
+      : undefined
 
     const fact = factOf.get(index)
 
@@ -626,6 +781,31 @@ export function buildDocsTableModel(source: DocsTableSource, docs?: MarkdownDocs
 
   for (const root of builder.roots) visit(root, 0, -1)
 
+  if (builder.tooDeep !== undefined)
+    diagnostics.push({
+      code: 'docs-table-too-deep',
+      message: `Rows in "${directive}" nest deeper than ${DOCS_MAX_DEPTH} levels; deeper rows are attached at level ${DOCS_MAX_DEPTH}.`,
+      place: builder.tooDeep === true ? place : builder.tooDeep,
+    })
+
+  if (bindings.from) {
+    const keys = new Map<string, DocsModelEntry>()
+
+    for (const node of ordered) {
+      if (node.synthetic || node.factRaw !== undefined) continue
+
+      const first = keys.get(node.key)
+
+      if (!first) keys.set(node.key, node)
+      else if (first.name !== node.name)
+        diagnostics.push({
+          code: 'duplicate-key',
+          message: `Rows ${quote(first.name)} and ${quote(node.name)} in "${directive}" both bind to ${quote(node.key)} (positionals are ignored). Give one of them an explicit fact.`,
+          place: node.entry?.place ?? node.place,
+        })
+    }
+  }
+
   const roots = ordered.filter((node) => node.parent < 0).map((node) => node.index)
 
   return {
@@ -633,6 +813,7 @@ export function buildDocsTableModel(source: DocsTableSource, docs?: MarkdownDocs
     columns: resolveColumns(source, kind, table, headerFields, renderedColumn, ordered, place, diagnostics),
     complete: bindings.complete,
     dense: parseFlag(attribute(attributes, 'dense')),
+    details,
     diagnostics,
     entries: ordered,
     expand: parseExpand(attribute(attributes, 'expand')),
@@ -755,6 +936,7 @@ export function buildStandaloneEntryModel(
 ): StandaloneEntryModel {
   const diagnostics: DocsReport[] = []
   const name = normalizeEntryName(entry.name)
+  const idOverride = readIdOverride(attribute(entry.attributes, 'id'), 'entry', entry.place, diagnostics)
   const kindValue = attribute(entry.attributes, 'kind')?.trim()
   const kind = (kindValue && findDocsKindForEntry(kindValue, docs)) || resolveDocsKind(GENERIC_DOCS_KIND, docs)!
   const factValue = attribute(entry.attributes, 'fact')
@@ -780,16 +962,20 @@ export function buildStandaloneEntryModel(
       )
   }
 
+  diagnostics.push(...getEntryAttributeTypos(entry, kind))
+
+  const summary = getSummaryFromBody(entry)
+
   return {
     diagnostics,
     entry,
     ...(fact ? { fact } : {}),
     fields: getEntryAttributeFields(entry, kind),
-    ...(sanitizeIdOverride(attribute(entry.attributes, 'id')) ? { idOverride: sanitizeIdOverride(attribute(entry.attributes, 'id')) } : {}),
+    ...(idOverride ? { idOverride } : {}),
     name,
     key: getEntryKey([name], undefined),
     kind,
     rowKind: kindValue || kind.entry,
-    ...(entry.summary !== undefined ? { summary: makeField('body', entry.summary, '', { entry }) } : {}),
+    ...(summary ? { summary } : {}),
   }
 }

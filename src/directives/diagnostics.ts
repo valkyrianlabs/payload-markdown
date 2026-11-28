@@ -28,7 +28,8 @@ export type DirectiveDiagnostic = {
   from: number
   line: number
   message: string
-  severity: 'warning'
+  /** `info` for hints (the renderer reports them as info too). */
+  severity: 'info' | 'warning'
   to: number
 }
 
@@ -172,7 +173,14 @@ function getThemeDiagnostics(text: string, options: LintMarkdownDirectivesOption
   ]
 }
 
-type DiagnosticSink = (message: string, from: number, to: number, line: number, code?: string) => void
+type DiagnosticSink = (
+  message: string,
+  from: number,
+  to: number,
+  line: number,
+  code?: string,
+  severity?: 'info',
+) => void
 
 function lintContainerLine(state: LintState, scanned: ScannedDirectiveLine, text: string, push: DiagnosticSink) {
   const report = (message: string) => push(message, scanned.from, scanned.to, scanned.startLine)
@@ -323,8 +331,8 @@ export function lintMarkdownDirectives(
   // The cached parse is shared and must not be mutated: lift into a new root.
   const tree: Root = { ...parsed, children: liftTrappedDirectiveMarkers(parsed, markdown, index, presets) }
 
-  const push: DiagnosticSink = (message, from, to, line, code) =>
-    diagnostics.push({ ...(code ? { code } : {}), from, line, message, severity: 'warning', to })
+  const push: DiagnosticSink = (message, from, to, line, code, severity) =>
+    diagnostics.push({ ...(code ? { code } : {}), from, line, message, severity: severity ?? 'warning', to })
 
   const lineEnd = (line: number) => (index.lineStarts[line] ?? 0) + (getSourceLine(index, line)?.length ?? 0)
   const state: LintState = {
@@ -339,14 +347,14 @@ export function lintMarkdownDirectives(
         }
 
         if (entry.line === undefined || entry.line === fallback.line && entry.column === undefined) {
-          push(entry.message, fallback.from, fallback.to, fallback.line, entry.code)
+          push(entry.message, fallback.from, fallback.to, fallback.line, entry.code, entry.severity)
           continue
         }
 
         const start = index.lineStarts[entry.line] ?? 0
         const from = start + Math.max(0, (entry.column ?? 1) - 1)
 
-        push(entry.message, from, Math.max(from, lineEnd(entry.line)), entry.line, entry.code)
+        push(entry.message, from, Math.max(from, lineEnd(entry.line)), entry.line, entry.code, entry.severity)
       }
     },
     source: markdown,

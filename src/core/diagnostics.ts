@@ -10,7 +10,8 @@
 
 export type RenderDiagnosticSeverity = 'error' | 'info' | 'warning'
 
-export type RenderDiagnosticSource = 'code' | 'directive' | 'icon' | 'render' | 'theme'
+/** `config` is a problem with the render configuration itself (reported on every render that uses it). */
+export type RenderDiagnosticSource = 'code' | 'config' | 'directive' | 'icon' | 'render' | 'theme'
 
 export type RenderDiagnostic = {
   /** Stable machine-readable identifier, present for a subset of diagnostics. */
@@ -48,7 +49,7 @@ export type ReportDiagnosticOptions = {
   source: RenderDiagnosticSource
 }
 
-const SOURCES = new Set<RenderDiagnosticSource>(['code', 'directive', 'icon', 'render', 'theme'])
+const SOURCES = new Set<RenderDiagnosticSource>(['code', 'config', 'directive', 'icon', 'render', 'theme'])
 
 export function reportDiagnostic(
   file: DiagnosticFile,

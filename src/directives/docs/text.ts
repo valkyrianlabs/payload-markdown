@@ -14,12 +14,23 @@ const INLINE_MARKDOWN_PATTERN = /[\\`*_~&<[\]!@]|:\/\/|www\./i
 /** Keeps a parsed value inline (see `directiveLabelToText`). */
 const INLINE_GUARD = ' '
 
-function plainText(node: Nodes): string {
+/**
+ * Inline HTML shaped like a placeholder (`<vault>`, `<vault-id>`): in a name
+ * cell it is literal text, as it is in an `:::entry[set <vault>]` label, so
+ * the two forms of a name compare equal.
+ */
+export const PLACEHOLDER_HTML_PATTERN = /^<[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*>$/i
+
+export function isPlaceholderHtml(node: Nodes): boolean {
+  return node.type === 'html' && PLACEHOLDER_HTML_PATTERN.test(node.value)
+}
+
+function plainText(node: Nodes, keepPlaceholders = false): string {
   switch (node.type) {
     case 'break':
       return ' '
     case 'html':
-      return ''
+      return keepPlaceholders && isPlaceholderHtml(node) ? node.value : ''
     case 'image':
     case 'imageReference':
       return node.alt ?? ''
@@ -27,7 +38,9 @@ function plainText(node: Nodes): string {
     case 'text':
       return node.value
     default:
-      return 'children' in node ? (node.children as Nodes[]).map(plainText).join('') : ''
+      return 'children' in node
+        ? (node.children as Nodes[]).map((child) => plainText(child, keepPlaceholders)).join('')
+        : ''
   }
 }
 
@@ -42,7 +55,12 @@ export function collapseWhitespace(value: string): string {
  * whitespace collapsed.
  */
 export function phrasingToComparable(nodes: readonly Nodes[]): string {
-  return collapseWhitespace(nodes.map(plainText).join(''))
+  return collapseWhitespace(nodes.map((node) => plainText(node)).join(''))
+}
+
+/** Comparable value of a name cell: like `phrasingToComparable`, placeholders (`<vault>`) kept. */
+export function nameCellToComparable(nodes: readonly Nodes[]): string {
+  return collapseWhitespace(nodes.map((node) => plainText(node, true)).join(''))
 }
 
 /**
@@ -102,34 +120,15 @@ export function getCellSource(cell: TableCell, source: string): string {
 }
 
 /**
- * Splits a type value into alternatives at `|`. A `|` preceded by a
- * backslash in the value is literal (`\|`).
+ * Splits a type value into alternatives at every `|` (a type cannot hold a
+ * literal `|`: GFM consumes `\|` in a cell, and attribute decoding in a
+ * quoted value). Blank alternatives are dropped.
  */
 export function splitTypeAlternatives(value: string): string[] {
-  const parts: string[] = []
-  let current = ''
-
-  for (let index = 0; index < value.length; ++index) {
-    const char = value[index]
-
-    if (char === '\\' && value[index + 1] === '|') {
-      current += '|'
-      index += 1
-      continue
-    }
-
-    if (char === '|') {
-      parts.push(current)
-      current = ''
-      continue
-    }
-
-    current += char
-  }
-
-  parts.push(current)
-
-  return parts.map((part) => part.trim()).filter(Boolean)
+  return value
+    .split('|')
+    .map((part) => part.trim())
+    .filter(Boolean)
 }
 
 /**

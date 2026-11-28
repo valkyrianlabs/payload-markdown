@@ -8,7 +8,14 @@ import type { DocsField, DocsSourceEntry, DocsSourceTable, DocsTableModel, Stand
 
 import { getDirectiveLabel } from '../labels.js'
 import { createSourceIndex } from '../lineScanner.js'
-import { getCellSource, parseInlineMarkdown, phrasingToComparable, referenceLabelToText } from './text.js'
+import {
+  getCellSource,
+  isPlaceholderHtml,
+  nameCellToComparable,
+  parseInlineMarkdown,
+  phrasingToComparable,
+  referenceLabelToText,
+} from './text.js'
 
 /**
  * Renderer side of the reference-entry model: reads a compiled `docs-table`
@@ -58,7 +65,10 @@ function placeOf(node: { position?: { start: { column: number; line: number } } 
 export function readTableSource(table: Table, source: string): DocsSourceTable {
   const [header, ...rows] = table.children
   const cells = (row: TableRow | undefined) =>
-    (row?.children ?? []).map((cell) => ({ raw: getCellSource(cell, source), text: phrasingToComparable(cell.children) }))
+    (row?.children ?? []).map((cell, index) => ({
+      raw: getCellSource(cell, source),
+      text: index === 0 ? nameCellToComparable(cell.children) : phrasingToComparable(cell.children),
+    }))
 
   return {
     header: cells(header),
@@ -73,17 +83,26 @@ function firstParagraph(node: ContainerDirective): Paragraph | undefined {
   return first?.type === 'paragraph' ? first : undefined
 }
 
-let lastIndex: { index: SourceIndex; source: string } | undefined
+const SOURCE_INDEX_STORE_KEY = 'docs-source-index'
 
-/** Line index of the document being rendered (one per render, not per entry). */
-function getSourceIndex(source: string): SourceIndex {
-  if (lastIndex?.source !== source) lastIndex = { index: createSourceIndex(source), source }
+/**
+ * Line index of the document being rendered: kept in the per-render store
+ * (one per render, not per entry, and released with the render), built
+ * afresh without one.
+ */
+function getSourceIndex(source: string, store: DirectiveRenderStore | undefined): SourceIndex {
+  const cached = store?.get(SOURCE_INDEX_STORE_KEY) as { index: SourceIndex; source: string } | undefined
+  if (cached?.source === source) return cached.index
 
-  return lastIndex.index
+  const index = createSourceIndex(source)
+
+  store?.set(SOURCE_INDEX_STORE_KEY, { index, source })
+
+  return index
 }
 
 /** The paragraph's Markdown source: its position, else the source lines it was split from. */
-function sliceSource(node: Paragraph, source: string): string {
+function sliceSource(node: Paragraph, source: string, store: DirectiveRenderStore | undefined): string {
   const start = node.position?.start.offset
   const end = node.position?.end.offset
 
@@ -92,7 +111,7 @@ function sliceSource(node: Paragraph, source: string): string {
   const lines = node.data?.vlSourceLines
 
   if (lines) {
-    const index = getSourceIndex(source)
+    const index = getSourceIndex(source, store)
     const from = index.lineStarts[lines.start]
     const to = (index.lineStarts[lines.end] ?? 0) + (index.lines[lines.end]?.length ?? 0)
 
@@ -111,16 +130,16 @@ export function getReferenceLabel(node: ContainerDirective): string | undefined 
 }
 
 /** An `:::entry` and its direct child entries, as model input. */
-export function readEntrySource(node: ContainerDirective, source: string): DocsSourceEntry {
+export function readEntrySource(node: ContainerDirective, source: string, store?: DirectiveRenderStore): DocsSourceEntry {
   const paragraph = firstParagraph(node)
 
   return {
     name: getReferenceLabel(node) ?? '',
     attributes: getStringAttributes(node),
-    children: node.children.filter(isEntryDirective).map((child) => readEntrySource(child, source)),
+    children: node.children.filter(isEntryDirective).map((child) => readEntrySource(child, source, store)),
     handle: node,
     place: node.data?.vlPlace,
-    ...(paragraph ? { summary: sliceSource(paragraph, source) } : {}),
+    ...(paragraph ? { summary: sliceSource(paragraph, source, store) } : {}),
   }
 }
 
@@ -172,11 +191,23 @@ export function prepareEntryNode(
 }
 
 /**
- * Marks the table a `docs-table` takes its rows from: the header row, each
- * body row by index, and drops the `fact` column (it is never rendered, nor
- * part of the plain text).
+ * Marks the table a `docs-table` takes its rows from (the table itself, the
+ * header row, each body row by index), drops the `fact` column (it is never
+ * rendered, nor part of the plain text), and turns placeholder HTML in name
+ * cells (`set <vault>`) into text, as the row's name reads it.
  */
 export function prepareTableNode(table: Table, factColumns: readonly number[]) {
+  addProperties(table, { dataVlDocsSource: '' })
+
+  for (const row of table.children.slice(1)) {
+    const cell = row.children[0]
+    if (!cell) continue
+
+    cell.children = cell.children.map((child) =>
+      isPlaceholderHtml(child) ? { type: 'text', value: (child as { value: string }).value } : child,
+    )
+  }
+
   if (factColumns.length > 0) {
     const drop = new Set(factColumns)
 

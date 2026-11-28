@@ -1,6 +1,6 @@
 import type { ContainerDirective } from 'mdast-util-directive'
 
-import type { DocsSourceEntry, DocsTableModel, DocsTableSource } from '../docs/model.js'
+import type { DocsField, DocsSourceEntry, DocsTableModel, DocsTableSource } from '../docs/model.js'
 import type { DirectiveLintFrame, DirectiveLintReport, LayoutDirectiveTransformContext } from '../types.js'
 
 import { applyDocsTableHast } from '../docs/hast.js'
@@ -24,6 +24,7 @@ import { defineDirective } from '../types.js'
 
 export const DOCS_TABLE_LAYOUTS = ['table', 'tree', 'list'] as const
 export const DOCS_TABLE_STACKS = ['auto', 'never'] as const
+export const DOCS_TABLE_DETAILS = ['closed', 'open'] as const
 
 /** Editor-linter state of an open `docs-table` frame (the `entry` hooks add to it). */
 export type DocsTableLintState = { source: DocsTableSource }
@@ -40,19 +41,24 @@ export function getLintFramePlace(frame: DirectiveLintFrame) {
 }
 
 /** Model reports as lint reports (positioned on their own lines). */
-export function toLintReports(reports: ReadonlyArray<{ code: string; message: string; place?: { column: number; line: number } }>): DirectiveLintReport[] {
+export function toLintReports(
+  reports: ReadonlyArray<{ code: string; message: string; place?: { column: number; line: number }; severity?: 'info' }>,
+): DirectiveLintReport[] {
   return reports.map((report) => ({
     code: report.code,
     message: report.message,
     ...(report.place ? { column: report.place.column, line: report.place.line } : {}),
+    ...(report.severity ? { severity: report.severity } : {}),
   }))
 }
 
-function readDocsTableSource(node: ContainerDirective, source: string): DocsTableSource {
+function readDocsTableSource(node: ContainerDirective, context: LayoutDirectiveTransformContext): DocsTableSource {
+  const { source, store } = context
+
   return {
     attributes: getStringAttributes(node),
     ...(getReferenceLabel(node) ? { caption: getReferenceLabel(node) } : {}),
-    entries: node.children.filter(isEntryDirective).map((child) => readEntrySource(child, source)),
+    entries: node.children.filter(isEntryDirective).map((child) => readEntrySource(child, source, store)),
     form: node.data?.vlLeafForm ? 'leaf' : 'container',
     ...(node.data?.vlPlace ? { place: node.data.vlPlace } : {}),
     tables: node.children.flatMap((child) => (child.type === 'table' ? [readTableSource(child, source)] : [])),
@@ -63,7 +69,7 @@ function getModel(node: ContainerDirective, context: LayoutDirectiveTransformCon
   const cached = getCachedModel<DocsTableModel>(node)
   if (cached) return cached
 
-  const model = buildDocsTableModel(readDocsTableSource(node, context.source), context.config.docs)
+  const model = buildDocsTableModel(readDocsTableSource(node, context), context.config.docs)
   setCachedModel(node, model)
 
   return model
@@ -77,6 +83,7 @@ const DOCS_TABLE_ATTRIBUTES = [
   'expand',
   'filter',
   'stack',
+  'details',
   'dense',
   'striped',
   'theme',
@@ -103,6 +110,7 @@ export const docsTableDirective = defineDirective({
     striped: { type: 'boolean' },
   },
   attributeValues: {
+    details: DOCS_TABLE_DETAILS,
     layout: DOCS_TABLE_LAYOUTS,
     stack: DOCS_TABLE_STACKS,
   },
@@ -172,6 +180,7 @@ export const docsTableDirective = defineDirective({
   sanitize: {
     div: ['dataVlDocsEntry', 'dataVlDocsField', 'dataVlDocsFields', 'dataVlDocsTable'],
     p: ['dataVlDocsSummary'],
+    table: ['dataVlDocsSource'],
     tr: ['dataVlDocsHead', 'dataVlDocsRow'],
   },
   supportsAttributes: true,
@@ -194,23 +203,31 @@ export const docsTableDirective = defineDirective({
       if (!handle) continue
 
       handle.data = { ...(handle.data ?? {}), vlDocsRow: true }
+      const ownSummary = entry.summary?.entry === entry.entry ? entry.summary : undefined
+
       prepareEntryNode(
         handle,
         { dataVlDocsEntry: `${index}:${entry.index}` },
-        [...entry.fields].filter(([, field]) => field.origin === 'attribute' && field.entry === entry.entry),
-        entry.summary?.origin === 'body' && entry.summary.entry === entry.entry,
+        [
+          ...[...entry.fields].filter(([, field]) => field.origin === 'attribute' && field.entry === entry.entry),
+          ...(ownSummary?.origin === 'attribute' ? [['summary', ownSummary] as [string, DocsField]] : []),
+        ],
+        ownSummary?.origin === 'body',
       )
     }
   },
   validateAttributes({ attributes }) {
     const warnings: string[] = []
-    const { expand, layout, stack } = attributes
+    const { details, expand, layout, stack } = attributes
 
     if (typeof layout === 'string' && !(DOCS_TABLE_LAYOUTS as readonly string[]).includes(layout))
       warnings.push(`Unsupported docs-table layout "${layout}". Falling back to the kind's layout.`)
 
     if (typeof stack === 'string' && !(DOCS_TABLE_STACKS as readonly string[]).includes(stack))
       warnings.push(`Unsupported docs-table stack "${stack}". Falling back to "auto".`)
+
+    if (typeof details === 'string' && !(DOCS_TABLE_DETAILS as readonly string[]).includes(details))
+      warnings.push(`Unsupported docs-table details "${details}". Use closed or open; falling back to "closed".`)
 
     if (typeof expand === 'string' && !/^(?:all|none|\d+)$/i.test(expand.trim()))
       warnings.push(`Invalid docs-table expand "${expand}". Use all, none or a depth (0, 1, 2, …); showing every row.`)

@@ -1,6 +1,6 @@
 import type { ContainerDirective } from 'mdast-util-directive'
 
-import type { StandaloneEntryModel } from '../docs/model.js'
+import type { DocsField, StandaloneEntryModel } from '../docs/model.js'
 import type { LayoutDirectiveTransformContext } from '../types.js'
 import type { DocsTableLintState, EntryLintState } from './docsTable.js'
 
@@ -22,7 +22,7 @@ import { defineDirective } from '../types.js'
 import { getLintFramePlace, toLintReports } from './docsTable.js'
 
 /** Field attributes the editor suggests; any other attribute is a field too. */
-export const ENTRY_FIELD_ATTRIBUTES = ['type', 'default', 'required', 'since', 'deprecated', 'aliases', 'args', 'shipped'] as const
+export const ENTRY_FIELD_ATTRIBUTES = ['summary', 'type', 'default', 'required', 'since', 'deprecated', 'aliases', 'args', 'shipped'] as const
 
 function isRow(node: ContainerDirective): boolean {
   return Boolean(node.data?.vlDocsRow)
@@ -33,7 +33,7 @@ function getModel(node: ContainerDirective, context: LayoutDirectiveTransformCon
   if (cached) return cached
 
   const model = buildStandaloneEntryModel(
-    readEntrySource(node, context.source),
+    readEntrySource(node, context.source, context.store),
     node.children.filter(isEntryDirective).length,
     context.config.docs,
   )
@@ -124,7 +124,12 @@ export const entryDirective = defineDirective({
     const model = getModel(node, context)
     const index = pushStore(context.store, ENTRY_STORE_KEY, model)
 
-    prepareEntryNode(node, { dataVlDocsStandalone: String(index) }, [...model.fields], model.summary !== undefined)
+    prepareEntryNode(
+      node,
+      { dataVlDocsStandalone: String(index) },
+      [...model.fields, ...(model.summary?.origin === 'attribute' ? [['summary', model.summary] as [string, DocsField]] : [])],
+      model.summary?.origin === 'body',
+    )
   },
   validateMdast(node, context) {
     if (isRow(node)) return []

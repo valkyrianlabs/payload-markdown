@@ -9,10 +9,12 @@ import { describe, expect, it } from 'vitest'
 
 import type { MarkdownRenderConfig } from '../src/types/core'
 
+import { createIdRegistry } from '../src/core/plugins/rehypeApplyLayoutClasses'
 import { renderMarkdownDocument } from '../src/core/renderMarkdown'
 import { getDirectiveCloseLabels } from '../src/directives/closeLabels'
 import { lintMarkdownDirectives } from '../src/directives/diagnostics'
-import { BUILT_IN_DOCS_KINDS, resolveDocsKind } from '../src/directives/docs/kinds'
+import { BUILT_IN_DOCS_KINDS, findDocsKindForEntry, getResolvedDocsKindCacheSize, resolveDocsKind } from '../src/directives/docs/kinds'
+import { DOCS_MAX_DEPTH } from '../src/directives/docs/model'
 import { DOCS_TABLE_VECTOR_INPUTS } from '../src/directives/docs/vectorInputs'
 import { buildDocsTableVectors, DOCS_TABLE_VECTORS_FORMAT, extractDocsTableModels } from '../src/directives/docs/vectors'
 import { getDirectiveSpec } from '../src/directives/spec'
@@ -155,7 +157,11 @@ describe('docs-table: rows, joins and trees', () => {
     expect(second.summary).toBe('The vault is read-only here.')
     expect(first.fields).toEqual({ since: '1.0' })
     expect(third.summary).toBe('Permission denied.')
-    expect(result.diagnostics.map((diagnostic) => [diagnostic.code, diagnostic.line])).toEqual([['entry-field-conflict', 12]])
+    expect(result.diagnostics.map((diagnostic) => [diagnostic.code, diagnostic.line, diagnostic.severity])).toEqual([
+      ['entry-field-conflict', 12, 'warning'],
+      // 77 matches no row: still a row, with an info hint for typos.
+      ['entry-unmatched', 16, 'info'],
+    ])
 
     const detail = findAll(result.tree, (node) => prop(node, 'dataEntryDetail') === 'vh-fs-69')
 
@@ -254,9 +260,9 @@ describe('docs-table: ids', () => {
       ':::docs-table[Long]{#cli}\n\n:::entry[--a]{#alpha}\nA.\n:::\n\n:::entry[--b]{id="b\\" onclick=\\"x"}\nB.\n:::\n\n:::entry[--c]\nC.\n:::\n\n:::',
     )
 
-    expect(result.diagnostics).toEqual([])
+    expect(result.diagnostics.map((diagnostic) => [diagnostic.code, diagnostic.line])).toEqual([['invalid-id', 7]])
     expect(findAll(result.tree, (node) => prop(node, 'dataDirective') === 'docs-table')[0].properties.id).toBe('cli')
-    expect(result.entries.map((entry) => entry.id)).toEqual(['alpha', 'bonclickx', 'cli-c'])
+    expect(result.entries.map((entry) => entry.id)).toEqual(['alpha', 'b-onclick-x', 'cli-c'])
     expect(result.html).not.toContain('onclick=')
   })
 
@@ -496,7 +502,7 @@ describe('docs-table: kinds and presets', () => {
     ])
     expect(resolveDocsKind('fields')).toMatchObject({ columns: ['name', 'type', 'default', 'summary'], layout: 'tree', tree: '.' })
     expect(resolveDocsKind('options')?.fields.summary).toMatchObject({ prose: true, render: 'markdown' })
-    expect(resolveDocsKind('commands')?.entryKinds.map((rule) => [rule.source, rule.kind])).toEqual([['^-', 'option']])
+    expect(resolveDocsKind('commands')?.entryKinds).toEqual([{ kind: 'option', prefix: '-' }])
   })
 
   it('maps headers through aliases (case-insensitive), else their slug', async () => {
@@ -732,7 +738,7 @@ describe('docs-table: sanitisation', () => {
 
     // The forged marker inside raw HTML did not become a field.
     expect(result.entries.map((entry) => entry.name)).toEqual(['--a', 'b'])
-    expect(result.entries[0].id).toBe('ascript')
+    expect(result.entries[0].id).toBe('a-script')
   })
 })
 
@@ -837,6 +843,11 @@ describe('docs-table: spec and vectors', () => {
       'unknown-column',
       'invalid-binding',
       'entry-outside-table-with-children',
+      'docs-table-too-deep',
+      'duplicate-key',
+      'entry-unmatched',
+      'invalid-id',
+      'entry-attribute-typo',
     ])
     expect(spec.docsTable.bindings.comparison.booleans).toEqual({ false: ['false', 'no', 'off'], true: ['true', 'yes', 'on'] })
     expect(spec.presets).toEqual({})
@@ -933,5 +944,140 @@ describe('docs-table: end-to-end sample', () => {
 
     // Every entry id is an element id in the HTML, exactly once.
     for (const entry of result.entries) expect(result.html.split(`id="${entry.id}"`).length - 1, entry.id).toBe(1)
+  })
+})
+
+describe('docs-table: robustness', () => {
+  const hostilePath = (segments: number) =>
+    `::docs-table{kind="fields"}\n| Key | Meaning |\n| --- | --- |\n| \`${Array.from({ length: segments }, () => 'a').join('.')}\` | Deep. |`
+
+  it('caps tree depth: a 5,000-segment path gives at most 16 rows, reported once', async () => {
+    const result = await render(hostilePath(5000))
+
+    expect(result.entries.length).toBe(DOCS_MAX_DEPTH)
+    expect(Math.max(...result.entries.map((entry) => entry.depth))).toBe(DOCS_MAX_DEPTH - 1)
+    expect(codes(result.diagnostics)).toEqual(['docs-table-too-deep'])
+    expect(codes(lintMarkdownDirectives(hostilePath(5000)))).toEqual(['docs-table-too-deep'])
+  })
+
+  it('keeps output linear in the path length (work done, not time)', async () => {
+    const small = await render(hostilePath(1000))
+    const large = await render(hostilePath(4000))
+
+    // Same rows; the output grows with the input (4x), not with its square.
+    expect(large.entries.length).toBe(small.entries.length)
+    expect(large.html.length / small.html.length).toBeLessThan(4.5)
+    expect(JSON.stringify(large.entries).length / JSON.stringify(small.entries).length).toBeLessThan(4.5)
+  })
+
+  it('caps nested entry blocks at the same depth', async () => {
+    const depth = 24
+    const markdown = [
+      ':::docs-table{kind="commands"}',
+      ...Array.from({ length: depth }, (_, index) => `:::entry[level${index}]\nLevel ${index}.`),
+      ...Array.from({ length: depth }, () => ':::'),
+      ':::',
+    ].join('\n')
+    const result = await render(markdown)
+
+    expect(Math.max(...result.entries.map((entry) => entry.depth))).toBe(DOCS_MAX_DEPTH - 1)
+    expect(result.entries.length).toBe(depth)
+    expect(codes(result.diagnostics)).toEqual(['docs-table-too-deep'])
+  })
+
+  it('never caches unknown kind names', () => {
+    const before = getResolvedDocsKindCacheSize()
+
+    for (let index = 0; index < 500; ++index) {
+      expect(resolveDocsKind(`no-such-kind-${index}`)).toBeUndefined()
+      expect(findDocsKindForEntry(`no-such-entry-${index}`)).toBeUndefined()
+    }
+
+    expect(getResolvedDocsKindCacheSize()).toBeLessThanOrEqual(Math.max(before, Object.keys(BUILT_IN_DOCS_KINDS).length))
+  })
+
+  it('makes hostile #id values safe and reports the change', async () => {
+    const markdown = [
+      ':::docs-table[T]{#__NEXT_DATA__}',
+      ':::entry[a]{#__next_f}',
+      'A.',
+      ':::',
+      ':::entry[b]{#dataLayer}',
+      'B.',
+      ':::',
+      ':::entry[c]{#-}',
+      'C.',
+      ':::',
+      ':::',
+    ].join('\n')
+    const result = await render(markdown)
+    const ids = findAll(result.tree, (node) => typeof node.properties.id === 'string').map((node) => node.properties.id)
+
+    expect(ids).toEqual(['next-data', 'next-f', 'datalayer', 'next-data-c'])
+    expect(result.html).not.toMatch(/id="(?:__next_f|__NEXT_DATA__|dataLayer)"/)
+    expect(result.diagnostics.map((diagnostic) => [diagnostic.code, diagnostic.line])).toEqual([
+      ['invalid-id', 1],
+      ['invalid-id', 2],
+      ['invalid-id', 5],
+      ['invalid-id', 8],
+    ])
+    expect(lintMarkdownDirectives(markdown).map((diagnostic) => [diagnostic.code, diagnostic.line])).toEqual([
+      ['invalid-id', 1],
+      ['invalid-id', 2],
+      ['invalid-id', 5],
+      ['invalid-id', 8],
+    ])
+  })
+
+  it('joins an un-coded <positional> in a name cell with the entry label', async () => {
+    const result = await render(
+      ':::docs-table{kind="commands"}\n| Command | Summary |\n| --- | --- |\n| set <vault> | Change. |\n\n:::entry[set <vault>]\nChange.\n\nMore.\n:::\n:::',
+    )
+
+    expect(result.entries.map((entry) => entry.name)).toEqual(['set <vault>'])
+    expect(result.diagnostics).toEqual([])
+    expect(toString(findAll(result.tree, (node) => prop(node, 'dataField') === 'name' && node.tagName === 'th' && prop(node, 'scope') === 'row')[0])).toContain('set <vault>')
+  })
+
+  it('reports rows sharing a binding key, resolved by an explicit fact', async () => {
+    const table = (fact: string) =>
+      `::docs-table{kind="commands" from="cli:vault"}\n| Command | Summary | fact |\n| --- | --- | --- |\n| \`set <a>\` | One. | |\n| \`set <b>\` | Many. | ${fact} |`
+
+    expect(codes((await render(table(''))).diagnostics)).toEqual(['duplicate-key'])
+    expect(codes(lintMarkdownDirectives(table('')))).toEqual(['duplicate-key'])
+    expect(codes((await render(table('set-many'))).diagnostics)).toEqual([])
+  })
+
+  it('takes rows from the pipe table, not a raw HTML table before it', async () => {
+    const result = await render(
+      ':::docs-table[T]\n\n<table><tr><td>raw cell</td></tr></table>\n\n| Name | Summary |\n| --- | --- |\n| `a` | From the pipe table. |\n\n:::',
+    )
+
+    expect(result.entries.map((entry) => [entry.name, entry.summary])).toEqual([['a', 'From the pipe table.']])
+    expect(result.html).toContain('raw cell')
+    expect(toString(rows(result.tree)[0])).toContain('From the pipe table.')
+  })
+
+  it('reserves companion ids only for rows that have them', async () => {
+    const result = await render(':::docs-table[T]\n:::entry[a]\nA.\n:::\n:::entry[b]\nB.\n\nMore about b.\n:::\n:::')
+    const ids = findAll(result.tree, (node) => typeof node.properties.id === 'string').map((node) => node.properties.id)
+
+    expect(ids).toEqual(['t-a', 't-b', 't-b--name', 't-b--detail'])
+  })
+
+  it('reserves colliding ids with a counter: the same suffixes, linear lookups', () => {
+    let lookups = 0
+    const used = new (class extends Set<string> {
+      override has(value: string) {
+        lookups += 1
+        return super.has(value)
+      }
+    })()
+    const reserve = createIdRegistry({ type: 'root', children: [] }, used)
+    const ids = Array.from({ length: 2000 }, () => reserve(['entry'])[0])
+
+    expect(ids.slice(0, 3)).toEqual(['entry', 'entry-1', 'entry-2'])
+    expect(ids[1999]).toBe('entry-1999')
+    expect(lookups).toBeLessThan(2000 * 3)
   })
 })

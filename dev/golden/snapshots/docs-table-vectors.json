@@ -4,7 +4,7 @@
     "tables[] are the docs-table blocks in source order; rows[] are in tree order (parent is an index into rows).",
     "cells[field].raw is the field as authored (a cell's Markdown source, or an attribute value); value is its comparable value; blank means value is \"\"; empty also counts the kind's empty marks (for explicit null).",
     "A field missing from cells is absent (the row has no such column or attribute), which is not the same as blank.",
-    "implicit is the id implicit binding gives a row without an explicit fact in a table with from; fact.id is the resolved explicit binding.",
+    "implicit is the id implicit binding gives a row without an explicit fact in a table with from (never a synthetic row); fact.id is the resolved explicit binding.",
     "entries[] is RenderedMarkdown.entries; diagnostics[] are every renderer diagnostic with its code and line."
   ],
   "specVersion": 1,
@@ -385,7 +385,6 @@
             {
               "cells": {},
               "depth": 0,
-              "implicit": "config:limits",
               "key": "limits",
               "name": "limits",
               "path": [
@@ -767,6 +766,11 @@
           "code": "entry-field-conflict",
           "line": 12,
           "message": "Entry \"65\" sets \"since\" to \"1.1\", but its row in \"docs-table\" says \"1.0\". The table cell is rendered."
+        },
+        {
+          "code": "entry-unmatched",
+          "line": 16,
+          "message": "Entry \"77\" matches no row of the table in \"docs-table\"; it is added as a new row. Check the name if it was meant to join a row."
         }
       ],
       "entries": [
@@ -1092,7 +1096,6 @@
             {
               "cells": {},
               "depth": 0,
-              "implicit": "config:preview",
               "key": "preview",
               "name": "preview",
               "path": [
@@ -1595,7 +1598,6 @@
             {
               "cells": {},
               "depth": 0,
-              "implicit": "config:admin",
               "key": "admin",
               "name": "admin",
               "path": [
@@ -2644,6 +2646,2118 @@
       ]
     },
     {
+      "name": "pipe-in-code-span",
+      "description": "GFM splits cells at an unescaped | even inside a code span: the row gets an extra cell (ignored beyond the header). Write \\| for a pipe in a cell.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "mode",
+          "fields": {
+            "type": "`off"
+          },
+          "key": "--mode",
+          "kind": "option",
+          "line": 4,
+          "name": "--mode",
+          "path": [
+            "--mode"
+          ],
+          "summary": "on`",
+          "values": {
+            "type": "`off"
+          },
+          "table": {
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "level",
+          "fields": {
+            "type": "`low\\|high`"
+          },
+          "key": "--level",
+          "kind": "option",
+          "line": 5,
+          "name": "--level",
+          "path": [
+            "--level"
+          ],
+          "summary": "Level.",
+          "values": {
+            "type": "low|high"
+          },
+          "table": {
+            "kind": "options"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"options\"}\n| Option | Type | Summary |\n| --- | --- | --- |\n| `--mode` | `off|on` | Mode. |\n| `--level` | `low\\|high` | Level. |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "type",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "type",
+              "text": "Type"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`off",
+                  "value": "`off"
+                }
+              },
+              "depth": 0,
+              "key": "--mode",
+              "line": 4,
+              "name": "--mode",
+              "path": [
+                "--mode"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "on`"
+              }
+            },
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`low\\|high`",
+                  "value": "low|high"
+                }
+              },
+              "depth": 0,
+              "key": "--level",
+              "line": 5,
+              "name": "--level",
+              "path": [
+                "--level"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Level."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "positional-in-cell",
+      "description": "An un-coded <positional> in a name cell is literal text, as in an :::entry label, so the two join; the key drops it.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "vh-vault-set-vault",
+          "fields": {
+            "perm": "vault.manage"
+          },
+          "key": "set",
+          "kind": "command",
+          "line": 4,
+          "name": "set <vault>",
+          "path": [
+            "set <vault>"
+          ],
+          "summary": "Change a vault.",
+          "values": {
+            "perm": "vault.manage"
+          },
+          "table": {
+            "caption": "vh vault",
+            "from": "cli:vault",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "vh-vault-status-vault",
+          "fields": {},
+          "key": "status",
+          "kind": "command",
+          "line": 5,
+          "name": "status <vault>",
+          "path": [
+            "status <vault>"
+          ],
+          "summary": "Show a vault.",
+          "values": {},
+          "table": {
+            "caption": "vh vault",
+            "from": "cli:vault",
+            "kind": "commands"
+          }
+        }
+      ],
+      "markdown": ":::docs-table[vh vault]{kind=\"commands\" from=\"cli:vault\"}\n| Command | Summary |\n| --- | --- |\n| set <vault> | Change a vault. |\n| status <vault> | Show a vault. |\n\n:::entry[set <vault>]{perm=\"vault.manage\"}\nChange a vault.\n\nPrints the new settings.\n:::\n\n:::\n",
+      "tables": [
+        {
+          "caption": "vh vault",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "from": "cli:vault",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Command"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "commands",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "perm": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "vault.manage",
+                  "value": "vault.manage"
+                }
+              },
+              "depth": 0,
+              "implicit": "cli:vault set",
+              "key": "set",
+              "line": 4,
+              "name": "set <vault>",
+              "path": [
+                "set <vault>"
+              ],
+              "source": "row+entry",
+              "summary": {
+                "blank": false,
+                "raw": "Change a vault."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "implicit": "cli:vault status",
+              "key": "status",
+              "line": 5,
+              "name": "status <vault>",
+              "path": [
+                "status <vault>"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Show a vault."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "empty-header-cells",
+      "description": "A blank header cell maps to column-<n>; a blank first header still names the name column.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "a",
+          "fields": {
+            "type": "`string`",
+            "column-3": "Note."
+          },
+          "key": "a",
+          "kind": "entry",
+          "line": 4,
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "values": {
+            "type": "string",
+            "column-3": "Note."
+          },
+          "table": {
+            "kind": "generic"
+          }
+        }
+      ],
+      "markdown": "::docs-table\n| | Type | |\n| --- | --- | --- |\n| `a` | `string` | Note. |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "type",
+            "column-3"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": ""
+            },
+            {
+              "field": "type",
+              "text": "Type"
+            },
+            {
+              "field": "column-3",
+              "text": ""
+            }
+          ],
+          "keep": [],
+          "kind": "generic",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`string`",
+                  "value": "string"
+                },
+                "column-3": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "Note.",
+                  "value": "Note."
+                }
+              },
+              "depth": 0,
+              "key": "a",
+              "line": 4,
+              "name": "a",
+              "path": [
+                "a"
+              ],
+              "source": "row"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tabs-and-trailing-whitespace",
+      "description": "Tabs and trailing spaces around cells are not part of the value; inner whitespace collapses to one space.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "vh-home",
+          "fields": {
+            "default": "`~/.vh`"
+          },
+          "key": "VH_HOME",
+          "kind": "env",
+          "line": 4,
+          "name": "VH_HOME",
+          "path": [
+            "VH_HOME"
+          ],
+          "summary": "State\t  directory.",
+          "values": {
+            "default": "~/.vh"
+          },
+          "table": {
+            "kind": "env"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"env\"}\n| Variable |\tDefault | Meaning |   \n| --- | --- | --- |\n|\t`VH_HOME`\t| `~/.vh`   |  State\t  directory.   |  \n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "default",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Variable"
+            },
+            {
+              "field": "default",
+              "text": "Default"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            }
+          ],
+          "keep": [],
+          "kind": "env",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`~/.vh`",
+                  "value": "~/.vh"
+                }
+              },
+              "depth": 0,
+              "key": "VH_HOME",
+              "line": 4,
+              "name": "VH_HOME",
+              "path": [
+                "VH_HOME"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "State\t  directory."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tree-empty-segments",
+      "description": "With tree=\".\", empty segments are dropped: a..b is a > b, a trailing separator is ignored, and a leading one stays on the first segment.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "a",
+          "fields": {},
+          "key": "a",
+          "kind": "field",
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "a-b",
+          "fields": {},
+          "key": "a.b",
+          "kind": "field",
+          "line": 4,
+          "name": "a..b",
+          "path": [
+            "a",
+            "b"
+          ],
+          "summary": "Double dot.",
+          "values": {},
+          "parent": "a",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "c",
+          "fields": {},
+          "key": "c",
+          "kind": "field",
+          "line": 5,
+          "name": "c.",
+          "path": [
+            "c"
+          ],
+          "summary": "Trailing dot.",
+          "values": {},
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "d",
+          "fields": {},
+          "key": ".d",
+          "kind": "field",
+          "name": ".d",
+          "path": [
+            ".d"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "d-e",
+          "fields": {},
+          "key": ".d.e",
+          "kind": "field",
+          "line": 6,
+          "name": ".d.e",
+          "path": [
+            ".d",
+            "e"
+          ],
+          "summary": "Leading dot.",
+          "values": {},
+          "parent": "d",
+          "table": {
+            "kind": "fields"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"fields\"}\n| Key | Meaning |\n| --- | --- |\n| `a..b` | Double dot. |\n| `c.` | Trailing dot. |\n| `.d.e` | Leading dot. |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Key"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            }
+          ],
+          "keep": [],
+          "kind": "fields",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "a",
+              "name": "a",
+              "path": [
+                "a"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 1,
+              "key": "a.b",
+              "line": 4,
+              "name": "a..b",
+              "parent": 0,
+              "path": [
+                "a",
+                "b"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Double dot."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "c",
+              "line": 5,
+              "name": "c.",
+              "path": [
+                "c"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Trailing dot."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": ".d",
+              "name": ".d",
+              "path": [
+                ".d"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 1,
+              "key": ".d.e",
+              "line": 6,
+              "name": ".d.e",
+              "parent": 3,
+              "path": [
+                ".d",
+                "e"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Leading dot."
+              }
+            }
+          ],
+          "tree": "."
+        }
+      ]
+    },
+    {
+      "name": "slug-collisions",
+      "description": "Names that slug alike get -1, -2 in order (--force and force), and names without ASCII letters or digits slug to entry.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "force",
+          "fields": {},
+          "key": "--force",
+          "kind": "option",
+          "line": 4,
+          "name": "--force",
+          "path": [
+            "--force"
+          ],
+          "summary": "Force.",
+          "values": {},
+          "table": {
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "force-1",
+          "fields": {},
+          "key": "force",
+          "kind": "option",
+          "line": 5,
+          "name": "force",
+          "path": [
+            "force"
+          ],
+          "summary": "Also force.",
+          "values": {},
+          "table": {
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "entry",
+          "fields": {},
+          "key": "日本",
+          "kind": "option",
+          "line": 6,
+          "name": "日本",
+          "path": [
+            "日本"
+          ],
+          "summary": "Japanese.",
+          "values": {},
+          "table": {
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "entry-1",
+          "fields": {},
+          "key": "中文",
+          "kind": "option",
+          "line": 7,
+          "name": "中文",
+          "path": [
+            "中文"
+          ],
+          "summary": "Chinese.",
+          "values": {},
+          "table": {
+            "kind": "options"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"options\"}\n| Option | Summary |\n| --- | --- |\n| `--force` | Force. |\n| `force` | Also force. |\n| `日本` | Japanese. |\n| `中文` | Chinese. |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "--force",
+              "line": 4,
+              "name": "--force",
+              "path": [
+                "--force"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Force."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "force",
+              "line": 5,
+              "name": "force",
+              "path": [
+                "force"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Also force."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "日本",
+              "line": 6,
+              "name": "日本",
+              "path": [
+                "日本"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Japanese."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "中文",
+              "line": 7,
+              "name": "中文",
+              "path": [
+                "中文"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Chinese."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "same-caption-twice",
+      "description": "Two tables with the same caption share the id prefix; the second table's rows are made unique.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "flags-a",
+          "fields": {},
+          "key": "a",
+          "kind": "entry",
+          "line": 4,
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "summary": "First table.",
+          "values": {},
+          "table": {
+            "caption": "Flags",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "flags-a-1",
+          "fields": {},
+          "key": "a",
+          "kind": "entry",
+          "line": 9,
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "summary": "Second table.",
+          "values": {},
+          "table": {
+            "caption": "Flags",
+            "kind": "generic"
+          }
+        }
+      ],
+      "markdown": "::docs-table[Flags]\n| Name | Summary |\n| --- | --- |\n| `a` | First table. |\n\n::docs-table[Flags]\n| Name | Summary |\n| --- | --- |\n| `a` | Second table. |\n",
+      "tables": [
+        {
+          "caption": "Flags",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Name"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "generic",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "a",
+              "line": 4,
+              "name": "a",
+              "path": [
+                "a"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "First table."
+              }
+            }
+          ]
+        },
+        {
+          "caption": "Flags",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Name"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "generic",
+          "layout": "table",
+          "line": 6,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "a",
+              "line": 9,
+              "name": "a",
+              "path": [
+                "a"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Second table."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "id-overrides-are-slugged",
+      "description": "An #id is slugged and must start with a letter (invalid-id when it changes): #T-A--detail becomes t-a-detail, so an authored id can never take a generated --detail id; __next_f and 2fa are made safe too.",
+      "diagnostics": [
+        {
+          "code": "invalid-id",
+          "line": 9,
+          "message": "The id \"T-A--detail\" on \"entry\" is used as \"t-a-detail\": ids are lowercase letters, digits and \"-\", starting with a letter."
+        },
+        {
+          "code": "invalid-id",
+          "line": 13,
+          "message": "The id \"__next_f\" on \"entry\" is used as \"next-f\": ids are lowercase letters, digits and \"-\", starting with a letter."
+        },
+        {
+          "code": "invalid-id",
+          "line": 17,
+          "message": "The id \"2fa\" on \"entry\" is used as \"id-2fa\": ids are lowercase letters, digits and \"-\", starting with a letter."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "t-a",
+          "fields": {},
+          "key": "a",
+          "kind": "entry",
+          "line": 3,
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "summary": "Summary.",
+          "values": {},
+          "table": {
+            "caption": "T",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "t-a-detail",
+          "fields": {},
+          "key": "b",
+          "kind": "entry",
+          "line": 9,
+          "name": "b",
+          "path": [
+            "b"
+          ],
+          "summary": "B.",
+          "values": {},
+          "table": {
+            "caption": "T",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "next-f",
+          "fields": {},
+          "key": "c",
+          "kind": "entry",
+          "line": 13,
+          "name": "c",
+          "path": [
+            "c"
+          ],
+          "summary": "C.",
+          "values": {},
+          "table": {
+            "caption": "T",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "id-2fa",
+          "fields": {},
+          "key": "d",
+          "kind": "entry",
+          "line": 17,
+          "name": "d",
+          "path": [
+            "d"
+          ],
+          "summary": "D.",
+          "values": {},
+          "table": {
+            "caption": "T",
+            "kind": "generic"
+          }
+        }
+      ],
+      "markdown": ":::docs-table[T]\n\n:::entry[a]\nSummary.\n\nDetail of a.\n:::\n\n:::entry[b]{#T-A--detail}\nB.\n:::\n\n:::entry[c]{#__next_f}\nC.\n:::\n\n:::entry[d]{#2fa}\nD.\n:::\n\n:::\n",
+      "tables": [
+        {
+          "caption": "T",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [],
+          "keep": [],
+          "kind": "generic",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "a",
+              "line": 3,
+              "name": "a",
+              "path": [
+                "a"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Summary."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "b",
+              "line": 9,
+              "name": "b",
+              "path": [
+                "b"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "B."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "c",
+              "line": 13,
+              "name": "c",
+              "path": [
+                "c"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "C."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "d",
+              "line": 17,
+              "name": "d",
+              "path": [
+                "d"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "D."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "depth-limit",
+      "description": "Paths deeper than 16 levels are cut: segments past the 15th join the 16th, and docs-table-too-deep is reported once.",
+      "diagnostics": [
+        {
+          "code": "docs-table-too-deep",
+          "line": 4,
+          "message": "Rows in \"docs-table\" nest deeper than 16 levels; deeper rows are attached at level 16."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "k1",
+          "fields": {},
+          "key": "k1",
+          "kind": "field",
+          "name": "k1",
+          "path": [
+            "k1"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "k1-k2",
+          "fields": {},
+          "key": "k1.k2",
+          "kind": "field",
+          "name": "k1.k2",
+          "path": [
+            "k1",
+            "k2"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "k1-k2-k3",
+          "fields": {},
+          "key": "k1.k2.k3",
+          "kind": "field",
+          "name": "k1.k2.k3",
+          "path": [
+            "k1",
+            "k2",
+            "k3"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 3,
+          "id": "k1-k2-k3-k4",
+          "fields": {},
+          "key": "k1.k2.k3.k4",
+          "kind": "field",
+          "name": "k1.k2.k3.k4",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 4,
+          "id": "k1-k2-k3-k4-k5",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 5,
+          "id": "k1-k2-k3-k4-k5-k6",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 6,
+          "id": "k1-k2-k3-k4-k5-k6-k7",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 7,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 8,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 9,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8-k9",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 10,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 11,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11",
+            "k12"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 12,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12-k13",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11",
+            "k12",
+            "k13"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 13,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12-k13-k14",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11",
+            "k12",
+            "k13",
+            "k14"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12-k13",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 14,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12-k13-k14-k15",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11",
+            "k12",
+            "k13",
+            "k14",
+            "k15"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12-k13-k14",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 15,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12-k13-k14-k15-k16-k17-k18-k19-k20",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15.k16.k17.k18.k19.k20",
+          "kind": "field",
+          "line": 4,
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15.k16.k17.k18.k19.k20",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11",
+            "k12",
+            "k13",
+            "k14",
+            "k15",
+            "k16.k17.k18.k19.k20"
+          ],
+          "summary": "Deep.",
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12-k13-k14-k15",
+          "table": {
+            "kind": "fields"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"fields\"}\n| Key | Meaning |\n| --- | --- |\n| `k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15.k16.k17.k18.k19.k20` | Deep. |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Key"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            }
+          ],
+          "keep": [],
+          "kind": "fields",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "k1",
+              "name": "k1",
+              "path": [
+                "k1"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 1,
+              "key": "k1.k2",
+              "name": "k1.k2",
+              "parent": 0,
+              "path": [
+                "k1",
+                "k2"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 2,
+              "key": "k1.k2.k3",
+              "name": "k1.k2.k3",
+              "parent": 1,
+              "path": [
+                "k1",
+                "k2",
+                "k3"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 3,
+              "key": "k1.k2.k3.k4",
+              "name": "k1.k2.k3.k4",
+              "parent": 2,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 4,
+              "key": "k1.k2.k3.k4.k5",
+              "name": "k1.k2.k3.k4.k5",
+              "parent": 3,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 5,
+              "key": "k1.k2.k3.k4.k5.k6",
+              "name": "k1.k2.k3.k4.k5.k6",
+              "parent": 4,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 6,
+              "key": "k1.k2.k3.k4.k5.k6.k7",
+              "name": "k1.k2.k3.k4.k5.k6.k7",
+              "parent": 5,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 7,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8",
+              "parent": 6,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 8,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9",
+              "parent": 7,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 9,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10",
+              "parent": 8,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9",
+                "k10"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 10,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11",
+              "parent": 9,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9",
+                "k10",
+                "k11"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 11,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12",
+              "parent": 10,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9",
+                "k10",
+                "k11",
+                "k12"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 12,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13",
+              "parent": 11,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9",
+                "k10",
+                "k11",
+                "k12",
+                "k13"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 13,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14",
+              "parent": 12,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9",
+                "k10",
+                "k11",
+                "k12",
+                "k13",
+                "k14"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 14,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15",
+              "parent": 13,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9",
+                "k10",
+                "k11",
+                "k12",
+                "k13",
+                "k14",
+                "k15"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 15,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15.k16.k17.k18.k19.k20",
+              "line": 4,
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15.k16.k17.k18.k19.k20",
+              "parent": 14,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9",
+                "k10",
+                "k11",
+                "k12",
+                "k13",
+                "k14",
+                "k15",
+                "k16.k17.k18.k19.k20"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Deep."
+              }
+            }
+          ],
+          "tree": "."
+        }
+      ]
+    },
+    {
+      "name": "duplicate-keys",
+      "description": "In a table with from, rows without a fact that share a key (positionals are ignored) are duplicate-key; an explicit fact on one resolves it.",
+      "diagnostics": [
+        {
+          "code": "duplicate-key",
+          "line": 5,
+          "message": "Rows \"set <vault>\" and \"set <pattern>\" in \"docs-table\" both bind to \"set\" (positionals are ignored). Give one of them an explicit fact."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "set-vault",
+          "fields": {},
+          "key": "set",
+          "kind": "command",
+          "line": 4,
+          "name": "set <vault>",
+          "path": [
+            "set <vault>"
+          ],
+          "summary": "Change one vault.",
+          "values": {},
+          "table": {
+            "from": "cli:vault",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "set-pattern",
+          "fields": {},
+          "key": "set",
+          "kind": "command",
+          "line": 5,
+          "name": "set <pattern>",
+          "path": [
+            "set <pattern>"
+          ],
+          "summary": "Change matching vaults.",
+          "values": {},
+          "table": {
+            "from": "cli:vault",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "get-vault",
+          "fields": {},
+          "key": "get",
+          "kind": "command",
+          "line": 6,
+          "name": "get <vault>",
+          "path": [
+            "get <vault>"
+          ],
+          "summary": "Show one vault.",
+          "values": {},
+          "table": {
+            "from": "cli:vault",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "fact": "cli:vault get-many",
+          "id": "get-pattern",
+          "fields": {},
+          "key": "get",
+          "kind": "command",
+          "line": 7,
+          "name": "get <pattern>",
+          "path": [
+            "get <pattern>"
+          ],
+          "summary": "Show matching vaults.",
+          "values": {},
+          "table": {
+            "from": "cli:vault",
+            "kind": "commands"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"commands\" from=\"cli:vault\"}\n| Command | Summary | fact |\n| --- | --- | --- |\n| `set <vault>` | Change one vault. | |\n| `set <pattern>` | Change matching vaults. | |\n| `get <vault>` | Show one vault. | |\n| `get <pattern>` | Show matching vaults. | get-many |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "from": "cli:vault",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Command"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            },
+            {
+              "field": "fact",
+              "text": "fact"
+            }
+          ],
+          "keep": [],
+          "kind": "commands",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "implicit": "cli:vault set",
+              "key": "set",
+              "line": 4,
+              "name": "set <vault>",
+              "path": [
+                "set <vault>"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Change one vault."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "implicit": "cli:vault set",
+              "key": "set",
+              "line": 5,
+              "name": "set <pattern>",
+              "path": [
+                "set <pattern>"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Change matching vaults."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "implicit": "cli:vault get",
+              "key": "get",
+              "line": 6,
+              "name": "get <vault>",
+              "path": [
+                "get <vault>"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Show one vault."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "fact": {
+                "id": "cli:vault get-many",
+                "raw": "get-many"
+              },
+              "key": "get",
+              "line": 7,
+              "name": "get <pattern>",
+              "path": [
+                "get <pattern>"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Show matching vaults."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "entry-summary-attribute-and-typos",
+      "description": "summary=\"…\" is the summary when the body has no first paragraph; an attribute one edit away from a reserved one is entry-attribute-typo (info); an entry matching no row is entry-unmatched (info).",
+      "diagnostics": [
+        {
+          "code": "entry-attribute-typo",
+          "line": 6,
+          "message": "Entry \"--yse\" has \"kidn\", which is rendered as a field. Did you mean \"kind\"?"
+        },
+        {
+          "code": "entry-unmatched",
+          "line": 6,
+          "message": "Entry \"--yse\" matches no row of the table in \"docs-table\"; it is added as a new row. Check the name if it was meant to join a row."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "yes",
+          "fields": {},
+          "key": "--yes",
+          "kind": "option",
+          "line": 4,
+          "name": "--yes",
+          "path": [
+            "--yes"
+          ],
+          "summary": "Skip the prompt.",
+          "values": {},
+          "table": {
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "yse",
+          "fields": {
+            "kidn": "option"
+          },
+          "key": "--yse",
+          "kind": "option",
+          "line": 6,
+          "name": "--yse",
+          "path": [
+            "--yse"
+          ],
+          "summary": "A typo of --yes.",
+          "values": {
+            "kidn": "option"
+          },
+          "table": {
+            "kind": "options"
+          }
+        }
+      ],
+      "markdown": ":::docs-table{kind=\"options\"}\n| Option | Summary |\n| --- | --- |\n| `--yes` | Skip the prompt. |\n\n:::entry[--yse]{summary=\"A typo of --yes.\" kidn=\"option\"}\n:::\n\n:::\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "--yes",
+              "line": 4,
+              "name": "--yes",
+              "path": [
+                "--yes"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Skip the prompt."
+              }
+            },
+            {
+              "cells": {
+                "kidn": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "option",
+                  "value": "option"
+                }
+              },
+              "depth": 0,
+              "key": "--yse",
+              "line": 6,
+              "name": "--yse",
+              "path": [
+                "--yse"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "A typo of --yes."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "duplicates",
       "description": "The same name twice is duplicate-entry: both render, joins use the first.",
       "diagnostics": [
@@ -2651,6 +4765,11 @@
           "code": "duplicate-entry",
           "line": 6,
           "message": "Duplicate entry \"a\" in \"docs-table\". Joins and links use the first one."
+        },
+        {
+          "code": "entry-unmatched",
+          "line": 8,
+          "message": "Entry \"b\" matches no row of the table in \"docs-table\"; it is added as a new row. Check the name if it was meant to join a row."
         },
         {
           "code": "duplicate-entry",

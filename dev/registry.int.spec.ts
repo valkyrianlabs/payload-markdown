@@ -90,6 +90,7 @@ describe('derived sanitize schema', () => {
     expect(added).toEqual({
       div: ['dataVlDocsEntry', 'dataVlDocsField', 'dataVlDocsFields', 'dataVlDocsStandalone', 'dataVlDocsTable'],
       p: ['dataVlDocsSummary'],
+      table: ['dataVlDocsSource'],
       tr: ['dataVlDocsHead', 'dataVlDocsRow'],
     })
     expect(new Set(sanitizeSchema.tagNames)).toStrictEqual(new Set(schema181.tagNames))

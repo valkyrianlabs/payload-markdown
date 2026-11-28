@@ -156,7 +156,10 @@ function renderValue(
 
       parts.forEach((part, index) => {
         if (index > 0)
-          chips.push(element('span', { ariaHidden: 'true', className: ['vl-md-docs-type-sep'] }, [text(' | ')]))
+          chips.push(
+            element('span', { ariaHidden: 'true', className: ['vl-md-docs-type-sep'] }, [text(' | ')]),
+            element('span', { className: ['sr-only'] }, [text(' or ')]),
+          )
 
         const target = context.idsByName.get(part)
         const chip = element('code', { className: ['vl-md-docs-type'] }, [text(part)])
@@ -172,9 +175,12 @@ function renderValue(
 }
 
 type RowView = {
+  /** Detail row id (table layouts) or children container id (list layout), when the row has one. */
   detailId?: string
   entry: DocsModelEntry
   id: string
+  /** Row header id, for the detail cell's `headers` (table layouts with a detail). */
+  nameId?: string
   pieces?: EntryPieces
   rowCells: Element[]
 }
@@ -193,6 +199,7 @@ function summaryContent(view: RowView): ElementContent[] {
   if (!summary) return []
 
   if (summary.origin === 'cell') return view.rowCells[summary.column ?? -1]?.children ?? []
+  if (summary.origin === 'attribute') return view.pieces?.fields.get('summary') ?? []
 
   return view.pieces?.summary ?? []
 }
@@ -300,7 +307,7 @@ function columnHeader(model: DocsTableModel, headerCells: Element[], index: numb
   const column = model.columns[index]
   const content = column.header !== undefined && headerCells[column.header] ? headerCells[column.header].children : [text(column.label)]
 
-  return element('th', { dataField: column.key, scope: 'col' }, content)
+  return element('th', { dataField: column.key, role: 'columnheader', scope: 'col' }, content)
 }
 
 export function toDocEntry(
@@ -344,6 +351,16 @@ export function toDocEntry(
   }
 }
 
+/** What a table-layout row puts in its detail row, if anything. */
+function detailParts(view: RowView, columnKeys: ReadonlySet<string>, context: RenderContext) {
+  const placement = placeFields(view.entry, context.kind, columnKeys)
+  const showSummaryInDetail = !columnKeys.has('summary') && summaryContent(view).length > 0
+  const lines = fieldLines(view, placement.lines, context)
+  const body = trimBlocks(view.pieces?.body ?? [])
+
+  return { body, hasDetail: showSummaryInDetail || Boolean(lines) || body.length > 0, lines, placement, showSummaryInDetail }
+}
+
 function tableRowClass(model: DocsTableModel, position: number): string[] {
   return ['vl-md-docs-row', ...(model.striped && position % 2 === 1 ? ['vl-md-docs-row--alt'] : [])]
 }
@@ -355,16 +372,21 @@ function buildTableRows(model: DocsTableModel, views: RowView[], context: Render
   views.forEach((view, position) => {
     const { entry } = view
     const visible = isVisible(entry, model)
-    const placement = placeFields(entry, context.kind, columnKeys)
-    const showSummaryInDetail = !columnKeys.has('summary') && summaryContent(view).length > 0
-    const lines = fieldLines(view, placement.lines, context)
-    const body = trimBlocks(view.pieces?.body ?? [])
-    const hasDetail = showSummaryInDetail || Boolean(lines) || body.length > 0
+    const { body, hasDetail, lines, placement, showSummaryInDetail } = detailParts(view, columnKeys, context)
     const childIds = entry.children.map((child) => views[child].id)
     const name = nameText(view, model)
     const nameCell = element(
       'th',
-      { className: ['vl-md-docs-name-cell'], dataField: 'name', dataLabel: model.columns[0]?.label ?? 'Name', scope: 'row' },
+      {
+        // The row header's accessible name is the entry name alone, not its toggles' labels.
+        ariaLabel: name,
+        className: ['vl-md-docs-name-cell'],
+        dataField: 'name',
+        dataLabel: model.columns[0]?.label ?? 'Name',
+        ...(view.nameId ? { id: view.nameId } : {}),
+        role: 'rowheader',
+        scope: 'row',
+      },
       [
         element(
           'div',
@@ -391,7 +413,7 @@ function buildTableRows(model: DocsTableModel, views: RowView[], context: Render
     const cells = model.columns.slice(1).map((column) =>
       element(
         'td',
-        { dataField: column.key, dataLabel: column.label },
+        { dataField: column.key, dataLabel: column.label, role: 'cell' },
         column.key === 'summary'
           ? summaryContent(view)
           : renderValue(column.key, entry.fields.get(column.key), fieldContent(view, column.key), context, 'cell'),
@@ -410,6 +432,7 @@ function buildTableRows(model: DocsTableModel, views: RowView[], context: Render
           ...(entry.synthetic ? { dataSynthetic: '' } : {}),
           id: view.id,
           hidden: visible ? undefined : true,
+          role: 'row',
         },
         [nameCell, ...cells],
       ),
@@ -425,13 +448,23 @@ function buildTableRows(model: DocsTableModel, views: RowView[], context: Render
             dataDepth: String(entry.depth),
             dataEntryDetail: view.id,
             hidden: visible && entry.open ? undefined : true,
+            role: 'row',
           },
           [
-            element('td', { className: ['vl-md-docs-detail'], colSpan: model.columns.length }, [
-              ...(showSummaryInDetail ? [element('p', {}, summaryContent(view))] : []),
-              ...(lines ? [lines] : []),
-              ...body,
-            ]),
+            element(
+              'td',
+              {
+                className: ['vl-md-docs-detail'],
+                colSpan: model.columns.length,
+                ...(view.nameId ? { headers: [view.nameId] } : {}),
+                role: 'cell',
+              },
+              [
+                ...(showSummaryInDetail ? [element('p', {}, summaryContent(view))] : []),
+                ...(lines ? [lines] : []),
+                ...body,
+              ],
+            ),
           ],
         ),
       )
@@ -535,6 +568,48 @@ function buildList(model: DocsTableModel, views: RowView[], context: RenderConte
   ])
 }
 
+/**
+ * Controls the client component wires up: the filter box (`filter`) and
+ * expand / collapse all (when something can collapse), with a live status.
+ * Server-rendered `hidden`: the client shows it, so without scripting there
+ * are no dead controls (and every row is shown by the no-script CSS).
+ */
+function toolbar(model: DocsTableModel, views: RowView[]): Element | undefined {
+  const collapsible =
+    model.layout === 'list'
+      ? views.some((view) => view.detailId)
+      : views.some((view) => view.detailId) || (model.layout === 'tree' && views.some((view) => view.entry.children.length > 0))
+
+  if (model.filter === undefined && !collapsible) return undefined
+
+  const label = model.caption ?? 'entries'
+
+  return element('div', { className: ['vl-md-docs-toolbar'], dataDocsToolbar: '', hidden: true }, [
+    ...(model.filter !== undefined
+      ? [
+          element('input', {
+            type: 'search',
+            ariaLabel: `Filter ${label}`,
+            autoComplete: ['off'],
+            className: ['vl-md-docs-filter'],
+            dataDocsFilter: '',
+            placeholder: model.filter || 'Filter…',
+            spellCheck: 'false',
+          }),
+        ]
+      : []),
+    element('span', { className: ['vl-md-docs-status'], dataDocsStatus: '', role: 'status' }),
+    ...(collapsible
+      ? [
+          element('span', { className: ['vl-md-docs-actions'] }, [
+            element('button', { type: 'button', className: ['vl-md-docs-action'], dataDocsExpand: 'all' }, [text('Expand all')]),
+            element('button', { type: 'button', className: ['vl-md-docs-action'], dataDocsExpand: 'none' }, [text('Collapse all')]),
+          ]),
+        ]
+      : []),
+  ])
+}
+
 function getStringOrUndefined(value: unknown): string | undefined {
   return typeof value === 'string' && value ? value : undefined
 }
@@ -557,7 +632,7 @@ export function applyDocsTableHast(node: Element, model: DocsTableModel, config:
   }
 
   for (const child of node.children) {
-    if (isElement(child) && !table && child.tagName === 'table' && model.headerFields.length > 0) {
+    if (isElement(child) && !table && child.tagName === 'table' && getProperty(child, 'dataVlDocsSource') !== undefined) {
       table = child
       seenRows = true
       continue
@@ -584,22 +659,33 @@ export function applyDocsTableHast(node: Element, model: DocsTableModel, config:
       if (index !== undefined) rowElements.set(Number(index), row)
     }
 
-  // Ids in tree order; a row with a detail or children reserves its companion id too.
-  const views: RowView[] = model.entries.map((entry) => {
-    const base = entry.idOverride ?? getEntryIdBase(model.prefix, entry.path)
-    const [id, detailId] = helpers.reserveIds([base, `${base}--${model.layout === 'list' ? 'children' : 'detail'}`])
-    const element = entry.entry ? entryElements.get(entry.index) : undefined
+  const context: RenderContext = { idsByName: new Map(), kind: model.kind }
+  const columnKeys = new Set(model.columns.map((column) => column.key))
 
-    return {
-      id,
-      detailId,
+  // Ids in tree order. Only a row with a detail (table layouts) or with
+  // children (list layout) reserves its companion ids too.
+  const views: RowView[] = model.entries.map((entry) => {
+    const element = entry.entry ? entryElements.get(entry.index) : undefined
+    const view: RowView = {
+      id: '',
       entry,
       ...(element ? { pieces: readEntryPieces(element, isOwnEntry) } : {}),
       rowCells: entry.row !== undefined ? elementChildren(rowElements.get(entry.row)) : [],
     }
-  })
+    const base = entry.idOverride ?? getEntryIdBase(model.prefix, entry.path)
 
-  const context: RenderContext = { idsByName: new Map(), kind: model.kind }
+    if (model.layout === 'list') {
+      const [id, childrenId] = helpers.reserveIds(entry.children.length > 0 ? [base, `${base}--children`] : [base])
+
+      return { ...view, id, ...(childrenId ? { detailId: childrenId } : {}) }
+    }
+
+    if (!detailParts(view, columnKeys, context).hasDetail) return { ...view, id: helpers.reserveIds([base])[0] }
+
+    const [id, detailId, nameId] = helpers.reserveIds([base, `${base}--detail`, `${base}--name`])
+
+    return { ...view, id, detailId, nameId }
+  })
 
   for (const view of views) if (!context.idsByName.has(view.entry.name)) context.idsByName.set(view.entry.name, view.id)
 
@@ -609,10 +695,13 @@ export function applyDocsTableHast(node: Element, model: DocsTableModel, config:
     model.layout === 'list'
       ? buildList(model, views, context, config, helpers)
       : element('div', { className: ['pmd-table', 'overflow-x-auto', 'vl-md-docs-table-scroll'] }, [
-          element('table', { className: ['vl-md-docs-table-grid'] }, [
+          // Explicit roles keep table semantics when the stacked layout sets display:block.
+          element('table', { className: ['vl-md-docs-table-grid'], role: 'table' }, [
             ...(model.caption ? [element('caption', {}, [text(model.caption)])] : []),
-            element('thead', {}, [element('tr', {}, model.columns.map((_, index) => columnHeader(model, headerCells, index)))]),
-            element('tbody', {}, buildTableRows(model, views, context)),
+            element('thead', { role: 'rowgroup' }, [
+              element('tr', { role: 'row' }, model.columns.map((_, index) => columnHeader(model, headerCells, index))),
+            ]),
+            element('tbody', { role: 'rowgroup' }, buildTableRows(model, views, context)),
           ]),
         ])
 
@@ -640,7 +729,9 @@ export function applyDocsTableHast(node: Element, model: DocsTableModel, config:
     ...(wrapperId ? { id: wrapperId } : {}),
   }
   applyDirectivePalette(node, config)
-  node.children = [...above, scaffold, ...below]
+  const controls = toolbar(model, views)
+
+  node.children = [...above, ...(controls ? [controls] : []), scaffold, ...below]
 
   const tableInfo = {
     ...(model.caption ? { caption: model.caption } : {}),

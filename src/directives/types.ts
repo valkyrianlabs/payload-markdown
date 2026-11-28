@@ -85,6 +85,8 @@ export type DirectiveReport = {
   code?: string
   message: string
   place?: DiagnosticPlace
+  /** `info` for hints that never fail a strict check; warning by default. */
+  severity?: 'info'
 }
 
 export type LayoutDirectiveClassHelpers = {
@@ -233,6 +235,8 @@ export type DirectiveLintReport = {
   /** 1-based source line. */
   line?: number
   message: string
+  /** `info` for hints; warning by default. */
+  severity?: 'info'
 }
 
 export type DirectiveLintResult = Array<DirectiveLintReport | string>
