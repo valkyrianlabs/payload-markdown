@@ -170,6 +170,8 @@ export const DEFAULT_DOCS_TABLE_THEMES: MarkdownDirectiveTheme[] = [
   { name: 'panel', classes: `my-6 rounded-xl ${DIRECTIVE_SURFACE_PANEL_CLASS} px-3 py-2` },
   { name: 'muted', classes: `my-6 rounded-xl ${DIRECTIVE_SURFACE_MUTED_PANEL_CLASS} px-3 py-2` },
   { name: 'glass', classes: `my-6 rounded-xl ${DIRECTIVE_SURFACE_GLASS_PANEL_CLASS} px-3 py-2` },
+  // No frame around the table (the stylesheet drops the border for this theme).
+  { name: 'plain', classes: 'my-6' },
 ]
 
 /** Standalone `:::entry` blocks and the entries of a `layout="list"` table. */

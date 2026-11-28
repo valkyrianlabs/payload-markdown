@@ -2,6 +2,7 @@ import type { Element, Root } from 'hast'
 
 import { fromHtml } from 'hast-util-from-html'
 import { toString } from 'hast-util-to-string'
+import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { visit } from 'unist-util-visit'
@@ -380,14 +381,26 @@ describe('docs-table: layouts', () => {
     expect(String(findAll(result.tree, (node) => prop(node, 'dataDirective') === 'docs-table')[0].properties.style)).toContain('--pmd-')
   })
 
+  it('ships index.css compiled from index.scss (pnpm build:styles)', () => {
+    const result = spawnSync(process.execPath, ['scripts/build-styles.mjs', '--check'], { encoding: 'utf8' })
+
+    // Sass is only reachable in the dev workspace (through Next.js).
+    if (/Cannot find module 'sass'|next\/package\.json/.test(result.stderr)) return
+
+    expect(result.stderr).toBe('')
+    expect(result.status).toBe(0)
+    expect(fs.existsSync(path.resolve('src/components/MarkdownRenderer/index.css.map'))).toBe(false)
+  })
+
   it('ships CSS that shows hidden rows without scripting and in print, and stacks narrow tables', () => {
     for (const file of ['src/components/MarkdownRenderer/index.css', 'src/components/MarkdownRenderer/index.scss']) {
       const css = fs.readFileSync(path.resolve(file), 'utf8')
 
-      expect(css, file).toMatch(/@media \(scripting: none\) \{\s*\.vl-md-docs-table tr\[hidden\] \{\s*display: table-row;/)
-      expect(css, file).toMatch(/@media print \{\s*\.vl-md-docs-table tr\[hidden\] \{\s*display: table-row;/)
+      // !important: Tailwind's preflight hides [hidden] with !important.
+      expect(css, file).toMatch(/@media \(scripting: none\) \{\s*\.vl-md-docs-table tr\[hidden\] \{\s*display: table-row !important;/)
+      expect(css, file).toMatch(/@media print \{\s*\.vl-md-docs-table tr\[hidden\] \{\s*display: table-row !important;/)
       expect(css, file).toContain('@container (max-width: 36rem)')
-      expect(css, file).toContain('.vl-md-docs-table[data-stack="auto"]')
+      expect(css, file).toMatch(/\.vl-md-docs-table\[data-stack="?auto"?\]/)
       expect(css, file).toContain('container-type: inline-size')
     }
   })
@@ -548,11 +561,11 @@ describe('docs-table: kinds and presets', () => {
 
   it('layers kinds and presets like themes (plugin, collection, render)', () => {
     const merged = mergeMarkdownRenderConfigs(
-      { directives: { presets: { flags: { use: 'docs-table' } } }, docs: { kinds: { options: { fields: { a: { label: 'A' } }, label: 'one' } } } },
+      { directives: { presets: { flags: { use: 'docs-table' } } }, docs: { kinds: { options: { description: 'one', fields: { a: { label: 'A' } } } } } },
       { directives: { presets: { env: { attributes: { kind: 'env' }, use: 'docs-table' } } }, docs: { kinds: { options: { fields: { b: { label: 'B' } } } } } },
     )
 
-    expect(merged?.docs?.kinds?.options).toEqual({ fields: { a: { label: 'A' }, b: { label: 'B' } }, label: 'one' })
+    expect(merged?.docs?.kinds?.options).toEqual({ description: 'one', fields: { a: { label: 'A' }, b: { label: 'B' } } })
     expect(Object.keys(merged?.directives?.presets ?? {})).toEqual(['flags', 'env'])
   })
 

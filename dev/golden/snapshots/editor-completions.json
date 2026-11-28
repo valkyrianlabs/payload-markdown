@@ -3360,6 +3360,11 @@
             "type": "constant",
             "detail": "docsTable theme",
             "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "docsTable theme",
+            "label": "plain"
           }
         ],
         "default": [
@@ -3382,6 +3387,11 @@
             "type": "constant",
             "detail": "docsTable theme",
             "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "docsTable theme",
+            "label": "plain"
           }
         ]
       },

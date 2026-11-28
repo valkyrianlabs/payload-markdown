@@ -273,7 +273,14 @@ function nameElement(view: RowView, model: DocsTableModel, context: RenderContex
         : [text(label)]
       : [onlyCode(cell && label === view.entry.name ? cell : []) ?? codeOf(label)]
 
-  return element('a', { className: ['vl-md-docs-anchor'], href: `#${view.id}` }, content)
+  return anchorElement(view.id, content)
+}
+
+/** The row permalink; `--code` when the name is all code (styled as a plain monospace name). */
+function anchorElement(id: string, content: ElementContent[]): Element {
+  const code = content.length === 1 && isElement(content[0]) && content[0].tagName === 'code'
+
+  return element('a', { className: ['vl-md-docs-anchor', ...(code ? ['vl-md-docs-anchor--code'] : [])], href: `#${id}` }, content)
 }
 
 function toggleButton(kind: 'children' | 'detail', expanded: boolean, controls: string[], name: string): Element {
@@ -433,6 +440,7 @@ function buildTableRows(model: DocsTableModel, views: RowView[], context: Render
           id: view.id,
           hidden: visible ? undefined : true,
           role: 'row',
+          style: `--pmd-docs-depth:${entry.depth}`,
         },
         [nameCell, ...cells],
       ),
@@ -456,6 +464,7 @@ function buildTableRows(model: DocsTableModel, views: RowView[], context: Render
               {
                 className: ['vl-md-docs-detail'],
                 colSpan: model.columns.length,
+                style: `--pmd-docs-depth:${entry.depth}`,
                 ...(view.nameId ? { headers: [view.nameId] } : {}),
                 role: 'cell',
               },
@@ -792,11 +801,7 @@ export function applyStandaloneEntryHast(
       childrenExpanded: true,
       columns: new Set(),
       context,
-      nameElement: element(
-        'a',
-        { className: ['vl-md-docs-anchor'], href: `#${id}` },
-        definition.render === 'markdown' ? [text(model.name)] : [codeOf(model.name)],
-      ),
+      nameElement: anchorElement(id, definition.render === 'markdown' ? [text(model.name)] : [codeOf(model.name)]),
       theme,
     },
     helpers,

@@ -2619,12 +2619,12 @@
       ]
     ]
   },
-  "package": "@valkyrianlabs/payload-markdown",
-  "presets": {},
   "notes": [
     "specVersion changes only on incompatible shape changes; new keys, directives, attributes and values are added without a bump.",
     "Readers must ignore keys they do not know, attribute format values they do not know (treat the attribute as a string), and the optional forms, leaf and openAttributes fields of a directive when they do not support them."
   ],
+  "package": "@valkyrianlabs/payload-markdown",
+  "presets": {},
   "specVersion": 1,
   "tabs": {
     "examples": [
@@ -2714,7 +2714,8 @@
         "default",
         "panel",
         "muted",
-        "glass"
+        "glass",
+        "plain"
       ],
       "fallback": "default"
     },
