@@ -1,6 +1,6 @@
 # Directive registry groundwork and a callout theme hint
 
-This release reorganises how directives are defined inside the package, in preparation for new reference-documentation directives. Rendered HTML, headings, links and text are unchanged for existing content (checked byte for byte against 1.8.1 on this repository's docs and two other docs sets), and so are diagnostics apart from the callout hint below, `directive-spec.json` and the public exports. There is nothing to migrate.
+This release reorganises how directives are defined inside the package, in preparation for new reference-documentation directives. Rendered HTML, headings, links and text are unchanged for existing content, checked byte for byte against 1.8.1 on this repository's docs and two other docs sets. `directive-spec.json` and the public exports are unchanged too. The only difference in diagnostics is the callout hint below. There is nothing to migrate.
 
 #### Callout theme hint
 
