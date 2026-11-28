@@ -14,7 +14,7 @@ import { visit } from 'unist-util-visit'
 import type { HeadingAnchor } from '../directives/headingAnchors.js'
 import type { MarkdownRenderConfig, RenderMarkdownOptions, RenderMarkdownResult } from '../types/core.js'
 import type { DiagnosticFile, DiagnosticPlace, RenderDiagnostic } from './diagnostics.js'
-import type { MarkdownLink } from './renderData.js'
+import type { DocEntry, MarkdownLink } from './renderData.js'
 
 import { resolveRenderMarkdownOptions } from './codeConfig.js'
 import { highlightCode } from './codeToHtml.js'
@@ -35,7 +35,7 @@ import { remarkHeadingAnchorsAndToc } from './plugins/remarkHeadingAnchorsAndToc
 import { remarkLayoutDirectives } from './plugins/remarkLayoutDirectives.js'
 import { remarkValidateDirectiveThemes } from './plugins/remarkValidateDirectiveThemes.js'
 import { remarkValidatePalettes } from './plugins/remarkValidatePalettes.js'
-import { getRenderData } from './renderData.js'
+import { getRenderData, getRenderEntries } from './renderData.js'
 import { sanitizeSchema } from './sanitizeSchema.js'
 
 function extractCodeLanguage(
@@ -143,6 +143,12 @@ const FAILED_RENDER_HTML = '<p>Failed to render markdown.</p>'
 export type RenderedMarkdown = {
   /** Every diagnostic, in report order, with a source and (when known) a position. */
   diagnostics: RenderDiagnostic[]
+  /**
+   * Reference entries (`docs-table` rows and standalone `:::entry` blocks):
+   * tables in the order they start in the source, each table's rows in
+   * tree order. `id` is the exact row id emitted in `html`.
+   */
+  entries: DocEntry[]
   /** Fatal compilation errors; when non-empty, `html` is the failure placeholder. */
   errors: string[]
   /** Heading anchors in document order; `id` is the exact id emitted in `html`. */
@@ -173,7 +179,7 @@ export async function renderMarkdownDocument(
       .use(remarkGfm)
       .use(remarkDirectiveLines, config)
       .use(remarkCompileLayouts)
-      .use(remarkLayoutDirectives)
+      .use(remarkLayoutDirectives, config)
       .use(remarkValidateDirectiveThemes, config)
       .use(remarkValidatePalettes, config)
       .use(remarkCollectRenderData)
@@ -196,6 +202,7 @@ export async function renderMarkdownDocument(
 
     return {
       diagnostics,
+      entries: getRenderEntries(file),
       errors: [],
       headings: data.headings ?? [],
       html: String(file),
@@ -212,6 +219,7 @@ export async function renderMarkdownDocument(
 
     return {
       diagnostics: [{ code: 'render-failed', message, severity: 'error', source: 'render' }],
+      entries: [],
       errors: [message],
       headings: [],
       html: FAILED_RENDER_HTML,

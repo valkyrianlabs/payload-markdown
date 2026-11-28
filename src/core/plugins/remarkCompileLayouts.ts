@@ -154,6 +154,8 @@ export const remarkCompileLayouts: Plugin<[], Root> = () => {
 
           if (definition?.kind !== 'grid') {
             const next = makeDirective(node.name, node.attributes, node.label, undefined, undefined, place)
+            if (node.data?.vlLeafForm) next.data = { ...next.data, vlLeafForm: true }
+            if (node.rawLabel !== undefined) next.data = { ...next.data, vlDirectiveRawLabel: node.rawLabel }
             append(next)
             stack.push({ name: node.name, node: next, place })
             continue

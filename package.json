@@ -44,6 +44,7 @@
       "default": "./dist/exports/mcp.js"
     },
     "./directive-spec.json": "./dist/directive-spec.json",
+    "./docs-table-vectors.json": "./dist/docs-table-vectors.json",
     "./styles.css": "./dist/components/MarkdownRenderer/index.css"
   },
   "files": [
@@ -152,6 +153,7 @@
         "default": "./dist/exports/mcp.js"
       },
       "./directive-spec.json": "./dist/directive-spec.json",
+      "./docs-table-vectors.json": "./dist/docs-table-vectors.json",
       "./styles.css": "./dist/components/MarkdownRenderer/index.css"
     },
     "main": "./dist/index.js",

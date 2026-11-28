@@ -8,6 +8,8 @@ import type { MarkdownCodeConfig, MarkdownConfig, MarkdownPalette, MarkdownRende
 
 import { resolveAppearanceOptions } from '../appearance/options.js'
 import { mergeCodeConfigFromRenderConfigs } from '../core/codeConfig.js'
+import { mergeMarkdownDocsConfigs } from '../directives/docs/kinds.js'
+import { mergeMarkdownDirectivesConfigs } from '../directives/presets.js'
 import { mergeMarkdownDirectiveThemes } from '../directives/themes.js'
 import { mergeMarkdownPalettes } from '../palettes/index.js'
 import { PAYLOAD_MARKDOWN_VERSION } from '../version.js'
@@ -19,6 +21,8 @@ export type PayloadMarkdownResolvedSettings = {
   /** Render-relevant collection settings (`code`, `config`, `themes`), or `true`. */
   collections: Partial<Record<string, PayloadMarkdownCollectionConfig | true>>
   config?: ConfigOptions
+  directives?: MarkdownRenderConfig['directives']
+  docs?: MarkdownRenderConfig['docs']
   enabled: boolean
   icons?: MarkdownRenderConfig['icons']
   palettes?: MarkdownRenderConfig['palettes']
@@ -130,6 +134,8 @@ function pickCollectionRenderSettings(
         : {
             ...(entry.code !== undefined ? { code: entry.code } : {}),
             ...(entry.config !== undefined ? { config: entry.config } : {}),
+            ...(entry.directives !== undefined ? { directives: entry.directives } : {}),
+            ...(entry.docs !== undefined ? { docs: entry.docs } : {}),
             ...(entry.palettes !== undefined ? { palettes: entry.palettes } : {}),
             ...(entry.themes !== undefined ? { themes: entry.themes } : {}),
           }
@@ -151,6 +157,8 @@ export function createPayloadMarkdownSettings(
     code: pluginOptions.code,
     collections: pickCollectionRenderSettings(pluginOptions.collections),
     config: pluginOptions.config,
+    ...(pluginOptions.directives !== undefined ? { directives: pluginOptions.directives } : {}),
+    ...(pluginOptions.docs !== undefined ? { docs: pluginOptions.docs } : {}),
     enabled: pluginOptions.enabled !== false,
     icons: pluginOptions.icons,
     palettes: pluginOptions.palettes,
@@ -329,15 +337,19 @@ export function mergeMarkdownRenderConfigs(
   let icons: MarkdownRenderConfig['icons']
   const themes = mergeMarkdownDirectiveThemes(...configs.map((config) => config?.themes))
   const palettes = mergeMarkdownPalettes(...configs.map((config) => config?.palettes))
+  const docs = mergeMarkdownDocsConfigs(...configs.map((config) => config?.docs))
+  const directives = mergeMarkdownDirectivesConfigs(...configs.map((config) => config?.directives))
 
   for (const config of configs)
     if (config?.icons !== undefined) icons = config.icons
 
-  if (!merged && !code && !icons && !themes && !palettes) return undefined
+  if (!merged && !code && !icons && !themes && !palettes && !docs && !directives) return undefined
 
   return {
     ...(merged ?? {}),
     ...(code ? { code } : {}),
+    ...(directives ? { directives } : {}),
+    ...(docs ? { docs } : {}),
     ...(icons ? { icons } : {}),
     ...(palettes ? { palettes } : {}),
     ...(themes ? { themes } : {}),
@@ -353,6 +365,8 @@ export function resolveGlobalMarkdownConfigs(
   const resolved = resolveConfigOptions(current.config)
   const shared: MarkdownRenderConfig = {
     code: current.code,
+    ...(current.directives ? { directives: current.directives } : {}),
+    ...(current.docs ? { docs: current.docs } : {}),
     icons: current.icons,
     palettes: current.palettes,
     themes: current.themes,
@@ -384,6 +398,8 @@ export function resolveCollectionMarkdownConfigs(
   const collectionResolved = resolveConfigOptions(collectionEntry.config)
   const shared: MarkdownRenderConfig = {
     code: collectionEntry.code,
+    ...(collectionEntry.directives ? { directives: collectionEntry.directives } : {}),
+    ...(collectionEntry.docs ? { docs: collectionEntry.docs } : {}),
     palettes: collectionEntry.palettes,
     themes: collectionEntry.themes,
   }
@@ -450,6 +466,12 @@ export function applyMarkdownOverrides(
 
   const palettes = mergeMarkdownPalettes(base?.palettes, overrides.palettes)
   if (palettes) next.palettes = palettes
+
+  const docs = mergeMarkdownDocsConfigs(base?.docs, overrides.docs)
+  if (docs) next.docs = docs
+
+  const directives = mergeMarkdownDirectivesConfigs(base?.directives, overrides.directives)
+  if (directives) next.directives = directives
 
   return next
 }

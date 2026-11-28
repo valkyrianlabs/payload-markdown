@@ -164,6 +164,22 @@ export const DEFAULT_CELL_THEMES: MarkdownDirectiveTheme[] = [
   },
 ]
 
+/** `docs-table` wrappers: the table keeps the prose table styling; themes add the surface. */
+export const DEFAULT_DOCS_TABLE_THEMES: MarkdownDirectiveTheme[] = [
+  { name: 'default', classes: 'my-6' },
+  { name: 'panel', classes: `my-6 rounded-xl ${DIRECTIVE_SURFACE_PANEL_CLASS} px-3 py-2` },
+  { name: 'muted', classes: `my-6 rounded-xl ${DIRECTIVE_SURFACE_MUTED_PANEL_CLASS} px-3 py-2` },
+  { name: 'glass', classes: `my-6 rounded-xl ${DIRECTIVE_SURFACE_GLASS_PANEL_CLASS} px-3 py-2` },
+]
+
+/** Standalone `:::entry` blocks and the entries of a `layout="list"` table. */
+export const DEFAULT_ENTRY_THEMES: MarkdownDirectiveTheme[] = [
+  { name: 'default', classes: `my-4 rounded-xl ${DIRECTIVE_SURFACE_PANEL_CLASS} px-4 py-3` },
+  { name: 'muted', classes: `my-4 rounded-xl ${DIRECTIVE_SURFACE_MUTED_PANEL_CLASS} px-4 py-3` },
+  { name: 'glass', classes: `my-4 rounded-xl ${DIRECTIVE_SURFACE_GLASS_PANEL_CLASS} px-4 py-3` },
+  { name: 'plain', classes: 'my-4' },
+]
+
 export const DEFAULT_DIRECTIVE_THEMES: Record<DirectiveThemeGroupName, MarkdownDirectiveTheme[]> = {
   callout: DEFAULT_CALLOUT_THEMES,
   card: DEFAULT_CARD_THEMES,
@@ -171,6 +187,8 @@ export const DEFAULT_DIRECTIVE_THEMES: Record<DirectiveThemeGroupName, MarkdownD
   cell: DEFAULT_CELL_THEMES,
   columns: DEFAULT_COLUMNS_THEMES,
   details: DEFAULT_DETAILS_THEMES,
+  docsTable: DEFAULT_DOCS_TABLE_THEMES,
+  entry: DEFAULT_ENTRY_THEMES,
   section: DEFAULT_SECTION_THEMES,
   steps: DEFAULT_STEPS_THEMES,
   tab: DEFAULT_TAB_THEMES,
@@ -249,7 +267,8 @@ export function resolveDirectiveTheme(
     items.find((theme) => theme.name === 'default') ?? items[0] ?? DEFAULT_DIRECTIVE_THEMES[groupName][0]
   const resolved = found ?? fallback
   const slug = slugThemeName(resolved.name)
-  const hookClassName = `vl-md-${groupName}`
+  // Hooks are kebab-case (`docsTable` → `vl-md-docs-table`); one-word groups are unchanged.
+  const hookClassName = `vl-md-${groupName.replace(/[A-Z]/g, (char) => `-${char.toLowerCase()}`)}`
 
   return {
     name: resolved.name,

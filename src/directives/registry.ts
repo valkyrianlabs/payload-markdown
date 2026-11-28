@@ -1,5 +1,6 @@
 import type {
   DirectiveCloseMarker,
+  DirectiveLeafWrapperForm,
   GridDirectiveName,
   LayoutDirectiveDefinition,
   LayoutName,
@@ -20,6 +21,8 @@ import { cardsDirective } from './definitions/cards.js'
 import { cellDirective } from './definitions/cell.js'
 import { columnDirectives } from './definitions/columns.js'
 import { detailsDirective } from './definitions/details.js'
+import { docsTableDirective } from './definitions/docsTable.js'
+import { entryDirective } from './definitions/entry.js'
 import { sectionDirective } from './definitions/section.js'
 import { stepsDirective } from './definitions/steps.js'
 import { tabDirective } from './definitions/tab.js'
@@ -48,6 +51,8 @@ export const directiveDefinitions = [
   cardDirective,
   tabsDirective,
   tabDirective,
+  docsTableDirective,
+  entryDirective,
 ] as const satisfies readonly LayoutDirectiveDefinition[]
 
 const definitionsByName = new Map<string, LayoutDirectiveDefinition>(
@@ -120,7 +125,9 @@ function getDefinitionCloseMarkers(definition: LayoutDirectiveDefinition): reado
  * ask for it (`leaf.marker`).
  */
 function receivesLayoutMarker(definition: LayoutDirectiveDefinition, form: 'container' | 'leaf'): boolean {
-  return form === 'container' ? Boolean(definition.container) : Boolean(definition.leaf?.marker)
+  if (form === 'container') return Boolean(definition.container)
+
+  return Boolean(definition.leaf && 'marker' in definition.leaf && definition.leaf.marker)
 }
 
 function getLabelConflictDiagnostics(
@@ -213,7 +220,9 @@ function parseMarkdownLineDetailed(text: string): ParseMarkdownLineResult {
 
   const diagnostics = [
     ...parsed.warnings,
-    ...getUnknownAttributeWarnings(parsed.name, definition.allowedAttributes, parsed.attributes),
+    ...(definition.openAttributes
+      ? []
+      : getUnknownAttributeWarnings(parsed.name, definition.allowedAttributes, parsed.attributes)),
     ...getLabelConflictDiagnostics(definition, parsed.label, parsed.attributes),
     ...(typeof parsed.attributes.icon === 'string'
       ? [normalizePayloadMarkdownIconRef(parsed.attributes.icon).warning].filter(
@@ -232,12 +241,30 @@ function parseMarkdownLineDetailed(text: string): ParseMarkdownLineResult {
     action: 'open',
     attributes: parsed.attributes,
     label: parsed.label,
+    ...(parsed.rawLabel !== undefined ? { rawLabel: parsed.rawLabel } : {}),
   }
 
   return {
     diagnostics,
     token,
   }
+}
+
+/**
+ * The wrapper leaf form of a definition (`leaf.wraps`), if it has one: a
+ * `::name` line that stands for the container form around the next block.
+ */
+function getLeafWrapper(name: string): DirectiveLeafWrapperForm | undefined {
+  const leaf = getDirectiveDefinition(name)?.leaf
+
+  return leaf && 'wraps' in leaf ? leaf : undefined
+}
+
+/** The leaf line `::name…` read as its container marker `:::name…`. */
+function toContainerLine(text: string): string {
+  const trimmed = text.trimStart()
+
+  return `${text.slice(0, text.length - trimmed.length)}:${trimmed}`
 }
 
 function parseMarkdownLine(text: string): LayoutToken | null {
@@ -258,6 +285,8 @@ export const layoutDirectiveRegistry = {
   },
 
   getCloseMarkers: getDefinitionCloseMarkers,
+
+  getLeafWrapper,
 
   getOpenMarker,
 
@@ -280,6 +309,8 @@ export const layoutDirectiveRegistry = {
   parseMarkdownLineDetailed,
 
   receivesLayoutMarker,
+
+  toContainerLine,
 }
 
 export type { GridDirectiveName, LayoutName, LayoutToken, MarkdownDirectiveName }

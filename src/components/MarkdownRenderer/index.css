@@ -322,4 +322,199 @@ pre.shiki.md-code-enhanced code span.md-line .md-empty-line {
   margin-bottom: 0;
 }
 
+/* Reference tables (docs-table) and entries. Structure only: themes add the
+   surface, the prose styles keep styling the table itself. */
+.vl-md-docs-table-scroll {
+  container-type: inline-size;
+}
+.vl-md-docs-table-grid {
+  width: 100%;
+}
+.vl-md-docs-table-grid caption {
+  caption-side: top;
+  font-weight: 600;
+  text-align: start;
+}
+.vl-md-docs-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.375rem;
+  padding-inline-start: calc(var(--pmd-docs-depth, 0) * var(--pmd-docs-indent, 1.25rem));
+}
+.vl-md-docs-anchor {
+  color: inherit;
+  text-decoration: none;
+}
+.vl-md-docs-anchor:hover,
+.vl-md-docs-anchor:focus-visible {
+  text-decoration: underline;
+}
+.vl-md-docs-types {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+.vl-md-docs-type-sep {
+  opacity: 0.5;
+}
+.vl-md-docs-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--pmd-docs-badge-border, var(--pmd-border, color-mix(in oklab, currentColor 25%, transparent)));
+  border-radius: 999px;
+  background: var(--pmd-docs-badge-bg, transparent);
+  padding: 0 0.5em;
+  font-size: 0.75em;
+  font-weight: 500;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.vl-md-docs-mark[data-value="yes"]::before {
+  content: "\2713\00a0";
+}
+.vl-md-docs-mark[data-value="no"]::before {
+  content: "\2715\00a0";
+}
+.vl-md-docs-mark[data-value="partial"]::before {
+  content: "\25D0\00a0";
+}
+.vl-md-docs-toggle {
+  display: inline-flex;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.vl-md-docs-toggle:focus-visible {
+  outline: 2px solid var(--pmd-accent, currentColor);
+  outline-offset: 1px;
+}
+.vl-md-docs-toggle-icon::before {
+  content: "\25B8";
+}
+.vl-md-docs-toggle[aria-expanded="true"] .vl-md-docs-toggle-icon::before {
+  content: "\25BE";
+}
+.vl-md-docs-toggle .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.vl-md-docs-table--dense th,
+.vl-md-docs-table--dense td {
+  padding-block: 0.25rem;
+}
+.vl-md-docs-table--striped .vl-md-docs-row--alt {
+  background: var(--pmd-docs-stripe, color-mix(in oklab, currentColor 4%, transparent));
+}
+.vl-md-entry-fields {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0;
+}
+.vl-md-entry-field {
+  display: contents;
+}
+.vl-md-entry-field dt {
+  font-weight: 600;
+}
+.vl-md-entry-field dd {
+  margin: 0;
+}
+.vl-md-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.375rem;
+}
+.vl-md-entry-children {
+  margin-inline-start: var(--pmd-docs-indent, 1.25rem);
+}
+
+/* Nothing is hidden without scripting or in print: the disclosure buttons need
+   the client component, so they are dropped and every row is shown. */
+@media (scripting: none) {
+  .vl-md-docs-table tr[hidden] {
+    display: table-row;
+  }
+  .vl-md-docs-table div[hidden],
+  .vl-md-entry div[hidden] {
+    display: block;
+  }
+  .vl-md-docs-toggle {
+    display: none;
+  }
+}
+@media print {
+  .vl-md-docs-table tr[hidden] {
+    display: table-row;
+  }
+  .vl-md-docs-table div[hidden],
+  .vl-md-entry div[hidden] {
+    display: block;
+  }
+  .vl-md-docs-toggle {
+    display: none;
+  }
+}
+
+/* A narrow container stacks table and tree rows (stack="auto", the default). */
+@container (max-width: 36rem) {
+  .vl-md-docs-table[data-stack="auto"] .vl-md-docs-table-grid,
+  .vl-md-docs-table[data-stack="auto"] .vl-md-docs-table-grid tbody,
+  .vl-md-docs-table[data-stack="auto"] .vl-md-docs-table-grid tr,
+  .vl-md-docs-table[data-stack="auto"] .vl-md-docs-table-grid th,
+  .vl-md-docs-table[data-stack="auto"] .vl-md-docs-table-grid td {
+    display: block;
+    width: 100%;
+  }
+  .vl-md-docs-table[data-stack="auto"] .vl-md-docs-table-grid thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .vl-md-docs-table[data-stack="auto"] .vl-md-docs-table-grid tr[hidden] {
+    display: none;
+  }
+  .vl-md-docs-table[data-stack="auto"] .vl-md-docs-table-grid td[data-label]:empty {
+    display: none;
+  }
+  .vl-md-docs-table[data-stack="auto"] .vl-md-docs-table-grid td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75em;
+    font-weight: 600;
+    opacity: 0.75;
+  }
+}
+@media (scripting: none) {
+  @container (max-width: 36rem) {
+    .vl-md-docs-table[data-stack="auto"] .vl-md-docs-table-grid tr[hidden] {
+      display: block;
+    }
+  }
+}
+@media print {
+  @container (max-width: 36rem) {
+    .vl-md-docs-table[data-stack="auto"] .vl-md-docs-table-grid tr[hidden] {
+      display: block;
+    }
+  }
+}
+
 /*# sourceMappingURL=index.css.map */

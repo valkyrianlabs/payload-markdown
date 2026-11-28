@@ -11,7 +11,7 @@
  * - both tarballs hold the same files with the same bytes and modes, except package.json (only
  *   `name` differs) and the alias's `rewrite` members (only the package name differs);
  * - every export (root, /server, /client, /render, /advanced, /mcp, /styles.css,
- *   /directive-spec.json) works from both names in plain Node (scripts/smoke-exports.mjs per name),
+ *   /directive-spec.json, /docs-table-vectors.json) works from both names in plain Node (scripts/smoke-exports.mjs per name),
  *   and admin component paths use the installed name;
  * - the types of every subpath resolve from both names (tsc, `bundler` and `nodenext`);
  * - the `payload-markdown` bin runs from both (`--version`, `skill install`, `skill check`).
