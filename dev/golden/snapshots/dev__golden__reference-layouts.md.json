@@ -187,14 +187,14 @@
         },
         {
           "depth": 0,
-          "id": "glossary-vault",
+          "id": "glossary-replica",
           "fields": {},
-          "key": "Vault",
+          "key": "Replica",
           "kind": "term",
           "line": 21,
-          "name": "Vault",
+          "name": "Replica",
           "path": [
-            "Vault"
+            "Replica"
           ],
           "summary": "A named storage space with its own key.",
           "values": {},
@@ -344,7 +344,7 @@
         }
       ],
       "links": [],
-      "text": "Reference layouts\n\nPath\tOwner\tMode\tPurpose\n\n/var/lib/exampled\texampled\t0750\tState.\n\n/var/lib/exampled/keys\texampled\t0700\tSigning keys.\n\n/var/log/exampled\texampled\t0750\tLogs.\n\nPlatform support\n\nFeature\tLinux\tmacOS\tWindows\n\nMount\tyes\tpartial\tno\n\nTray icon\tno\tyes\t—\n\nGlossary\n\nVault\n\nA named storage space with its own key.\n\nVaults can be local or remote.\n\nLane\n\nA transfer path between a client and the server.\n\nTree, collapsed\n\nroot\n\nTop-level object.\n\nchild\n\nA child field.\n\nDetail paragraph for the child.\n\nGET /v1/items\n\nLists items.\n\n{ \"items\": [] }\n\nThe #id shorthand also works:\n\nAnchored\n\nName\tSummary\n\nalpha\tFirst.\n\nalpha\n\nAlpha detail.\n\nWith the golden config, :::flags is a preset for docs-table with kind=\"options\":\n\nGolden preset\n\n--golden\n\nUses the configured preset and kind.",
+      "text": "Reference layouts\n\nPath\tOwner\tMode\tPurpose\n\n/var/lib/exampled\texampled\t0750\tState.\n\n/var/lib/exampled/keys\texampled\t0700\tSigning keys.\n\n/var/log/exampled\texampled\t0750\tLogs.\n\nPlatform support\n\nFeature\tLinux\tmacOS\tWindows\n\nMount\tyes\tpartial\tno\n\nTray icon\tno\tyes\t—\n\nGlossary\n\nReplica\n\nA named storage space with its own key.\n\nReplicas can be local or remote.\n\nLane\n\nA transfer path between a client and the server.\n\nTree, collapsed\n\nroot\n\nTop-level object.\n\nchild\n\nA child field.\n\nDetail paragraph for the child.\n\nGET /v1/items\n\nLists items.\n\n{ \"items\": [] }\n\nThe #id shorthand also works:\n\nAnchored\n\nName\tSummary\n\nalpha\tFirst.\n\nalpha\n\nAlpha detail.\n\nWith the golden config, :::flags is a preset for docs-table with kind=\"options\":\n\nGolden preset\n\n--golden\n\nUses the configured preset and kind.",
       "warnings": []
     }
   },
@@ -358,90 +358,90 @@
         "to": 517
       },
       {
-        "from": 649,
+        "from": 653,
         "kind": "widget",
         "label": "endentry",
         "line": 25,
-        "to": 649
+        "to": 653
       },
       {
-        "from": 737,
+        "from": 741,
         "kind": "widget",
         "label": "endentry",
         "line": 29,
-        "to": 737
+        "to": 741
       },
       {
-        "from": 742,
+        "from": 746,
         "kind": "widget",
         "label": "enddocs-table",
         "line": 31,
-        "to": 742
+        "to": 746
       },
       {
-        "from": 1003,
+        "from": 1007,
         "kind": "widget",
         "label": "endentry",
         "line": 42,
-        "to": 1003
+        "to": 1007
       },
       {
-        "from": 1008,
+        "from": 1012,
         "kind": "widget",
         "label": "endentry",
         "line": 44,
-        "to": 1008
+        "to": 1012
       },
       {
-        "from": 1013,
+        "from": 1017,
         "kind": "widget",
         "label": "enddocs-table",
         "line": 46,
-        "to": 1013
+        "to": 1017
       },
       {
-        "from": 1145,
+        "from": 1149,
         "kind": "widget",
         "label": "endentry",
         "line": 54,
-        "to": 1145
+        "to": 1149
       },
       {
-        "from": 1327,
+        "from": 1331,
         "kind": "widget",
         "label": "endentry",
         "line": 66,
-        "to": 1327
+        "to": 1331
       },
       {
-        "from": 1332,
+        "from": 1336,
         "kind": "widget",
         "label": "enddocs-table",
         "line": 68,
-        "to": 1332
+        "to": 1336
       },
       {
-        "from": 1519,
+        "from": 1523,
         "kind": "widget",
         "label": "endentry",
         "line": 76,
-        "to": 1519
+        "to": 1523
       }
     ],
     "lint": [
       {
-        "from": 1422,
+        "from": 1426,
         "line": 72,
         "message": "Unknown directive \"flags\".",
         "severity": "warning",
-        "to": 1445
+        "to": 1449
       },
       {
-        "from": 1521,
+        "from": 1525,
         "line": 78,
         "message": "Encountered ::: with no open layout block.",
         "severity": "warning",
-        "to": 1524
+        "to": 1528
       }
     ],
     "render": {
@@ -646,14 +646,14 @@
         },
         {
           "depth": 0,
-          "id": "glossary-vault",
+          "id": "glossary-replica",
           "fields": {},
-          "key": "Vault",
+          "key": "Replica",
           "kind": "term",
           "line": 21,
-          "name": "Vault",
+          "name": "Replica",
           "path": [
-            "Vault"
+            "Replica"
           ],
           "summary": "A named storage space with its own key.",
           "values": {},
@@ -799,7 +799,7 @@
         }
       ],
       "links": [],
-      "text": "Reference layouts\n\nPath\tOwner\tMode\tPurpose\n\n/var/lib/exampled\texampled\t0750\tState.\n\n/var/lib/exampled/keys\texampled\t0700\tSigning keys.\n\n/var/log/exampled\texampled\t0750\tLogs.\n\nPlatform support\n\nFeature\tLinux\tmacOS\tWindows\n\nMount\tyes\tpartial\tno\n\nTray icon\tno\tyes\t—\n\nGlossary\n\nVault\n\nA named storage space with its own key.\n\nVaults can be local or remote.\n\nLane\n\nA transfer path between a client and the server.\n\nTree, collapsed\n\nroot\n\nTop-level object.\n\nchild\n\nA child field.\n\nDetail paragraph for the child.\n\nGET /v1/items\n\nLists items.\n\n{ \"items\": [] }\n\nThe #id shorthand also works:\n\nAnchored\n\nName\tSummary\n\nalpha\tFirst.\n\nalpha\n\nAlpha detail.\n\nWith the golden config, :::flags is a preset for docs-table with kind=\"options\":\n\n:::flags[Golden preset]\n\n--golden\n\nUses the configured preset and kind.",
+      "text": "Reference layouts\n\nPath\tOwner\tMode\tPurpose\n\n/var/lib/exampled\texampled\t0750\tState.\n\n/var/lib/exampled/keys\texampled\t0700\tSigning keys.\n\n/var/log/exampled\texampled\t0750\tLogs.\n\nPlatform support\n\nFeature\tLinux\tmacOS\tWindows\n\nMount\tyes\tpartial\tno\n\nTray icon\tno\tyes\t—\n\nGlossary\n\nReplica\n\nA named storage space with its own key.\n\nReplicas can be local or remote.\n\nLane\n\nA transfer path between a client and the server.\n\nTree, collapsed\n\nroot\n\nTop-level object.\n\nchild\n\nA child field.\n\nDetail paragraph for the child.\n\nGET /v1/items\n\nLists items.\n\n{ \"items\": [] }\n\nThe #id shorthand also works:\n\nAnchored\n\nName\tSummary\n\nalpha\tFirst.\n\nalpha\n\nAlpha detail.\n\nWith the golden config, :::flags is a preset for docs-table with kind=\"options\":\n\n:::flags[Golden preset]\n\n--golden\n\nUses the configured preset and kind.",
       "warnings": [
         "Unknown directive \"flags\".",
         "Encountered ::: with no open layout block."

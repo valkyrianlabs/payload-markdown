@@ -194,7 +194,7 @@ export function prepareEntryNode(
  * Marks the table a `docs-table` takes its rows from (the table itself, the
  * header row, each body row by index), drops the `fact` column (it is never
  * rendered, nor part of the plain text), and turns placeholder HTML in name
- * cells (`set <vault>`) into text, as the row's name reads it.
+ * cells (`set <remote>`) into text, as the row's name reads it.
  */
 export function prepareTableNode(table: Table, factColumns: readonly number[]) {
   addProperties(table, { dataVlDocsSource: '' })

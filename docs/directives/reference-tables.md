@@ -58,7 +58,7 @@ Files that exist only here are deleted on the next sync.
 
 ### Both, joined by name
 
-Keep the pipe table as the brief list and add an `:::entry` with the same name for the detail. Its attributes add fields and its body becomes the row's detail. Names compare as plain text, so `` `69` `` in a cell and `[69]` on an entry are the same row, and so are `set <vault>` in a cell and `:::entry[set <vault>]`.
+Keep the pipe table as the brief list and add an `:::entry` with the same name for the detail. Its attributes add fields and its body becomes the row's detail. Names compare as plain text, so `` `69` `` in a cell and `[69]` on an entry are the same row, and so are `set <remote>` in a cell and `:::entry[set <remote>]`.
 
 ````md
 :::docs-table[orbit exit codes]{kind="exit-codes"}
@@ -105,7 +105,7 @@ A `:::` or `:::entry[…]` written directly after the last table row, or directl
 ::docs-table[entry attributes]{kind="options" #entry-attributes}
 | Attribute | Type | Summary |
 | --- | --- | --- |
-| `[Name]` | `text` | The entry's name. `<…>` is kept literally (`[set <vault>]`). |
+| `[Name]` | `text` | The entry's name. `<…>` is kept literally (`[set <remote>]`). |
 | `kind` | `string` | The row's kind (`data-kind`); on a standalone entry, the kind whose fields it uses. |
 | `open` | `flag` | Starts this row's detail expanded (`open="false"` collapses it under `details="open"`). |
 | `summary` | `text` | The summary when the body does not start with a paragraph. |

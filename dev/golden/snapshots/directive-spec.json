@@ -2589,7 +2589,7 @@
       "A type field splits into alternatives at every \"|\" (a type cannot hold a literal \"|\"); blank alternatives are dropped.",
       "A summary=\"…\" attribute on an :::entry (inline Markdown) is its summary when its body does not start with a paragraph.",
       "Paths deeper than 16 levels are cut: segments past the 15th are joined (with the tree separator, else a space) into the 16th, so the row attaches under its deepest allowed ancestor; docs-table-too-deep is reported once per table.",
-      "In a name cell, inline HTML shaped like a placeholder (<word> or <word-word>) is literal text, as in an :::entry label, so \"set <vault>\" names the same row in both forms.",
+      "In a name cell, inline HTML shaped like a placeholder (<word> or <word-word>) is literal text, as in an :::entry label, so \"set <remote>\" names the same row in both forms.",
       "An :::entry directly inside a docs-table whose pipe table has rows, matching none of them, is still added as a new row and reported as entry-unmatched (info). An entry attribute one edit away from kind, fact, open, theme or palette that the kind does not know as a field is entry-attribute-typo (info). Info diagnostics never fail a strict check.",
       "An :::entry outside a docs-table is a reference block of its own; one with child entries is entry-outside-table-with-children (they render as separate blocks)."
     ]

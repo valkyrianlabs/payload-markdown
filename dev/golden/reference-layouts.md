@@ -18,10 +18,10 @@
 
 :::docs-table[Glossary]{kind="terms"}
 
-:::entry[Vault]
+:::entry[Replica]
 A named storage space with its own key.
 
-Vaults can be local or remote.
+Replicas can be local or remote.
 :::
 
 :::entry[Lane]{aliases="channel"}

@@ -443,7 +443,7 @@ function makeField(origin: DocsField['origin'], raw: string, text: string, extra
 
 /**
  * Field values an `:::entry` contributes (its attributes minus the reserved
- * ones). Values of `code` and `type` fields are literal text (`args="<vault>"`);
+ * ones). Values of `code` and `type` fields are literal text (`args="<remote>"`);
  * the others are inline Markdown.
  */
 export function getEntryAttributeFields(entry: DocsSourceEntry, kind: ResolvedDocsKind): Map<string, DocsField> {

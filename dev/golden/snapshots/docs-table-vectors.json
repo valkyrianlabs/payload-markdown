@@ -16,9 +16,9 @@
       "entries": [
         {
           "depth": 0,
-          "id": "vh-vault-recovery-set-mode",
+          "id": "orbit-remote-retention-set-mode",
           "fields": {
-            "type": "`off\\|local-snapshots\\|provider-versioning`",
+            "type": "`off\\|daily-snapshots\\|remote-history`",
             "range": ""
           },
           "key": "--mode",
@@ -28,30 +28,30 @@
           "path": [
             "--mode"
           ],
-          "summary": "Recovery mode.",
+          "summary": "Retention mode.",
           "values": {
-            "type": "off|local-snapshots|provider-versioning",
+            "type": "off|daily-snapshots|remote-history",
             "range": ""
           },
           "table": {
-            "caption": "vh vault recovery set",
-            "from": "cli:vault recovery set",
+            "caption": "orbit remote retention set",
+            "from": "cli:remote retention set",
             "kind": "options"
           }
         },
         {
           "depth": 0,
-          "id": "vh-vault-recovery-set-keep-last",
+          "id": "orbit-remote-retention-set-keep-count",
           "fields": {
             "type": "`n`",
             "range": "`1..20`"
           },
-          "key": "--keep-last",
+          "key": "--keep-count",
           "kind": "option",
           "line": 5,
-          "name": "--keep-last",
+          "name": "--keep-count",
           "path": [
-            "--keep-last"
+            "--keep-count"
           ],
           "summary": "",
           "values": {
@@ -59,14 +59,14 @@
             "range": "1..20"
           },
           "table": {
-            "caption": "vh vault recovery set",
-            "from": "cli:vault recovery set",
+            "caption": "orbit remote retention set",
+            "from": "cli:remote retention set",
             "kind": "options"
           }
         },
         {
           "depth": 0,
-          "id": "vh-vault-recovery-set-yes",
+          "id": "orbit-remote-retention-set-yes",
           "fields": {
             "type": "`flag`",
             "range": ""
@@ -84,16 +84,16 @@
             "range": ""
           },
           "table": {
-            "caption": "vh vault recovery set",
-            "from": "cli:vault recovery set",
+            "caption": "orbit remote retention set",
+            "from": "cli:remote retention set",
             "kind": "options"
           }
         }
       ],
-      "markdown": "::docs-table[vh vault recovery set]{kind=\"options\" from=\"cli:vault recovery set\"}\n| Option | Type | Range | Summary |\n| --- | --- | --- | --- |\n| `--mode` | `off\\|local-snapshots\\|provider-versioning` | | Recovery mode. |\n| `--keep-last` | `n` | `1..20` | |\n| `--yes` | `flag` | | Needed when there is no terminal. |\n\nIn a terminal you type `ENABLE VERSIONING` to confirm.\n",
+      "markdown": "::docs-table[orbit remote retention set]{kind=\"options\" from=\"cli:remote retention set\"}\n| Option | Type | Range | Summary |\n| --- | --- | --- | --- |\n| `--mode` | `off\\|daily-snapshots\\|remote-history` | | Retention mode. |\n| `--keep-count` | `n` | `1..20` | |\n| `--yes` | `flag` | | Needed when there is no terminal. |\n\nIn a terminal you type `PRUNE HISTORY` to confirm.\n",
       "tables": [
         {
-          "caption": "vh vault recovery set",
+          "caption": "orbit remote retention set",
           "columns": [
             "name",
             "type",
@@ -102,7 +102,7 @@
           ],
           "complete": false,
           "form": "leaf",
-          "from": "cli:vault recovery set",
+          "from": "cli:remote retention set",
           "headers": [
             {
               "field": "name",
@@ -132,8 +132,8 @@
                 "type": {
                   "blank": false,
                   "empty": false,
-                  "raw": "`off\\|local-snapshots\\|provider-versioning`",
-                  "value": "off|local-snapshots|provider-versioning"
+                  "raw": "`off\\|daily-snapshots\\|remote-history`",
+                  "value": "off|daily-snapshots|remote-history"
                 },
                 "range": {
                   "blank": true,
@@ -143,7 +143,7 @@
                 }
               },
               "depth": 0,
-              "implicit": "cli:vault recovery set --mode",
+              "implicit": "cli:remote retention set --mode",
               "key": "--mode",
               "line": 4,
               "name": "--mode",
@@ -153,7 +153,7 @@
               "source": "row",
               "summary": {
                 "blank": false,
-                "raw": "Recovery mode."
+                "raw": "Retention mode."
               }
             },
             {
@@ -172,12 +172,12 @@
                 }
               },
               "depth": 0,
-              "implicit": "cli:vault recovery set --keep-last",
-              "key": "--keep-last",
+              "implicit": "cli:remote retention set --keep-count",
+              "key": "--keep-count",
               "line": 5,
-              "name": "--keep-last",
+              "name": "--keep-count",
               "path": [
-                "--keep-last"
+                "--keep-count"
               ],
               "source": "row",
               "summary": {
@@ -201,7 +201,7 @@
                 }
               },
               "depth": 0,
-              "implicit": "cli:vault recovery set --yes",
+              "implicit": "cli:remote retention set --yes",
               "key": "--yes",
               "line": 6,
               "name": "--yes",
@@ -225,27 +225,27 @@
       "entries": [
         {
           "depth": 0,
-          "id": "vh-home",
+          "id": "orbit-home",
           "fields": {
-            "default": "`~/.vh`"
+            "default": "`~/.orbit`"
           },
-          "key": "VH_HOME",
+          "key": "ORBIT_HOME",
           "kind": "env",
           "line": 5,
-          "name": "VH_HOME",
+          "name": "ORBIT_HOME",
           "path": [
-            "VH_HOME"
+            "ORBIT_HOME"
           ],
           "summary": "State directory.",
           "values": {
-            "default": "~/.vh"
+            "default": "~/.orbit"
           },
           "table": {
             "kind": "env"
           }
         }
       ],
-      "markdown": "::docs-table{kind=\"env\"}\n\n| Variable | Default | Meaning |\n| --- | --- | --- |\n| `VH_HOME` | `~/.vh` | State directory. |\n",
+      "markdown": "::docs-table{kind=\"env\"}\n\n| Variable | Default | Meaning |\n| --- | --- | --- |\n| `ORBIT_HOME` | `~/.orbit` | State directory. |\n",
       "tables": [
         {
           "columns": [
@@ -280,16 +280,16 @@
                 "default": {
                   "blank": false,
                   "empty": false,
-                  "raw": "`~/.vh`",
-                  "value": "~/.vh"
+                  "raw": "`~/.orbit`",
+                  "value": "~/.orbit"
                 }
               },
               "depth": 0,
-              "key": "VH_HOME",
+              "key": "ORBIT_HOME",
               "line": 5,
-              "name": "VH_HOME",
+              "name": "ORBIT_HOME",
               "path": [
-                "VH_HOME"
+                "ORBIT_HOME"
               ],
               "source": "row",
               "summary": {
@@ -484,7 +484,7 @@
           "path": [
             "69"
           ],
-          "summary": "The vault is read-only here.",
+          "summary": "The remote is read-only here.",
           "values": {},
           "table": {
             "caption": "Exit codes",
@@ -492,7 +492,7 @@
           }
         }
       ],
-      "markdown": ":::docs-table[Exit codes]{kind=\"exit-codes\"}\n\nCodes `vh fs` returns.\n\n| Code | Meaning |\n| --- | --- |\n| `65` | A damaged or incomplete transfer. |\n| `69` | The vault is read-only here. |\n\nOther codes are global.\n\n:::\n",
+      "markdown": ":::docs-table[Exit codes]{kind=\"exit-codes\"}\n\nCodes `orbit fs` returns.\n\n| Code | Meaning |\n| --- | --- |\n| `65` | A damaged or incomplete transfer. |\n| `69` | The remote is read-only here. |\n\nOther codes are global.\n\n:::\n",
       "tables": [
         {
           "caption": "Exit codes",
@@ -545,7 +545,7 @@
               "source": "row",
               "summary": {
                 "blank": false,
-                "raw": "The vault is read-only here."
+                "raw": "The remote is read-only here."
               }
             }
           ]
@@ -559,70 +559,70 @@
       "entries": [
         {
           "depth": 0,
-          "id": "vh-vault-recovery-recovery-set",
+          "id": "orbit-remote-retention-retention-set",
           "fields": {
-            "args": "<vault>",
+            "args": "<remote>",
             "effect": "write",
-            "perm": "vault.manage"
+            "perm": "remote.manage"
           },
-          "key": "recovery set",
+          "key": "retention set",
           "kind": "command",
           "line": 3,
-          "name": "recovery set",
+          "name": "retention set",
           "path": [
-            "recovery set"
+            "retention set"
           ],
-          "summary": "Change a vault's file-recovery settings.",
+          "summary": "Change a remote's history-retention settings.",
           "values": {
-            "args": "<vault>",
+            "args": "<remote>",
             "effect": "write",
-            "perm": "vault.manage"
+            "perm": "remote.manage"
           },
           "table": {
-            "caption": "vh vault recovery",
-            "from": "cli:vault",
+            "caption": "orbit remote retention",
+            "from": "cli:remote",
             "kind": "commands"
           }
         },
         {
           "depth": 1,
-          "id": "vh-vault-recovery-recovery-set-mode",
+          "id": "orbit-remote-retention-retention-set-mode",
           "fields": {
-            "type": "off|local-snapshots|provider-versioning"
+            "type": "off|daily-snapshots|remote-history"
           },
-          "key": "recovery set --mode",
+          "key": "retention set --mode",
           "kind": "option",
           "line": 6,
           "name": "--mode",
           "path": [
-            "recovery set",
+            "retention set",
             "--mode"
           ],
-          "summary": "Recovery mode.",
+          "summary": "Retention mode.",
           "values": {
-            "type": "off|local-snapshots|provider-versioning"
+            "type": "off|daily-snapshots|remote-history"
           },
-          "parent": "vh-vault-recovery-recovery-set",
+          "parent": "orbit-remote-retention-retention-set",
           "table": {
-            "caption": "vh vault recovery",
-            "from": "cli:vault",
+            "caption": "orbit remote retention",
+            "from": "cli:remote",
             "kind": "commands"
           }
         },
         {
           "depth": 1,
-          "id": "vh-vault-recovery-recovery-set-retention",
+          "id": "orbit-remote-retention-retention-set-retention",
           "fields": {
             "type": "duration",
             "since": "1.24",
             "required": "true"
           },
-          "key": "recovery set --retention",
+          "key": "retention set --retention",
           "kind": "option",
           "line": 12,
           "name": "--retention",
           "path": [
-            "recovery set",
+            "retention set",
             "--retention"
           ],
           "summary": "How long history is kept.",
@@ -631,25 +631,25 @@
             "since": "1.24",
             "required": "true"
           },
-          "parent": "vh-vault-recovery-recovery-set",
+          "parent": "orbit-remote-retention-retention-set",
           "table": {
-            "caption": "vh vault recovery",
-            "from": "cli:vault",
+            "caption": "orbit remote retention",
+            "from": "cli:remote",
             "kind": "commands"
           }
         }
       ],
-      "markdown": ":::docs-table[vh vault recovery]{kind=\"commands\" layout=\"tree\" expand=\"1\" from=\"cli:vault\"}\n\n:::entry[recovery set]{args=\"<vault>\" effect=\"write\" perm=\"vault.manage\"}\nChange a vault's file-recovery settings.\n\n:::entry[--mode]{type=\"off|local-snapshots|provider-versioning\"}\nRecovery mode.\n\n`provider-versioning` prints the cost disclosure first.\n:::\n\n:::entry[--retention]{type=\"duration\" since=\"1.24\" required}\nHow long history is kept.\n:::\n\n:::\n\n:::\n",
+      "markdown": ":::docs-table[orbit remote retention]{kind=\"commands\" layout=\"tree\" expand=\"1\" from=\"cli:remote\"}\n\n:::entry[retention set]{args=\"<remote>\" effect=\"write\" perm=\"remote.manage\"}\nChange a remote's history-retention settings.\n\n:::entry[--mode]{type=\"off|daily-snapshots|remote-history\"}\nRetention mode.\n\n`remote-history` prints a storage estimate first.\n:::\n\n:::entry[--retention]{type=\"duration\" since=\"1.24\" required}\nHow long history is kept.\n:::\n\n:::\n\n:::\n",
       "tables": [
         {
-          "caption": "vh vault recovery",
+          "caption": "orbit remote retention",
           "columns": [
             "name",
             "summary"
           ],
           "complete": false,
           "form": "container",
-          "from": "cli:vault",
+          "from": "cli:remote",
           "headers": [],
           "keep": [],
           "kind": "commands",
@@ -662,8 +662,8 @@
                 "args": {
                   "blank": false,
                   "empty": false,
-                  "raw": "<vault>",
-                  "value": "<vault>"
+                  "raw": "<remote>",
+                  "value": "<remote>"
                 },
                 "effect": {
                   "blank": false,
@@ -674,22 +674,22 @@
                 "perm": {
                   "blank": false,
                   "empty": false,
-                  "raw": "vault.manage",
-                  "value": "vault.manage"
+                  "raw": "remote.manage",
+                  "value": "remote.manage"
                 }
               },
               "depth": 0,
-              "implicit": "cli:vault recovery set",
-              "key": "recovery set",
+              "implicit": "cli:remote retention set",
+              "key": "retention set",
               "line": 3,
-              "name": "recovery set",
+              "name": "retention set",
               "path": [
-                "recovery set"
+                "retention set"
               ],
               "source": "entry",
               "summary": {
                 "blank": false,
-                "raw": "Change a vault's file-recovery settings."
+                "raw": "Change a remote's history-retention settings."
               }
             },
             {
@@ -697,24 +697,24 @@
                 "type": {
                   "blank": false,
                   "empty": false,
-                  "raw": "off|local-snapshots|provider-versioning",
-                  "value": "off|local-snapshots|provider-versioning"
+                  "raw": "off|daily-snapshots|remote-history",
+                  "value": "off|daily-snapshots|remote-history"
                 }
               },
               "depth": 1,
-              "implicit": "cli:vault recovery set --mode",
-              "key": "recovery set --mode",
+              "implicit": "cli:remote retention set --mode",
+              "key": "retention set --mode",
               "line": 6,
               "name": "--mode",
               "parent": 0,
               "path": [
-                "recovery set",
+                "retention set",
                 "--mode"
               ],
               "source": "entry",
               "summary": {
                 "blank": false,
-                "raw": "Recovery mode."
+                "raw": "Retention mode."
               }
             },
             {
@@ -739,13 +739,13 @@
                 }
               },
               "depth": 1,
-              "implicit": "cli:vault recovery set --retention",
-              "key": "recovery set --retention",
+              "implicit": "cli:remote retention set --retention",
+              "key": "retention set --retention",
               "line": 12,
               "name": "--retention",
               "parent": 0,
               "path": [
-                "recovery set",
+                "retention set",
                 "--retention"
               ],
               "source": "entry",
@@ -776,7 +776,7 @@
       "entries": [
         {
           "depth": 0,
-          "id": "vh-fs-65",
+          "id": "orbit-fs-65",
           "fields": {
             "since": "1.0"
           },
@@ -792,13 +792,13 @@
             "since": "1.0"
           },
           "table": {
-            "caption": "vh fs",
+            "caption": "orbit fs",
             "kind": "exit-codes"
           }
         },
         {
           "depth": 0,
-          "id": "vh-fs-69",
+          "id": "orbit-fs-69",
           "fields": {
             "since": "1.2",
             "scope": "put, rm, mv"
@@ -810,19 +810,19 @@
           "path": [
             "69"
           ],
-          "summary": "The vault is read-only here.",
+          "summary": "The remote is read-only here.",
           "values": {
             "since": "1.2",
             "scope": "put, rm, mv"
           },
           "table": {
-            "caption": "vh fs",
+            "caption": "orbit fs",
             "kind": "exit-codes"
           }
         },
         {
           "depth": 0,
-          "id": "vh-fs-77",
+          "id": "orbit-fs-77",
           "fields": {},
           "key": "77",
           "kind": "exit-code",
@@ -834,15 +834,15 @@
           "summary": "Permission denied.",
           "values": {},
           "table": {
-            "caption": "vh fs",
+            "caption": "orbit fs",
             "kind": "exit-codes"
           }
         }
       ],
-      "markdown": ":::docs-table[vh fs]{kind=\"exit-codes\"}\n\n| Code | Meaning | Since |\n| --- | --- | --- |\n| `65` | A damaged or incomplete transfer. | 1.0 |\n| `69` | The vault is read-only here. | |\n\n:::entry[69]{since=\"1.2\" scope=\"put, rm, mv\"}\nApplies to `put`, `rm` and `mv`.\n:::\n\n:::entry[`65`]{since=\"1.1\"}\nRetry the transfer.\n:::\n\n:::entry[77]\nPermission denied.\n:::\n\n:::\n",
+      "markdown": ":::docs-table[orbit fs]{kind=\"exit-codes\"}\n\n| Code | Meaning | Since |\n| --- | --- | --- |\n| `65` | A damaged or incomplete transfer. | 1.0 |\n| `69` | The remote is read-only here. | |\n\n:::entry[69]{since=\"1.2\" scope=\"put, rm, mv\"}\nApplies to `put`, `rm` and `mv`.\n:::\n\n:::entry[`65`]{since=\"1.1\"}\nRetry the transfer.\n:::\n\n:::entry[77]\nPermission denied.\n:::\n\n:::\n",
       "tables": [
         {
-          "caption": "vh fs",
+          "caption": "orbit fs",
           "columns": [
             "name",
             "summary",
@@ -917,7 +917,7 @@
               "source": "row+entry",
               "summary": {
                 "blank": false,
-                "raw": "The vault is read-only here."
+                "raw": "The remote is read-only here."
               }
             },
             {
@@ -946,125 +946,125 @@
       "entries": [
         {
           "depth": 0,
-          "id": "preview-settings-preview",
+          "id": "transfer-settings-transfer",
           "fields": {},
-          "key": "preview",
+          "key": "transfer",
           "kind": "field",
-          "name": "preview",
+          "name": "transfer",
           "path": [
-            "preview"
+            "transfer"
           ],
           "synthetic": true,
           "values": {},
           "table": {
-            "caption": "Preview settings",
+            "caption": "Transfer settings",
             "from": "config:",
             "kind": "fields"
           }
         },
         {
           "depth": 1,
-          "id": "preview-settings-preview-max-render-pixels",
+          "id": "transfer-settings-transfer-max-chunk-bytes",
           "fields": {
-            "default": "`64000000`"
+            "default": "`8388608`"
           },
-          "key": "preview.max_render_pixels",
+          "key": "transfer.max_chunk_bytes",
           "kind": "field",
           "line": 5,
-          "name": "preview.max_render_pixels",
+          "name": "transfer.max_chunk_bytes",
           "path": [
-            "preview",
-            "max_render_pixels"
+            "transfer",
+            "max_chunk_bytes"
           ],
-          "summary": "Largest image or PDF page the server renders.",
+          "summary": "Largest chunk sent in one request.",
           "values": {
-            "default": "64000000"
+            "default": "8388608"
           },
-          "parent": "preview-settings-preview",
+          "parent": "transfer-settings-transfer",
           "table": {
-            "caption": "Preview settings",
+            "caption": "Transfer settings",
             "from": "config:",
             "kind": "fields"
           }
         },
         {
           "depth": 1,
-          "id": "preview-settings-preview-media",
+          "id": "transfer-settings-transfer-media",
           "fields": {},
-          "key": "preview.media",
+          "key": "transfer.media",
           "kind": "field",
           "line": 9,
-          "name": "preview.media",
+          "name": "transfer.media",
           "path": [
-            "preview",
+            "transfer",
             "media"
           ],
-          "summary": "Streaming media settings.",
+          "summary": "Media transfer settings.",
           "values": {},
-          "parent": "preview-settings-preview",
+          "parent": "transfer-settings-transfer",
           "table": {
-            "caption": "Preview settings",
+            "caption": "Transfer settings",
             "from": "config:",
             "kind": "fields"
           }
         },
         {
           "depth": 2,
-          "id": "preview-settings-preview-media-integrity",
+          "id": "transfer-settings-transfer-media-checksum",
           "fields": {
-            "default": "`optimistic`"
+            "default": "`sha256`"
           },
-          "key": "preview.media.integrity",
+          "key": "transfer.media.checksum",
           "kind": "field",
           "line": 6,
-          "name": "preview.media.integrity",
+          "name": "transfer.media.checksum",
           "path": [
-            "preview",
+            "transfer",
             "media",
-            "integrity"
+            "checksum"
           ],
-          "summary": "How streamed bytes are authenticated.",
+          "summary": "How transferred bytes are verified.",
           "values": {
-            "default": "optimistic"
+            "default": "sha256"
           },
-          "parent": "preview-settings-preview-media",
+          "parent": "transfer-settings-transfer-media",
           "table": {
-            "caption": "Preview settings",
+            "caption": "Transfer settings",
             "from": "config:",
             "kind": "fields"
           }
         },
         {
           "depth": 2,
-          "id": "preview-settings-preview-media-remote",
+          "id": "transfer-settings-transfer-media-source",
           "fields": {
-            "default": "`hydrate`"
+            "default": "`nearest`"
           },
-          "key": "preview.media.remote",
+          "key": "transfer.media.source",
           "kind": "field",
           "line": 7,
-          "name": "preview.media.remote",
+          "name": "transfer.media.source",
           "path": [
-            "preview",
+            "transfer",
             "media",
-            "remote"
+            "source"
           ],
-          "summary": "How HTTP lanes read a file that is not stored locally.",
+          "summary": "Which remote serves a file that is not stored locally.",
           "values": {
-            "default": "hydrate"
+            "default": "nearest"
           },
-          "parent": "preview-settings-preview-media",
+          "parent": "transfer-settings-transfer-media",
           "table": {
-            "caption": "Preview settings",
+            "caption": "Transfer settings",
             "from": "config:",
             "kind": "fields"
           }
         }
       ],
-      "markdown": ":::docs-table[Preview settings]{kind=\"fields\" from=\"config:\"}\n\n| Key | Default | Meaning |\n| --- | --- | --- |\n| `preview.max_render_pixels` | `64000000` | Largest image or PDF page the server renders. |\n| `preview.media.integrity` | `optimistic` | How streamed bytes are authenticated. |\n| `preview.media.remote` | `hydrate` | How HTTP lanes read a file that is not stored locally. |\n\n:::entry[preview.media]\nStreaming media settings.\n:::\n\n:::\n",
+      "markdown": ":::docs-table[Transfer settings]{kind=\"fields\" from=\"config:\"}\n\n| Key | Default | Meaning |\n| --- | --- | --- |\n| `transfer.max_chunk_bytes` | `8388608` | Largest chunk sent in one request. |\n| `transfer.media.checksum` | `sha256` | How transferred bytes are verified. |\n| `transfer.media.source` | `nearest` | Which remote serves a file that is not stored locally. |\n\n:::entry[transfer.media]\nMedia transfer settings.\n:::\n\n:::\n",
       "tables": [
         {
-          "caption": "Preview settings",
+          "caption": "Transfer settings",
           "columns": [
             "name",
             "default",
@@ -1096,10 +1096,10 @@
             {
               "cells": {},
               "depth": 0,
-              "key": "preview",
-              "name": "preview",
+              "key": "transfer",
+              "name": "transfer",
               "path": [
-                "preview"
+                "transfer"
               ],
               "source": "synthetic"
             },
@@ -1108,42 +1108,42 @@
                 "default": {
                   "blank": false,
                   "empty": false,
-                  "raw": "`64000000`",
-                  "value": "64000000"
+                  "raw": "`8388608`",
+                  "value": "8388608"
                 }
               },
               "depth": 1,
-              "implicit": "config:preview.max_render_pixels",
-              "key": "preview.max_render_pixels",
+              "implicit": "config:transfer.max_chunk_bytes",
+              "key": "transfer.max_chunk_bytes",
               "line": 5,
-              "name": "preview.max_render_pixels",
+              "name": "transfer.max_chunk_bytes",
               "parent": 0,
               "path": [
-                "preview",
-                "max_render_pixels"
+                "transfer",
+                "max_chunk_bytes"
               ],
               "source": "row",
               "summary": {
                 "blank": false,
-                "raw": "Largest image or PDF page the server renders."
+                "raw": "Largest chunk sent in one request."
               }
             },
             {
               "cells": {},
               "depth": 1,
-              "implicit": "config:preview.media",
-              "key": "preview.media",
+              "implicit": "config:transfer.media",
+              "key": "transfer.media",
               "line": 9,
-              "name": "preview.media",
+              "name": "transfer.media",
               "parent": 0,
               "path": [
-                "preview",
+                "transfer",
                 "media"
               ],
               "source": "entry",
               "summary": {
                 "blank": false,
-                "raw": "Streaming media settings."
+                "raw": "Media transfer settings."
               }
             },
             {
@@ -1151,25 +1151,25 @@
                 "default": {
                   "blank": false,
                   "empty": false,
-                  "raw": "`optimistic`",
-                  "value": "optimistic"
+                  "raw": "`sha256`",
+                  "value": "sha256"
                 }
               },
               "depth": 2,
-              "implicit": "config:preview.media.integrity",
-              "key": "preview.media.integrity",
+              "implicit": "config:transfer.media.checksum",
+              "key": "transfer.media.checksum",
               "line": 6,
-              "name": "preview.media.integrity",
+              "name": "transfer.media.checksum",
               "parent": 2,
               "path": [
-                "preview",
+                "transfer",
                 "media",
-                "integrity"
+                "checksum"
               ],
               "source": "row",
               "summary": {
                 "blank": false,
-                "raw": "How streamed bytes are authenticated."
+                "raw": "How transferred bytes are verified."
               }
             },
             {
@@ -1177,25 +1177,25 @@
                 "default": {
                   "blank": false,
                   "empty": false,
-                  "raw": "`hydrate`",
-                  "value": "hydrate"
+                  "raw": "`nearest`",
+                  "value": "nearest"
                 }
               },
               "depth": 2,
-              "implicit": "config:preview.media.remote",
-              "key": "preview.media.remote",
+              "implicit": "config:transfer.media.source",
+              "key": "transfer.media.source",
               "line": 7,
-              "name": "preview.media.remote",
+              "name": "transfer.media.source",
               "parent": 2,
               "path": [
-                "preview",
+                "transfer",
                 "media",
-                "remote"
+                "source"
               ],
               "source": "row",
               "summary": {
                 "blank": false,
-                "raw": "How HTTP lanes read a file that is not stored locally."
+                "raw": "Which remote serves a file that is not stored locally."
               }
             }
           ],
@@ -1246,23 +1246,23 @@
         },
         {
           "depth": 2,
-          "id": "runtime-paths-var-lib-vaulthalla",
+          "id": "runtime-paths-var-lib-orbit",
           "fields": {
-            "owner": "`vaulthalla`",
+            "owner": "`orbit`",
             "mode": "`0750`"
           },
-          "key": "/var/lib/vaulthalla",
+          "key": "/var/lib/orbit",
           "kind": "path",
           "line": 4,
-          "name": "/var/lib/vaulthalla",
+          "name": "/var/lib/orbit",
           "path": [
             "/var",
             "lib",
-            "vaulthalla"
+            "orbit"
           ],
           "summary": "State.",
           "values": {
-            "owner": "vaulthalla",
+            "owner": "orbit",
             "mode": "0750"
           },
           "parent": "runtime-paths-var-lib",
@@ -1273,34 +1273,34 @@
         },
         {
           "depth": 3,
-          "id": "runtime-paths-var-lib-vaulthalla-keys",
+          "id": "runtime-paths-var-lib-orbit-keys",
           "fields": {
-            "owner": "`vaulthalla`",
+            "owner": "`orbit`",
             "mode": "`0700`"
           },
-          "key": "/var/lib/vaulthalla/keys",
+          "key": "/var/lib/orbit/keys",
           "kind": "path",
           "line": 5,
-          "name": "/var/lib/vaulthalla/keys",
+          "name": "/var/lib/orbit/keys",
           "path": [
             "/var",
             "lib",
-            "vaulthalla",
+            "orbit",
             "keys"
           ],
           "summary": "Keys.",
           "values": {
-            "owner": "vaulthalla",
+            "owner": "orbit",
             "mode": "0700"
           },
-          "parent": "runtime-paths-var-lib-vaulthalla",
+          "parent": "runtime-paths-var-lib-orbit",
           "table": {
             "caption": "Runtime paths",
             "kind": "paths"
           }
         }
       ],
-      "markdown": "::docs-table[Runtime paths]{kind=\"paths\"}\n| Path | Owner | Mode | Purpose |\n| --- | --- | --- | --- |\n| `/var/lib/vaulthalla` | `vaulthalla` | `0750` | State. |\n| `/var/lib/vaulthalla/keys` | `vaulthalla` | `0700` | Keys. |\n",
+      "markdown": "::docs-table[Runtime paths]{kind=\"paths\"}\n| Path | Owner | Mode | Purpose |\n| --- | --- | --- | --- |\n| `/var/lib/orbit` | `orbit` | `0750` | State. |\n| `/var/lib/orbit/keys` | `orbit` | `0700` | Keys. |\n",
       "tables": [
         {
           "caption": "Runtime paths",
@@ -1363,8 +1363,8 @@
                 "owner": {
                   "blank": false,
                   "empty": false,
-                  "raw": "`vaulthalla`",
-                  "value": "vaulthalla"
+                  "raw": "`orbit`",
+                  "value": "orbit"
                 },
                 "mode": {
                   "blank": false,
@@ -1374,14 +1374,14 @@
                 }
               },
               "depth": 2,
-              "key": "/var/lib/vaulthalla",
+              "key": "/var/lib/orbit",
               "line": 4,
-              "name": "/var/lib/vaulthalla",
+              "name": "/var/lib/orbit",
               "parent": 1,
               "path": [
                 "/var",
                 "lib",
-                "vaulthalla"
+                "orbit"
               ],
               "source": "row",
               "summary": {
@@ -1394,8 +1394,8 @@
                 "owner": {
                   "blank": false,
                   "empty": false,
-                  "raw": "`vaulthalla`",
-                  "value": "vaulthalla"
+                  "raw": "`orbit`",
+                  "value": "orbit"
                 },
                 "mode": {
                   "blank": false,
@@ -1405,14 +1405,14 @@
                 }
               },
               "depth": 3,
-              "key": "/var/lib/vaulthalla/keys",
+              "key": "/var/lib/orbit/keys",
               "line": 5,
-              "name": "/var/lib/vaulthalla/keys",
+              "name": "/var/lib/orbit/keys",
               "parent": 2,
               "path": [
                 "/var",
                 "lib",
-                "vaulthalla",
+                "orbit",
                 "keys"
               ],
               "source": "row",
@@ -1433,20 +1433,20 @@
       "entries": [
         {
           "depth": 0,
-          "fact": "config:device.port",
-          "id": "ports-device-listener-port",
+          "fact": "config:peer.port",
+          "id": "ports-peer-listener-port",
           "fields": {
-            "default": "`36972`"
+            "default": "`7421`"
           },
-          "key": "Device listener port",
+          "key": "Peer listener port",
           "kind": "field",
           "line": 4,
-          "name": "Device listener port",
+          "name": "Peer listener port",
           "path": [
-            "Device listener port"
+            "Peer listener port"
           ],
           "values": {
-            "default": "36972"
+            "default": "7421"
           },
           "table": {
             "caption": "Ports",
@@ -1456,20 +1456,20 @@
         },
         {
           "depth": 0,
-          "fact": "config:websocket_server.port",
-          "id": "ports-websocket-port",
+          "fact": "config:sync_server.port",
+          "id": "ports-sync-port",
           "fields": {
-            "default": "`36969`"
+            "default": "`7420`"
           },
-          "key": "WebSocket port",
+          "key": "Sync port",
           "kind": "field",
           "line": 5,
-          "name": "WebSocket port",
+          "name": "Sync port",
           "path": [
-            "WebSocket port"
+            "Sync port"
           ],
           "values": {
-            "default": "36969"
+            "default": "7420"
           },
           "table": {
             "caption": "Ports",
@@ -1499,7 +1499,7 @@
           "depth": 1,
           "id": "ports-admin-port",
           "fields": {
-            "default": "`36970`"
+            "default": "`7422`"
           },
           "key": "admin.port",
           "kind": "field",
@@ -1510,7 +1510,7 @@
             "port"
           ],
           "values": {
-            "default": "36970"
+            "default": "7422"
           },
           "parent": "ports-admin",
           "table": {
@@ -1520,7 +1520,7 @@
           }
         }
       ],
-      "markdown": "::docs-table[Ports]{kind=\"fields\" from=\"config:\"}\n| Setting | Default | fact |\n| --- | --- | --- |\n| Device listener port | `36972` | `config:device.port` |\n| WebSocket port | `36969` | websocket_server.port |\n| `admin.port` | `36970` | |\n",
+      "markdown": "::docs-table[Ports]{kind=\"fields\" from=\"config:\"}\n| Setting | Default | fact |\n| --- | --- | --- |\n| Peer listener port | `7421` | `config:peer.port` |\n| Sync port | `7420` | sync_server.port |\n| `admin.port` | `7422` | |\n",
       "tables": [
         {
           "caption": "Ports",
@@ -1556,20 +1556,20 @@
                 "default": {
                   "blank": false,
                   "empty": false,
-                  "raw": "`36972`",
-                  "value": "36972"
+                  "raw": "`7421`",
+                  "value": "7421"
                 }
               },
               "depth": 0,
               "fact": {
-                "id": "config:device.port",
-                "raw": "`config:device.port`"
+                "id": "config:peer.port",
+                "raw": "`config:peer.port`"
               },
-              "key": "Device listener port",
+              "key": "Peer listener port",
               "line": 4,
-              "name": "Device listener port",
+              "name": "Peer listener port",
               "path": [
-                "Device listener port"
+                "Peer listener port"
               ],
               "source": "row"
             },
@@ -1578,20 +1578,20 @@
                 "default": {
                   "blank": false,
                   "empty": false,
-                  "raw": "`36969`",
-                  "value": "36969"
+                  "raw": "`7420`",
+                  "value": "7420"
                 }
               },
               "depth": 0,
               "fact": {
-                "id": "config:websocket_server.port",
-                "raw": "websocket_server.port"
+                "id": "config:sync_server.port",
+                "raw": "sync_server.port"
               },
-              "key": "WebSocket port",
+              "key": "Sync port",
               "line": 5,
-              "name": "WebSocket port",
+              "name": "Sync port",
               "path": [
-                "WebSocket port"
+                "Sync port"
               ],
               "source": "row"
             },
@@ -1610,8 +1610,8 @@
                 "default": {
                   "blank": false,
                   "empty": false,
-                  "raw": "`36970`",
-                  "value": "36970"
+                  "raw": "`7422`",
+                  "value": "7422"
                 }
               },
               "depth": 1,
@@ -1638,32 +1638,32 @@
       "entries": [
         {
           "depth": 0,
-          "id": "vh-user-delete-transfer-to-user",
+          "id": "orbit-user-remove-reassign-to-user",
           "fields": {
             "type": "`user`",
             "default": ""
           },
-          "key": "--transfer-to",
+          "key": "--reassign-to",
           "kind": "option",
           "line": 4,
-          "name": "--transfer-to <user>",
+          "name": "--reassign-to <user>",
           "path": [
-            "--transfer-to <user>"
+            "--reassign-to <user>"
           ],
-          "summary": "Who receives the vaults.",
+          "summary": "Who receives the replicas.",
           "values": {
             "type": "user",
             "default": ""
           },
           "table": {
-            "caption": "vh user delete",
-            "from": "cli:user delete",
+            "caption": "orbit user remove",
+            "from": "cli:user remove",
             "kind": "options"
           }
         },
         {
           "depth": 0,
-          "id": "vh-user-delete-yes",
+          "id": "orbit-user-remove-yes",
           "fields": {
             "type": "",
             "default": "`false`"
@@ -1681,15 +1681,15 @@
             "default": "false"
           },
           "table": {
-            "caption": "vh user delete",
-            "from": "cli:user delete",
+            "caption": "orbit user remove",
+            "from": "cli:user remove",
             "kind": "options"
           }
         },
         {
           "depth": 0,
-          "fact": "cli:user delete --dry-run",
-          "id": "vh-user-delete-dry-run",
+          "fact": "cli:user remove --dry-run",
+          "id": "orbit-user-remove-dry-run",
           "fields": {
             "type": "`flag`",
             "default": "—"
@@ -1707,16 +1707,16 @@
             "default": "—"
           },
           "table": {
-            "caption": "vh user delete",
-            "from": "cli:user delete",
+            "caption": "orbit user remove",
+            "from": "cli:user remove",
             "kind": "options"
           }
         }
       ],
-      "markdown": "::docs-table[vh user delete]{kind=\"options\" from=\"cli:user delete\" keep=\"--transfer-to:type\" omit=\"--json, --owner\" complete}\n| Option | Type | Default | Summary | fact |\n| --- | --- | --- | --- | --- |\n| `--transfer-to <user>` | `user` | | Who receives the vaults. | |\n| `--yes` | | `false` | Skip the confirmation. | |\n| Dry run | `flag` | — | Print what would happen. | `cli:user delete --dry-run` |\n",
+      "markdown": "::docs-table[orbit user remove]{kind=\"options\" from=\"cli:user remove\" keep=\"--reassign-to:type\" omit=\"--json, --owner\" complete}\n| Option | Type | Default | Summary | fact |\n| --- | --- | --- | --- | --- |\n| `--reassign-to <user>` | `user` | | Who receives the replicas. | |\n| `--yes` | | `false` | Skip the confirmation. | |\n| Dry run | `flag` | — | Print what would happen. | `cli:user remove --dry-run` |\n",
       "tables": [
         {
-          "caption": "vh user delete",
+          "caption": "orbit user remove",
           "columns": [
             "name",
             "type",
@@ -1725,7 +1725,7 @@
           ],
           "complete": true,
           "form": "leaf",
-          "from": "cli:user delete",
+          "from": "cli:user remove",
           "headers": [
             {
               "field": "name",
@@ -1751,7 +1751,7 @@
           "keep": [
             {
               "field": "type",
-              "row": "--transfer-to"
+              "row": "--reassign-to"
             }
           ],
           "kind": "options",
@@ -1778,17 +1778,17 @@
                 }
               },
               "depth": 0,
-              "implicit": "cli:user delete --transfer-to",
-              "key": "--transfer-to",
+              "implicit": "cli:user remove --reassign-to",
+              "key": "--reassign-to",
               "line": 4,
-              "name": "--transfer-to <user>",
+              "name": "--reassign-to <user>",
               "path": [
-                "--transfer-to <user>"
+                "--reassign-to <user>"
               ],
               "source": "row",
               "summary": {
                 "blank": false,
-                "raw": "Who receives the vaults."
+                "raw": "Who receives the replicas."
               }
             },
             {
@@ -1807,7 +1807,7 @@
                 }
               },
               "depth": 0,
-              "implicit": "cli:user delete --yes",
+              "implicit": "cli:user remove --yes",
               "key": "--yes",
               "line": 5,
               "name": "--yes",
@@ -1837,8 +1837,8 @@
               },
               "depth": 0,
               "fact": {
-                "id": "cli:user delete --dry-run",
-                "raw": "`cli:user delete --dry-run`"
+                "id": "cli:user remove --dry-run",
+                "raw": "`cli:user remove --dry-run`"
               },
               "key": "Dry run",
               "line": 6,
@@ -1863,8 +1863,8 @@
       "entries": [
         {
           "depth": 0,
-          "fact": "cli:vault create",
-          "id": "vh-vault-create-name",
+          "fact": "cli:remote create",
+          "id": "orbit-remote-create-name",
           "fields": {},
           "key": "create",
           "kind": "command",
@@ -1873,61 +1873,61 @@
           "path": [
             "create <name>"
           ],
-          "summary": "Create a vault.",
+          "summary": "Create a remote.",
           "values": {},
           "table": {
-            "caption": "vh vault",
-            "from": "cli:vault",
+            "caption": "orbit remote",
+            "from": "cli:remote",
             "kind": "commands"
           }
         },
         {
           "depth": 0,
-          "fact": "cli:vault rm",
-          "id": "vh-vault-remove-a-vault",
+          "fact": "cli:remote rm",
+          "id": "orbit-remote-remove-a-remote",
           "fields": {},
-          "key": "Remove a vault",
+          "key": "Remove a remote",
           "kind": "command",
           "line": 7,
-          "name": "Remove a vault",
+          "name": "Remove a remote",
           "path": [
-            "Remove a vault"
+            "Remove a remote"
           ],
-          "summary": "Remove a vault.",
+          "summary": "Remove a remote.",
           "values": {},
           "table": {
-            "caption": "vh vault",
-            "from": "cli:vault",
+            "caption": "orbit remote",
+            "from": "cli:remote",
             "kind": "commands"
           }
         },
         {
           "depth": 0,
-          "fact": "api:GET /v1/vaults",
-          "id": "get-v1-vaults",
+          "fact": "api:GET /v1/replicas",
+          "id": "get-v1-replicas",
           "fields": {},
-          "key": "GET /v1/vaults",
+          "key": "GET /v1/replicas",
           "kind": "endpoint",
           "line": 13,
-          "name": "GET /v1/vaults",
+          "name": "GET /v1/replicas",
           "path": [
-            "GET /v1/vaults"
+            "GET /v1/replicas"
           ],
-          "summary": "Lists vaults.",
+          "summary": "Lists replicas.",
           "values": {}
         }
       ],
-      "markdown": ":::docs-table[vh vault]{kind=\"commands\" from=\"cli:vault\"}\n\n:::entry[create <name>]{fact=\"create\"}\nCreate a vault.\n:::\n\n:::entry[Remove a vault]{fact=\"cli:vault rm\"}\nRemove a vault.\n:::\n\n:::\n\n:::entry[GET /v1/vaults]{fact=\"api:GET /v1/vaults\" kind=\"endpoint\"}\nLists vaults.\n:::\n",
+      "markdown": ":::docs-table[orbit remote]{kind=\"commands\" from=\"cli:remote\"}\n\n:::entry[create <name>]{fact=\"create\"}\nCreate a remote.\n:::\n\n:::entry[Remove a remote]{fact=\"cli:remote rm\"}\nRemove a remote.\n:::\n\n:::\n\n:::entry[GET /v1/replicas]{fact=\"api:GET /v1/replicas\" kind=\"endpoint\"}\nLists replicas.\n:::\n",
       "tables": [
         {
-          "caption": "vh vault",
+          "caption": "orbit remote",
           "columns": [
             "name",
             "summary"
           ],
           "complete": false,
           "form": "container",
-          "from": "cli:vault",
+          "from": "cli:remote",
           "headers": [],
           "keep": [],
           "kind": "commands",
@@ -1939,7 +1939,7 @@
               "cells": {},
               "depth": 0,
               "fact": {
-                "id": "cli:vault create",
+                "id": "cli:remote create",
                 "raw": "create"
               },
               "key": "create",
@@ -1951,26 +1951,26 @@
               "source": "entry",
               "summary": {
                 "blank": false,
-                "raw": "Create a vault."
+                "raw": "Create a remote."
               }
             },
             {
               "cells": {},
               "depth": 0,
               "fact": {
-                "id": "cli:vault rm",
-                "raw": "cli:vault rm"
+                "id": "cli:remote rm",
+                "raw": "cli:remote rm"
               },
-              "key": "Remove a vault",
+              "key": "Remove a remote",
               "line": 7,
-              "name": "Remove a vault",
+              "name": "Remove a remote",
               "path": [
-                "Remove a vault"
+                "Remove a remote"
               ],
               "source": "entry",
               "summary": {
                 "blank": false,
-                "raw": "Remove a vault."
+                "raw": "Remove a remote."
               }
             }
           ]
@@ -2417,7 +2417,7 @@
           "path": [
             "--mode"
           ],
-          "summary": "Recovery mode.",
+          "summary": "Retention mode.",
           "values": {
             "type": "off|on",
             "since": "1.2"
@@ -2427,7 +2427,7 @@
           }
         }
       ],
-      "markdown": ":::docs-table{kind=\"options\"}\n| Option | Type | Summary |\n| --- | --- | --- |\n| `--mode` | `off\\|on` | Recovery mode. |\n:::entry[--mode]{type=\"off|on\" since=\"1.2\"}\nRecovery mode.\n\nTurning it on prints a cost notice first.\n:::\n:::\n",
+      "markdown": ":::docs-table{kind=\"options\"}\n| Option | Type | Summary |\n| --- | --- | --- |\n| `--mode` | `off\\|on` | Retention mode. |\n:::entry[--mode]{type=\"off|on\" since=\"1.2\"}\nRetention mode.\n\nTurning it on prints a cost notice first.\n:::\n:::\n",
       "tables": [
         {
           "columns": [
@@ -2482,7 +2482,7 @@
               "source": "row+entry",
               "summary": {
                 "blank": false,
-                "raw": "Recovery mode."
+                "raw": "Retention mode."
               }
             }
           ]
@@ -2496,14 +2496,14 @@
       "entries": [
         {
           "depth": 0,
-          "id": "vh-home",
+          "id": "orbit-home",
           "fields": {},
-          "key": "VH_HOME",
+          "key": "ORBIT_HOME",
           "kind": "env",
           "line": 5,
-          "name": "VH_HOME",
+          "name": "ORBIT_HOME",
           "path": [
-            "VH_HOME"
+            "ORBIT_HOME"
           ],
           "summary": "State directory.",
           "values": {},
@@ -2512,7 +2512,7 @@
           }
         }
       ],
-      "markdown": ":::docs-table{kind=\"env\"}\n\n| Variable | Meaning |\n| --- | --- |\n| `VH_HOME` | State directory. |\n\n- Relative paths resolve against the working directory.\n:::\n",
+      "markdown": ":::docs-table{kind=\"env\"}\n\n| Variable | Meaning |\n| --- | --- |\n| `ORBIT_HOME` | State directory. |\n\n- Relative paths resolve against the working directory.\n:::\n",
       "tables": [
         {
           "columns": [
@@ -2540,11 +2540,11 @@
             {
               "cells": {},
               "depth": 0,
-              "key": "VH_HOME",
+              "key": "ORBIT_HOME",
               "line": 5,
-              "name": "VH_HOME",
+              "name": "ORBIT_HOME",
               "path": [
-                "VH_HOME"
+                "ORBIT_HOME"
               ],
               "source": "row",
               "summary": {
@@ -2778,58 +2778,58 @@
       "entries": [
         {
           "depth": 0,
-          "id": "vh-vault-set-vault",
+          "id": "orbit-remote-set-remote",
           "fields": {
-            "perm": "vault.manage"
+            "perm": "remote.manage"
           },
           "key": "set",
           "kind": "command",
           "line": 4,
-          "name": "set <vault>",
+          "name": "set <remote>",
           "path": [
-            "set <vault>"
+            "set <remote>"
           ],
-          "summary": "Change a vault.",
+          "summary": "Change a remote.",
           "values": {
-            "perm": "vault.manage"
+            "perm": "remote.manage"
           },
           "table": {
-            "caption": "vh vault",
-            "from": "cli:vault",
+            "caption": "orbit remote",
+            "from": "cli:remote",
             "kind": "commands"
           }
         },
         {
           "depth": 0,
-          "id": "vh-vault-status-vault",
+          "id": "orbit-remote-status-remote",
           "fields": {},
           "key": "status",
           "kind": "command",
           "line": 5,
-          "name": "status <vault>",
+          "name": "status <remote>",
           "path": [
-            "status <vault>"
+            "status <remote>"
           ],
-          "summary": "Show a vault.",
+          "summary": "Show a remote.",
           "values": {},
           "table": {
-            "caption": "vh vault",
-            "from": "cli:vault",
+            "caption": "orbit remote",
+            "from": "cli:remote",
             "kind": "commands"
           }
         }
       ],
-      "markdown": ":::docs-table[vh vault]{kind=\"commands\" from=\"cli:vault\"}\n| Command | Summary |\n| --- | --- |\n| set <vault> | Change a vault. |\n| status <vault> | Show a vault. |\n\n:::entry[set <vault>]{perm=\"vault.manage\"}\nChange a vault.\n\nPrints the new settings.\n:::\n\n:::\n",
+      "markdown": ":::docs-table[orbit remote]{kind=\"commands\" from=\"cli:remote\"}\n| Command | Summary |\n| --- | --- |\n| set <remote> | Change a remote. |\n| status <remote> | Show a remote. |\n\n:::entry[set <remote>]{perm=\"remote.manage\"}\nChange a remote.\n\nPrints the new settings.\n:::\n\n:::\n",
       "tables": [
         {
-          "caption": "vh vault",
+          "caption": "orbit remote",
           "columns": [
             "name",
             "summary"
           ],
           "complete": false,
           "form": "container",
-          "from": "cli:vault",
+          "from": "cli:remote",
           "headers": [
             {
               "field": "name",
@@ -2851,38 +2851,38 @@
                 "perm": {
                   "blank": false,
                   "empty": false,
-                  "raw": "vault.manage",
-                  "value": "vault.manage"
+                  "raw": "remote.manage",
+                  "value": "remote.manage"
                 }
               },
               "depth": 0,
-              "implicit": "cli:vault set",
+              "implicit": "cli:remote set",
               "key": "set",
               "line": 4,
-              "name": "set <vault>",
+              "name": "set <remote>",
               "path": [
-                "set <vault>"
+                "set <remote>"
               ],
               "source": "row+entry",
               "summary": {
                 "blank": false,
-                "raw": "Change a vault."
+                "raw": "Change a remote."
               }
             },
             {
               "cells": {},
               "depth": 0,
-              "implicit": "cli:vault status",
+              "implicit": "cli:remote status",
               "key": "status",
               "line": 5,
-              "name": "status <vault>",
+              "name": "status <remote>",
               "path": [
-                "status <vault>"
+                "status <remote>"
               ],
               "source": "row",
               "summary": {
                 "blank": false,
-                "raw": "Show a vault."
+                "raw": "Show a remote."
               }
             }
           ]
@@ -2982,27 +2982,27 @@
       "entries": [
         {
           "depth": 0,
-          "id": "vh-home",
+          "id": "orbit-home",
           "fields": {
-            "default": "`~/.vh`"
+            "default": "`~/.orbit`"
           },
-          "key": "VH_HOME",
+          "key": "ORBIT_HOME",
           "kind": "env",
           "line": 4,
-          "name": "VH_HOME",
+          "name": "ORBIT_HOME",
           "path": [
-            "VH_HOME"
+            "ORBIT_HOME"
           ],
           "summary": "State\t  directory.",
           "values": {
-            "default": "~/.vh"
+            "default": "~/.orbit"
           },
           "table": {
             "kind": "env"
           }
         }
       ],
-      "markdown": "::docs-table{kind=\"env\"}\n| Variable |\tDefault | Meaning |   \n| --- | --- | --- |\n|\t`VH_HOME`\t| `~/.vh`   |  State\t  directory.   |  \n",
+      "markdown": "::docs-table{kind=\"env\"}\n| Variable |\tDefault | Meaning |   \n| --- | --- | --- |\n|\t`ORBIT_HOME`\t| `~/.orbit`   |  State\t  directory.   |  \n",
       "tables": [
         {
           "columns": [
@@ -3037,16 +3037,16 @@
                 "default": {
                   "blank": false,
                   "empty": false,
-                  "raw": "`~/.vh`",
-                  "value": "~/.vh"
+                  "raw": "`~/.orbit`",
+                  "value": "~/.orbit"
                 }
               },
               "depth": 0,
-              "key": "VH_HOME",
+              "key": "ORBIT_HOME",
               "line": 4,
-              "name": "VH_HOME",
+              "name": "ORBIT_HOME",
               "path": [
-                "VH_HOME"
+                "ORBIT_HOME"
               ],
               "source": "row",
               "summary": {
@@ -4457,25 +4457,25 @@
         {
           "code": "duplicate-key",
           "line": 5,
-          "message": "Rows \"set <vault>\" and \"set <pattern>\" in \"docs-table\" both bind to \"set\" (positionals are ignored). Give one of them an explicit fact."
+          "message": "Rows \"set <remote>\" and \"set <pattern>\" in \"docs-table\" both bind to \"set\" (positionals are ignored). Give one of them an explicit fact."
         }
       ],
       "entries": [
         {
           "depth": 0,
-          "id": "set-vault",
+          "id": "set-remote",
           "fields": {},
           "key": "set",
           "kind": "command",
           "line": 4,
-          "name": "set <vault>",
+          "name": "set <remote>",
           "path": [
-            "set <vault>"
+            "set <remote>"
           ],
-          "summary": "Change one vault.",
+          "summary": "Change one remote.",
           "values": {},
           "table": {
-            "from": "cli:vault",
+            "from": "cli:remote",
             "kind": "commands"
           }
         },
@@ -4490,34 +4490,34 @@
           "path": [
             "set <pattern>"
           ],
-          "summary": "Change matching vaults.",
+          "summary": "Change matching remotes.",
           "values": {},
           "table": {
-            "from": "cli:vault",
+            "from": "cli:remote",
             "kind": "commands"
           }
         },
         {
           "depth": 0,
-          "id": "get-vault",
+          "id": "get-remote",
           "fields": {},
           "key": "get",
           "kind": "command",
           "line": 6,
-          "name": "get <vault>",
+          "name": "get <remote>",
           "path": [
-            "get <vault>"
+            "get <remote>"
           ],
-          "summary": "Show one vault.",
+          "summary": "Show one remote.",
           "values": {},
           "table": {
-            "from": "cli:vault",
+            "from": "cli:remote",
             "kind": "commands"
           }
         },
         {
           "depth": 0,
-          "fact": "cli:vault get-many",
+          "fact": "cli:remote get-many",
           "id": "get-pattern",
           "fields": {},
           "key": "get",
@@ -4527,15 +4527,15 @@
           "path": [
             "get <pattern>"
           ],
-          "summary": "Show matching vaults.",
+          "summary": "Show matching remotes.",
           "values": {},
           "table": {
-            "from": "cli:vault",
+            "from": "cli:remote",
             "kind": "commands"
           }
         }
       ],
-      "markdown": "::docs-table{kind=\"commands\" from=\"cli:vault\"}\n| Command | Summary | fact |\n| --- | --- | --- |\n| `set <vault>` | Change one vault. | |\n| `set <pattern>` | Change matching vaults. | |\n| `get <vault>` | Show one vault. | |\n| `get <pattern>` | Show matching vaults. | get-many |\n",
+      "markdown": "::docs-table{kind=\"commands\" from=\"cli:remote\"}\n| Command | Summary | fact |\n| --- | --- | --- |\n| `set <remote>` | Change one remote. | |\n| `set <pattern>` | Change matching remotes. | |\n| `get <remote>` | Show one remote. | |\n| `get <pattern>` | Show matching remotes. | get-many |\n",
       "tables": [
         {
           "columns": [
@@ -4544,7 +4544,7 @@
           ],
           "complete": false,
           "form": "leaf",
-          "from": "cli:vault",
+          "from": "cli:remote",
           "headers": [
             {
               "field": "name",
@@ -4568,23 +4568,23 @@
             {
               "cells": {},
               "depth": 0,
-              "implicit": "cli:vault set",
+              "implicit": "cli:remote set",
               "key": "set",
               "line": 4,
-              "name": "set <vault>",
+              "name": "set <remote>",
               "path": [
-                "set <vault>"
+                "set <remote>"
               ],
               "source": "row",
               "summary": {
                 "blank": false,
-                "raw": "Change one vault."
+                "raw": "Change one remote."
               }
             },
             {
               "cells": {},
               "depth": 0,
-              "implicit": "cli:vault set",
+              "implicit": "cli:remote set",
               "key": "set",
               "line": 5,
               "name": "set <pattern>",
@@ -4594,30 +4594,30 @@
               "source": "row",
               "summary": {
                 "blank": false,
-                "raw": "Change matching vaults."
+                "raw": "Change matching remotes."
               }
             },
             {
               "cells": {},
               "depth": 0,
-              "implicit": "cli:vault get",
+              "implicit": "cli:remote get",
               "key": "get",
               "line": 6,
-              "name": "get <vault>",
+              "name": "get <remote>",
               "path": [
-                "get <vault>"
+                "get <remote>"
               ],
               "source": "row",
               "summary": {
                 "blank": false,
-                "raw": "Show one vault."
+                "raw": "Show one remote."
               }
             },
             {
               "cells": {},
               "depth": 0,
               "fact": {
-                "id": "cli:vault get-many",
+                "id": "cli:remote get-many",
                 "raw": "get-many"
               },
               "key": "get",
@@ -4629,7 +4629,7 @@
               "source": "row",
               "summary": {
                 "blank": false,
-                "raw": "Show matching vaults."
+                "raw": "Show matching remotes."
               }
             }
           ]
@@ -5205,26 +5205,26 @@
         {
           "code": "entry-outside-table-with-children",
           "line": 1,
-          "message": "Entry \"GET /v1/vaults\" has child entries but is not inside a \"docs-table\"; they render as separate reference blocks. Wrap them in :::docs-table for a tree."
+          "message": "Entry \"GET /v1/replicas\" has child entries but is not inside a \"docs-table\"; they render as separate reference blocks. Wrap them in :::docs-table for a tree."
         }
       ],
       "entries": [
         {
           "depth": 0,
-          "id": "get-v1-vaults",
+          "id": "get-v1-replicas",
           "fields": {
-            "perm": "vault.read"
+            "perm": "replica.read"
           },
-          "key": "GET /v1/vaults",
+          "key": "GET /v1/replicas",
           "kind": "endpoint",
           "line": 1,
-          "name": "GET /v1/vaults",
+          "name": "GET /v1/replicas",
           "path": [
-            "GET /v1/vaults"
+            "GET /v1/replicas"
           ],
-          "summary": "Lists the vaults the caller can see.",
+          "summary": "Lists the replicas the caller can see.",
           "values": {
-            "perm": "vault.read"
+            "perm": "replica.read"
           }
         },
         {
@@ -5242,7 +5242,7 @@
           "values": {}
         }
       ],
-      "markdown": ":::entry[GET /v1/vaults]{kind=\"endpoint\" perm=\"vault.read\"}\nLists the vaults the caller can see.\n\n:::entry[page]\nPage number.\n:::\n\n:::\n",
+      "markdown": ":::entry[GET /v1/replicas]{kind=\"endpoint\" perm=\"replica.read\"}\nLists the replicas the caller can see.\n\n:::entry[page]\nPage number.\n:::\n\n:::\n",
       "tables": []
     },
     {
@@ -5271,7 +5271,7 @@
       "entries": [
         {
           "depth": 0,
-          "id": "vh-vault-create-quota",
+          "id": "orbit-remote-create-quota",
           "fields": {
             "type": "`size`"
           },
@@ -5287,8 +5287,8 @@
             "type": "size"
           },
           "table": {
-            "caption": "vh vault create",
-            "from": "cli:vault create",
+            "caption": "orbit remote create",
+            "from": "cli:remote create",
             "kind": "options"
           }
         },
@@ -5334,10 +5334,10 @@
           }
         }
       ],
-      "markdown": "::flags[vh vault create]{from=\"cli:vault create\"}\n| Option | Type | Summary |\n| --- | --- | --- |\n| `--quota` | `size` | Storage quota. |\n\n:::settings[Server]{layout=\"tree\"}\n\n| Key | Default | Meaning |\n| --- | --- | --- |\n| `server.port` | `8080` | Listener port. |\n\n:::\n",
+      "markdown": "::flags[orbit remote create]{from=\"cli:remote create\"}\n| Option | Type | Summary |\n| --- | --- | --- |\n| `--quota` | `size` | Storage quota. |\n\n:::settings[Server]{layout=\"tree\"}\n\n| Key | Default | Meaning |\n| --- | --- | --- |\n| `server.port` | `8080` | Listener port. |\n\n:::\n",
       "tables": [
         {
-          "caption": "vh vault create",
+          "caption": "orbit remote create",
           "columns": [
             "name",
             "type",
@@ -5345,7 +5345,7 @@
           ],
           "complete": false,
           "form": "leaf",
-          "from": "cli:vault create",
+          "from": "cli:remote create",
           "headers": [
             {
               "field": "name",
@@ -5376,7 +5376,7 @@
                 }
               },
               "depth": 0,
-              "implicit": "cli:vault create --quota",
+              "implicit": "cli:remote create --quota",
               "key": "--quota",
               "line": 4,
               "name": "--quota",
@@ -5493,20 +5493,20 @@
       "entries": [
         {
           "depth": 0,
-          "id": "permissions-vault-read",
+          "id": "permissions-replica-read",
           "fields": {
-            "scope": "vault"
+            "scope": "replica"
           },
-          "key": "vault.read",
+          "key": "replica.read",
           "kind": "permission",
           "line": 4,
-          "name": "vault.read",
+          "name": "replica.read",
           "path": [
-            "vault.read"
+            "replica.read"
           ],
           "summary": "Read files.",
           "values": {
-            "scope": "vault"
+            "scope": "replica"
           },
           "table": {
             "caption": "Permissions",
@@ -5514,7 +5514,7 @@
           }
         }
       ],
-      "markdown": "::docs-table[Permissions]{kind=\"permissions\"}\n| Permission | Applies to | Meaning |\n| --- | --- | --- |\n| `vault.read` | vault | Read files. |\n",
+      "markdown": "::docs-table[Permissions]{kind=\"permissions\"}\n| Permission | Applies to | Meaning |\n| --- | --- | --- |\n| `replica.read` | replica | Read files. |\n",
       "tables": [
         {
           "caption": "Permissions",
@@ -5550,16 +5550,16 @@
                 "scope": {
                   "blank": false,
                   "empty": false,
-                  "raw": "vault",
-                  "value": "vault"
+                  "raw": "replica",
+                  "value": "replica"
                 }
               },
               "depth": 0,
-              "key": "vault.read",
+              "key": "replica.read",
               "line": 4,
-              "name": "vault.read",
+              "name": "replica.read",
               "path": [
-                "vault.read"
+                "replica.read"
               ],
               "source": "row",
               "summary": {

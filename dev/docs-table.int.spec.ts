@@ -55,11 +55,11 @@ const rows = (tree: Root) => findAll(tree, (node) => node.tagName === 'tr' && pr
 const codes = (diagnostics: Array<{ code?: string }>) => diagnostics.map((diagnostic) => diagnostic.code).filter(Boolean)
 
 const OPTIONS_TABLE = [
-  '::docs-table[vh vault recovery set]{kind="options" from="cli:vault recovery set"}',
+  '::docs-table[orbit remote retention set]{kind="options" from="cli:remote retention set"}',
   '| Option | Type | Range | Summary |',
   '| --- | --- | --- | --- |',
-  '| `--mode` | `off\\|local-snapshots\\|provider-versioning` | | Recovery mode. |',
-  '| `--keep-last` | `n` | `1..20` | |',
+  '| `--mode` | `off\\|daily-snapshots\\|remote-history` | | Retention mode. |',
+  '| `--keep-count` | `n` | `1..20` | |',
 ].join('\n')
 
 describe('docs-table: forms', () => {
@@ -71,8 +71,8 @@ describe('docs-table: forms', () => {
     expect(prop(wrapper, 'dataKind')).toBe('options')
     expect(prop(wrapper, 'dataLayout')).toBe('table')
     expect(rows(result.tree).map((row) => prop(row, 'id'))).toEqual([
-      'vh-vault-recovery-set-mode',
-      'vh-vault-recovery-set-keep-last',
+      'orbit-remote-retention-set-mode',
+      'orbit-remote-retention-set-keep-count',
     ])
     // One table only: the authored table became the docs-table, not a second plain one.
     expect(findAll(result.tree, (node) => node.tagName === 'table')).toHaveLength(1)
@@ -128,12 +128,12 @@ describe('docs-table: rows, joins and trees', () => {
   it('joins an :::entry to the row with the same name: fields add, the body becomes the detail', async () => {
     const result = await render(
       [
-        ':::docs-table[vh fs]{kind="exit-codes"}',
+        ':::docs-table[orbit fs]{kind="exit-codes"}',
         '',
         '| Code | Meaning | Since |',
         '| --- | --- | --- |',
         '| `65` | A damaged transfer. | 1.0 |',
-        '| `69` | The vault is read-only here. | |',
+        '| `69` | The remote is read-only here. | |',
         '',
         ':::entry[69]{since="1.2" scope="put"}',
         'Applies to `put`, `rm` and `mv`.',
@@ -155,7 +155,7 @@ describe('docs-table: rows, joins and trees', () => {
     expect(result.entries.map((entry) => entry.name)).toEqual(['65', '69', '77'])
     // The blank Since cell is filled by the entry; the conflicting one keeps the cell.
     expect(second.fields).toEqual({ scope: 'put', since: '1.2' })
-    expect(second.summary).toBe('The vault is read-only here.')
+    expect(second.summary).toBe('The remote is read-only here.')
     expect(first.fields).toEqual({ since: '1.0' })
     expect(third.summary).toBe('Permission denied.')
     expect(result.diagnostics.map((diagnostic) => [diagnostic.code, diagnostic.line, diagnostic.severity])).toEqual([
@@ -164,7 +164,7 @@ describe('docs-table: rows, joins and trees', () => {
       ['entry-unmatched', 16, 'info'],
     ])
 
-    const detail = findAll(result.tree, (node) => prop(node, 'dataEntryDetail') === 'vh-fs-69')
+    const detail = findAll(result.tree, (node) => prop(node, 'dataEntryDetail') === 'orbit-fs-69')
 
     expect(toString(detail[0])).toContain('Applies to put, rm and mv.')
     expect(toString(detail[0])).toContain('Scope')
@@ -185,10 +185,10 @@ describe('docs-table: rows, joins and trees', () => {
         '',
         '| Key | Default | Meaning |',
         '| --- | --- | --- |',
-        '| `preview.media.remote` | `hydrate` | Remote reads. |',
-        '| `preview.max` | `64` | Largest. |',
+        '| `transfer.media.remote` | `nearest` | Remote reads. |',
+        '| `transfer.max` | `64` | Largest. |',
         '',
-        ':::entry[preview.media]',
+        ':::entry[transfer.media]',
         'Media.',
         '',
         ':::entry[lanes]{default="2"}',
@@ -202,19 +202,19 @@ describe('docs-table: rows, joins and trees', () => {
     )
 
     expect(result.entries.map((entry) => [entry.path.join('.'), entry.depth, entry.synthetic ?? false])).toEqual([
-      ['preview', 0, true],
-      ['preview.media', 1, false],
-      ['preview.media.remote', 2, false],
-      ['preview.media.lanes', 2, false],
-      ['preview.max', 1, false],
+      ['transfer', 0, true],
+      ['transfer.media', 1, false],
+      ['transfer.media.remote', 2, false],
+      ['transfer.media.lanes', 2, false],
+      ['transfer.max', 1, false],
     ])
-    expect(result.entries[2].parent).toBe('settings-preview-media')
+    expect(result.entries[2].parent).toBe('settings-transfer-media')
     expect(rows(result.tree).map((row) => [prop(row, 'dataDepth'), prop(row, 'dataParent')])).toEqual([
       ['0', undefined],
-      ['1', 'settings-preview'],
-      ['2', 'settings-preview-media'],
-      ['2', 'settings-preview-media'],
-      ['1', 'settings-preview'],
+      ['1', 'settings-transfer'],
+      ['2', 'settings-transfer-media'],
+      ['2', 'settings-transfer-media'],
+      ['1', 'settings-transfer'],
     ])
   })
 
@@ -279,8 +279,8 @@ describe('docs-table: layouts', () => {
   const TREE = [
     ':::docs-table[Cmds]{kind="commands" expand="1"}',
     '',
-    ':::entry[vault]',
-    'Vaults.',
+    ':::entry[remote]',
+    'Remotes.',
     '',
     ':::entry[create]{args="<name>"}',
     'Create.',
@@ -329,12 +329,12 @@ describe('docs-table: layouts', () => {
 
   it('tree: disclosure buttons control child rows; rows deeper than expand are hidden', async () => {
     const result = await render(TREE)
-    const [vault, create, quota] = rows(result.tree)
+    const [remote, create, quota] = rows(result.tree)
     const toggle = (row: Element) => findAll(row, (node) => prop(node, 'dataDocsToggle') === 'children')[0]
 
-    expect([vault, create, quota].map((row) => prop(row, 'hidden') ?? false)).toEqual([false, false, true])
-    expect(prop(toggle(vault), 'ariaExpanded')).toBe('true')
-    expect(prop(toggle(vault), 'ariaControls')).toEqual([prop(create, 'id')])
+    expect([remote, create, quota].map((row) => prop(row, 'hidden') ?? false)).toEqual([false, false, true])
+    expect(prop(toggle(remote), 'ariaExpanded')).toBe('true')
+    expect(prop(toggle(remote), 'ariaControls')).toEqual([prop(create, 'id')])
     expect(prop(toggle(create), 'ariaExpanded')).toBe('false')
     expect(prop(toggle(create), 'ariaControls')).toEqual([prop(quota, 'id')])
     // The open detail of a hidden row stays hidden until its row is shown.
@@ -350,7 +350,7 @@ describe('docs-table: layouts', () => {
     expect(rows(all.tree).map((row) => prop(row, 'hidden') ?? false)).toEqual([false, false, false])
     expect(rows(none.tree).map((row) => prop(row, 'hidden') ?? false)).toEqual([false, true, true])
     // quota has open: its detail is visible when its row is.
-    expect(findAll(all.tree, (node) => prop(node, 'dataEntryDetail') === 'cmds-vault-create-quota')[0].properties.hidden).toBeUndefined()
+    expect(findAll(all.tree, (node) => prop(node, 'dataEntryDetail') === 'cmds-remote-create-quota')[0].properties.hidden).toBeUndefined()
   })
 
   it('list: the same entries as stacked blocks, children nested', async () => {
@@ -359,10 +359,10 @@ describe('docs-table: layouts', () => {
     const children = findAll(result.tree, (node) => (node.properties.className)?.includes('vl-md-entry-children') ?? false)
 
     expect(findAll(result.tree, (node) => node.tagName === 'table')).toEqual([])
-    expect(blocks.map((block) => prop(block, 'id'))).toEqual(['cmds-vault', 'cmds-vault-create', 'cmds-vault-create-quota'])
+    expect(blocks.map((block) => prop(block, 'id'))).toEqual(['cmds-remote', 'cmds-remote-create', 'cmds-remote-create-quota'])
     expect(children.map((node) => [prop(node, 'id'), prop(node, 'hidden') ?? false])).toEqual([
-      ['cmds-vault--children', false],
-      ['cmds-vault-create--children', true],
+      ['cmds-remote--children', false],
+      ['cmds-remote-create--children', true],
     ])
   })
 
@@ -465,7 +465,7 @@ describe('docs-table: typed fields', () => {
   })
 
   it('shows an unknown field as a column when listed in columns, else as a labelled line', async () => {
-    const markdown = ':::docs-table{columns="perm,summary"}\n\n:::entry[x]{perm="admin" scope="vault"}\nX.\n:::\n\n:::'
+    const markdown = ':::docs-table{columns="perm,summary"}\n\n:::entry[x]{perm="admin" scope="replica"}\nX.\n:::\n\n:::'
     const result = await render(markdown)
 
     expect(findAll(result.tree, (node) => node.tagName === 'th' && prop(node, 'scope') === 'col').map((node) => toString(node))).toEqual([
@@ -487,11 +487,11 @@ describe('docs-table: typed fields', () => {
   })
 
   it('keeps code and type attribute values literal and parses the others as Markdown', async () => {
-    const result = await render(':::docs-table\n\n:::entry[x]{args="<vault>" type="a|<b>" note="*see* `y`"}\nX.\n:::\n\n:::')
+    const result = await render(':::docs-table\n\n:::entry[x]{args="<remote>" type="a|<b>" note="*see* `y`"}\nX.\n:::\n\n:::')
     const [entry] = result.entries
 
-    expect(entry.values).toEqual({ type: 'a|<b>', args: '<vault>', note: 'see y' })
-    expect(result.html).toContain('&#x3C;vault>')
+    expect(entry.values).toEqual({ type: 'a|<b>', args: '<remote>', note: 'see y' })
+    expect(result.html).toContain('&#x3C;remote>')
     expect(result.html).toContain('<em>see</em>')
   })
 })
@@ -543,7 +543,7 @@ describe('docs-table: kinds and presets', () => {
     }
     const options = await render(':::docs-table{kind="options"}\n\n:::entry[--a]\nA.\n:::\n\n:::', config)
     const aliased = await render('::docs-table{kind="options"}\n| Option | Effect |\n| - | - |\n| `--a` | Does a. |', config)
-    const custom = await render(':::docs-table{kind="permissions"}\n\n:::entry[vault.read]{scope="vault"}\nRead.\n:::\n\n:::', config)
+    const custom = await render(':::docs-table{kind="permissions"}\n\n:::entry[replica.read]{scope="replica"}\nRead.\n:::\n\n:::', config)
 
     expect(findAll(options.tree, (node) => node.tagName === 'th' && prop(node, 'scope') === 'col').map((node) => toString(node))).toEqual([
       'Name',
@@ -626,16 +626,16 @@ describe('docs-table: kinds and presets', () => {
 describe('docs-table: bindings (syntax only)', () => {
   it('parses from, keep, omit and complete and carries from and fact into entries', async () => {
     const markdown =
-      '::docs-table[Del]{kind="options" from="cli:user delete" keep="--x:type" omit="--json" complete}\n| Option | Type | fact |\n| - | - | - |\n| `--x <u>` | `user` | |\n| Dry run | `flag` | `cli:user delete --dry-run` |\n| `--y` | | y-rel |'
+      '::docs-table[Del]{kind="options" from="cli:user remove" keep="--x:type" omit="--json" complete}\n| Option | Type | fact |\n| - | - | - |\n| `--x <u>` | `user` | |\n| Dry run | `flag` | `cli:user remove --dry-run` |\n| `--y` | | y-rel |'
     const result = await render(markdown)
     const [model] = extractDocsTableModels(markdown)
 
     expect(result.diagnostics).toEqual([])
-    expect(model).toMatchObject({ complete: true, from: 'cli:user delete', keep: [{ field: 'type', row: '--x' }], omit: ['--json'] })
+    expect(model).toMatchObject({ complete: true, from: 'cli:user remove', keep: [{ field: 'type', row: '--x' }], omit: ['--json'] })
     expect(result.entries.map((entry) => [entry.key, entry.fact, entry.table?.from])).toEqual([
-      ['--x', undefined, 'cli:user delete'],
-      ['Dry run', 'cli:user delete --dry-run', 'cli:user delete'],
-      ['--y', 'cli:user delete y-rel', 'cli:user delete'],
+      ['--x', undefined, 'cli:user remove'],
+      ['Dry run', 'cli:user remove --dry-run', 'cli:user remove'],
+      ['--y', 'cli:user remove y-rel', 'cli:user remove'],
     ])
     // The fact column is never rendered, nor part of the text.
     expect(result.html).not.toContain('fact')
@@ -710,10 +710,10 @@ describe('docs-table: entries output', () => {
     const result = await renderMarkdown(OPTIONS_TABLE, { settings: false })
 
     expect(source).toContain('DocEntry')
-    expect(result.entries.map((entry) => entry.id)).toEqual(['vh-vault-recovery-set-mode', 'vh-vault-recovery-set-keep-last'])
+    expect(result.entries.map((entry) => entry.id)).toEqual(['orbit-remote-retention-set-mode', 'orbit-remote-retention-set-keep-count'])
     expect(result.entries[0]).toMatchObject({
-      fields: { type: '`off\\|local-snapshots\\|provider-versioning`', range: '' },
-      values: { type: 'off|local-snapshots|provider-versioning', range: '' },
+      fields: { type: '`off\\|daily-snapshots\\|remote-history`', range: '' },
+      values: { type: 'off|daily-snapshots|remote-history', range: '' },
     })
   })
 })
@@ -1044,17 +1044,17 @@ describe('docs-table: robustness', () => {
 
   it('joins an un-coded <positional> in a name cell with the entry label', async () => {
     const result = await render(
-      ':::docs-table{kind="commands"}\n| Command | Summary |\n| --- | --- |\n| set <vault> | Change. |\n\n:::entry[set <vault>]\nChange.\n\nMore.\n:::\n:::',
+      ':::docs-table{kind="commands"}\n| Command | Summary |\n| --- | --- |\n| set <remote> | Change. |\n\n:::entry[set <remote>]\nChange.\n\nMore.\n:::\n:::',
     )
 
-    expect(result.entries.map((entry) => entry.name)).toEqual(['set <vault>'])
+    expect(result.entries.map((entry) => entry.name)).toEqual(['set <remote>'])
     expect(result.diagnostics).toEqual([])
-    expect(toString(findAll(result.tree, (node) => prop(node, 'dataField') === 'name' && node.tagName === 'th' && prop(node, 'scope') === 'row')[0])).toContain('set <vault>')
+    expect(toString(findAll(result.tree, (node) => prop(node, 'dataField') === 'name' && node.tagName === 'th' && prop(node, 'scope') === 'row')[0])).toContain('set <remote>')
   })
 
   it('reports rows sharing a binding key, resolved by an explicit fact', async () => {
     const table = (fact: string) =>
-      `::docs-table{kind="commands" from="cli:vault"}\n| Command | Summary | fact |\n| --- | --- | --- |\n| \`set <a>\` | One. | |\n| \`set <b>\` | Many. | ${fact} |`
+      `::docs-table{kind="commands" from="cli:remote"}\n| Command | Summary | fact |\n| --- | --- | --- |\n| \`set <a>\` | One. | |\n| \`set <b>\` | Many. | ${fact} |`
 
     expect(codes((await render(table(''))).diagnostics)).toEqual(['duplicate-key'])
     expect(codes(lintMarkdownDirectives(table('')))).toEqual(['duplicate-key'])

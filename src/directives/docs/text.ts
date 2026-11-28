@@ -15,8 +15,8 @@ const INLINE_MARKDOWN_PATTERN = /[\\`*_~&<[\]!@]|:\/\/|www\./i
 const INLINE_GUARD = ' '
 
 /**
- * Inline HTML shaped like a placeholder (`<vault>`, `<vault-id>`): in a name
- * cell it is literal text, as it is in an `:::entry[set <vault>]` label, so
+ * Inline HTML shaped like a placeholder (`<remote>`, `<remote-id>`): in a name
+ * cell it is literal text, as it is in an `:::entry[set <remote>]` label, so
  * the two forms of a name compare equal.
  */
 export const PLACEHOLDER_HTML_PATTERN = /^<[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*>$/i
@@ -58,7 +58,7 @@ export function phrasingToComparable(nodes: readonly Nodes[]): string {
   return collapseWhitespace(nodes.map((node) => plainText(node)).join(''))
 }
 
-/** Comparable value of a name cell: like `phrasingToComparable`, placeholders (`<vault>`) kept. */
+/** Comparable value of a name cell: like `phrasingToComparable`, placeholders (`<remote>`) kept. */
 export function nameCellToComparable(nodes: readonly Nodes[]): string {
   return collapseWhitespace(nodes.map((node) => plainText(node, true)).join(''))
 }
@@ -134,7 +134,7 @@ export function splitTypeAlternatives(value: string): string[] {
 /**
  * Plain text of an entry name or table caption written in `[…]`: like any
  * directive label (code marks, emphasis and escapes are removed), except that
- * `<…>` is literal text, so `[set <vault>]` keeps its positional.
+ * `<…>` is literal text, so `[set <remote>]` keeps its positional.
  */
 export function referenceLabelToText(raw: string): string {
   let out = ''
