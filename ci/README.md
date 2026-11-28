@@ -30,7 +30,7 @@ and each repository keeps its own `ci/Containerfile`.
 
 - **Image**: `ci/Containerfile`, built on first use and tagged by its content plus the newest
   `vl-release`/`pmdocs` in the ValkyrianLabs APT index (a new tool release or a Containerfile edit
-  rebuilds it; older tags are removed). Base: `mcr.microsoft.com/playwright:v1.58.2-noble`, pinned
+  rebuilds it; older tags are removed). Base: `mcr.microsoft.com/playwright:v1.65.1-noble`, pinned
   by digest, with Chromium/Firefox/WebKit and their OS libraries; plus Node (`.nvmrc`), pnpm
   (`packageManager`), git, gh, vlr and pmdocs. `dev/ci.int.spec.ts` keeps the versions in step
   with `pnpm-lock.yaml`, `.nvmrc` and `package.json`.

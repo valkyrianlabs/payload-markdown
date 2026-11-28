@@ -85,7 +85,7 @@
     "@payloadcms/plugin-mcp": "latest",
     "@payloadcms/richtext-lexical": "latest",
     "@payloadcms/ui": "latest",
-    "@playwright/test": "1.58.2",
+    "@playwright/test": "1.65.1",
     "@swc/cli": "0.8.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",

@@ -5,7 +5,7 @@
 # (packageManager), git, the GitHub CLI and the ValkyrianLabs release tools. Built and run by
 # ci/run-ci; nothing here touches the host.
 # Pinned by digest; dev/ci.int.spec.ts keeps the tag in step with pnpm-lock.yaml's playwright.
-FROM mcr.microsoft.com/playwright:v1.58.2-noble@sha256:6446946a1d9fd62d9ae501312a2d76a43ee688542b21622056a372959b65d63d
+FROM mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579
 
 # .nvmrc and package.json "packageManager" (checked by dev/ci.int.spec.ts).
 ARG NODE_VERSION=24.22.3
