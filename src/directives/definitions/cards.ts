@@ -1,11 +1,12 @@
 import type { Element } from 'hast'
 import type { ContainerDirective } from 'mdast-util-directive'
 
-import type { LayoutDirectiveDefinition } from '../types.js'
+import type { CardsLintState } from './card.js'
 
 import { applyDirectivePalette, getPaletteRenderProperties } from '../palette.js'
 import { resolveDirectiveTheme } from '../themes.js'
-import { getSafeHref, getUnsafeHrefWarnings } from '../urls.js'
+import { defineDirective } from '../types.js'
+import { getSafeHref, getUnsafeHrefWarnings, isSafeHref } from '../urls.js'
 import { DEFAULT_CARD_LINK_SCOPE } from './card.js'
 
 export const CARD_GRID_COLUMNS = ['1', '2', '3', '4', 'auto'] as const
@@ -114,7 +115,7 @@ export function resolveCardGridColumns(node: ContainerDirective): CardGridColumn
   return isCardGridColumns(columns) ? columns : DEFAULT_CARD_GRID_COLUMNS
 }
 
-export const cardsDirective: LayoutDirectiveDefinition = {
+export const cardsDirective = defineDirective({
   name: 'cards',
   allowedAttributes: ['cardTheme', 'columns', 'href', 'iconPalette', 'linkScope', 'newTab', 'palette', 'theme'],
   applyHast(node, config, { mergeClassNames }) {
@@ -191,11 +192,17 @@ export const cardsDirective: LayoutDirectiveDefinition = {
 
     if (href && linkScope === 'section') node.children = [makeSectionLink(href, newTab), ...node.children]
   },
+  attributeTypes: {
+    href: { type: 'url' },
+    iconPalette: { type: 'palette' },
+    palette: { type: 'palette' },
+  },
   attributeValues: {
     columns: CARD_GRID_COLUMNS,
     linkScope: CARDS_LINK_SCOPES,
     newTab: ['true', 'false'],
   },
+  container: {},
   defaultAttributes: {
     columns: DEFAULT_CARD_GRID_COLUMNS,
     linkScope: DEFAULT_CARDS_LINK_SCOPE,
@@ -225,8 +232,32 @@ export const cardsDirective: LayoutDirectiveDefinition = {
     }
   },
   kind: 'cards',
-  openMarker: ':::cards',
+  lint: {
+    // Read by the lint hook of `card` (see CardsLintState).
+    open({ attributes, frame }) {
+      const state: CardsLintState = {
+        hasHref: typeof attributes.href === 'string' && isSafeHref(attributes.href.trim()),
+        linkScope: typeof attributes.linkScope === 'string' ? attributes.linkScope : undefined,
+      }
+
+      frame.state = state
+      return []
+    },
+  },
   public: true,
+  sanitize: {
+    section: [
+      'dataCardTheme',
+      'dataColumns',
+      'dataDirective',
+      'dataHref',
+      'dataIconPalette',
+      'dataLinkScope',
+      'dataNewTab',
+      'dataPalette',
+      'dataTheme',
+    ],
+  },
   supportsAttributes: true,
   tagName: 'section',
   themeAttributes: {
@@ -264,4 +295,4 @@ export const cardsDirective: LayoutDirectiveDefinition = {
 
     return warnings
   },
-}
+})

@@ -1,14 +1,10 @@
 import type { Heading } from 'mdast'
 import type { ContainerDirective } from 'mdast-util-directive'
 
-import type {
-  DirectiveChild,
-  GridDirectiveName,
-  LayoutDirectiveDefinition,
-  LayoutDirectiveTransformContext,
-} from '../types.js'
+import type { DirectiveChild, LayoutDirectiveTransformContext } from '../types.js'
 
 import { resolveDirectiveTheme } from '../themes.js'
+import { defineDirective } from '../types.js'
 import { makeCellDirective } from './cell.js'
 
 function isContainerDirective(node: unknown): node is ContainerDirective {
@@ -74,8 +70,8 @@ function groupGridChildren(
   return grouped
 }
 
-function createColumnDirective(name: GridDirectiveName, columns: 2 | 3): LayoutDirectiveDefinition {
-  return {
+function createColumnDirective<const Name extends string>(name: Name, columns: 2 | 3) {
+  return defineDirective({
     name,
     allowedAttributes: ['cellTheme', 'theme'],
     applyHast(node, config, { groupChildrenIntoCells, mergeClassNames }) {
@@ -122,6 +118,10 @@ function createColumnDirective(name: GridDirectiveName, columns: 2 | 3): LayoutD
           resolvedCellTheme,
         )
     },
+    container: {
+      closeLabel: 'endcol',
+      closeMarkers: [':::', ':::endcol'],
+    },
     editor: {
       detail: 'Layout directive',
       label: `${columns}-column layout`,
@@ -139,8 +139,10 @@ function createColumnDirective(name: GridDirectiveName, columns: 2 | 3): LayoutD
       }
     },
     kind: 'grid',
-    openMarker: `:::${name}`,
     public: true,
+    sanitize: {
+      div: ['dataCellTheme', 'dataTheme', 'dataVlCellHeadingDepth'],
+    },
     supportsAttributes: true,
     tagName: 'div',
     themeAttributes: {
@@ -151,9 +153,9 @@ function createColumnDirective(name: GridDirectiveName, columns: 2 | 3): LayoutD
       const cellHeadingDepth = resolveCellHeadingDepth(node)
       node.children = groupGridChildren(node.children, cellHeadingDepth, context)
     },
-  }
+  })
 }
 
 export const twoColumnDirective = createColumnDirective('2col', 2)
 export const threeColumnDirective = createColumnDirective('3col', 3)
-export const columnDirectives = [twoColumnDirective, threeColumnDirective]
+export const columnDirectives = [twoColumnDirective, threeColumnDirective] as const

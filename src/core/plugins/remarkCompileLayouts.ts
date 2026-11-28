@@ -2,7 +2,7 @@ import type { Heading, Root, RootContent } from 'mdast'
 import type { ContainerDirective } from 'mdast-util-directive'
 import type { Plugin } from 'unified'
 
-import type { LayoutName, LayoutToken } from '../../directives/types.js'
+import type { GridDirectiveName, LayoutName, LayoutToken } from '../../directives/types.js'
 import type { DiagnosticPlace } from '../diagnostics.js'
 
 import { layoutDirectiveRegistry } from '../../directives/registry.js'
@@ -70,7 +70,7 @@ function top<T>(arr: T[]): T {
   return arr[arr.length - 1]
 }
 
-function isGridName(name: LayoutFrame['name']): name is '2col' | '3col' {
+function isGridName(name: LayoutFrame['name']): name is GridDirectiveName {
   return layoutDirectiveRegistry.isGridName(name)
 }
 

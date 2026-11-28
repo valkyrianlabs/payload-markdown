@@ -1,15 +1,9 @@
 import type { Root } from 'mdast'
 
-import type { MarkdownDirectiveThemes } from '../types/core.js'
-import type { TabsDefaultCandidate } from './definitions/tab.js'
 import type { ScannedDirectiveLine, SourceIndex } from './lineScanner.js'
+import type { DirectiveLintFrame, LintMarkdownDirectivesOptions } from './types.js'
 
-import { getExtraIconWarnings, parseIconEntries } from '../icons/entries.js'
-import { normalizePayloadMarkdownIconRef } from '../icons/refs.js'
-import { collectPaletteNames, formatUnknownPaletteMessage } from '../palettes/diagnostics.js'
-import { parseButtonDirectiveLine } from './buttonSyntax.js'
-import { getTabRawValue, resolveTabsDefault, slugTabValue } from './definitions/tab.js'
-import { getLeafDirectiveName, getLeafDirectiveProblem, parseLeafDirectiveLine } from './leafSyntax.js'
+import { getLeafDirectiveName, getLeafDirectiveProblem } from './leafSyntax.js'
 import {
   createSourceIndex,
   findNestedDirectiveMarkers,
@@ -17,11 +11,12 @@ import {
   scanDirectiveLineAt,
   splitParagraphIntoLines,
 } from './lineScanner.js'
+import { getIconLintDiagnostics, getPaletteLintDiagnostics } from './lint.js'
 import { layoutDirectiveRegistry } from './registry.js'
-import { resolveShieldsBadge } from './shields.js'
 import { parseDirectiveSourceTree } from './sourceTree.js'
-import { getDirectiveFallbackThemeName, hasDirectiveTheme } from './themes.js'
-import { isSafeHref } from './urls.js'
+import { getUnknownThemeDiagnostics } from './themeDiagnostics.js'
+
+export type { LintMarkdownDirectivesOptions } from './types.js'
 
 export type DirectiveDiagnostic = {
   from: number
@@ -31,74 +26,13 @@ export type DirectiveDiagnostic = {
   to: number
 }
 
-type OpenFrame = {
-  cardsHasHref?: boolean
-  cardsLinkScope?: string
-  defaultValue?: string
-  from: number
-  hasContent?: boolean
-  line: number
-  name: string
-  parentHeadingDepth?: number
-  tabCandidates?: TabsDefaultCandidate[]
-  tabCount?: number
-  tabValues?: Map<string, number>
-}
-
 type LintState = {
   currentHeadingDepth?: number
   options: LintMarkdownDirectivesOptions
-  stack: OpenFrame[]
+  stack: DirectiveLintFrame[]
 }
 
-export type LintMarkdownDirectivesOptions = {
-  /**
-   * Configured icon pack aliases. When provided, icon refs to other packs are
-   * reported exactly like the renderer does ("Unknown icon pack").
-   */
-  iconPacks?: readonly string[]
-  /**
-   * Known palette names. When provided, unknown `palette` / `iconPalette`
-   * values and icon-entry palettes are reported like the renderer does.
-   */
-  palettes?: readonly string[]
-  /** Configured directive themes (names are what matters). */
-  themes?: MarkdownDirectiveThemes
-}
-
-/** Icon-entry option problems, extra icons, then unknown icon packs (one per entry). */
-function getIconDiagnostics(directive: string, icon: unknown, options: LintMarkdownDirectivesOptions): string[] {
-  if (typeof icon !== 'string') return []
-
-  const { entries, warnings } = parseIconEntries(icon)
-  const diagnostics = [...warnings, ...getExtraIconWarnings(directive, entries)]
-
-  if (options.iconPacks)
-    for (const entry of entries) {
-      const normalized = normalizePayloadMarkdownIconRef(entry.ref)
-      if (normalized.icon && !options.iconPacks.includes(normalized.icon.packAlias))
-        diagnostics.push(`Unknown icon pack "${normalized.icon.packAlias}".`)
-    }
-
-  return diagnostics
-}
-
-function getPaletteDiagnostics(
-  directive: string,
-  attributes: Record<string, unknown> | undefined,
-  options: LintMarkdownDirectivesOptions,
-): string[] {
-  const known = options.palettes
-  if (!known) return []
-
-  const allowed = layoutDirectiveRegistry.get(directive)?.allowedAttributes ?? []
-
-  return collectPaletteNames(allowed, attributes)
-    .filter((name) => !known.includes(name))
-    .map((name) => formatUnknownPaletteMessage(name, directive, known))
-}
-
-function findNearestFrameIndex(stack: OpenFrame[], predicate: (frame: OpenFrame) => boolean) {
+function findNearestFrameIndex(stack: DirectiveLintFrame[], predicate: (frame: DirectiveLintFrame) => boolean) {
   for (let index = stack.length - 1; index >= 0; --index) {
     const frame = stack[index]
     if (predicate(frame)) return index
@@ -107,66 +41,12 @@ function findNearestFrameIndex(stack: OpenFrame[], predicate: (frame: OpenFrame)
   return -1
 }
 
-function getTabValue(
-  attributes: Record<string, boolean | string> | undefined,
-  index: number,
-  label?: string,
-): string {
-  return slugTabValue(getTabRawValue(attributes, label) ?? `tab-${index + 1}`, index)
+/** A directive's own checks when its frame closes (definition `lint.close`). */
+function finalizeFrame(frame: DirectiveLintFrame): string[] {
+  return layoutDirectiveRegistry.get(frame.name)?.lint?.close?.(frame) ?? []
 }
 
-const TOC_CONTENT_DIAGNOSTIC =
-  'Directive "toc" contains authored content; it is rendered after the generated table of contents. Close ":::toc" with ":::" on the next line.'
-
-function finalizeFrame(frame: OpenFrame): string[] {
-  if (frame.name === 'toc') return frame.hasContent ? [TOC_CONTENT_DIAGNOSTIC] : []
-
-  return finalizeTabsFrame(frame)
-}
-
-function finalizeTabsFrame(frame: OpenFrame): string[] {
-  if (frame.name !== 'tabs') return []
-
-  const diagnostics: string[] = []
-  const tabValues = frame.tabValues ?? new Map<string, number>()
-
-  if (!frame.tabCount) diagnostics.push('Directive "tabs" has no child "tab" directives.')
-
-  for (const [value, count] of tabValues)
-    if (count > 1) diagnostics.push(`Duplicate tab value "${value}" in "tabs".`)
-
-  if (frame.defaultValue && !resolveTabsDefault(frame.defaultValue, frame.tabCandidates ?? []))
-    diagnostics.push(`Invalid tabs default "${frame.defaultValue}". Falling back to the first tab.`)
-
-  return diagnostics
-}
-
-function findNearestTabsFrame(stack: OpenFrame[]): OpenFrame | undefined {
-  for (let index = stack.length - 1; index >= 0; --index) {
-    const frame = stack[index]
-    if (frame.name === 'tabs') return frame
-  }
-
-  return undefined
-}
-
-function findNearestCardsFrame(stack: OpenFrame[]): OpenFrame | undefined {
-  for (let index = stack.length - 1; index >= 0; --index) {
-    const frame = stack[index]
-    if (frame.name === 'cards') return frame
-  }
-
-  return undefined
-}
-
-function hasAttribute(
-  attributes: Record<string, boolean | string> | undefined,
-  name: string,
-): boolean {
-  return Object.prototype.hasOwnProperty.call(attributes ?? {}, name)
-}
-
-function popFrames(stack: OpenFrame[], index: number): string[] {
+function popFrames(stack: DirectiveLintFrame[], index: number): string[] {
   return stack.splice(index).flatMap((frame) => finalizeFrame(frame))
 }
 
@@ -208,82 +88,36 @@ function updateOpenStack(
   if (token.action === 'open') {
     markTopFrameContent(state)
 
-    if (token.name === 'card') {
-      const cardsFrame = findNearestCardsFrame(stack)
-      const cardsSectionLink =
-        cardsFrame?.cardsHasHref &&
-        (cardsFrame.cardsLinkScope === undefined || cardsFrame.cardsLinkScope === 'section')
-
-      if (
-        cardsSectionLink &&
-        (hasAttribute(token.attributes, 'href') ||
-          hasAttribute(token.attributes, 'linkScope') ||
-          hasAttribute(token.attributes, 'newTab'))
-      )
-        diagnostics.push(
-          'Directive "cards" with linkScope="section" ignores child "card" link overrides.',
-        )
-    }
-
-    if (token.name === 'tab') {
-      const tabsFrame = findNearestTabsFrame(stack)
-
-      if (!tabsFrame) diagnostics.push('Directive "tab" is usually intended inside "tabs".')
-      else {
-        const nextIndex = tabsFrame.tabCount ?? 0
-        const value = getTabValue(token.attributes, nextIndex, token.label)
-
-        tabsFrame.tabCandidates ??= []
-        tabsFrame.tabCandidates.push({
-          label: getTabRawValue({ label: token.attributes?.label ?? '' }, token.label) ?? `Tab ${nextIndex + 1}`,
-          raw: getTabRawValue(token.attributes),
-          value,
-        })
-        tabsFrame.tabCount = nextIndex + 1
-        tabsFrame.tabValues ??= new Map<string, number>()
-        tabsFrame.tabValues.set(value, (tabsFrame.tabValues.get(value) ?? 0) + 1)
-      }
-    }
-
     const isGrid = layoutDirectiveRegistry.isGridName(token.name)
+    const frame: DirectiveLintFrame = {
+      name: token.name,
+      from,
+      line,
+      ...(isGrid ? { parentHeadingDepth: state.currentHeadingDepth ?? 1 } : {}),
+    }
+
+    // The directive's own nesting checks see the stack before it opens.
+    diagnostics.push(
+      ...(layoutDirectiveRegistry.get(token.name)?.lint?.open?.({
+        attributes: token.attributes ?? {},
+        frame,
+        label: token.label,
+        stack,
+      }) ?? []),
+    )
 
     if (isGrid) {
       // remarkCompileLayouts closes an open grid inside the nearest section.
-      const gridIndex = findNearestFrameIndex(stack, (frame) =>
-        layoutDirectiveRegistry.isGridName(frame.name),
+      const gridIndex = findNearestFrameIndex(stack, (open) =>
+        layoutDirectiveRegistry.isGridName(open.name),
       )
-      const sectionIndex = findNearestFrameIndex(stack, (frame) => frame.name === 'section')
+      const sectionIndex = findNearestFrameIndex(stack, (open) => open.name === 'section')
 
       if (gridIndex >= 0 && sectionIndex >= 0 && gridIndex > sectionIndex)
         diagnostics.push(...popFrames(stack, gridIndex))
     }
 
-    stack.push({
-      name: token.name,
-      from,
-      line,
-      ...(isGrid ? { parentHeadingDepth: state.currentHeadingDepth ?? 1 } : {}),
-      ...(token.name === 'cards'
-        ? {
-            cardsHasHref:
-              typeof token.attributes?.href === 'string' && isSafeHref(token.attributes.href.trim()),
-            cardsLinkScope:
-              typeof token.attributes?.linkScope === 'string'
-                ? token.attributes.linkScope
-                : undefined,
-          }
-        : {}),
-      ...(token.name === 'tabs'
-        ? {
-            defaultValue:
-              typeof token.attributes?.default === 'string'
-                ? token.attributes.default
-                : undefined,
-            tabCount: 0,
-            tabValues: new Map<string, number>(),
-          }
-        : {}),
-    })
+    stack.push(frame)
     return diagnostics
   }
 
@@ -314,67 +148,11 @@ function getThemeDiagnostics(text: string, options: LintMarkdownDirectivesOption
   if (!token || token.action !== 'open') return []
 
   const definition = layoutDirectiveRegistry.get(token.name)
-  const diagnostics: string[] = [
-    ...getIconDiagnostics(token.name, token.attributes?.icon, options),
-    ...getPaletteDiagnostics(token.name, token.attributes, options),
-  ]
-
-  if (!definition?.themeAttributes) return diagnostics
-
-  for (const [attribute, groupName] of Object.entries(definition.themeAttributes)) {
-    if (!groupName) continue
-
-    const value = token.attributes?.[attribute]
-    if (typeof value !== 'string' || !value.trim()) continue
-    if (hasDirectiveTheme(groupName, value, options.themes)) continue
-
-    const label = attribute === 'theme' ? 'theme' : attribute
-    diagnostics.push(
-      `Unknown ${label} "${value}" on "${token.name}". Falling back to "${getDirectiveFallbackThemeName(groupName, options.themes)}".`,
-    )
-  }
-
-  return diagnostics
-}
-
-function getButtonDiagnostics(text: string, options: LintMarkdownDirectivesOptions): string[] {
-  const parsed = parseButtonDirectiveLine(text)
-  if (!parsed) return []
-
-  const definition = layoutDirectiveRegistry.get('button')
-  const diagnostics = [
-    ...parsed.warnings,
-    ...(definition?.validateAttributes?.({ name: 'button', attributes: parsed.attributes }) ?? []),
-  ]
-  const icon = parsed.attributes.icon
-  const [iconEntry] = typeof icon === 'string' ? parseIconEntries(icon).entries : []
-
-  if (iconEntry) {
-    const normalized = normalizePayloadMarkdownIconRef(iconEntry.ref)
-    if (normalized.warning) diagnostics.push(normalized.warning)
-  }
-
-  if (!parsed.label.trim() && typeof parsed.attributes.ariaLabel !== 'string')
-    diagnostics.push('Icon-only button requires an ariaLabel attribute.')
 
   return [
-    ...diagnostics,
-    ...getIconDiagnostics('button', icon, options),
-    ...getPaletteDiagnostics('button', parsed.attributes, options),
-  ]
-}
-
-function getBadgeDiagnostics(text: string): string[] {
-  const parsed = parseLeafDirectiveLine(text, 'badge')
-  if (!parsed) return []
-
-  const definition = layoutDirectiveRegistry.get('badge')
-  const resolved = resolveShieldsBadge(parsed.attributes)
-
-  return [
-    ...parsed.warnings,
-    ...(definition?.validateAttributes?.({ name: 'badge', attributes: parsed.attributes }) ?? []),
-    ...resolved.warnings,
+    ...getIconLintDiagnostics(token.name, token.attributes?.icon, options),
+    ...getPaletteLintDiagnostics(token.name, definition?.allowedAttributes, token.attributes, options),
+    ...(definition ? getUnknownThemeDiagnostics(definition, token.attributes, options.themes) : []),
   ]
 }
 
@@ -401,7 +179,9 @@ function lintLeafLine(state: LintState, scanned: ScannedDirectiveLine, push: Dia
 
   if (!leafName) return
 
-  if (!layoutDirectiveRegistry.isLeafDirectiveName(leafName)) {
+  const leaf = layoutDirectiveRegistry.get(leafName)?.leaf
+
+  if (!leaf) {
     report(`Unknown directive "${leafName}".`)
     return
   }
@@ -413,12 +193,7 @@ function lintLeafLine(state: LintState, scanned: ScannedDirectiveLine, push: Dia
     return
   }
 
-  const messages =
-    leafName === 'button'
-      ? getButtonDiagnostics(scanned.text, state.options)
-      : getBadgeDiagnostics(scanned.text)
-
-  for (const message of messages) report(message)
+  for (const message of leaf.lint(scanned.text, state.options)) report(message)
 }
 
 function lintParagraph(

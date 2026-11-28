@@ -7,7 +7,7 @@ import { visit } from 'unist-util-visit'
 import type { MarkdownRenderConfig } from '../../types/core.js'
 
 import { layoutDirectiveRegistry } from '../../directives/registry.js'
-import { getDirectiveFallbackThemeName, hasDirectiveTheme } from '../../directives/themes.js'
+import { getUnknownThemeDiagnostics } from '../../directives/themeDiagnostics.js'
 import { type DiagnosticFile, reportDiagnostic } from '../diagnostics.js'
 
 function isContainerDirective(node: unknown): node is ContainerDirective {
@@ -25,23 +25,10 @@ function warnUnknownThemes(
   config: MarkdownRenderConfig,
 ) {
   const definition = layoutDirectiveRegistry.get(node.name)
-  if (!definition?.themeAttributes) return
+  if (!definition) return
 
-  for (const [attribute, groupName] of Object.entries(definition.themeAttributes)) {
-    if (!groupName) continue
-
-    const value = node.attributes?.[attribute]
-    if (typeof value !== 'string' || !value.trim()) continue
-    if (hasDirectiveTheme(groupName, value, config.themes)) continue
-
-    const label = attribute === 'theme' ? 'theme' : attribute
-
-    reportDiagnostic(
-      file,
-      `Unknown ${label} "${value}" on "${node.name}". Falling back to "${getDirectiveFallbackThemeName(groupName, config.themes)}".`,
-      { code: 'unknown-theme', place: node.data?.vlPlace, source: 'theme' },
-    )
-  }
+  for (const message of getUnknownThemeDiagnostics(definition, node.attributes, config.themes))
+    reportDiagnostic(file, message, { code: 'unknown-theme', place: node.data?.vlPlace, source: 'theme' })
 }
 
 export const remarkValidateDirectiveThemes: Plugin<[MarkdownRenderConfig?], Root> = (
