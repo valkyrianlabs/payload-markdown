@@ -113,8 +113,14 @@ function definitionPreamble(tree: Root): string {
   return lines.length > 0 ? `${lines.join('\n')}\n\n` : ''
 }
 
+type Positioned = { position?: { end: { column: number; line: number; offset?: number }; start: { column: number; line: number; offset?: number } } }
+
+function positionOf(node: unknown): Positioned['position'] {
+  return (node as Positioned).position
+}
+
 function shiftPositions(node: Nodes, lineDelta: number, offsetDelta: number) {
-  const { position } = node
+  const position = positionOf(node)
 
   if (position) {
     position.start = {
@@ -139,7 +145,7 @@ function reparse(source: string, from: number, to: number, line: number, preambl
 
   shiftPositions(root, line - 1 - preambleLines, from - preamble.length)
 
-  return root.children.filter((node) => (node.position?.start.offset ?? from) >= from)
+  return root.children.filter((node) => (positionOf(node)?.start.offset ?? from) >= from)
 }
 
 /**
@@ -170,7 +176,7 @@ export function liftTrappedDirectiveMarkers(
     if (line === undefined) return children
 
     const block = children[position]
-    const blockLine = block.position?.start.line ?? line
+    const blockLine = positionOf(block)?.start.line ?? line
     const blockStart = index.lineStarts[blockLine] ?? 0
     const markerStart = index.lineStarts[line] ?? 0
 
