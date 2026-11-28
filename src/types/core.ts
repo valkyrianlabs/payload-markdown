@@ -388,6 +388,36 @@ export type MarkdownDirectivesConfig = {
   presets?: Record<string, MarkdownDirectivePreset>
 }
 
+/** What a host knows about a reference target (`resolve.ref`). */
+export type MarkdownResolvedRef = {
+  /** Where the reference links to. */
+  href: string
+  /** Shown as the link's title (an entry's summary, say). */
+  title?: string
+}
+
+/** What a host knows about a linked page (`resolve.page`). */
+export type MarkdownResolvedPage = {
+  description?: string
+  title?: string
+}
+
+/**
+ * The seam to the host: lookups the renderer cannot answer from the page
+ * itself. Every function is optional, may be async, and returns `undefined`
+ * (or `null`) when the host does not know the target. Server-side only:
+ * functions cannot be passed to client components.
+ */
+export type MarkdownResolveConfig = {
+  /** Title and description of a link target, for `:::related`. */
+  page?: (href: string) => MarkdownResolvedPage | null | Promise<MarkdownResolvedPage | null | undefined> | undefined
+  /**
+   * Target of a `:ref[…]` that names no entry on the page (another page of
+   * the set, another set). `target` is the reference as plain text.
+   */
+  ref?: (target: string) => MarkdownResolvedRef | null | Promise<MarkdownResolvedRef | null | undefined> | undefined
+}
+
 export type MarkdownRenderConfig = {
   code?: MarkdownCodeConfig
   /** Short directive names (`presets`). */
@@ -397,6 +427,8 @@ export type MarkdownRenderConfig = {
   icons?: PayloadMarkdownIconsConfig
   /** Named colour palettes for `palette` / `iconPalette` and icon entries. */
   palettes?: MarkdownPalettes
+  /** Host lookups for `:ref` and `:::related` (see the type). */
+  resolve?: MarkdownResolveConfig
   themes?: MarkdownDirectiveThemes
 } & MarkdownConfig
 

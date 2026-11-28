@@ -5,6 +5,7 @@ import type { Data } from 'unist'
 
 import type { DiagnosticPlace } from '../core/diagnostics.js'
 import type { DocEntry } from '../core/renderData.js'
+import type { HeadingAnchor } from './headingAnchors.js'
 import type {
   MarkdownDirectivesConfig,
   MarkdownDirectiveThemes,
@@ -110,6 +111,22 @@ export type LayoutDirectiveClassHelpers = {
    */
   reserveIds: (bases: string[]) => string[]
   /** The store the directive's mdast stage wrote to (see `LayoutDirectiveTransformContext`). */
+  store: DirectiveRenderStore
+}
+
+/**
+ * What a definition's `finalizeHast` gets. It runs once every directive's
+ * `applyHast` has run, so the page's entries and element ids are final.
+ */
+export type DirectiveFinalizeHelpers = {
+  /** Every reference entry of the page, in document order (`RenderedMarkdown.entries`). */
+  entries: readonly DocEntry[]
+  /** Heading anchors of the page, in document order. */
+  headings: readonly HeadingAnchor[]
+  mergeClassNames: LayoutDirectiveClassHelpers['mergeClassNames']
+  /** Reports a diagnostic (source `directive`); `place` is the directive's own position when known. */
+  report: (report: DirectiveReport) => void
+  reserveIds: LayoutDirectiveClassHelpers['reserveIds']
   store: DirectiveRenderStore
 }
 
@@ -313,6 +330,16 @@ export type LayoutDirectiveDefinition<Name extends string = string, Kind extends
   description?: string
   editor: LayoutDirectiveEditorMetadata
   getMdastRenderProperties?: (node: ContainerDirective) => Record<string, unknown>
+  /**
+   * Second pass over the directive's element, after every directive's
+   * `applyHast`: for output that depends on the whole page (links to
+   * entries, generated indexes). May be async (host resolvers).
+   */
+  finalizeHast?: (
+    node: Element,
+    config: MarkdownRenderConfig,
+    helpers: DirectiveFinalizeHelpers,
+  ) => Promise<void> | void
   /** `grid`, `section` and `cell` drive layout compilation; other kinds are the name. */
   kind: Kind
   /** The leaf form. */
