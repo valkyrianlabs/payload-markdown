@@ -132,6 +132,17 @@ try {
 }
 
 try {
+  const root = await import(PACKAGE)
+  const groups = ['CALLOUT', 'CARD', 'CARDS', 'CELL', 'COLUMNS', 'DETAILS', 'DOCS_TABLE', 'ENTRY', 'SECTION', 'STEPS', 'TAB', 'TABS', 'TOC']
+  const missing = groups.filter((group) => !Array.isArray(root[`DEFAULT_${group}_THEMES`]) || !root[`DEFAULT_${group}_THEMES`].length)
+
+  if (missing.length > 0) fail(`root export lacks theme groups: ${missing.join(', ')}`)
+  else ok(`root exports every theme group (${groups.length})`)
+} catch (error) {
+  fail(`theme groups: ${error?.message ?? error}`)
+}
+
+try {
   const { markdownField } = await import(PACKAGE)
   const component = markdownField().admin?.components?.Field
 
