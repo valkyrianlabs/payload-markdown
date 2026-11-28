@@ -4,9 +4,6 @@
 allowBuilds:
   '@swc/core': true
   esbuild: true
-  mongodb-memory-server: true
-  sharp: true
-  unrs-resolver: true
 
 # Supply-chain policy, the same as every Valkyrian Labs Payload site (valkyrianlabs/site-maint
 # policy/pnpm-policy.yaml).
