@@ -260,6 +260,52 @@ export const DOCS_TABLE_VECTOR_INPUTS: DocsTableVectorInput[] = [
     markdown: ['- :::docs-table', '- ::docs-table{kind="options"}', '', '| A | B |', '| - | - |', '| a | b |', ''].join('\n'),
   },
   {
+    name: 'closer-after-last-row',
+    description:
+      'A ::: directly after the last row (no blank line) closes the table: a whole-line container marker at column 0 that GFM would read as a row ends the table instead.',
+    markdown: [':::docs-table[Options]{kind="options"}', '| Option | Summary |', '| --- | --- |', '| `--yes` | Skip the prompt. |', ':::', '', 'After.', ''].join('\n'),
+  },
+  {
+    name: 'entry-after-last-row',
+    description:
+      'An :::entry opened directly after the last row ends the table and joins its row (a pipe inside its attributes does not make it a row); the closers that follow are directive lines too.',
+    markdown: [
+      ':::docs-table{kind="options"}',
+      '| Option | Type | Summary |',
+      '| --- | --- | --- |',
+      '| `--mode` | `off\\|on` | Recovery mode. |',
+      ':::entry[--mode]{type="off|on" since="1.2"}',
+      'Recovery mode.',
+      '',
+      'Turning it on prints a cost notice first.',
+      ':::',
+      ':::',
+      '',
+    ].join('\n'),
+  },
+  {
+    name: 'closer-after-list-item',
+    description:
+      'A ::: directly after a list item (a lazy continuation line in CommonMark) ends the list and closes the table; the list renders below the table.',
+    markdown: [
+      ':::docs-table{kind="env"}',
+      '',
+      '| Variable | Meaning |',
+      '| --- | --- |',
+      '| `VH_HOME` | State directory. |',
+      '',
+      '- Relative paths resolve against the working directory.',
+      ':::',
+      '',
+    ].join('\n'),
+  },
+  {
+    name: 'marker-inside-a-cell',
+    description:
+      'A marker inside a cell (| ::: |) or indented under a list item is still text: nested-directive-marker, and the table is closed at the end of the document.',
+    markdown: [':::docs-table', '| A | B |', '| - | - |', '| ::: | x |', '', '- item', '  :::', ''].join('\n'),
+  },
+  {
     name: 'duplicates',
     description: 'The same name twice is duplicate-entry: both render, joins use the first.',
     markdown: [

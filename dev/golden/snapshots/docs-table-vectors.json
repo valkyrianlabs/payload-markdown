@@ -2328,6 +2328,322 @@
       "tables": []
     },
     {
+      "name": "closer-after-last-row",
+      "description": "A ::: directly after the last row (no blank line) closes the table: a whole-line container marker at column 0 that GFM would read as a row ends the table instead.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "options-yes",
+          "fields": {},
+          "key": "--yes",
+          "kind": "option",
+          "line": 4,
+          "name": "--yes",
+          "path": [
+            "--yes"
+          ],
+          "summary": "Skip the prompt.",
+          "values": {},
+          "table": {
+            "caption": "Options",
+            "kind": "options"
+          }
+        }
+      ],
+      "markdown": ":::docs-table[Options]{kind=\"options\"}\n| Option | Summary |\n| --- | --- |\n| `--yes` | Skip the prompt. |\n:::\n\nAfter.\n",
+      "tables": [
+        {
+          "caption": "Options",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "--yes",
+              "line": 4,
+              "name": "--yes",
+              "path": [
+                "--yes"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Skip the prompt."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "entry-after-last-row",
+      "description": "An :::entry opened directly after the last row ends the table and joins its row (a pipe inside its attributes does not make it a row); the closers that follow are directive lines too.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "mode",
+          "fields": {
+            "type": "`off\\|on`",
+            "since": "1.2"
+          },
+          "key": "--mode",
+          "kind": "option",
+          "line": 4,
+          "name": "--mode",
+          "path": [
+            "--mode"
+          ],
+          "summary": "Recovery mode.",
+          "values": {
+            "type": "off|on",
+            "since": "1.2"
+          },
+          "table": {
+            "kind": "options"
+          }
+        }
+      ],
+      "markdown": ":::docs-table{kind=\"options\"}\n| Option | Type | Summary |\n| --- | --- | --- |\n| `--mode` | `off\\|on` | Recovery mode. |\n:::entry[--mode]{type=\"off|on\" since=\"1.2\"}\nRecovery mode.\n\nTurning it on prints a cost notice first.\n:::\n:::\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "type",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "type",
+              "text": "Type"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`off\\|on`",
+                  "value": "off|on"
+                },
+                "since": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "1.2",
+                  "value": "1.2"
+                }
+              },
+              "depth": 0,
+              "key": "--mode",
+              "line": 4,
+              "name": "--mode",
+              "path": [
+                "--mode"
+              ],
+              "source": "row+entry",
+              "summary": {
+                "blank": false,
+                "raw": "Recovery mode."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "closer-after-list-item",
+      "description": "A ::: directly after a list item (a lazy continuation line in CommonMark) ends the list and closes the table; the list renders below the table.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "vh-home",
+          "fields": {},
+          "key": "VH_HOME",
+          "kind": "env",
+          "line": 5,
+          "name": "VH_HOME",
+          "path": [
+            "VH_HOME"
+          ],
+          "summary": "State directory.",
+          "values": {},
+          "table": {
+            "kind": "env"
+          }
+        }
+      ],
+      "markdown": ":::docs-table{kind=\"env\"}\n\n| Variable | Meaning |\n| --- | --- |\n| `VH_HOME` | State directory. |\n\n- Relative paths resolve against the working directory.\n:::\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Variable"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            }
+          ],
+          "keep": [],
+          "kind": "env",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "VH_HOME",
+              "line": 5,
+              "name": "VH_HOME",
+              "path": [
+                "VH_HOME"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "State directory."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "marker-inside-a-cell",
+      "description": "A marker inside a cell (| ::: |) or indented under a list item is still text: nested-directive-marker, and the table is closed at the end of the document.",
+      "diagnostics": [
+        {
+          "code": "nested-directive-marker",
+          "line": 4,
+          "message": "Directive marker \":::\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line."
+        },
+        {
+          "code": "nested-directive-marker",
+          "line": 7,
+          "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line."
+        },
+        {
+          "code": "unclosed-directive",
+          "line": 1,
+          "message": "Auto-closing unclosed layout block: docs-table"
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "entry",
+          "fields": {
+            "b": "x"
+          },
+          "key": ":::",
+          "kind": "entry",
+          "line": 4,
+          "name": ":::",
+          "path": [
+            ":::"
+          ],
+          "values": {
+            "b": "x"
+          },
+          "table": {
+            "kind": "generic"
+          }
+        }
+      ],
+      "markdown": ":::docs-table\n| A | B |\n| - | - |\n| ::: | x |\n\n- item\n  :::\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "b"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [
+            {
+              "field": "name",
+              "text": "A"
+            },
+            {
+              "field": "b",
+              "text": "B"
+            }
+          ],
+          "keep": [],
+          "kind": "generic",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "b": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "x",
+                  "value": "x"
+                }
+              },
+              "depth": 0,
+              "key": ":::",
+              "line": 4,
+              "name": ":::",
+              "path": [
+                ":::"
+              ],
+              "source": "row"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "duplicates",
       "description": "The same name twice is duplicate-entry: both render, joins use the first.",
       "diagnostics": [

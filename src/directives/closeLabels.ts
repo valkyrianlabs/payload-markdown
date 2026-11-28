@@ -8,6 +8,7 @@ import { createSourceIndex, scanDirectiveLineAt, splitParagraphIntoLines } from 
 import { expandDirectivePresetLine, resolveDirectivePresets } from './presets.js'
 import { layoutDirectiveRegistry } from './registry.js'
 import { parseDirectiveSourceTree } from './sourceTree.js'
+import { liftTrappedDirectiveMarkers } from './trappedMarkers.js'
 
 export type DirectiveCloseLabel = {
   from: number
@@ -154,7 +155,7 @@ export function getDirectiveCloseLabels(
   const index = createSourceIndex(markdown)
   const tree = parseDirectiveSourceTree(markdown)
 
-  for (const node of tree.children) {
+  for (const node of liftTrappedDirectiveMarkers(tree, markdown, index, state.presets)) {
     if (node.type === 'paragraph') applyParagraph(state, node, index)
     else if (node.type === 'heading') applyHeading(state, node.depth)
   }

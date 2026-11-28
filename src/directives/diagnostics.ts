@@ -18,6 +18,7 @@ import { expandDirectivePresetLine, resolveDirectivePresets } from './presets.js
 import { layoutDirectiveRegistry } from './registry.js'
 import { parseDirectiveSourceTree } from './sourceTree.js'
 import { getUnknownThemeDiagnostics } from './themeDiagnostics.js'
+import { liftTrappedDirectiveMarkers } from './trappedMarkers.js'
 
 export type { LintMarkdownDirectivesOptions } from './types.js'
 
@@ -317,7 +318,10 @@ export function lintMarkdownDirectives(
 ): DirectiveDiagnostic[] {
   const diagnostics: DirectiveDiagnostic[] = []
   const index = createSourceIndex(markdown)
-  const tree = parseDirectiveSourceTree(markdown)
+  const presets = resolveDirectivePresets(options.directives, layoutDirectiveRegistry.isSupportedDirectiveName)
+  const parsed = parseDirectiveSourceTree(markdown)
+  // The cached parse is shared and must not be mutated: lift into a new root.
+  const tree: Root = { ...parsed, children: liftTrappedDirectiveMarkers(parsed, markdown, index, presets) }
 
   const push: DiagnosticSink = (message, from, to, line, code) =>
     diagnostics.push({ ...(code ? { code } : {}), from, line, message, severity: 'warning', to })
@@ -326,7 +330,7 @@ export function lintMarkdownDirectives(
   const state: LintState = {
     index,
     options,
-    presets: resolveDirectivePresets(options.directives, layoutDirectiveRegistry.isSupportedDirectiveName),
+    presets,
     report(result, fallback) {
       for (const entry of result) {
         if (typeof entry === 'string') {

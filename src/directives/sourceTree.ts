@@ -6,6 +6,11 @@ import { unified } from 'unified'
 
 const markdownParser = unified().use(remarkParse).use(remarkGfm).freeze()
 
+/** One uncached parse with the renderer's front end. */
+export function parseMarkdownSource(markdown: string): Root {
+  return markdownParser.parse(markdown)
+}
+
 let lastSource: string | undefined
 let lastTree: Root | undefined
 

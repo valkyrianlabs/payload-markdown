@@ -45,6 +45,7 @@ export const PARITY_VECTORS: Record<string, string> = {
   gridsInSection: ':::section\n:::2col\n## A\n:::3col\n## B\n:::endsection',
   htmlInLabel: ':::callout[<b>x</b>]\nhi\n:::',
   inlineCodeLedProse: '`:::toc` links to the same IDs.\n\n## Placement',
+  lazyBlockquoteCloser: ':::callout\n> quoted\n:::\nafter',
   lazyListDirective: '- item\n:::callout\nlazy\n:::',
   leafInList: '- ::button[Go]{href="/x"}',
   linkLedProse: '[:::toc](#x) explains it\n\n## A',
@@ -55,6 +56,7 @@ export const PARITY_VECTORS: Record<string, string> = {
   strayCloser: 'text\n\n:::',
   strayEndcol: ':::endcol',
   tableDirective: '| a | b |\n| - | - |\n| :::callout | x |',
+  tableRowCloser: ':::callout\n| a | b |\n| - | - |\n| 1 | 2 |\n:::\nafter',
   tabsDefaultUnicode: ':::tabs{default="日本"}\n:::tab[日本]\na\n:::\n:::tab[中文]\nb\n:::\n:::',
   tabsDefaultUnknown: ':::tabs{default="missing"}\n:::tab[日本]\na\n:::\n:::',
   tabsDuplicateValues: ':::tabs\n:::tab[A]{value="same"}\na\n:::\n:::tab[B]{value="same"}\nb\n:::\n:::',
@@ -127,7 +129,6 @@ describe('CORE-9: editor diagnostics cover renderer warnings', () => {
   it('reports directive markers inside lists, blockquotes, tables and footnotes', async () => {
     const cases: Array<[string, string, string]> = [
       [PARITY_VECTORS.listDirective, ':::callout', 'list item'],
-      [PARITY_VECTORS.lazyListDirective, ':::callout', 'list item'],
       [PARITY_VECTORS.blockquoteDirective, ':::callout', 'blockquote'],
       [PARITY_VECTORS.leafInList, '::button', 'list item'],
       [PARITY_VECTORS.tableDirective, ':::callout', 'table'],
@@ -144,6 +145,18 @@ describe('CORE-9: editor diagnostics cover renderer warnings', () => {
 
       const diagnostic = editor.find((entry) => entry.message === expected)
       expect(markdown.slice(diagnostic?.from, diagnostic?.from === undefined ? 0 : diagnostic.from + 2)).toBe('::')
+    }
+  })
+
+  it('lifts container markers a table row or a lazy list/blockquote line swallowed', async () => {
+    for (const name of ['lazyListDirective', 'lazyBlockquoteCloser', 'tableRowCloser'] as const) {
+      const markdown = PARITY_VECTORS[name]
+      const rendered = await renderMarkdownDocument(markdown)
+
+      expect(rendered.diagnostics, name).toEqual([])
+      expect(lintMarkdownDirectives(markdown), name).toEqual([])
+      expect(rendered.html, name).toContain('data-directive="callout"')
+      expect(rendered.html, name).not.toContain(':::')
     }
   })
 

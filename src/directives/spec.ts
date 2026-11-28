@@ -269,6 +269,7 @@ const CLOSES = {
 
 const CONSTRAINTS = [
   'Directive markers are recognised only at the start of a line of a top-level paragraph. Markers inside lists, blockquotes, tables or footnotes render as text and are reported.',
+  'Exception: a source line that starts at column 0 with a valid container marker (:::, :::name…, :::endcol, :::end, :::endsection, or a preset) and that Markdown would read as a body row of a top-level table, or as a lazy continuation line of a paragraph in a top-level list or blockquote, ends that table, list or blockquote and is a directive line; the rest of the document is read as if a blank line preceded it. A marker inside a cell (| ::: |), indented under a list item, after > in a blockquote, or in code is unchanged.',
   'The marker must start the source line as plain text: inline code, emphasis, links, a backslash escape (\\:::) or a character reference never open a directive.',
   'Container syntax is :::name[label]{attributes}; leaf syntax is ::name[label]{attributes} on its own line.',
   'Attributes are written inside {…} as key="value", key=value, bare boolean keys, #id or .class; the block may span lines until the closing }.',

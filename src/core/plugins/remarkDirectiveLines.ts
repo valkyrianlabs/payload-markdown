@@ -16,6 +16,7 @@ import {
 } from '../../directives/lineScanner.js'
 import { expandDirectivePresetLine, getDirectivePresetWarnings, resolveDirectivePresets } from '../../directives/presets.js'
 import { layoutDirectiveRegistry } from '../../directives/registry.js'
+import { liftTrappedDirectiveMarkers } from '../../directives/trappedMarkers.js'
 import { placeAt, reportDiagnostic } from '../diagnostics.js'
 
 type PlacedWarning = {
@@ -198,6 +199,9 @@ function splitParagraph(node: Paragraph, context: SplitContext): SplitResult {
  * directive nodes built by the definition's `leaf.build`. Detection is
  * source-based (see lineScanner).
  *
+ * Container markers that a table row or a lazy list/blockquote line
+ * swallowed are lifted back to the top level first (trappedMarkers).
+ *
  * Warnings keep the historical order: container-line diagnostics, then each
  * leaf directive's diagnostics in registry order (unknown leaf names with the
  * first leaf directive, `button`), followed by markers found inside lists,
@@ -207,10 +211,15 @@ export const remarkDirectiveLines: Plugin<[MarkdownRenderConfig?], Root> = (
   config: MarkdownRenderConfig = {},
 ) => {
   return (tree, file) => {
-    const index = createSourceIndex(String(file.value ?? ''))
+    const source = String(file.value ?? '')
+    const index = createSourceIndex(source)
     const warnings = createWarningBuckets()
-    const nestedMarkers = findNestedDirectiveMarkers(tree, index)
     const presets = resolveDirectivePresets(config.directives, layoutDirectiveRegistry.isSupportedDirectiveName)
+
+    // Markers a table row or a lazy list/blockquote line swallowed end that block (see trappedMarkers).
+    tree.children = liftTrappedDirectiveMarkers(tree, source, index, presets)
+
+    const nestedMarkers = findNestedDirectiveMarkers(tree, index)
     const children: RootContent[] = []
     const input = tree.children
 
