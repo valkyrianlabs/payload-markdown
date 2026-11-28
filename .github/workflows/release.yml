@@ -231,11 +231,16 @@ jobs:
     permissions:
       contents: write
     steps:
+      # vlr finalize pushes to main with the credentials this checkout persists, and the
+      # ruleset on main rejects the default GITHUB_TOKEN (GitHub Actions cannot be a bypass
+      # actor): RELEASE_FINALIZE_TOKEN is the org secret of a bypass actor. Publication is
+      # already complete when this runs; re-run only this job after fixing permissions.
       - name: Checkout the release tag
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.RELEASE_REF }}
           fetch-depth: 0
+          token: ${{ secrets.RELEASE_FINALIZE_TOKEN || github.token }}
 
       - name: Download release artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
