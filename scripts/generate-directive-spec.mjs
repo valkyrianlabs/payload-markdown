@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * Writes the generated directive spec (run after the TypeScript build):
+ * Writes the generated directive spec and the docs-table vectors (run after
+ * the TypeScript build):
  *
- *   node scripts/generate-directive-spec.mjs            -> dist/directive-spec.json
- *   node scripts/generate-directive-spec.mjs --skills   -> also the skill reference copies
+ *   node scripts/generate-directive-spec.mjs            -> dist/directive-spec.json, dist/docs-table-vectors.json
+ *   node scripts/generate-directive-spec.mjs --skills   -> also the skill reference copies of the spec
  *
  * The skill copies are committed; dev/spec.int.spec.ts fails when they are
  * stale (regenerate with `pnpm generate:spec`).
@@ -22,17 +23,23 @@ const SKILL_SPEC_PATHS = [
   'skills/payload-markdown/codex/reference/directive-spec.json',
 ]
 
+const { buildDocsTableVectors } = await import(
+  pathToFileURL(path.join(root, 'dist/directives/docs/vectors.js')).href
+)
+
 const json = `${JSON.stringify(getDirectiveSpec(), null, 2)}\n`
+const vectors = `${JSON.stringify(await buildDocsTableVectors(), null, 2)}\n`
 const targets = [
-  'dist/directive-spec.json',
-  ...(process.argv.includes('--skills') ? SKILL_SPEC_PATHS : []),
+  ['dist/directive-spec.json', json],
+  ['dist/docs-table-vectors.json', vectors],
+  ...(process.argv.includes('--skills') ? SKILL_SPEC_PATHS.map((target) => [target, json]) : []),
 ]
 
-for (const target of targets) {
+for (const [target, content] of targets) {
   const file = path.join(root, target)
 
-  if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === json) continue
+  if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === content) continue
 
-  fs.writeFileSync(file, json)
+  fs.writeFileSync(file, content)
   console.log(`wrote ${target}`)
 }

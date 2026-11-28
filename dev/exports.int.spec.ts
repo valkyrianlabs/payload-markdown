@@ -15,6 +15,7 @@ describe('package exports', () => {
         './advanced',
         './client',
         './directive-spec.json',
+        './docs-table-vectors.json',
         './render',
         './server',
         './styles.css',
@@ -42,6 +43,23 @@ describe('package exports', () => {
     expect(field.admin?.components?.Field).toBe(
       '@valkyrianlabs/payload-markdown/server#PayloadMarkdownField',
     )
+  })
+
+  it('exports every default theme group from the root, the reference-table ones included', async () => {
+    const root = await import('../src/index')
+    const themes = await import('../src/directives/themes')
+
+    for (const group of Object.keys(themes.DEFAULT_DIRECTIVE_THEMES)) {
+      const name = `DEFAULT_${group.replace(/([a-z])([A-Z])/g, '$1_$2').toUpperCase()}_THEMES`
+
+      expect({ name, exported: (root as Record<string, unknown>)[name] }).toEqual({
+        name,
+        exported: themes.DEFAULT_DIRECTIVE_THEMES[group as keyof typeof themes.DEFAULT_DIRECTIVE_THEMES],
+      })
+    }
+
+    expect(root.DEFAULT_DOCS_TABLE_THEMES.map((theme) => theme.name)).toEqual(['default', 'panel', 'muted', 'glass', 'plain'])
+    expect(root.DEFAULT_ENTRY_THEMES.map((theme) => theme.name)).toEqual(['default', 'muted', 'glass', 'plain'])
   })
 
   // Runs against the built package (`pnpm build` first); CI builds before testing.

@@ -12,6 +12,133 @@
           "column": 1
         }
       ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "details-attributes-label",
+          "fields": {
+            "type": "`text`",
+            "default": "`Details`"
+          },
+          "key": "[Label]",
+          "kind": "option",
+          "line": 30,
+          "name": "[Label]",
+          "path": [
+            "[Label]"
+          ],
+          "summary": "Summary text, preferred for new Markdown.",
+          "values": {
+            "type": "text",
+            "default": "Details"
+          },
+          "table": {
+            "caption": "details attributes",
+            "id": "details-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "details-attributes-title",
+          "fields": {
+            "type": "`text`",
+            "default": "`Details`"
+          },
+          "key": "title",
+          "kind": "option",
+          "line": 31,
+          "name": "title",
+          "path": [
+            "title"
+          ],
+          "summary": "Summary text retained for existing Markdown.",
+          "values": {
+            "type": "text",
+            "default": "Details"
+          },
+          "table": {
+            "caption": "details attributes",
+            "id": "details-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "details-attributes-open",
+          "fields": {
+            "type": "`boolean`",
+            "default": "`false`"
+          },
+          "key": "open",
+          "kind": "option",
+          "line": 32,
+          "name": "open",
+          "path": [
+            "open"
+          ],
+          "summary": "Use `open=\"true\"` to render initially open.",
+          "values": {
+            "type": "boolean",
+            "default": "false"
+          },
+          "table": {
+            "caption": "details attributes",
+            "id": "details-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "details-attributes-theme",
+          "fields": {
+            "type": "`string`",
+            "default": "`default`"
+          },
+          "key": "theme",
+          "kind": "option",
+          "line": 33,
+          "name": "theme",
+          "path": [
+            "theme"
+          ],
+          "summary": "Details theme name.",
+          "values": {
+            "type": "string",
+            "default": "default"
+          },
+          "table": {
+            "caption": "details attributes",
+            "id": "details-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "details-attributes-palette",
+          "fields": {
+            "type": "`palette`",
+            "default": ""
+          },
+          "key": "palette",
+          "kind": "option",
+          "line": 34,
+          "name": "palette",
+          "path": [
+            "palette"
+          ],
+          "summary": "Colour palette for the surface, border and links (see [Palettes](/configuration/palettes)).",
+          "values": {
+            "type": "palette",
+            "default": ""
+          },
+          "table": {
+            "caption": "details attributes",
+            "id": "details-attributes",
+            "kind": "options"
+          }
+        }
+      ],
       "errors": [],
       "headings": [
         {
@@ -51,7 +178,7 @@
           "url": "/configuration/palettes"
         }
       ],
-      "text": "title: Details\nnavTitle: Details\ndescription: Use native disclosure blocks for optional or advanced content.\norder: 220\nstatus: published\ntags:\n\ndirectives\n\ndetails\n\nDetails\n\nUse :::details for optional or advanced content. It renders native <details> and <summary> markup.\n\n:::details[Advanced notes]{\n  theme=\"glass\"\n  open=\"true\"\n}\nThese steps are only needed when running from source.\n:::\n\nAttributes\n\n[Label]: summary text, preferred for new Markdown\n\ntitle: summary text retained for existing Markdown\n\nopen: use open=\"true\" to render initially open\n\ntheme: details theme name\n\npalette: colour palette for the surface, border and links (see Palettes)\n\nDefaults:\n\ntitle=\"Details\"\n\ntheme=\"default\"\n\nNative Behavior\n\nThe directive uses browser-native disclosure behavior. It does not require client-side hydration.\n\nMarkdown Content\n\n:::details[Install from source]\n1. Clone the repository.\n2. Install dependencies.\n3. Run:\n\n```bash\npnpm build\n```\n:::\n\nGood Uses\n\nmigration notes that only apply to older versions\n\nadvanced configuration branches\n\nlong generated examples\n\ncaveats that should be available without interrupting a quick-start flow\n\nThemes\n\nBuilt-in details themes:\n\ndefault\n\nmuted\n\nglass",
+      "text": "title: Details\nnavTitle: Details\ndescription: Use native disclosure blocks for optional or advanced content.\norder: 220\nstatus: published\ntags:\n\ndirectives\n\ndetails\n\nDetails\n\nUse :::details for optional or advanced content. It renders native <details> and <summary> markup.\n\n:::details[Advanced notes]{\n  theme=\"glass\"\n  open=\"true\"\n}\nThese steps are only needed when running from source.\n:::\n\nAttributes\n\ndetails attributes\n\nAttribute\tType\tDefault\tSummary\n\n[Label]\ttext\tDetails\tSummary text, preferred for new Markdown.\n\ntitle\ttext\tDetails\tSummary text retained for existing Markdown.\n\nopen\tboolean\tfalse\tUse open=\"true\" to render initially open.\n\ntheme\tstring\tdefault\tDetails theme name.\n\npalette\tpalette\t\tColour palette for the surface, border and links (see Palettes).\n\nNative Behavior\n\nThe directive uses browser-native disclosure behavior. It does not require client-side hydration.\n\nMarkdown Content\n\n:::details[Install from source]\n1. Clone the repository.\n2. Install dependencies.\n3. Run:\n\n```bash\npnpm build\n```\n:::\n\nGood Uses\n\nmigration notes that only apply to older versions\n\nadvanced configuration branches\n\nlong generated examples\n\ncaveats that should be available without interrupting a quick-start flow\n\nThemes\n\nBuilt-in details themes:\n\ndefault\n\nmuted\n\nglass",
       "warnings": [
         "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
       ]

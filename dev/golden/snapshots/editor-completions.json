@@ -466,6 +466,170 @@
         "detail": ":::tab attribute",
         "label": "value"
       }
+    ],
+    "docs-table": [
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "kind"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "layout"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "columns"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "tree"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "expand"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "filter"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "stack"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "details"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "dense"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "striped"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "id"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "from"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "keep"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "omit"
+      },
+      {
+        "type": "property",
+        "detail": ":::docs-table attribute",
+        "label": "complete"
+      }
+    ],
+    "entry": [
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "fact"
+      },
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "id"
+      },
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "kind"
+      },
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "open"
+      },
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "summary"
+      },
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "type"
+      },
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "default"
+      },
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "required"
+      },
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "since"
+      },
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "deprecated"
+      },
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "aliases"
+      },
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "args"
+      },
+      {
+        "type": "property",
+        "detail": ":::entry attribute",
+        "label": "shipped"
+      }
     ]
   },
   "directives": [
@@ -584,11 +748,36 @@
       "detail": "Tabs directive",
       "info": "Single tab panel. Usually nested inside :::tabs.",
       "label": ":::tab"
+    },
+    {
+      "type": "keyword",
+      "detail": "Reference table",
+      "info": "Reference table: rows from a wrapped pipe table and/or :::entry blocks (joined by name), typed fields, row anchors, and table, tree or list layout. ::docs-table directly above a pipe table is the one-line form.",
+      "label": ":::docs-table"
+    },
+    {
+      "type": "keyword",
+      "detail": "Reference table (one-line form above a pipe table)",
+      "info": "Reference table: rows from a wrapped pipe table and/or :::entry blocks (joined by name), typed fields, row anchors, and table, tree or list layout. ::docs-table directly above a pipe table is the one-line form.",
+      "label": "::docs-table"
+    },
+    {
+      "type": "keyword",
+      "detail": "Reference tree from entry blocks",
+      "info": "Reference table: rows from a wrapped pipe table and/or :::entry blocks (joined by name), typed fields, row anchors, and table, tree or list layout. ::docs-table directly above a pipe table is the one-line form.",
+      "label": ":::docs-table (entries)"
+    },
+    {
+      "type": "keyword",
+      "detail": "Reference entry",
+      "info": "One documented thing (a command, option, config key, endpoint, …): a row inside :::docs-table (nested entries are child rows), or a reference block of its own. Attributes other than kind, fact, id, open, theme and palette are fields.",
+      "label": ":::entry"
     }
   ],
   "leafDirectiveNames": [
     "button",
-    "badge"
+    "badge",
+    "docs-table"
   ],
   "values": {
     "section": {
@@ -3100,6 +3289,789 @@
         "default": []
       },
       "value": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "docs-table": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "docsTable theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "docsTable theme",
+            "label": "panel"
+          },
+          {
+            "type": "constant",
+            "detail": "docsTable theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "docsTable theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "docsTable theme",
+            "label": "plain"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "docsTable theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "docsTable theme",
+            "label": "panel"
+          },
+          {
+            "type": "constant",
+            "detail": "docsTable theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "docsTable theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "docsTable theme",
+            "label": "plain"
+          }
+        ]
+      },
+      "kind": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "commands"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "env"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "errors"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "exit-codes"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "fields"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "generic"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "matrix"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "options"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "params"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "paths"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "problems"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "returns"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "terms"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "permissions"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "commands"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "env"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "errors"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "exit-codes"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "fields"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "generic"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "matrix"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "options"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "params"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "paths"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "problems"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "returns"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "terms"
+          }
+        ]
+      },
+      "layout": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::docs-table layout",
+            "label": "table"
+          },
+          {
+            "type": "constant",
+            "detail": ":::docs-table layout",
+            "label": "tree"
+          },
+          {
+            "type": "constant",
+            "detail": ":::docs-table layout",
+            "label": "list"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::docs-table layout",
+            "label": "table"
+          },
+          {
+            "type": "constant",
+            "detail": ":::docs-table layout",
+            "label": "tree"
+          },
+          {
+            "type": "constant",
+            "detail": ":::docs-table layout",
+            "label": "list"
+          }
+        ]
+      },
+      "columns": {
+        "configured": [],
+        "default": []
+      },
+      "tree": {
+        "configured": [],
+        "default": []
+      },
+      "expand": {
+        "configured": [],
+        "default": []
+      },
+      "filter": {
+        "configured": [],
+        "default": []
+      },
+      "stack": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::docs-table stack",
+            "label": "auto"
+          },
+          {
+            "type": "constant",
+            "detail": ":::docs-table stack",
+            "label": "never"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::docs-table stack",
+            "label": "auto"
+          },
+          {
+            "type": "constant",
+            "detail": ":::docs-table stack",
+            "label": "never"
+          }
+        ]
+      },
+      "details": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::docs-table details",
+            "label": "closed"
+          },
+          {
+            "type": "constant",
+            "detail": ":::docs-table details",
+            "label": "open"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::docs-table details",
+            "label": "closed"
+          },
+          {
+            "type": "constant",
+            "detail": ":::docs-table details",
+            "label": "open"
+          }
+        ]
+      },
+      "dense": {
+        "configured": [],
+        "default": []
+      },
+      "striped": {
+        "configured": [],
+        "default": []
+      },
+      "id": {
+        "configured": [],
+        "default": []
+      },
+      "from": {
+        "configured": [],
+        "default": []
+      },
+      "keep": {
+        "configured": [],
+        "default": []
+      },
+      "omit": {
+        "configured": [],
+        "default": []
+      },
+      "complete": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "entry": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "entry theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "entry theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "entry theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "entry theme",
+            "label": "plain"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "entry theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "entry theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "entry theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "entry theme",
+            "label": "plain"
+          }
+        ]
+      },
+      "fact": {
+        "configured": [],
+        "default": []
+      },
+      "id": {
+        "configured": [],
+        "default": []
+      },
+      "kind": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "commands"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "env"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "errors"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "exit-codes"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "fields"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "generic"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "matrix"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "options"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "params"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "paths"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "problems"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "returns"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "terms"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "permissions"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "command"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "error"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "exit-code"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "field"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "entry"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "row"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "option"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "param"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "path"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "problem"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "return"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "term"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "permission"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "commands"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "env"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "errors"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "exit-codes"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "fields"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "generic"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "matrix"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "options"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "params"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "paths"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "problems"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "returns"
+          },
+          {
+            "type": "constant",
+            "detail": "docs-table kind",
+            "label": "terms"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "command"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "error"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "exit-code"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "field"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "entry"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "row"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "option"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "param"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "path"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "problem"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "return"
+          },
+          {
+            "type": "constant",
+            "detail": "entry kind",
+            "label": "term"
+          }
+        ]
+      },
+      "open": {
+        "configured": [],
+        "default": []
+      },
+      "summary": {
+        "configured": [],
+        "default": []
+      },
+      "type": {
+        "configured": [],
+        "default": []
+      },
+      "default": {
+        "configured": [],
+        "default": []
+      },
+      "required": {
+        "configured": [],
+        "default": []
+      },
+      "since": {
+        "configured": [],
+        "default": []
+      },
+      "deprecated": {
+        "configured": [],
+        "default": []
+      },
+      "aliases": {
+        "configured": [],
+        "default": []
+      },
+      "args": {
+        "configured": [],
+        "default": []
+      },
+      "shipped": {
         "configured": [],
         "default": []
       }

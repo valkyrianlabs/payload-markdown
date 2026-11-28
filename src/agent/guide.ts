@@ -101,6 +101,35 @@ export const MARKDOWN_GUIDE_EXAMPLES: Array<{ markdown: string; title: string }>
     ].join('\n'),
     title: 'Palettes (icons take palette=<name> per entry: icon="@pack/a palette=x, @pack/b palette=y")',
   },
+  {
+    markdown: [
+      '::docs-table[orbit push]{kind="options"}',
+      '| Option | Type | Default | Summary |',
+      '| --- | --- | --- | --- |',
+      '| `--format` | `table\\|json` | `table` | Output format. |',
+      '| `--dry-run` | `flag` | | Print what would be sent. |',
+    ].join('\n'),
+    title: 'Reference table (one line above a pipe table; kinds: options, params, fields, commands, env, paths, errors, exit-codes, returns, matrix, problems, terms)',
+  },
+  {
+    markdown: [
+      ':::docs-table[orbit commands]{kind="commands"}',
+      '',
+      ':::entry[remote add]{args="<name> <url>"}',
+      'Add a remote and fetch its index.',
+      '',
+      ':::entry[--mirror]{type="flag" since="2.1"}',
+      'Make this replica an exact copy of the remote.',
+      '',
+      'Files that exist only here are deleted on the next sync.',
+      ':::',
+      '',
+      ':::',
+      '',
+      ':::',
+    ].join('\n'),
+    title: 'Reference entries (first paragraph is the summary, the rest the detail; nested entries are child rows)',
+  },
 ]
 
 const WORKFLOW = `## Workflow

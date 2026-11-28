@@ -122,6 +122,10 @@ export type MarkdownDirectiveThemes = {
   cell?: MarkdownDirectiveThemeGroup
   columns?: MarkdownDirectiveThemeGroup
   details?: MarkdownDirectiveThemeGroup
+  /** `:::docs-table` wrappers. */
+  docsTable?: MarkdownDirectiveThemeGroup
+  /** Standalone `:::entry` blocks and the entries of `layout="list"` tables. */
+  entry?: MarkdownDirectiveThemeGroup
   section?: MarkdownDirectiveThemeGroup
   steps?: MarkdownDirectiveThemeGroup
   tab?: MarkdownDirectiveThemeGroup
@@ -317,8 +321,79 @@ export type MarkdownConfig = {
   wrapperClassName?: string
 }
 
+/** How a reference field's value renders (see `MarkdownDocsKindField`). */
+export type MarkdownDocsFieldRender = 'badge' | 'boolean' | 'code' | 'markdown' | 'type'
+
+/** One field of a reference-table kind. */
+export type MarkdownDocsKindField = {
+  /** Table header texts that map to this field, compared case-insensitively. */
+  aliases?: string[]
+  /** Shown after the name (for example `args`) when the field is not a column. */
+  inline?: boolean
+  /** Column header and labelled-line label (default: the key, capitalised). */
+  label?: string
+  /** Free text that `pmdocs facts check` never compares (summaries, notes). */
+  prose?: boolean
+  /**
+   * `code`, `type` (chips; enums split on `|`), `badge` (beside the name),
+   * `boolean` (yes/no marks; beside the name when true), or `markdown`.
+   */
+  render?: MarkdownDocsFieldRender
+}
+
+/**
+ * A reference-table kind (`:::docs-table{kind="…"}`): data only. Fields left
+ * out inherit from the kind it extends (built-in kinds extend `generic`).
+ */
+export type MarkdownDocsKind = {
+  /** Default columns of an entries-only table (field keys; `name` comes first). */
+  columns?: string[]
+  /** One-sentence description for editors, agents and the spec. */
+  description?: string
+  /** Values that mean "no value" in a cell, besides a blank cell (for fact checks). */
+  empty?: string[]
+  /** Kind of each row (`data-kind`), e.g. `option`. */
+  entry?: string
+  /** Row kinds chosen by name: the first rule whose `prefix` the name starts with wins (`{ kind: 'option', prefix: '-' }`). */
+  entryKinds?: Array<{ kind: string; prefix: string }>
+  /** Kind whose definition this one starts from (default `generic`). */
+  extends?: string
+  /** Fields by key, merged over the inherited ones. */
+  fields?: Record<string, MarkdownDocsKindField>
+  /** Default `layout`. */
+  layout?: 'list' | 'table' | 'tree'
+  /** Default `tree` separator. */
+  tree?: string
+}
+
+/** Reference documentation (`docs-table`, `entry`). */
+export type MarkdownDocsConfig = {
+  /** Kinds to add, or to change field by field (a built-in name changes that kind). */
+  kinds?: Record<string, MarkdownDocsKind>
+}
+
+/** A short directive name: `:::flags` reads as `:::docs-table{kind="options"}`. */
+export type MarkdownDirectivePreset = {
+  /** Attributes the preset adds; attributes written on the directive win. */
+  attributes?: Record<string, boolean | string>
+  /** The directive it stands for (any built-in directive). */
+  use: string
+}
+
+export type MarkdownDirectivesConfig = {
+  /**
+   * Short names, valid wherever the base directive is (renderer, editor,
+   * linter). A name that is already a directive is ignored.
+   */
+  presets?: Record<string, MarkdownDirectivePreset>
+}
+
 export type MarkdownRenderConfig = {
   code?: MarkdownCodeConfig
+  /** Short directive names (`presets`). */
+  directives?: MarkdownDirectivesConfig
+  /** Reference-documentation settings: `kinds` for `docs-table`. */
+  docs?: MarkdownDocsConfig
   icons?: PayloadMarkdownIconsConfig
   /** Named colour palettes for `palette` / `iconPalette` and icon entries. */
   palettes?: MarkdownPalettes

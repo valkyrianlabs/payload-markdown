@@ -1,0 +1,1515 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 1474,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 32,
+        "to": 1474
+      },
+      {
+        "from": 1628,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 37,
+        "to": 1628
+      },
+      {
+        "from": 1633,
+        "kind": "widget",
+        "label": "enddocs-table",
+        "line": 39,
+        "to": 1633
+      },
+      {
+        "from": 2670,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 70,
+        "to": 2670
+      },
+      {
+        "from": 2761,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 74,
+        "to": 2761
+      },
+      {
+        "from": 2766,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 76,
+        "to": 2766
+      },
+      {
+        "from": 2967,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 83,
+        "to": 2967
+      },
+      {
+        "from": 2972,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 85,
+        "to": 2972
+      },
+      {
+        "from": 2977,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 87,
+        "to": 2977
+      },
+      {
+        "from": 3135,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 94,
+        "to": 3135
+      },
+      {
+        "from": 3140,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 96,
+        "to": 3140
+      },
+      {
+        "from": 3145,
+        "kind": "widget",
+        "label": "enddocs-table",
+        "line": 98,
+        "to": 3145
+      },
+      {
+        "from": 4418,
+        "kind": "widget",
+        "label": "enddocs-table",
+        "line": 130,
+        "to": 4418
+      },
+      {
+        "from": 4973,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 148,
+        "to": 4973
+      },
+      {
+        "from": 5349,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 161,
+        "to": 5349
+      },
+      {
+        "from": 5657,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 169,
+        "to": 5657
+      },
+      {
+        "from": 5662,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 171,
+        "to": 5662
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "configuration-sync",
+          "fields": {},
+          "key": "sync",
+          "kind": "field",
+          "name": "sync",
+          "path": [
+            "sync"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Configuration",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-sync-interval",
+          "fields": {
+            "type": "`duration`",
+            "default": "`30s`"
+          },
+          "key": "sync.interval",
+          "kind": "field",
+          "line": 16,
+          "name": "sync.interval",
+          "path": [
+            "sync",
+            "interval"
+          ],
+          "summary": "How often a remote is polled when it cannot push changes.",
+          "values": {
+            "type": "duration",
+            "default": "30s"
+          },
+          "parent": "configuration-sync",
+          "table": {
+            "caption": "Configuration",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-sync-batch",
+          "fields": {},
+          "key": "sync.batch",
+          "kind": "field",
+          "name": "sync.batch",
+          "path": [
+            "sync",
+            "batch"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "configuration-sync",
+          "table": {
+            "caption": "Configuration",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "configuration-sync-batch-max-files",
+          "fields": {
+            "type": "`integer`",
+            "default": "`512`"
+          },
+          "key": "sync.batch.max_files",
+          "kind": "field",
+          "line": 17,
+          "name": "sync.batch.max_files",
+          "path": [
+            "sync",
+            "batch",
+            "max_files"
+          ],
+          "summary": "Most files sent in one batch.",
+          "values": {
+            "type": "integer",
+            "default": "512"
+          },
+          "parent": "configuration-sync-batch",
+          "table": {
+            "caption": "Configuration",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "configuration-sync-batch-max-bytes",
+          "fields": {
+            "type": "`size`",
+            "default": "`64 MiB`"
+          },
+          "key": "sync.batch.max_bytes",
+          "kind": "field",
+          "line": 18,
+          "name": "sync.batch.max_bytes",
+          "path": [
+            "sync",
+            "batch",
+            "max_bytes"
+          ],
+          "summary": "Largest batch, whichever limit is hit first.",
+          "values": {
+            "type": "size",
+            "default": "64 MiB"
+          },
+          "parent": "configuration-sync-batch",
+          "table": {
+            "caption": "Configuration",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-sync-conflicts",
+          "fields": {},
+          "key": "sync.conflicts",
+          "kind": "field",
+          "name": "sync.conflicts",
+          "path": [
+            "sync",
+            "conflicts"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "configuration-sync",
+          "table": {
+            "caption": "Configuration",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "configuration-sync-conflicts-strategy",
+          "fields": {
+            "type": "`newest\\|keep-both\\|ask`",
+            "default": "`keep-both`",
+            "since": "2.3"
+          },
+          "key": "sync.conflicts.strategy",
+          "kind": "field",
+          "line": 19,
+          "name": "sync.conflicts.strategy",
+          "path": [
+            "sync",
+            "conflicts",
+            "strategy"
+          ],
+          "summary": "What happens when both sides changed a file.",
+          "values": {
+            "type": "newest|keep-both|ask",
+            "default": "keep-both",
+            "since": "2.3"
+          },
+          "parent": "configuration-sync-conflicts",
+          "table": {
+            "caption": "Configuration",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "configuration-sync-conflicts-suffix",
+          "fields": {
+            "type": "`string`",
+            "default": "`.conflict`"
+          },
+          "key": "sync.conflicts.suffix",
+          "kind": "field",
+          "line": 20,
+          "name": "sync.conflicts.suffix",
+          "path": [
+            "sync",
+            "conflicts",
+            "suffix"
+          ],
+          "summary": "Added to the losing copy under `keep-both`.",
+          "values": {
+            "type": "string",
+            "default": ".conflict"
+          },
+          "parent": "configuration-sync-conflicts",
+          "table": {
+            "caption": "Configuration",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "configuration-storage",
+          "fields": {},
+          "key": "storage",
+          "kind": "field",
+          "name": "storage",
+          "path": [
+            "storage"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Configuration",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-storage-path",
+          "fields": {
+            "type": "`path`",
+            "default": "`~/.orbit`"
+          },
+          "key": "storage.path",
+          "kind": "field",
+          "line": 21,
+          "name": "storage.path",
+          "path": [
+            "storage",
+            "path"
+          ],
+          "summary": "Where the index and the journal are kept.",
+          "values": {
+            "type": "path",
+            "default": "~/.orbit"
+          },
+          "parent": "configuration-storage",
+          "table": {
+            "caption": "Configuration",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-storage-journal",
+          "fields": {},
+          "key": "storage.journal",
+          "kind": "field",
+          "name": "storage.journal",
+          "path": [
+            "storage",
+            "journal"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "configuration-storage",
+          "table": {
+            "caption": "Configuration",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "configuration-storage-journal-fsync",
+          "fields": {
+            "type": "`always\\|batch\\|never`",
+            "default": "`batch`"
+          },
+          "key": "storage.journal.fsync",
+          "kind": "field",
+          "line": 22,
+          "name": "storage.journal.fsync",
+          "path": [
+            "storage",
+            "journal",
+            "fsync"
+          ],
+          "summary": "When journal writes reach the disk.",
+          "values": {
+            "type": "always|batch|never",
+            "default": "batch"
+          },
+          "parent": "configuration-storage-journal",
+          "table": {
+            "caption": "Configuration",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "configuration-log",
+          "fields": {},
+          "key": "log",
+          "kind": "field",
+          "name": "log",
+          "path": [
+            "log"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Configuration",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-log-level",
+          "fields": {
+            "type": "`error\\|warn\\|info\\|debug`",
+            "default": "`info`"
+          },
+          "key": "log.level",
+          "kind": "field",
+          "line": 23,
+          "name": "log.level",
+          "path": [
+            "log",
+            "level"
+          ],
+          "summary": "Verbosity of the daemon log.",
+          "values": {
+            "type": "error|warn|info|debug",
+            "default": "info"
+          },
+          "parent": "configuration-log",
+          "table": {
+            "caption": "Configuration",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-push-remote",
+          "fields": {
+            "type": "`string`",
+            "default": "`origin`"
+          },
+          "key": "--remote",
+          "kind": "option",
+          "line": 46,
+          "name": "--remote",
+          "path": [
+            "--remote"
+          ],
+          "summary": "Remote to push to.",
+          "values": {
+            "type": "string",
+            "default": "origin"
+          },
+          "table": {
+            "caption": "orbit push",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-push-format",
+          "fields": {
+            "type": "`table\\|json\\|yaml`",
+            "default": "`table`"
+          },
+          "key": "--format",
+          "kind": "option",
+          "line": 47,
+          "name": "--format",
+          "path": [
+            "--format"
+          ],
+          "summary": "Output format of the summary.",
+          "values": {
+            "type": "table|json|yaml",
+            "default": "table"
+          },
+          "table": {
+            "caption": "orbit push",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-push-dry-run",
+          "fields": {
+            "type": "`flag`",
+            "default": ""
+          },
+          "key": "--dry-run",
+          "kind": "option",
+          "line": 48,
+          "name": "--dry-run",
+          "path": [
+            "--dry-run"
+          ],
+          "summary": "Print what would be sent without sending it.",
+          "values": {
+            "type": "flag",
+            "default": ""
+          },
+          "table": {
+            "caption": "orbit push",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-push-parallel",
+          "fields": {
+            "type": "`integer`",
+            "default": "`4`"
+          },
+          "key": "--parallel",
+          "kind": "option",
+          "line": 49,
+          "name": "--parallel",
+          "path": [
+            "--parallel"
+          ],
+          "summary": "Concurrent uploads, 1 to 32.",
+          "values": {
+            "type": "integer",
+            "default": "4"
+          },
+          "table": {
+            "caption": "orbit push",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-push-force-overwrite",
+          "fields": {
+            "type": "`flag`",
+            "default": ""
+          },
+          "key": "--force-overwrite",
+          "kind": "option",
+          "line": 50,
+          "name": "--force-overwrite",
+          "path": [
+            "--force-overwrite"
+          ],
+          "summary": "Replace remote files that changed since the last sync.",
+          "values": {
+            "type": "flag",
+            "default": ""
+          },
+          "table": {
+            "caption": "orbit push",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-commands-remote",
+          "fields": {},
+          "key": "remote",
+          "kind": "command",
+          "line": 59,
+          "name": "remote",
+          "path": [
+            "remote"
+          ],
+          "summary": "Manage the remotes this replica syncs with.",
+          "values": {},
+          "table": {
+            "caption": "orbit commands",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "orbit-commands-remote-add",
+          "fields": {
+            "args": "<name> <url>"
+          },
+          "key": "remote add",
+          "kind": "command",
+          "line": 62,
+          "name": "add",
+          "path": [
+            "remote",
+            "add"
+          ],
+          "summary": "Add a remote and fetch its index.",
+          "values": {
+            "args": "<name> <url>"
+          },
+          "parent": "orbit-commands-remote",
+          "table": {
+            "caption": "orbit commands",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "orbit-commands-remote-add-mirror",
+          "fields": {
+            "type": "flag",
+            "since": "2.1"
+          },
+          "key": "remote add --mirror",
+          "kind": "option",
+          "line": 65,
+          "name": "--mirror",
+          "path": [
+            "remote",
+            "add",
+            "--mirror"
+          ],
+          "summary": "Make this replica an exact copy of the remote.",
+          "values": {
+            "type": "flag",
+            "since": "2.1"
+          },
+          "parent": "orbit-commands-remote-add",
+          "table": {
+            "caption": "orbit commands",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "orbit-commands-remote-add-key",
+          "fields": {
+            "type": "path",
+            "required": "true"
+          },
+          "key": "remote add --key",
+          "kind": "option",
+          "line": 72,
+          "name": "--key",
+          "path": [
+            "remote",
+            "add",
+            "--key"
+          ],
+          "summary": "Private key used to authenticate to the remote.",
+          "values": {
+            "type": "path",
+            "required": "true"
+          },
+          "parent": "orbit-commands-remote-add",
+          "table": {
+            "caption": "orbit commands",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "orbit-commands-remote-remove",
+          "fields": {
+            "args": "<name>"
+          },
+          "key": "remote remove",
+          "kind": "command",
+          "line": 78,
+          "name": "remove",
+          "path": [
+            "remote",
+            "remove"
+          ],
+          "summary": "Stop syncing with a remote. Local files are kept.",
+          "values": {
+            "args": "<name>"
+          },
+          "parent": "orbit-commands-remote",
+          "table": {
+            "caption": "orbit commands",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "orbit-commands-remote-remove-purge",
+          "fields": {
+            "type": "flag",
+            "deprecated": "2.4"
+          },
+          "key": "remote remove --purge",
+          "kind": "option",
+          "line": 81,
+          "name": "--purge",
+          "path": [
+            "remote",
+            "remove",
+            "--purge"
+          ],
+          "summary": "Also delete the remote's cached index. Superseded by `orbit gc`.",
+          "values": {
+            "type": "flag",
+            "deprecated": "2.4"
+          },
+          "parent": "orbit-commands-remote-remove",
+          "table": {
+            "caption": "orbit commands",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-commands-status",
+          "fields": {
+            "args": "[<path>…]"
+          },
+          "key": "status",
+          "kind": "command",
+          "line": 89,
+          "name": "status",
+          "path": [
+            "status"
+          ],
+          "summary": "Show pending changes and the state of each remote.",
+          "values": {
+            "args": "[<path>…]"
+          },
+          "table": {
+            "caption": "orbit commands",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "orbit-commands-status-watch",
+          "fields": {
+            "type": "flag"
+          },
+          "key": "status --watch",
+          "kind": "option",
+          "line": 92,
+          "name": "--watch",
+          "path": [
+            "status",
+            "--watch"
+          ],
+          "summary": "Keep refreshing until interrupted.",
+          "values": {
+            "type": "flag"
+          },
+          "parent": "orbit-commands-status",
+          "table": {
+            "caption": "orbit commands",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "post-v1-replicas-name",
+          "fields": {
+            "type": "`string`",
+            "required": "yes"
+          },
+          "key": "name",
+          "kind": "param",
+          "line": 105,
+          "name": "name",
+          "path": [
+            "name"
+          ],
+          "summary": "Display name, unique per account.",
+          "values": {
+            "type": "string",
+            "required": "yes"
+          },
+          "table": {
+            "caption": "POST /v1/replicas",
+            "kind": "params"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "post-v1-replicas-region",
+          "fields": {
+            "type": "`eu-west\\|us-east\\|ap-south`",
+            "required": "yes"
+          },
+          "key": "region",
+          "kind": "param",
+          "line": 106,
+          "name": "region",
+          "path": [
+            "region"
+          ],
+          "summary": "Where the replica's index is stored.",
+          "values": {
+            "type": "eu-west|us-east|ap-south",
+            "required": "yes"
+          },
+          "table": {
+            "caption": "POST /v1/replicas",
+            "kind": "params"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "post-v1-replicas-quota",
+          "fields": {
+            "type": "`size`",
+            "required": "no"
+          },
+          "key": "quota",
+          "kind": "param",
+          "line": 107,
+          "name": "quota",
+          "path": [
+            "quota"
+          ],
+          "summary": "Storage limit; unlimited when absent.",
+          "values": {
+            "type": "size",
+            "required": "no"
+          },
+          "table": {
+            "caption": "POST /v1/replicas",
+            "kind": "params"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "post-v1-replicas-labels",
+          "fields": {
+            "type": "`object`",
+            "required": "no"
+          },
+          "key": "labels",
+          "kind": "param",
+          "line": 108,
+          "name": "labels",
+          "path": [
+            "labels"
+          ],
+          "summary": "Free-form key/value pairs.",
+          "values": {
+            "type": "object",
+            "required": "no"
+          },
+          "table": {
+            "caption": "POST /v1/replicas",
+            "kind": "params"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "platform-support-filesystem-watcher",
+          "fields": {
+            "linux": "yes",
+            "macos": "yes",
+            "windows": "partial"
+          },
+          "key": "Filesystem watcher",
+          "kind": "row",
+          "line": 115,
+          "name": "Filesystem watcher",
+          "path": [
+            "Filesystem watcher"
+          ],
+          "values": {
+            "linux": "yes",
+            "macos": "yes",
+            "windows": "partial"
+          },
+          "table": {
+            "caption": "Platform support",
+            "kind": "matrix"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "platform-support-sparse-checkout",
+          "fields": {
+            "linux": "yes",
+            "macos": "yes",
+            "windows": "no"
+          },
+          "key": "Sparse checkout",
+          "kind": "row",
+          "line": 116,
+          "name": "Sparse checkout",
+          "path": [
+            "Sparse checkout"
+          ],
+          "values": {
+            "linux": "yes",
+            "macos": "yes",
+            "windows": "no"
+          },
+          "table": {
+            "caption": "Platform support",
+            "kind": "matrix"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "platform-support-tray-icon",
+          "fields": {
+            "linux": "no",
+            "macos": "yes",
+            "windows": "yes"
+          },
+          "key": "Tray icon",
+          "kind": "row",
+          "line": 117,
+          "name": "Tray icon",
+          "path": [
+            "Tray icon"
+          ],
+          "values": {
+            "linux": "no",
+            "macos": "yes",
+            "windows": "yes"
+          },
+          "table": {
+            "caption": "Platform support",
+            "kind": "matrix"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "platform-support-service-manager",
+          "fields": {
+            "linux": "yes",
+            "macos": "yes",
+            "windows": "yes"
+          },
+          "key": "Service manager",
+          "kind": "row",
+          "line": 118,
+          "name": "Service manager",
+          "path": [
+            "Service manager"
+          ],
+          "values": {
+            "linux": "yes",
+            "macos": "yes",
+            "windows": "yes"
+          },
+          "table": {
+            "caption": "Platform support",
+            "kind": "matrix"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "common-problems-files-sync-twice-after-a-rename",
+          "fields": {
+            "cause": "The watcher missed the rename and saw a delete and a create.",
+            "fix": "Raise the watcher limit (`fs.inotify.max_user_watches` on Linux)."
+          },
+          "key": "Files sync twice after a rename",
+          "kind": "problem",
+          "line": 126,
+          "name": "Files sync twice after a rename",
+          "path": [
+            "Files sync twice after a rename"
+          ],
+          "values": {
+            "cause": "The watcher missed the rename and saw a delete and a create.",
+            "fix": "Raise the watcher limit (fs.inotify.max_user_watches on Linux)."
+          },
+          "table": {
+            "caption": "Common problems",
+            "kind": "problems"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "common-problems-orbit-push-hangs-at-99",
+          "fields": {
+            "cause": "The last batch is waiting for a slow remote.",
+            "fix": "Lower `sync.batch.max_bytes` or check the remote's disk."
+          },
+          "key": "orbit push hangs at 99 %",
+          "kind": "problem",
+          "line": 127,
+          "name": "orbit push hangs at 99 %",
+          "path": [
+            "orbit push hangs at 99 %"
+          ],
+          "values": {
+            "cause": "The last batch is waiting for a slow remote.",
+            "fix": "Lower sync.batch.max_bytes or check the remote's disk."
+          },
+          "table": {
+            "caption": "Common problems",
+            "kind": "problems"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "common-problems-conflicts-pile-up",
+          "fields": {
+            "cause": "`sync.conflicts.strategy` is `ask` and nobody resolves them.",
+            "fix": "Run `orbit resolve --all newest`, or switch to `keep-both`."
+          },
+          "key": "Conflicts pile up",
+          "kind": "problem",
+          "line": 128,
+          "name": "Conflicts pile up",
+          "path": [
+            "Conflicts pile up"
+          ],
+          "values": {
+            "cause": "sync.conflicts.strategy is ask and nobody resolves them.",
+            "fix": "Run orbit resolve --all newest, or switch to keep-both."
+          },
+          "table": {
+            "caption": "Common problems",
+            "kind": "problems"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "glossary-replica",
+          "fields": {},
+          "key": "Replica",
+          "kind": "term",
+          "line": 137,
+          "name": "Replica",
+          "path": [
+            "Replica"
+          ],
+          "summary": "One copy of a synced folder, on one machine.",
+          "values": {},
+          "table": {
+            "caption": "Glossary",
+            "kind": "terms"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "glossary-remote",
+          "fields": {},
+          "key": "Remote",
+          "kind": "term",
+          "line": 138,
+          "name": "Remote",
+          "path": [
+            "Remote"
+          ],
+          "summary": "Another replica this one exchanges changes with.",
+          "values": {},
+          "table": {
+            "caption": "Glossary",
+            "kind": "terms"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "glossary-journal",
+          "fields": {},
+          "key": "Journal",
+          "kind": "term",
+          "line": 139,
+          "name": "Journal",
+          "path": [
+            "Journal"
+          ],
+          "summary": "The append-only log of changes not yet confirmed by every remote.",
+          "values": {},
+          "table": {
+            "caption": "Glossary",
+            "kind": "terms"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "get-v1-replicas-id",
+          "fields": {
+            "perm": "replicas.read",
+            "since": "2.0"
+          },
+          "key": "GET /v1/replicas/{id}",
+          "kind": "endpoint",
+          "line": 143,
+          "name": "GET /v1/replicas/{id}",
+          "path": [
+            "GET /v1/replicas/{id}"
+          ],
+          "summary": "Returns one replica with its remotes and quota.",
+          "values": {
+            "perm": "replicas.read",
+            "since": "2.0"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "linux-paths-etc",
+          "fields": {},
+          "key": "/etc",
+          "kind": "path",
+          "name": "/etc",
+          "path": [
+            "/etc"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Linux paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "linux-paths-etc-orbit",
+          "fields": {},
+          "key": "/etc/orbit",
+          "kind": "path",
+          "name": "/etc/orbit",
+          "path": [
+            "/etc",
+            "orbit"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "linux-paths-etc",
+          "table": {
+            "caption": "Linux paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "linux-paths-etc-orbit-orbit-toml",
+          "fields": {
+            "owner": "`root`",
+            "mode": "`0644`"
+          },
+          "key": "/etc/orbit/orbit.toml",
+          "kind": "path",
+          "line": 158,
+          "name": "/etc/orbit/orbit.toml",
+          "path": [
+            "/etc",
+            "orbit",
+            "orbit.toml"
+          ],
+          "summary": "System-wide configuration.",
+          "values": {
+            "owner": "root",
+            "mode": "0644"
+          },
+          "parent": "linux-paths-etc-orbit",
+          "table": {
+            "caption": "Linux paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "linux-paths-var",
+          "fields": {},
+          "key": "/var",
+          "kind": "path",
+          "name": "/var",
+          "path": [
+            "/var"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Linux paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "linux-paths-var-lib",
+          "fields": {},
+          "key": "/var/lib",
+          "kind": "path",
+          "name": "/var/lib",
+          "path": [
+            "/var",
+            "lib"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "linux-paths-var",
+          "table": {
+            "caption": "Linux paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "linux-paths-var-lib-orbit",
+          "fields": {},
+          "key": "/var/lib/orbit",
+          "kind": "path",
+          "name": "/var/lib/orbit",
+          "path": [
+            "/var",
+            "lib",
+            "orbit"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "linux-paths-var-lib",
+          "table": {
+            "caption": "Linux paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 3,
+          "id": "linux-paths-var-lib-orbit-journal",
+          "fields": {
+            "owner": "`orbit`",
+            "mode": "`0700`"
+          },
+          "key": "/var/lib/orbit/journal",
+          "kind": "path",
+          "line": 159,
+          "name": "/var/lib/orbit/journal",
+          "path": [
+            "/var",
+            "lib",
+            "orbit",
+            "journal"
+          ],
+          "summary": "Journal of unconfirmed changes.",
+          "values": {
+            "owner": "orbit",
+            "mode": "0700"
+          },
+          "parent": "linux-paths-var-lib-orbit",
+          "table": {
+            "caption": "Linux paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 3,
+          "id": "linux-paths-var-lib-orbit-index",
+          "fields": {
+            "owner": "`orbit`",
+            "mode": "`0700`"
+          },
+          "key": "/var/lib/orbit/index",
+          "kind": "path",
+          "line": 160,
+          "name": "/var/lib/orbit/index",
+          "path": [
+            "/var",
+            "lib",
+            "orbit",
+            "index"
+          ],
+          "summary": "File index.",
+          "values": {
+            "owner": "orbit",
+            "mode": "0700"
+          },
+          "parent": "linux-paths-var-lib-orbit",
+          "table": {
+            "caption": "Linux paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "macos-paths-library",
+          "fields": {},
+          "key": "/Library",
+          "kind": "path",
+          "name": "/Library",
+          "path": [
+            "/Library"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "macOS paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "macos-paths-library-application-support",
+          "fields": {},
+          "key": "/Library/Application Support",
+          "kind": "path",
+          "name": "/Library/Application Support",
+          "path": [
+            "/Library",
+            "Application Support"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "macos-paths-library",
+          "table": {
+            "caption": "macOS paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "macos-paths-library-application-support-orbit",
+          "fields": {},
+          "key": "/Library/Application Support/orbit",
+          "kind": "path",
+          "name": "/Library/Application Support/orbit",
+          "path": [
+            "/Library",
+            "Application Support",
+            "orbit"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "macos-paths-library-application-support",
+          "table": {
+            "caption": "macOS paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 3,
+          "id": "macos-paths-library-application-support-orbit-orbit-toml",
+          "fields": {
+            "owner": "`root`",
+            "mode": "`0644`"
+          },
+          "key": "/Library/Application Support/orbit/orbit.toml",
+          "kind": "path",
+          "line": 167,
+          "name": "/Library/Application Support/orbit/orbit.toml",
+          "path": [
+            "/Library",
+            "Application Support",
+            "orbit",
+            "orbit.toml"
+          ],
+          "summary": "System-wide configuration.",
+          "values": {
+            "owner": "root",
+            "mode": "0644"
+          },
+          "parent": "macos-paths-library-application-support-orbit",
+          "table": {
+            "caption": "macOS paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "macos-paths-home",
+          "fields": {},
+          "key": "$HOME",
+          "kind": "path",
+          "name": "$HOME",
+          "path": [
+            "$HOME"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "macOS paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "macos-paths-home-library",
+          "fields": {},
+          "key": "$HOME/Library",
+          "kind": "path",
+          "name": "$HOME/Library",
+          "path": [
+            "$HOME",
+            "Library"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "macos-paths-home",
+          "table": {
+            "caption": "macOS paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "macos-paths-home-library-caches",
+          "fields": {},
+          "key": "$HOME/Library/Caches",
+          "kind": "path",
+          "name": "$HOME/Library/Caches",
+          "path": [
+            "$HOME",
+            "Library",
+            "Caches"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "macos-paths-home-library",
+          "table": {
+            "caption": "macOS paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 3,
+          "id": "macos-paths-home-library-caches-orbit",
+          "fields": {
+            "owner": "user",
+            "mode": "`0700`"
+          },
+          "key": "$HOME/Library/Caches/orbit",
+          "kind": "path",
+          "line": 168,
+          "name": "$HOME/Library/Caches/orbit",
+          "path": [
+            "$HOME",
+            "Library",
+            "Caches",
+            "orbit"
+          ],
+          "summary": "File index and journal.",
+          "values": {
+            "owner": "user",
+            "mode": "0700"
+          },
+          "parent": "macos-paths-home-library-caches",
+          "table": {
+            "caption": "macOS paths",
+            "kind": "paths"
+          }
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "reference-tables",
+          "depth": 1,
+          "text": "Reference tables"
+        },
+        {
+          "id": "configuration",
+          "depth": 2,
+          "text": "Configuration"
+        },
+        {
+          "id": "orbit-push",
+          "depth": 2,
+          "text": "orbit push"
+        },
+        {
+          "id": "commands",
+          "depth": 2,
+          "text": "Commands"
+        },
+        {
+          "id": "api-parameters",
+          "depth": 2,
+          "text": "API parameters"
+        },
+        {
+          "id": "platform-support",
+          "depth": 2,
+          "text": "Platform support"
+        },
+        {
+          "id": "troubleshooting",
+          "depth": 2,
+          "text": "Troubleshooting"
+        },
+        {
+          "id": "glossary",
+          "depth": 2,
+          "text": "Glossary"
+        },
+        {
+          "id": "one-endpoint",
+          "depth": 2,
+          "text": "One endpoint"
+        },
+        {
+          "id": "by-platform",
+          "depth": 2,
+          "text": "By platform"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "#configuration-sync-conflicts-strategy"
+        },
+        {
+          "kind": "link",
+          "url": "#orbit-commands-remote-add"
+        }
+      ],
+      "text": "Reference tables\n\nEvery table on this page documents orbit, a made-up file sync daemon, with\n:::docs-table and :::entry. Rows have stable anchors: try\nsync.conflicts.strategy or\norbit remote add.\n\nConfiguration\n\nKeys live in orbit.toml. Dots nest them; the parents are created for you.\n\nConfiguration\n\nKey\tType\tDefault\tMeaning\n\nsync.interval\tduration\t30s\tHow often a remote is polled when it cannot push changes.\n\nsync.batch.max_files\tinteger\t512\tMost files sent in one batch.\n\nsync.batch.max_bytes\tsize\t64 MiB\tLargest batch, whichever limit is hit first.\n\nsync.conflicts.strategy\tnewest|keep-both|ask\tkeep-both\tWhat happens when both sides changed a file.\n\nsync.conflicts.suffix\tstring\t.conflict\tAdded to the losing copy under keep-both.\n\nstorage.path\tpath\t~/.orbit\tWhere the index and the journal are kept.\n\nstorage.journal.fsync\talways|batch|never\tbatch\tWhen journal writes reach the disk.\n\nlog.level\terror|warn|info|debug\tinfo\tVerbosity of the daemon log.\n\nsync.conflicts.strategy\n\nask holds the file until someone picks a side with orbit resolve; the\nother two never block.\n\norbit config set sync.conflicts.strategy ask\n\nstorage.journal.fsync\n\nnever is only safe on filesystems with their own journal. always costs a\nflush per write and is rarely worth it.\n\norbit push\n\norbit push\n\nOption\tType\tDefault\tSummary\n\n--remote\tstring\torigin\tRemote to push to.\n\n--format\ttable|json|yaml\ttable\tOutput format of the summary.\n\n--dry-run\tflag\t\tPrint what would be sent without sending it.\n\n--parallel\tinteger\t4\tConcurrent uploads, 1 to 32.\n\n--force-overwrite\tflag\t\tReplace remote files that changed since the last sync.\n\nCommands\n\nThe command tree starts collapsed below the first level. Options are\nchildren of the command they belong to.\n\norbit commands\n\nremote\n\nManage the remotes this replica syncs with.\n\nadd\n\nAdd a remote and fetch its index.\n\n--mirror\n\nMake this replica an exact copy of the remote.\n\nFiles that exist only here are deleted on the next sync. Use it for\nread-only replicas, never for one people write to.\n\n--key\n\nPrivate key used to authenticate to the remote.\n\nremove\n\nStop syncing with a remote. Local files are kept.\n\n--purge\n\nAlso delete the remote's cached index. Superseded by orbit gc.\n\nstatus\n\nShow pending changes and the state of each remote.\n\n--watch\n\nKeep refreshing until interrupted.\n\nAPI parameters\n\nPOST /v1/replicas\n\nParameter\tType\tRequired\tSummary\n\nname\tstring\tyes\tDisplay name, unique per account.\n\nregion\teu-west|us-east|ap-south\tyes\tWhere the replica's index is stored.\n\nquota\tsize\tno\tStorage limit; unlimited when absent.\n\nlabels\tobject\tno\tFree-form key/value pairs.\n\nPlatform support\n\nPlatform support\n\nFeature\tLinux\tmacOS\tWindows\n\nFilesystem watcher\tyes\tyes\tpartial\n\nSparse checkout\tyes\tyes\tno\n\nTray icon\tno\tyes\tyes\n\nService manager\tyes\tyes\tyes\n\nTroubleshooting\n\nCommon problems\n\nSymptom\tCause\tFix\n\nFiles sync twice after a rename\tThe watcher missed the rename and saw a delete and a create.\tRaise the watcher limit (fs.inotify.max_user_watches on Linux).\n\norbit push hangs at 99 %\tThe last batch is waiting for a slow remote.\tLower sync.batch.max_bytes or check the remote's disk.\n\nConflicts pile up\tsync.conflicts.strategy is ask and nobody resolves them.\tRun orbit resolve --all newest, or switch to keep-both.\n\nGlossary\n\nGlossary\n\nTerm\tDefinition\n\nReplica\tOne copy of a synced folder, on one machine.\n\nRemote\tAnother replica this one exchanges changes with.\n\nJournal\tThe append-only log of changes not yet confirmed by every remote.\n\nOne endpoint\n\nGET /v1/replicas/{id}\n\nReturns one replica with its remotes and quota.\n\nResponds with 404 when the replica does not exist or belongs to another\naccount; the two are not distinguished.\n\nBy platform\n\nLinux\n\nLinux paths\n\nPath\tOwner\tMode\tPurpose\n\n/etc/orbit/orbit.toml\troot\t0644\tSystem-wide configuration.\n\n/var/lib/orbit/journal\torbit\t0700\tJournal of unconfirmed changes.\n\n/var/lib/orbit/index\torbit\t0700\tFile index.\n\nmacOS\n\nmacOS paths\n\nPath\tOwner\tMode\tPurpose\n\n/Library/Application Support/orbit/orbit.toml\troot\t0644\tSystem-wide configuration.\n\n$HOME/Library/Caches/orbit\tuser\t0700\tFile index and journal.",
+      "warnings": []
+    }
+  },
+  "source": "dev/demos/reference-tables.md"
+}

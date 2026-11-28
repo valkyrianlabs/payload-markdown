@@ -3,7 +3,9 @@ import type { CollectionSlug, GlobalConfig, Payload, TextField } from 'payload'
 import type {
   MarkdownCodeConfig,
   MarkdownConfig,
+  MarkdownDirectivesConfig,
   MarkdownDirectiveThemes,
+  MarkdownDocsConfig,
   MarkdownPalettes,
   PayloadMarkdownIconsConfig,
 } from './types/core.js'
@@ -66,6 +68,16 @@ export type PayloadMarkdownCollectionConfig = {
    * Styling options for markdown fields added to the collection, and/or markdown fields added within blocks to the collection.
    */
   config?: ConfigOptions
+
+  /**
+   * Directive presets for markdown in this collection (added to the plugin's).
+   */
+  directives?: MarkdownDirectivesConfig
+
+  /**
+   * Reference-table kinds for markdown in this collection (merged over the plugin's).
+   */
+  docs?: MarkdownDocsConfig
 
   /**
    * Options for the markdown field.
@@ -132,6 +144,18 @@ export interface PayloadMarkdownConfig {
    * Add a global for markdown block settings, which can be used to provide default configuration values for all markdown in the project.
    */
   config?: ConfigOptions
+
+  /**
+   * Short directive names: `presets: { flags: { use: 'docs-table', attributes: { kind: 'options' } } }`
+   * makes `:::flags` valid wherever `:::docs-table` is (renderer, editor, linter).
+   */
+  directives?: MarkdownDirectivesConfig
+
+  /**
+   * Reference documentation: `kinds` adds or changes `docs-table` kinds
+   * (columns, header aliases, field rendering, layout, tree separator).
+   */
+  docs?: MarkdownDocsConfig
 
   /**
    * Enable or disable plugin

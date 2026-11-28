@@ -19,6 +19,12 @@ function measureParagraph(children: ElementContent[], stats = { hasText: false, 
   return stats
 }
 
+function hasClassName(node: Element, className: string): boolean {
+  const current = node.properties.className
+
+  return Array.isArray(current) ? current.includes(className) : current === className
+}
+
 function addClassName(node: Element, className: string) {
   const current = node.properties.className
   const classNames = Array.isArray(current) ? current : typeof current === 'string' ? [current] : []
@@ -43,6 +49,9 @@ export const rehypeContentLayout: Plugin<[], Root> = () => {
       }
 
       if (node.tagName !== 'table' || !parent || typeof index !== 'number') return
+
+      // A directive that built its own scroll container (docs-table) keeps it.
+      if (parent.type === 'element' && hasClassName(parent, TABLE_WRAPPER_CLASS_NAMES.split(' ')[0])) return
 
       const wrapper: Element = {
         type: 'element',

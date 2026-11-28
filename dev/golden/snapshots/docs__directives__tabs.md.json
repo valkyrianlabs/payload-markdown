@@ -12,6 +12,233 @@
           "column": 1
         }
       ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "tabs-attributes-default",
+          "fields": {
+            "type": "`string`",
+            "default": "first tab"
+          },
+          "key": "default",
+          "kind": "option",
+          "line": 42,
+          "name": "default",
+          "path": [
+            "default"
+          ],
+          "summary": "Selected tab value on first render.",
+          "values": {
+            "type": "string",
+            "default": "first tab"
+          },
+          "table": {
+            "caption": "tabs attributes",
+            "id": "tabs-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "tabs-attributes-theme",
+          "fields": {
+            "type": "`string`",
+            "default": "`default`"
+          },
+          "key": "theme",
+          "kind": "option",
+          "line": 43,
+          "name": "theme",
+          "path": [
+            "theme"
+          ],
+          "summary": "Tabs container theme.",
+          "values": {
+            "type": "string",
+            "default": "default"
+          },
+          "table": {
+            "caption": "tabs attributes",
+            "id": "tabs-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "tabs-attributes-palette",
+          "fields": {
+            "type": "`palette`",
+            "default": ""
+          },
+          "key": "palette",
+          "kind": "option",
+          "line": 44,
+          "name": "palette",
+          "path": [
+            "palette"
+          ],
+          "summary": "Colour palette for the surface, border and links (see [Palettes](/configuration/palettes)).",
+          "values": {
+            "type": "palette",
+            "default": ""
+          },
+          "table": {
+            "caption": "tabs attributes",
+            "id": "tabs-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "tabs-attributes-tabtheme",
+          "fields": {
+            "type": "`string`",
+            "default": ""
+          },
+          "key": "tabTheme",
+          "kind": "option",
+          "line": 45,
+          "name": "tabTheme",
+          "path": [
+            "tabTheme"
+          ],
+          "summary": "Default child tab panel theme.",
+          "values": {
+            "type": "string",
+            "default": ""
+          },
+          "table": {
+            "caption": "tabs attributes",
+            "id": "tabs-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "tab-attributes-label",
+          "fields": {
+            "type": "`text`",
+            "default": ""
+          },
+          "key": "[Label]",
+          "kind": "option",
+          "line": 54,
+          "name": "[Label]",
+          "path": [
+            "[Label]"
+          ],
+          "summary": "Visible tab label, preferred for new Markdown.",
+          "values": {
+            "type": "text",
+            "default": ""
+          },
+          "table": {
+            "caption": "tab attributes",
+            "id": "tab-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "tab-attributes-label-1",
+          "fields": {
+            "type": "`text`",
+            "default": ""
+          },
+          "key": "label",
+          "kind": "option",
+          "line": 55,
+          "name": "label",
+          "path": [
+            "label"
+          ],
+          "summary": "Visible tab label retained for existing Markdown.",
+          "values": {
+            "type": "text",
+            "default": ""
+          },
+          "table": {
+            "caption": "tab attributes",
+            "id": "tab-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "tab-attributes-value",
+          "fields": {
+            "type": "`string`",
+            "default": "from the label"
+          },
+          "key": "value",
+          "kind": "option",
+          "line": 56,
+          "name": "value",
+          "path": [
+            "value"
+          ],
+          "summary": "Stable tab identity.",
+          "values": {
+            "type": "string",
+            "default": "from the label"
+          },
+          "table": {
+            "caption": "tab attributes",
+            "id": "tab-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "tab-attributes-theme",
+          "fields": {
+            "type": "`string`",
+            "default": ""
+          },
+          "key": "theme",
+          "kind": "option",
+          "line": 57,
+          "name": "theme",
+          "path": [
+            "theme"
+          ],
+          "summary": "Tab panel theme.",
+          "values": {
+            "type": "string",
+            "default": ""
+          },
+          "table": {
+            "caption": "tab attributes",
+            "id": "tab-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "tab-attributes-disabled",
+          "fields": {
+            "type": "`flag`",
+            "default": ""
+          },
+          "key": "disabled",
+          "kind": "option",
+          "line": 58,
+          "name": "disabled",
+          "path": [
+            "disabled"
+          ],
+          "summary": "Optional disabled trigger state.",
+          "values": {
+            "type": "flag",
+            "default": ""
+          },
+          "table": {
+            "caption": "tab attributes",
+            "id": "tab-attributes",
+            "kind": "options"
+          }
+        }
+      ],
       "errors": [],
       "headings": [
         {
@@ -61,7 +288,7 @@
           "url": "/configuration/palettes"
         }
       ],
-      "text": "title: Tabs\nnavTitle: Tabs\ndescription: Use tabs for package-manager examples, comparisons, and compact server-rendered content groups.\norder: 260\nstatus: published\ntags:\n\ndirectives\n\ntabs\n\nTabs\n\nUse :::tabs with child :::tab directives for package-manager examples, feature comparisons, and compact docs sections.\n\n:::tabs{\n  default=\"pnpm\"\n  theme=\"glass\"\n}\n\n:::tab[pnpm]{value=\"pnpm\"}\n```bash\npnpm add payload-markdown\n```\n:::\n\n:::tab[npm]{value=\"npm\"}\n```bash\nnpm install payload-markdown\n```\n:::\n\n:::\n\n:::tabs\n\nAttributes:\n\ndefault: selected tab value on first render\n\ntheme: tabs container theme\n\npalette: colour palette for the surface, border and links (see Palettes)\n\ntabTheme: default child tab panel theme\n\nWhen default is missing or does not match a child tab value, the first tab is selected.\n\n:::tab\n\nAttributes:\n\n[Label]: visible tab label, preferred for new Markdown\n\nlabel: visible tab label retained for existing Markdown\n\nvalue: stable tab identity\n\ntheme: tab panel theme\n\ndisabled: optional disabled trigger state\n\nIf value is missing, the renderer derives one from [Label] or label. If both are missing, it generates a safe fallback.\n\nNested Markdown\n\nTab panels support normal Markdown, code fences, and nested directives:\n\n:::tabs{default=\"install\"}\n\n:::tab[Install]{value=\"install\"}\n```bash\npnpm add payload-markdown\n```\n:::\n\n:::tab[Notes]{value=\"notes\"}\n:::callout[Portable content]{variant=\"tip\"}\nTabs still store as plain Markdown directives.\n:::\n:::\n\n:::\n\nDuplicate Values\n\nDuplicate tab values are slugged and made unique in rendered output, but diagnostics warn when duplicates are found. Use stable explicit values when tabs appear in long-lived docs:\n\n:::tab[pnpm]{value=\"pnpm\"}\n\nDisabled Tabs\n\nUse disabled when a tab should render but not be selectable:\n\n:::tab[Coming soon]{value=\"soon\" disabled}\nContent can stay in source while the trigger is disabled.\n:::\n\ndisabled=\"false\" keeps the tab enabled.\n\nInteractivity And Accessibility\n\nTabs render accessible server HTML with role=\"tablist\", role=\"tab\", and role=\"tabpanel\".\n\nThe renderer progressively enhances tabs on the client:\n\nclicking a trigger switches panels\n\narrow keys move between triggers\n\nHome and End jump to the first and last triggers\n\nEnter and Space activate a focused trigger\n\nThere is no URL hash or cross-page tab sync.\n\nThemes\n\nBuilt-in tabs container themes:\n\ndefault\n\nmuted\n\nglass\n\nunderline\n\npills\n\nBuilt-in tab panel themes:\n\ndefault\n\nmuted\n\nglass",
+      "text": "title: Tabs\nnavTitle: Tabs\ndescription: Use tabs for package-manager examples, comparisons, and compact server-rendered content groups.\norder: 260\nstatus: published\ntags:\n\ndirectives\n\ntabs\n\nTabs\n\nUse :::tabs with child :::tab directives for package-manager examples, feature comparisons, and compact docs sections.\n\n:::tabs{\n  default=\"pnpm\"\n  theme=\"glass\"\n}\n\n:::tab[pnpm]{value=\"pnpm\"}\n```bash\npnpm add payload-markdown\n```\n:::\n\n:::tab[npm]{value=\"npm\"}\n```bash\nnpm install payload-markdown\n```\n:::\n\n:::\n\n:::tabs\n\ntabs attributes\n\nAttribute\tType\tDefault\tSummary\n\ndefault\tstring\tfirst tab\tSelected tab value on first render.\n\ntheme\tstring\tdefault\tTabs container theme.\n\npalette\tpalette\t\tColour palette for the surface, border and links (see Palettes).\n\ntabTheme\tstring\t\tDefault child tab panel theme.\n\nWhen default is missing or does not match a child tab value, the first tab is selected.\n\n:::tab\n\ntab attributes\n\nAttribute\tType\tDefault\tSummary\n\n[Label]\ttext\t\tVisible tab label, preferred for new Markdown.\n\nlabel\ttext\t\tVisible tab label retained for existing Markdown.\n\nvalue\tstring\tfrom the label\tStable tab identity.\n\ntheme\tstring\t\tTab panel theme.\n\ndisabled\tflag\t\tOptional disabled trigger state.\n\nIf value is missing, the renderer derives one from [Label] or label. If both are missing, it generates a safe fallback.\n\nNested Markdown\n\nTab panels support normal Markdown, code fences, and nested directives:\n\n:::tabs{default=\"install\"}\n\n:::tab[Install]{value=\"install\"}\n```bash\npnpm add payload-markdown\n```\n:::\n\n:::tab[Notes]{value=\"notes\"}\n:::callout[Portable content]{variant=\"tip\"}\nTabs still store as plain Markdown directives.\n:::\n:::\n\n:::\n\nDuplicate Values\n\nDuplicate tab values are slugged and made unique in rendered output, but diagnostics warn when duplicates are found. Use stable explicit values when tabs appear in long-lived docs:\n\n:::tab[pnpm]{value=\"pnpm\"}\n\nDisabled Tabs\n\nUse disabled when a tab should render but not be selectable:\n\n:::tab[Coming soon]{value=\"soon\" disabled}\nContent can stay in source while the trigger is disabled.\n:::\n\ndisabled=\"false\" keeps the tab enabled.\n\nInteractivity And Accessibility\n\nTabs render accessible server HTML with role=\"tablist\", role=\"tab\", and role=\"tabpanel\".\n\nThe renderer progressively enhances tabs on the client:\n\nclicking a trigger switches panels\n\narrow keys move between triggers\n\nHome and End jump to the first and last triggers\n\nEnter and Space activate a focused trigger\n\nThere is no URL hash or cross-page tab sync.\n\nThemes\n\nBuilt-in tabs container themes:\n\ndefault\n\nmuted\n\nglass\n\nunderline\n\npills\n\nBuilt-in tab panel themes:\n\ndefault\n\nmuted\n\nglass",
       "warnings": [
         "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
       ]

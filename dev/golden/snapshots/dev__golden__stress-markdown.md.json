@@ -30,20 +30,6 @@
         "to": 222
       },
       {
-        "from": 238,
-        "line": 19,
-        "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-        "severity": "warning",
-        "to": 248
-      },
-      {
-        "from": 267,
-        "line": 21,
-        "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-        "severity": "warning",
-        "to": 270
-      },
-      {
         "from": 274,
         "line": 23,
         "message": "Directive marker \":::callout\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
@@ -118,22 +104,6 @@
           "source": "directive",
           "line": 15,
           "column": 4,
-          "code": "nested-directive-marker"
-        },
-        {
-          "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-          "severity": "warning",
-          "source": "directive",
-          "line": 19,
-          "column": 1,
-          "code": "nested-directive-marker"
-        },
-        {
-          "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-          "severity": "warning",
-          "source": "directive",
-          "line": 21,
-          "column": 1,
           "code": "nested-directive-marker"
         },
         {
@@ -306,14 +276,12 @@
           "url": "https://example.com/ref"
         }
       ],
-      "text": "Golden stress: Markdown, raw HTML and code around directives\n\nMarkers inside other blocks\n\nitem one\n\nitem with marker\n\n:::callout\ninside list\n:::\n\n::button[Leaf in list]{href=\"/x\"}\n\nordered\n\n:::details\n\nend\n\nitem\n:::callout\nlazy continuation\n:::\n\n:::callout\nin a blockquote\n:::\n\n::badge[q]{type=\"npm\" target=\"version\" package=\"p\"}\n\na\tb\n\n:::callout\tx\n\n::button[x]{href=\"/x\"}\ty\n\nText with a footnote. Another.\n\n:::callout\n\nA longer footnote with code and a link.\n\nGFM\n\nLeft\tCenter\tRight\n\na\tb\tc\n\nd\te\tf\n\ntask\n\ndone\n\nAutolink https://example.com and https://example.org and www.example.net.\n\nstrike and line\nbreak.\n\nHard\nbreak.\n\nRaw HTML\n\nraw span\n\nraw link\n\nsafe raw link\n\nraw button\n\nInline bold and Ctrl and sup and abbr.\n\nCode\n\nconst x: number = 1 // comment\n\npnpm add payload-markdown\n\nno language\n:::callout\nnot a directive\n:::\n\ncode in an unknown language\n\n:::callout[In a fence]\nFenced directive.\n:::\n\n```\n:::callout\nnested fence\n```\n\nprint(\"tilde fence\")\n\nindented code\n:::callout\nnot a directive\n\n{ \"a\": 1 }\n\n- removed\n+ added\n\nImages and links\n\nAlt text\n\nRelative Anchor Mail Unsafe Reference\n\nHeadings in containers\n\nHeading inside callout\n\nA\n\nHeading inside tab\n\nHeading in list\n\nHeading in blockquote\n\nSetext heading\n\nAnother setext\n\nFinal paragraph.",
+      "text": "Golden stress: Markdown, raw HTML and code around directives\n\nMarkers inside other blocks\n\nitem one\n\nitem with marker\n\n:::callout\ninside list\n:::\n\n::button[Leaf in list]{href=\"/x\"}\n\nordered\n\n:::details\n\nend\n\nitem\n\nlazy continuation\n\n:::callout\nin a blockquote\n:::\n\n::badge[q]{type=\"npm\" target=\"version\" package=\"p\"}\n\na\tb\n\n:::callout\tx\n\n::button[x]{href=\"/x\"}\ty\n\nText with a footnote. Another.\n\n:::callout\n\nA longer footnote with code and a link.\n\nGFM\n\nLeft\tCenter\tRight\n\na\tb\tc\n\nd\te\tf\n\ntask\n\ndone\n\nAutolink https://example.com and https://example.org and www.example.net.\n\nstrike and line\nbreak.\n\nHard\nbreak.\n\nRaw HTML\n\nraw span\n\nraw link\n\nsafe raw link\n\nraw button\n\nInline bold and Ctrl and sup and abbr.\n\nCode\n\nconst x: number = 1 // comment\n\npnpm add payload-markdown\n\nno language\n:::callout\nnot a directive\n:::\n\ncode in an unknown language\n\n:::callout[In a fence]\nFenced directive.\n:::\n\n```\n:::callout\nnested fence\n```\n\nprint(\"tilde fence\")\n\nindented code\n:::callout\nnot a directive\n\n{ \"a\": 1 }\n\n- removed\n+ added\n\nImages and links\n\nAlt text\n\nRelative Anchor Mail Unsafe Reference\n\nHeadings in containers\n\nHeading inside callout\n\nA\n\nHeading inside tab\n\nHeading in list\n\nHeading in blockquote\n\nSetext heading\n\nAnother setext\n\nFinal paragraph.",
       "warnings": [
         "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
         "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
         "Directive marker \"::button\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
         "Directive marker \":::details\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-        "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-        "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
         "Directive marker \":::callout\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
         "Directive marker \":::\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
         "Directive marker \"::badge\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
@@ -328,6 +296,13 @@
   },
   "default": {
     "closeLabels": [
+      {
+        "from": 270,
+        "kind": "widget",
+        "label": "endcallout",
+        "line": 21,
+        "to": 270
+      },
       {
         "from": 2840,
         "kind": "widget",
@@ -380,20 +355,6 @@
         "to": 222
       },
       {
-        "from": 238,
-        "line": 19,
-        "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-        "severity": "warning",
-        "to": 248
-      },
-      {
-        "from": 267,
-        "line": 21,
-        "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-        "severity": "warning",
-        "to": 270
-      },
-      {
         "from": 274,
         "line": 23,
         "message": "Directive marker \":::callout\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
@@ -468,22 +429,6 @@
           "source": "directive",
           "line": 15,
           "column": 4,
-          "code": "nested-directive-marker"
-        },
-        {
-          "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-          "severity": "warning",
-          "source": "directive",
-          "line": 19,
-          "column": 1,
-          "code": "nested-directive-marker"
-        },
-        {
-          "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-          "severity": "warning",
-          "source": "directive",
-          "line": 21,
-          "column": 1,
           "code": "nested-directive-marker"
         },
         {
@@ -656,14 +601,12 @@
           "url": "https://example.com/ref"
         }
       ],
-      "text": "Golden stress: Markdown, raw HTML and code around directives\n\nMarkers inside other blocks\n\nitem one\n\nitem with marker\n\n:::callout\ninside list\n:::\n\n::button[Leaf in list]{href=\"/x\"}\n\nordered\n\n:::details\n\nend\n\nitem\n:::callout\nlazy continuation\n:::\n\n:::callout\nin a blockquote\n:::\n\n::badge[q]{type=\"npm\" target=\"version\" package=\"p\"}\n\na\tb\n\n:::callout\tx\n\n::button[x]{href=\"/x\"}\ty\n\nText with a footnote. Another.\n\n:::callout\n\nA longer footnote with code and a link.\n\nGFM\n\nLeft\tCenter\tRight\n\na\tb\tc\n\nd\te\tf\n\ntask\n\ndone\n\nAutolink https://example.com and https://example.org and www.example.net.\n\nstrike and line\nbreak.\n\nHard\nbreak.\n\nRaw HTML\n\nraw span\n\nraw link\n\nsafe raw link\n\nraw button\n\nInline bold and Ctrl and sup and abbr.\n\nCode\n\nconst x: number = 1 // comment\n\npnpm add payload-markdown\n\nno language\n:::callout\nnot a directive\n:::\n\ncode in an unknown language\n\n:::callout[In a fence]\nFenced directive.\n:::\n\n```\n:::callout\nnested fence\n```\n\nprint(\"tilde fence\")\n\nindented code\n:::callout\nnot a directive\n\n{ \"a\": 1 }\n\n- removed\n+ added\n\nImages and links\n\nAlt text\n\nRelative Anchor Mail Unsafe Reference\n\nHeadings in containers\n\nHeading inside callout\n\nA\n\nHeading inside tab\n\nHeading in list\n\nHeading in blockquote\n\nSetext heading\n\nAnother setext\n\nFinal paragraph.",
+      "text": "Golden stress: Markdown, raw HTML and code around directives\n\nMarkers inside other blocks\n\nitem one\n\nitem with marker\n\n:::callout\ninside list\n:::\n\n::button[Leaf in list]{href=\"/x\"}\n\nordered\n\n:::details\n\nend\n\nitem\n\nlazy continuation\n\n:::callout\nin a blockquote\n:::\n\n::badge[q]{type=\"npm\" target=\"version\" package=\"p\"}\n\na\tb\n\n:::callout\tx\n\n::button[x]{href=\"/x\"}\ty\n\nText with a footnote. Another.\n\n:::callout\n\nA longer footnote with code and a link.\n\nGFM\n\nLeft\tCenter\tRight\n\na\tb\tc\n\nd\te\tf\n\ntask\n\ndone\n\nAutolink https://example.com and https://example.org and www.example.net.\n\nstrike and line\nbreak.\n\nHard\nbreak.\n\nRaw HTML\n\nraw span\n\nraw link\n\nsafe raw link\n\nraw button\n\nInline bold and Ctrl and sup and abbr.\n\nCode\n\nconst x: number = 1 // comment\n\npnpm add payload-markdown\n\nno language\n:::callout\nnot a directive\n:::\n\ncode in an unknown language\n\n:::callout[In a fence]\nFenced directive.\n:::\n\n```\n:::callout\nnested fence\n```\n\nprint(\"tilde fence\")\n\nindented code\n:::callout\nnot a directive\n\n{ \"a\": 1 }\n\n- removed\n+ added\n\nImages and links\n\nAlt text\n\nRelative Anchor Mail Unsafe Reference\n\nHeadings in containers\n\nHeading inside callout\n\nA\n\nHeading inside tab\n\nHeading in list\n\nHeading in blockquote\n\nSetext heading\n\nAnother setext\n\nFinal paragraph.",
       "warnings": [
         "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
         "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
         "Directive marker \"::button\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
         "Directive marker \":::details\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-        "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-        "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
         "Directive marker \":::callout\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
         "Directive marker \":::\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
         "Directive marker \"::badge\" inside a blockquote is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",

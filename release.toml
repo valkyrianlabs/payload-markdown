@@ -41,6 +41,7 @@ required_paths = [
   "package/dist/exports/advanced.js",
   "package/dist/exports/mcp.js",
   "package/dist/directive-spec.json",
+  "package/dist/docs-table-vectors.json",
   "package/dist/package.js",
   "package/dist/components/MarkdownRenderer/index.css",
   "package/skills/payload-markdown/claude/SKILL.md",

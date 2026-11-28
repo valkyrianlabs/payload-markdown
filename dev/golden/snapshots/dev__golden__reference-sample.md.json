@@ -1,0 +1,1347 @@
+{
+  "configured": {
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "configuration-keys-server",
+          "fields": {},
+          "key": "server",
+          "kind": "field",
+          "name": "server",
+          "path": [
+            "server"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-keys-server-listen",
+          "fields": {
+            "type": "`address`",
+            "default": "`127.0.0.1:8080`"
+          },
+          "key": "server.listen",
+          "kind": "field",
+          "line": 19,
+          "name": "server.listen",
+          "path": [
+            "server",
+            "listen"
+          ],
+          "summary": "Address the HTTP listener binds.",
+          "values": {
+            "type": "address",
+            "default": "127.0.0.1:8080"
+          },
+          "parent": "configuration-keys-server",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-keys-server-workers",
+          "fields": {
+            "type": "`n`",
+            "default": "`4`"
+          },
+          "key": "server.workers",
+          "kind": "field",
+          "line": 20,
+          "name": "server.workers",
+          "path": [
+            "server",
+            "workers"
+          ],
+          "summary": "Request worker threads.",
+          "values": {
+            "type": "n",
+            "default": "4"
+          },
+          "parent": "configuration-keys-server",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-keys-server-tls",
+          "fields": {},
+          "key": "server.tls",
+          "kind": "field",
+          "line": 26,
+          "name": "server.tls",
+          "path": [
+            "server",
+            "tls"
+          ],
+          "summary": "TLS for the HTTP listener. Both files are read once at start-up.",
+          "values": {},
+          "parent": "configuration-keys-server",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "configuration-keys-server-tls-cert",
+          "fields": {
+            "type": "`path`",
+            "default": ""
+          },
+          "key": "server.tls.cert",
+          "kind": "field",
+          "line": 21,
+          "name": "server.tls.cert",
+          "path": [
+            "server",
+            "tls",
+            "cert"
+          ],
+          "summary": "Certificate chain in PEM.",
+          "values": {
+            "type": "path",
+            "default": ""
+          },
+          "parent": "configuration-keys-server-tls",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "configuration-keys-server-tls-key",
+          "fields": {
+            "type": "`path`",
+            "default": ""
+          },
+          "key": "server.tls.key",
+          "kind": "field",
+          "line": 22,
+          "name": "server.tls.key",
+          "path": [
+            "server",
+            "tls",
+            "key"
+          ],
+          "summary": "Private key in PEM.",
+          "values": {
+            "type": "path",
+            "default": ""
+          },
+          "parent": "configuration-keys-server-tls",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "configuration-keys-storage",
+          "fields": {},
+          "key": "storage",
+          "kind": "field",
+          "name": "storage",
+          "path": [
+            "storage"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-keys-storage-backend",
+          "fields": {
+            "type": "`local\\|s3`",
+            "default": "`local`",
+            "since": "2.1"
+          },
+          "key": "storage.backend",
+          "kind": "field",
+          "line": 23,
+          "name": "storage.backend",
+          "path": [
+            "storage",
+            "backend"
+          ],
+          "summary": "Where blobs are stored.",
+          "values": {
+            "type": "local|s3",
+            "default": "local",
+            "since": "2.1"
+          },
+          "parent": "configuration-keys-storage",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-keys-storage-s3",
+          "fields": {},
+          "key": "storage.s3",
+          "kind": "field",
+          "name": "storage.s3",
+          "path": [
+            "storage",
+            "s3"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "configuration-keys-storage",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "configuration-keys-storage-s3-bucket",
+          "fields": {
+            "type": "`string`",
+            "default": ""
+          },
+          "key": "storage.s3.bucket",
+          "kind": "field",
+          "line": 24,
+          "name": "storage.s3.bucket",
+          "path": [
+            "storage",
+            "s3",
+            "bucket"
+          ],
+          "summary": "Bucket name when the backend is `s3`.",
+          "values": {
+            "type": "string",
+            "default": ""
+          },
+          "parent": "configuration-keys-storage-s3",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "exampled-serve-config-file",
+          "fields": {
+            "type": "`path`",
+            "default": "`/etc/exampled/config.yaml`"
+          },
+          "key": "--config",
+          "kind": "option",
+          "line": 44,
+          "name": "--config <file>",
+          "path": [
+            "--config <file>"
+          ],
+          "summary": "Configuration file to read.",
+          "values": {
+            "type": "path",
+            "default": "/etc/exampled/config.yaml"
+          },
+          "table": {
+            "caption": "exampled serve",
+            "from": "cli:serve",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "exampled-serve-log-level",
+          "fields": {
+            "type": "`error\\|warn\\|info\\|debug`",
+            "default": "`info`",
+            "env": "EXAMPLED_LOG"
+          },
+          "key": "--log-level",
+          "kind": "option",
+          "line": 45,
+          "name": "--log-level",
+          "path": [
+            "--log-level"
+          ],
+          "summary": "How much to log.",
+          "values": {
+            "type": "error|warn|info|debug",
+            "default": "info",
+            "env": "EXAMPLED_LOG"
+          },
+          "table": {
+            "caption": "exampled serve",
+            "from": "cli:serve",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "exampled-serve-foreground",
+          "fields": {
+            "type": "`flag`",
+            "default": ""
+          },
+          "key": "--foreground",
+          "kind": "option",
+          "line": 46,
+          "name": "--foreground",
+          "path": [
+            "--foreground"
+          ],
+          "summary": "Do not detach from the terminal.",
+          "values": {
+            "type": "flag",
+            "default": ""
+          },
+          "table": {
+            "caption": "exampled serve",
+            "from": "cli:serve",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "environment-exampled-log",
+          "fields": {
+            "default": ""
+          },
+          "key": "EXAMPLED_LOG",
+          "kind": "env",
+          "line": 59,
+          "name": "EXAMPLED_LOG",
+          "path": [
+            "EXAMPLED_LOG"
+          ],
+          "summary": "Overrides `--log-level`.",
+          "values": {
+            "default": ""
+          },
+          "table": {
+            "caption": "Environment",
+            "kind": "env"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "environment-exampled-home",
+          "fields": {
+            "default": "`/var/lib/exampled`"
+          },
+          "key": "EXAMPLED_HOME",
+          "kind": "env",
+          "line": 60,
+          "name": "EXAMPLED_HOME",
+          "path": [
+            "EXAMPLED_HOME"
+          ],
+          "summary": "State directory.",
+          "values": {
+            "default": "/var/lib/exampled"
+          },
+          "table": {
+            "caption": "Environment",
+            "kind": "env"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "exampled-cli-user",
+          "fields": {},
+          "key": "user",
+          "kind": "command",
+          "line": 66,
+          "name": "user",
+          "path": [
+            "user"
+          ],
+          "summary": "Manage user accounts.",
+          "values": {},
+          "table": {
+            "caption": "exampled CLI",
+            "from": "cli:",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "exampled-cli-user-user-add",
+          "fields": {
+            "args": "<name>",
+            "perm": "admin"
+          },
+          "key": "user user add",
+          "kind": "command",
+          "line": 69,
+          "name": "user add",
+          "path": [
+            "user",
+            "user add"
+          ],
+          "summary": "Create a user.",
+          "values": {
+            "args": "<name>",
+            "perm": "admin"
+          },
+          "parent": "exampled-cli-user",
+          "table": {
+            "caption": "exampled CLI",
+            "from": "cli:",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "exampled-cli-user-user-add-role",
+          "fields": {
+            "type": "viewer|editor|admin",
+            "default": "viewer"
+          },
+          "key": "user user add --role",
+          "kind": "option",
+          "line": 72,
+          "name": "--role",
+          "path": [
+            "user",
+            "user add",
+            "--role"
+          ],
+          "summary": "Role of the new user.",
+          "values": {
+            "type": "viewer|editor|admin",
+            "default": "viewer"
+          },
+          "parent": "exampled-cli-user-user-add",
+          "table": {
+            "caption": "exampled CLI",
+            "from": "cli:",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "exampled-cli-user-user-add-email",
+          "fields": {
+            "type": "string",
+            "required": "true"
+          },
+          "key": "user user add --email",
+          "kind": "option",
+          "line": 76,
+          "name": "--email",
+          "path": [
+            "user",
+            "user add",
+            "--email"
+          ],
+          "summary": "Contact address; an invitation is sent there.",
+          "values": {
+            "type": "string",
+            "required": "true"
+          },
+          "parent": "exampled-cli-user-user-add",
+          "table": {
+            "caption": "exampled CLI",
+            "from": "cli:",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "exampled-cli-user-user-remove",
+          "fields": {
+            "args": "<name>",
+            "perm": "admin",
+            "deprecated": "2.4"
+          },
+          "key": "user user remove",
+          "kind": "command",
+          "line": 82,
+          "name": "user remove",
+          "path": [
+            "user",
+            "user remove"
+          ],
+          "summary": "Delete a user. Use `user disable` instead; removal cannot be undone.",
+          "values": {
+            "args": "<name>",
+            "perm": "admin",
+            "deprecated": "2.4"
+          },
+          "parent": "exampled-cli-user",
+          "table": {
+            "caption": "exampled CLI",
+            "from": "cli:",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "exampled-cli-user-user-remove-yes",
+          "fields": {
+            "type": "flag"
+          },
+          "key": "user user remove --yes",
+          "kind": "option",
+          "line": 85,
+          "name": "--yes",
+          "path": [
+            "user",
+            "user remove",
+            "--yes"
+          ],
+          "summary": "Skip the confirmation prompt.",
+          "values": {
+            "type": "flag"
+          },
+          "parent": "exampled-cli-user-user-remove",
+          "table": {
+            "caption": "exampled CLI",
+            "from": "cli:",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "exampled-cli-status",
+          "fields": {
+            "perm": "viewer"
+          },
+          "key": "status",
+          "kind": "command",
+          "line": 93,
+          "name": "status",
+          "path": [
+            "status"
+          ],
+          "summary": "Print the service status.",
+          "values": {
+            "perm": "viewer"
+          },
+          "table": {
+            "caption": "exampled CLI",
+            "from": "cli:",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "exit-codes-0",
+          "fields": {},
+          "key": "0",
+          "kind": "exit-code",
+          "line": 105,
+          "name": "0",
+          "path": [
+            "0"
+          ],
+          "summary": "Success.",
+          "values": {},
+          "table": {
+            "caption": "Exit codes",
+            "kind": "exit-codes"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "exit-codes-69",
+          "fields": {},
+          "key": "69",
+          "kind": "exit-code",
+          "line": 106,
+          "name": "69",
+          "path": [
+            "69"
+          ],
+          "summary": "The service is not running.",
+          "values": {},
+          "table": {
+            "caption": "Exit codes",
+            "kind": "exit-codes"
+          }
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "example-service-reference",
+          "depth": 1,
+          "text": "Example service reference"
+        },
+        {
+          "id": "configuration",
+          "depth": 2,
+          "text": "Configuration"
+        },
+        {
+          "id": "exampled-serve-options",
+          "depth": 2,
+          "text": "exampled serve options"
+        },
+        {
+          "id": "commands",
+          "depth": 2,
+          "text": "Commands"
+        }
+      ],
+      "links": [],
+      "text": "Example service reference\n\nA made-up service, exampled, documented with reference tables. Every table\nbelow still reads as an ordinary Markdown table or list in the source.\n\nConfiguration\n\nKeys are dotted paths in /etc/exampled/config.yaml. The tree is built from\nthe dots: server and storage.s3 have no row of their own, and the\nserver.tls entry below fills its synthesised parent.\n\nConfiguration keys\n\nKey\tType\tDefault\tMeaning\n\nserver.listen\taddress\t127.0.0.1:8080\tAddress the HTTP listener binds.\n\nserver.workers\tn\t4\tRequest worker threads.\n\nserver.tls.cert\tpath\t\tCertificate chain in PEM.\n\nserver.tls.key\tpath\t\tPrivate key in PEM.\n\nstorage.backend\tlocal|s3\tlocal\tWhere blobs are stored.\n\nstorage.s3.bucket\tstring\t\tBucket name when the backend is s3.\n\nserver.tls\n\nTLS for the HTTP listener. Both files are read once at start-up.\n\nstorage.backend\n\ns3 needs the storage.s3.* keys.\n\nChanging the backend does not move existing blobs.\n\nexampled serve options\n\nexampled serve\n\nOption\tType\tDefault\tSummary\n\n--config <file>\tpath\t/etc/exampled/config.yaml\tConfiguration file to read.\n\n--log-level\terror|warn|info|debug\tinfo\tHow much to log.\n\n--foreground\tflag\t\tDo not detach from the terminal.\n\n--log-level\n\ndebug also logs request headers, so do not use it in production.\n\nThe one-line form needs no closing marker:\n\nEnvironment\n\nVariable\tDefault\tMeaning\n\nEXAMPLED_LOG\t\tOverrides --log-level.\n\nEXAMPLED_HOME\t/var/lib/exampled\tState directory.\n\nCommands\n\nexampled CLI\n\nuser\n\nManage user accounts.\n\nuser add\n\nCreate a user.\n\n--role\n\nRole of the new user.\n\n--email\n\nContact address; an invitation is sent there.\n\nuser remove\n\nDelete a user. Use user disable instead; removal cannot be undone.\n\n--yes\n\nSkip the confirmation prompt.\n\nstatus\n\nPrint the service status.\n\nExit codes are the same for every command:\n\nExit codes\n\nCode\tMeaning\n\n0\tSuccess.\n\n69\tThe service is not running.\n\n69\n\nStart it with exampled serve.",
+      "warnings": []
+    }
+  },
+  "default": {
+    "closeLabels": [
+      {
+        "from": 188,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 7,
+        "to": 188
+      },
+      {
+        "from": 1047,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 28,
+        "to": 1047
+      },
+      {
+        "from": 1179,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 34,
+        "to": 1179
+      },
+      {
+        "from": 1184,
+        "kind": "widget",
+        "label": "enddocs-table",
+        "line": 36,
+        "to": 1184
+      },
+      {
+        "from": 1687,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 50,
+        "to": 1687
+      },
+      {
+        "from": 1692,
+        "kind": "widget",
+        "label": "enddocs-table",
+        "line": 52,
+        "to": 1692
+      },
+      {
+        "from": 2209,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 74,
+        "to": 2209
+      },
+      {
+        "from": 2302,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 78,
+        "to": 2302
+      },
+      {
+        "from": 2307,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 80,
+        "to": 2307
+      },
+      {
+        "from": 2508,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 87,
+        "to": 2508
+      },
+      {
+        "from": 2513,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 89,
+        "to": 2513
+      },
+      {
+        "from": 2518,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 91,
+        "to": 2518
+      },
+      {
+        "from": 2581,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 95,
+        "to": 2581
+      },
+      {
+        "from": 2586,
+        "kind": "widget",
+        "label": "enddocs-table",
+        "line": 97,
+        "to": 2586
+      },
+      {
+        "from": 2832,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 110,
+        "to": 2832
+      },
+      {
+        "from": 2837,
+        "kind": "widget",
+        "label": "enddocs-table",
+        "line": 112,
+        "to": 2837
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "configuration-keys-server",
+          "fields": {},
+          "key": "server",
+          "kind": "field",
+          "name": "server",
+          "path": [
+            "server"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-keys-server-listen",
+          "fields": {
+            "type": "`address`",
+            "default": "`127.0.0.1:8080`"
+          },
+          "key": "server.listen",
+          "kind": "field",
+          "line": 19,
+          "name": "server.listen",
+          "path": [
+            "server",
+            "listen"
+          ],
+          "summary": "Address the HTTP listener binds.",
+          "values": {
+            "type": "address",
+            "default": "127.0.0.1:8080"
+          },
+          "parent": "configuration-keys-server",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-keys-server-workers",
+          "fields": {
+            "type": "`n`",
+            "default": "`4`"
+          },
+          "key": "server.workers",
+          "kind": "field",
+          "line": 20,
+          "name": "server.workers",
+          "path": [
+            "server",
+            "workers"
+          ],
+          "summary": "Request worker threads.",
+          "values": {
+            "type": "n",
+            "default": "4"
+          },
+          "parent": "configuration-keys-server",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-keys-server-tls",
+          "fields": {},
+          "key": "server.tls",
+          "kind": "field",
+          "line": 26,
+          "name": "server.tls",
+          "path": [
+            "server",
+            "tls"
+          ],
+          "summary": "TLS for the HTTP listener. Both files are read once at start-up.",
+          "values": {},
+          "parent": "configuration-keys-server",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "configuration-keys-server-tls-cert",
+          "fields": {
+            "type": "`path`",
+            "default": ""
+          },
+          "key": "server.tls.cert",
+          "kind": "field",
+          "line": 21,
+          "name": "server.tls.cert",
+          "path": [
+            "server",
+            "tls",
+            "cert"
+          ],
+          "summary": "Certificate chain in PEM.",
+          "values": {
+            "type": "path",
+            "default": ""
+          },
+          "parent": "configuration-keys-server-tls",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "configuration-keys-server-tls-key",
+          "fields": {
+            "type": "`path`",
+            "default": ""
+          },
+          "key": "server.tls.key",
+          "kind": "field",
+          "line": 22,
+          "name": "server.tls.key",
+          "path": [
+            "server",
+            "tls",
+            "key"
+          ],
+          "summary": "Private key in PEM.",
+          "values": {
+            "type": "path",
+            "default": ""
+          },
+          "parent": "configuration-keys-server-tls",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "configuration-keys-storage",
+          "fields": {},
+          "key": "storage",
+          "kind": "field",
+          "name": "storage",
+          "path": [
+            "storage"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-keys-storage-backend",
+          "fields": {
+            "type": "`local\\|s3`",
+            "default": "`local`",
+            "since": "2.1"
+          },
+          "key": "storage.backend",
+          "kind": "field",
+          "line": 23,
+          "name": "storage.backend",
+          "path": [
+            "storage",
+            "backend"
+          ],
+          "summary": "Where blobs are stored.",
+          "values": {
+            "type": "local|s3",
+            "default": "local",
+            "since": "2.1"
+          },
+          "parent": "configuration-keys-storage",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "configuration-keys-storage-s3",
+          "fields": {},
+          "key": "storage.s3",
+          "kind": "field",
+          "name": "storage.s3",
+          "path": [
+            "storage",
+            "s3"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "configuration-keys-storage",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "configuration-keys-storage-s3-bucket",
+          "fields": {
+            "type": "`string`",
+            "default": ""
+          },
+          "key": "storage.s3.bucket",
+          "kind": "field",
+          "line": 24,
+          "name": "storage.s3.bucket",
+          "path": [
+            "storage",
+            "s3",
+            "bucket"
+          ],
+          "summary": "Bucket name when the backend is `s3`.",
+          "values": {
+            "type": "string",
+            "default": ""
+          },
+          "parent": "configuration-keys-storage-s3",
+          "table": {
+            "caption": "Configuration keys",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "exampled-serve-config-file",
+          "fields": {
+            "type": "`path`",
+            "default": "`/etc/exampled/config.yaml`"
+          },
+          "key": "--config",
+          "kind": "option",
+          "line": 44,
+          "name": "--config <file>",
+          "path": [
+            "--config <file>"
+          ],
+          "summary": "Configuration file to read.",
+          "values": {
+            "type": "path",
+            "default": "/etc/exampled/config.yaml"
+          },
+          "table": {
+            "caption": "exampled serve",
+            "from": "cli:serve",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "exampled-serve-log-level",
+          "fields": {
+            "type": "`error\\|warn\\|info\\|debug`",
+            "default": "`info`",
+            "env": "EXAMPLED_LOG"
+          },
+          "key": "--log-level",
+          "kind": "option",
+          "line": 45,
+          "name": "--log-level",
+          "path": [
+            "--log-level"
+          ],
+          "summary": "How much to log.",
+          "values": {
+            "type": "error|warn|info|debug",
+            "default": "info",
+            "env": "EXAMPLED_LOG"
+          },
+          "table": {
+            "caption": "exampled serve",
+            "from": "cli:serve",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "exampled-serve-foreground",
+          "fields": {
+            "type": "`flag`",
+            "default": ""
+          },
+          "key": "--foreground",
+          "kind": "option",
+          "line": 46,
+          "name": "--foreground",
+          "path": [
+            "--foreground"
+          ],
+          "summary": "Do not detach from the terminal.",
+          "values": {
+            "type": "flag",
+            "default": ""
+          },
+          "table": {
+            "caption": "exampled serve",
+            "from": "cli:serve",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "environment-exampled-log",
+          "fields": {
+            "default": ""
+          },
+          "key": "EXAMPLED_LOG",
+          "kind": "env",
+          "line": 59,
+          "name": "EXAMPLED_LOG",
+          "path": [
+            "EXAMPLED_LOG"
+          ],
+          "summary": "Overrides `--log-level`.",
+          "values": {
+            "default": ""
+          },
+          "table": {
+            "caption": "Environment",
+            "kind": "env"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "environment-exampled-home",
+          "fields": {
+            "default": "`/var/lib/exampled`"
+          },
+          "key": "EXAMPLED_HOME",
+          "kind": "env",
+          "line": 60,
+          "name": "EXAMPLED_HOME",
+          "path": [
+            "EXAMPLED_HOME"
+          ],
+          "summary": "State directory.",
+          "values": {
+            "default": "/var/lib/exampled"
+          },
+          "table": {
+            "caption": "Environment",
+            "kind": "env"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "exampled-cli-user",
+          "fields": {},
+          "key": "user",
+          "kind": "command",
+          "line": 66,
+          "name": "user",
+          "path": [
+            "user"
+          ],
+          "summary": "Manage user accounts.",
+          "values": {},
+          "table": {
+            "caption": "exampled CLI",
+            "from": "cli:",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "exampled-cli-user-user-add",
+          "fields": {
+            "args": "<name>",
+            "perm": "admin"
+          },
+          "key": "user user add",
+          "kind": "command",
+          "line": 69,
+          "name": "user add",
+          "path": [
+            "user",
+            "user add"
+          ],
+          "summary": "Create a user.",
+          "values": {
+            "args": "<name>",
+            "perm": "admin"
+          },
+          "parent": "exampled-cli-user",
+          "table": {
+            "caption": "exampled CLI",
+            "from": "cli:",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "exampled-cli-user-user-add-role",
+          "fields": {
+            "type": "viewer|editor|admin",
+            "default": "viewer"
+          },
+          "key": "user user add --role",
+          "kind": "option",
+          "line": 72,
+          "name": "--role",
+          "path": [
+            "user",
+            "user add",
+            "--role"
+          ],
+          "summary": "Role of the new user.",
+          "values": {
+            "type": "viewer|editor|admin",
+            "default": "viewer"
+          },
+          "parent": "exampled-cli-user-user-add",
+          "table": {
+            "caption": "exampled CLI",
+            "from": "cli:",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "exampled-cli-user-user-add-email",
+          "fields": {
+            "type": "string",
+            "required": "true"
+          },
+          "key": "user user add --email",
+          "kind": "option",
+          "line": 76,
+          "name": "--email",
+          "path": [
+            "user",
+            "user add",
+            "--email"
+          ],
+          "summary": "Contact address; an invitation is sent there.",
+          "values": {
+            "type": "string",
+            "required": "true"
+          },
+          "parent": "exampled-cli-user-user-add",
+          "table": {
+            "caption": "exampled CLI",
+            "from": "cli:",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "exampled-cli-user-user-remove",
+          "fields": {
+            "args": "<name>",
+            "perm": "admin",
+            "deprecated": "2.4"
+          },
+          "key": "user user remove",
+          "kind": "command",
+          "line": 82,
+          "name": "user remove",
+          "path": [
+            "user",
+            "user remove"
+          ],
+          "summary": "Delete a user. Use `user disable` instead; removal cannot be undone.",
+          "values": {
+            "args": "<name>",
+            "perm": "admin",
+            "deprecated": "2.4"
+          },
+          "parent": "exampled-cli-user",
+          "table": {
+            "caption": "exampled CLI",
+            "from": "cli:",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "exampled-cli-user-user-remove-yes",
+          "fields": {
+            "type": "flag"
+          },
+          "key": "user user remove --yes",
+          "kind": "option",
+          "line": 85,
+          "name": "--yes",
+          "path": [
+            "user",
+            "user remove",
+            "--yes"
+          ],
+          "summary": "Skip the confirmation prompt.",
+          "values": {
+            "type": "flag"
+          },
+          "parent": "exampled-cli-user-user-remove",
+          "table": {
+            "caption": "exampled CLI",
+            "from": "cli:",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "exampled-cli-status",
+          "fields": {
+            "perm": "viewer"
+          },
+          "key": "status",
+          "kind": "command",
+          "line": 93,
+          "name": "status",
+          "path": [
+            "status"
+          ],
+          "summary": "Print the service status.",
+          "values": {
+            "perm": "viewer"
+          },
+          "table": {
+            "caption": "exampled CLI",
+            "from": "cli:",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "exit-codes-0",
+          "fields": {},
+          "key": "0",
+          "kind": "exit-code",
+          "line": 105,
+          "name": "0",
+          "path": [
+            "0"
+          ],
+          "summary": "Success.",
+          "values": {},
+          "table": {
+            "caption": "Exit codes",
+            "kind": "exit-codes"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "exit-codes-69",
+          "fields": {},
+          "key": "69",
+          "kind": "exit-code",
+          "line": 106,
+          "name": "69",
+          "path": [
+            "69"
+          ],
+          "summary": "The service is not running.",
+          "values": {},
+          "table": {
+            "caption": "Exit codes",
+            "kind": "exit-codes"
+          }
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "example-service-reference",
+          "depth": 1,
+          "text": "Example service reference"
+        },
+        {
+          "id": "configuration",
+          "depth": 2,
+          "text": "Configuration"
+        },
+        {
+          "id": "exampled-serve-options",
+          "depth": 2,
+          "text": "exampled serve options"
+        },
+        {
+          "id": "commands",
+          "depth": 2,
+          "text": "Commands"
+        }
+      ],
+      "links": [],
+      "text": "Example service reference\n\nA made-up service, exampled, documented with reference tables. Every table\nbelow still reads as an ordinary Markdown table or list in the source.\n\nConfiguration\n\nKeys are dotted paths in /etc/exampled/config.yaml. The tree is built from\nthe dots: server and storage.s3 have no row of their own, and the\nserver.tls entry below fills its synthesised parent.\n\nConfiguration keys\n\nKey\tType\tDefault\tMeaning\n\nserver.listen\taddress\t127.0.0.1:8080\tAddress the HTTP listener binds.\n\nserver.workers\tn\t4\tRequest worker threads.\n\nserver.tls.cert\tpath\t\tCertificate chain in PEM.\n\nserver.tls.key\tpath\t\tPrivate key in PEM.\n\nstorage.backend\tlocal|s3\tlocal\tWhere blobs are stored.\n\nstorage.s3.bucket\tstring\t\tBucket name when the backend is s3.\n\nserver.tls\n\nTLS for the HTTP listener. Both files are read once at start-up.\n\nstorage.backend\n\ns3 needs the storage.s3.* keys.\n\nChanging the backend does not move existing blobs.\n\nexampled serve options\n\nexampled serve\n\nOption\tType\tDefault\tSummary\n\n--config <file>\tpath\t/etc/exampled/config.yaml\tConfiguration file to read.\n\n--log-level\terror|warn|info|debug\tinfo\tHow much to log.\n\n--foreground\tflag\t\tDo not detach from the terminal.\n\n--log-level\n\ndebug also logs request headers, so do not use it in production.\n\nThe one-line form needs no closing marker:\n\nEnvironment\n\nVariable\tDefault\tMeaning\n\nEXAMPLED_LOG\t\tOverrides --log-level.\n\nEXAMPLED_HOME\t/var/lib/exampled\tState directory.\n\nCommands\n\nexampled CLI\n\nuser\n\nManage user accounts.\n\nuser add\n\nCreate a user.\n\n--role\n\nRole of the new user.\n\n--email\n\nContact address; an invitation is sent there.\n\nuser remove\n\nDelete a user. Use user disable instead; removal cannot be undone.\n\n--yes\n\nSkip the confirmation prompt.\n\nstatus\n\nPrint the service status.\n\nExit codes are the same for every command:\n\nExit codes\n\nCode\tMeaning\n\n0\tSuccess.\n\n69\tThe service is not running.\n\n69\n\nStart it with exampled serve.",
+      "warnings": []
+    }
+  },
+  "source": "dev/golden/reference-sample.md"
+}

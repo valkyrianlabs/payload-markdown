@@ -1,10 +1,14 @@
 import type { Paragraph } from 'mdast'
 
+import type { MarkdownDirectivesConfig } from '../types/core.js'
 import type { ScannedDirectiveLine } from './lineScanner.js'
+import type { ResolvedDirectivePresets } from './presets.js'
 
 import { createSourceIndex, scanDirectiveLineAt, splitParagraphIntoLines } from './lineScanner.js'
+import { expandDirectivePresetLine, resolveDirectivePresets } from './presets.js'
 import { layoutDirectiveRegistry } from './registry.js'
 import { parseDirectiveSourceTree } from './sourceTree.js'
+import { liftTrappedDirectiveMarkers } from './trappedMarkers.js'
 
 export type DirectiveCloseLabel = {
   from: number
@@ -15,6 +19,8 @@ export type DirectiveCloseLabel = {
 }
 
 type OpenFrame = {
+  /** Close label when the directive was opened with a preset name. */
+  label?: string
   name: string
   /** Heading depth the grid was opened under (grids only). */
   parentHeadingDepth?: number
@@ -23,6 +29,7 @@ type OpenFrame = {
 type CloseLabelState = {
   currentHeadingDepth?: number
   labels: DirectiveCloseLabel[]
+  presets: ResolvedDirectivePresets
   stack: OpenFrame[]
 }
 
@@ -39,7 +46,8 @@ const isGridFrame = (frame: OpenFrame) => layoutDirectiveRegistry.isGridName(fra
 
 function applyContainerLine(state: CloseLabelState, scanned: ScannedDirectiveLine) {
   const { labels, stack } = state
-  const token = layoutDirectiveRegistry.parseMarkdownLineDetailed(scanned.text).token
+  const expanded = expandDirectivePresetLine(scanned.text, state.presets)
+  const token = layoutDirectiveRegistry.parseMarkdownLineDetailed(expanded.text).token
   const markerEnd = scanned.from + 3
 
   if (!token) return
@@ -56,6 +64,7 @@ function applyContainerLine(state: CloseLabelState, scanned: ScannedDirectiveLin
     }
 
     stack.push({
+      ...(expanded.preset ? { label: `end${expanded.preset}` } : {}),
       name: token.name,
       ...(isGrid ? { parentHeadingDepth: state.currentHeadingDepth ?? 1 } : {}),
     })
@@ -69,7 +78,7 @@ function applyContainerLine(state: CloseLabelState, scanned: ScannedDirectiveLin
       labels.push({
         from: markerEnd,
         kind: 'widget',
-        label: layoutDirectiveRegistry.getCloseLabel(frame.name),
+        label: frame.label ?? layoutDirectiveRegistry.getCloseLabel(frame.name),
         line: scanned.startLine,
         to: markerEnd,
       })
@@ -134,12 +143,19 @@ function applyParagraph(
  * renderer's layout stack (including grids closed by a shallower heading or
  * by a new grid inside the same section).
  */
-export function getDirectiveCloseLabels(markdown: string): DirectiveCloseLabel[] {
-  const state: CloseLabelState = { labels: [], stack: [] }
+export function getDirectiveCloseLabels(
+  markdown: string,
+  options: { directives?: MarkdownDirectivesConfig } = {},
+): DirectiveCloseLabel[] {
+  const state: CloseLabelState = {
+    labels: [],
+    presets: resolveDirectivePresets(options.directives, layoutDirectiveRegistry.isSupportedDirectiveName),
+    stack: [],
+  }
   const index = createSourceIndex(markdown)
   const tree = parseDirectiveSourceTree(markdown)
 
-  for (const node of tree.children) {
+  for (const node of liftTrappedDirectiveMarkers(tree, markdown, index, state.presets)) {
     if (node.type === 'paragraph') applyParagraph(state, node, index)
     else if (node.type === 'heading') applyHeading(state, node.depth)
   }

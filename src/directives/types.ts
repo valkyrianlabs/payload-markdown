@@ -1,8 +1,16 @@
 import type { Element, ElementContent } from 'hast'
+import type { RootContent } from 'mdast'
 import type { ContainerDirective, LeafDirective } from 'mdast-util-directive'
 import type { Data } from 'unist'
 
-import type { MarkdownDirectiveThemes, MarkdownRenderConfig } from '../types/core.js'
+import type { DiagnosticPlace } from '../core/diagnostics.js'
+import type { DocEntry } from '../core/renderData.js'
+import type {
+  MarkdownDirectivesConfig,
+  MarkdownDirectiveThemes,
+  MarkdownDocsConfig,
+  MarkdownRenderConfig,
+} from '../types/core.js'
 import type { directiveDefinitions } from './registry.js'
 import type { DirectiveThemeGroupName, ResolvedDirectiveTheme } from './themes.js'
 
@@ -21,8 +29,11 @@ export type LayoutDirectiveName = Extract<RegisteredDefinition, { kind: 'cell' |
 export type StaticDirectiveName = Exclude<MarkdownDirectiveName, LayoutDirectiveName>
 export type LayoutName = MarkdownDirectiveName
 
-/** Layout token data: `vlPlace` is the marker's 1-based source position. */
-export type LayoutTokenData = { vlPlace?: { column: number; line: number } } & Data
+/**
+ * Layout token data: `vlPlace` is the marker's 1-based source position;
+ * `vlLeafForm` marks a container opened by a wrapper leaf (`leaf.wraps`).
+ */
+export type LayoutTokenData = { vlLeafForm?: boolean; vlPlace?: { column: number; line: number } } & Data
 
 export type LayoutToken =
   | {
@@ -46,14 +57,36 @@ export type LayoutToken =
       data?: LayoutTokenData
       label?: string
       name: LayoutName
+      /** The `[label]` source as written. */
+      rawLabel?: string
       type: 'vlLayoutToken'
     }
 
 export type DirectiveChild = ContainerDirective['children'][number]
 export type MarkdownDirectiveNode = ContainerDirective | LeafDirective
 
+/**
+ * Per-render scratch space shared by a directive's mdast stage and its
+ * `applyHast` (which runs after sanitizing), keyed by the directive's name.
+ */
+export type DirectiveRenderStore = Map<string, unknown>
+
 export type LayoutDirectiveTransformContext = {
+  /** The render config (themes, palettes, `docs`, `directives`, …). */
+  config: MarkdownRenderConfig
   isSupportedDirectiveName: (name: string) => boolean
+  /** The Markdown source being rendered (positions index into it). */
+  source: string
+  store: DirectiveRenderStore
+}
+
+/** A diagnostic with a stable code and its own position (default: the directive's marker). */
+export type DirectiveReport = {
+  code?: string
+  message: string
+  place?: DiagnosticPlace
+  /** `info` for hints that never fail a strict check; warning by default. */
+  severity?: 'info'
 }
 
 export type LayoutDirectiveClassHelpers = {
@@ -64,12 +97,20 @@ export type LayoutDirectiveClassHelpers = {
   ) => ElementContent[]
   mergeClassNames: (...values: Array<string | undefined>) => string[]
   /**
+   * Records reference entries for the render result's `entries`. `order` is
+   * the source position the group sorts by (entries keep their order inside
+   * a group).
+   */
+  recordEntries: (entries: DocEntry[], order: DiagnosticPlace | undefined) => void
+  /**
    * Reserves a group of element ids that must stay unique within one render
    * (CORE-20). Returns the bases unchanged when all are free; otherwise every
    * base gets the same smallest free `-n` suffix. Ids already present in the
    * tree (headings, footnotes) are pre-reserved.
    */
   reserveIds: (bases: string[]) => string[]
+  /** The store the directive's mdast stage wrote to (see `LayoutDirectiveTransformContext`). */
+  store: DirectiveRenderStore
 }
 
 export type LayoutDirectiveEditorMetadata = {
@@ -97,6 +138,8 @@ export type DirectiveValidationContext = {
 export type DirectiveAttributeTypeDeclaration =
   | { max?: number; min?: number; type: 'number' }
   | { type: 'boolean' }
+  /** A reference-table kind name (built-in or configured in `docs.kinds`). */
+  | { type: 'docsKind' }
   /** An enum the definition validates in code (its values are not offered as editor completions). */
   | { type: 'enum'; values: readonly string[] }
   /** One `@pack/name` icon ref, or a comma-separated list of entries that may add `palette=<name>`. */
@@ -122,6 +165,10 @@ export type DirectiveMessageSink = {
 
 /** Options of the editor linter (`lintMarkdownDirectives`). */
 export type LintMarkdownDirectivesOptions = {
+  /** Short directive names (`directives.presets`), as the renderer config gives them. */
+  directives?: MarkdownDirectivesConfig
+  /** Reference-table kinds (`docs.kinds`), as the renderer config gives them. */
+  docs?: MarkdownDocsConfig
   /**
    * Configured icon pack aliases. When provided, icon refs to other packs are
    * reported exactly like the renderer does ("Unknown icon pack").
@@ -150,7 +197,21 @@ export type DirectiveContainerForm = {
 }
 
 /** The `::name[label]{attributes}` form: one line (attributes may span lines). */
-export type DirectiveLeafForm = {
+export type DirectiveLeafForm = DirectiveLeafBuilderForm | DirectiveLeafWrapperForm
+
+/**
+ * A leaf that is shorthand for the container form wrapped around the next
+ * block: `::name[label]{…}` directly above a node of type `wraps` (with or
+ * without a blank line between) is read as `:::name[label]{…}`, that block,
+ * then `:::`. Otherwise `missing` is reported and the line renders as text.
+ */
+export type DirectiveLeafWrapperForm = {
+  missing: { code: string; message: string }
+  /** mdast node type the leaf applies to. */
+  wraps: 'table'
+}
+
+export type DirectiveLeafBuilderForm = {
   /**
    * Builds the leaf directive node for a directive line the scanner found,
    * reporting problems to `sink`. `undefined` leaves the line as text.
@@ -166,8 +227,24 @@ export type DirectiveLeafForm = {
   marker?: boolean
 }
 
+/** A lint diagnostic with a stable code and its own source line (default: the marker's). */
+export type DirectiveLintReport = {
+  code?: string
+  /** 1-based column on `line` (default: the start of the line). */
+  column?: number
+  /** 1-based source line. */
+  line?: number
+  message: string
+  /** `info` for hints; warning by default. */
+  severity?: 'info'
+}
+
+export type DirectiveLintResult = Array<DirectiveLintReport | string>
+
 /** A container directive the editor linter is tracking. */
 export type DirectiveLintFrame = {
+  /** 1-based column of the marker. */
+  column?: number
   from: number
   /** Something other than a directive marker was seen inside the frame. */
   hasContent?: boolean
@@ -184,8 +261,25 @@ export type DirectiveLintOpenContext = {
   /** The frame being opened; hooks may set `frame.state`. */
   frame: DirectiveLintFrame
   label?: string
+  options: LintMarkdownDirectivesOptions
+  /** The `[label]` source as written. */
+  rawLabel?: string
   /** Frames open before this one, innermost last. */
   stack: readonly DirectiveLintFrame[]
+}
+
+export type DirectiveLintBlockContext = {
+  /** The innermost open frame (the block's container). */
+  frame: DirectiveLintFrame
+  /** A top-level block that is not a paragraph or heading (a table, a code block, …). */
+  node: RootContent
+  options: LintMarkdownDirectivesOptions
+  /** The document being linted (node positions index into it). */
+  source: string
+}
+
+export type DirectiveLintCloseContext = {
+  options: LintMarkdownDirectivesOptions
 }
 
 /**
@@ -193,10 +287,12 @@ export type DirectiveLintOpenContext = {
  * of markers. They mirror what `validateMdast` reports on the compiled tree.
  */
 export type DirectiveLintHooks = {
+  /** A non-paragraph block directly inside the frame (for example a pipe table). */
+  block?: (context: DirectiveLintBlockContext) => DirectiveLintResult
   /** Diagnostics when the frame closes (explicitly, by a parent closing, or at the end). */
-  close?: (frame: DirectiveLintFrame) => string[]
+  close?: (frame: DirectiveLintFrame, context: DirectiveLintCloseContext) => DirectiveLintResult
   /** Diagnostics when the directive opens. */
-  open?: (context: DirectiveLintOpenContext) => string[]
+  open?: (context: DirectiveLintOpenContext) => DirectiveLintResult
 }
 
 export type LayoutDirectiveDefinition<Name extends string = string, Kind extends string = string> = {
@@ -224,6 +320,11 @@ export type LayoutDirectiveDefinition<Name extends string = string, Kind extends
   /** Editor-linter nesting checks (container form). */
   lint?: DirectiveLintHooks
   name: Name
+  /**
+   * Attributes not in `allowedAttributes` are accepted (as data) instead of
+   * reported; `allowedAttributes` then lists the reserved ones.
+   */
+  openAttributes?: boolean
   public?: boolean
   sanitize?: DirectiveSanitizeAllowlist
   supportsAttributes?: boolean
@@ -240,7 +341,11 @@ export type LayoutDirectiveDefinition<Name extends string = string, Kind extends
    */
   unknownThemeHint?: (attribute: string, value: string) => string | undefined
   validateAttributes?: (context: DirectiveValidationContext) => string[]
-  validateMdast?: (node: ContainerDirective) => string[]
+  /** Diagnostics on the compiled tree (strings are reported at the opening marker). */
+  validateMdast?: (
+    node: ContainerDirective,
+    context: LayoutDirectiveTransformContext,
+  ) => Array<DirectiveReport | string>
 }
 
 /**

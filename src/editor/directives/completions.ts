@@ -4,23 +4,76 @@ import { autocompletion, snippetCompletion } from '@codemirror/autocomplete'
 
 import type { MarkdownEditorDirectiveConfig } from '../directiveConfig.js'
 
+import { getDocsKindDefinitions, getDocsKindNames } from '../../directives/docs/kinds.js'
+import { resolveDirectivePresets } from '../../directives/presets.js'
 import { layoutDirectiveRegistry } from '../../directives/registry.js'
 import { getDirectiveThemeNames } from '../../directives/themes.js'
 import { getEditorPaletteNames } from '../directiveConfig.js'
 
-/** `::name` for leaf directives, `:::name` otherwise (completion details). */
+/** `:::name` for directives with a container form, `::name` for leaf-only ones (completion details). */
 function getMarkerPrefix(name: string): string {
-  return layoutDirectiveRegistry.isLeafDirectiveName(name) ? `::${name}` : `:::${name}`
+  return layoutDirectiveRegistry.get(name)?.container || !layoutDirectiveRegistry.isLeafDirectiveName(name)
+    ? `:::${name}`
+    : `::${name}`
 }
 
-// `::name` lines of the registry's leaf directives (button, badge).
-const LEAF_NAMES_PATTERN = layoutDirectiveRegistry.leafDirectiveNames.join('|')
-const LEAF_ATTRIBUTES_BEFORE_CURSOR = new RegExp(
-  `^\\s*::(${LEAF_NAMES_PATTERN})(?:\\[[^\\]]*\\])?\\s*\\{([^}]*)$`,
-)
-const LEAF_ATTRIBUTES_OPEN = new RegExp(`^\\s*::(${LEAF_NAMES_PATTERN})(?:\\[[^\\]]*\\])?\\s*\\{`)
+function getPresets(config: MarkdownEditorDirectiveConfig) {
+  return resolveDirectivePresets(config.directives, layoutDirectiveRegistry.isSupportedDirectiveName)
+}
 
-export function getDirectiveCompletionOptions() {
+/** A preset name stands for its base directive. */
+function resolveName(name: string, config: MarkdownEditorDirectiveConfig): string {
+  return getPresets(config).get(name)?.use ?? name
+}
+
+function escapePattern(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+/** `::name` lines of leaf directives (button, badge, docs-table) and leaf-capable presets. */
+function getLeafPatterns(config: MarkdownEditorDirectiveConfig) {
+  const names = [
+    ...layoutDirectiveRegistry.leafDirectiveNames,
+    ...[...getPresets(config)].filter(([, preset]) => layoutDirectiveRegistry.isLeafDirectiveName(preset.use)).map(([name]) => name),
+  ]
+  const alternatives = names.map(escapePattern).join('|')
+
+  return {
+    beforeCursor: new RegExp(`^\\s*::(${alternatives})(?:\\[[^\\]]*\\])?\\s*\\{([^}]*)$`),
+    open: new RegExp(`^\\s*::(${alternatives})(?:\\[[^\\]]*\\])?\\s*\\{`),
+  }
+}
+
+const DEFAULT_LEAF_PATTERNS = getLeafPatterns({})
+
+/** Snippets for configured presets: `:::flags[…]` (and `::flags[…]` when the base has a leaf form). */
+function getPresetCompletionOptions(config: MarkdownEditorDirectiveConfig) {
+  return [...getPresets(config)].flatMap(([name, preset]) => {
+    const definition = layoutDirectiveRegistry.get(preset.use)
+    if (!definition) return []
+
+    const detail = `Preset for ${preset.use}${preset.attributes ? ` {${preset.attributes}}` : ''}`
+    const forms = [
+      ...(definition.container ? [`:::${name}[\${Label}]\n\${Content}\n:::\n\${}`] : []),
+      ...(definition.leaf ? [`::${name}[\${Label}]\${}`] : []),
+    ]
+
+    return forms.map((snippet) =>
+      snippetCompletion(snippet, {
+        type: 'keyword',
+        detail,
+        info: definition.description,
+        label: snippet.startsWith(':::') ? `:::${name}` : `::${name}`,
+      }),
+    )
+  })
+}
+
+export function getDirectiveCompletionOptions(config: MarkdownEditorDirectiveConfig = {}) {
+  return [...getBuiltInDirectiveCompletionOptions(), ...getPresetCompletionOptions(config)]
+}
+
+function getBuiltInDirectiveCompletionOptions() {
   return layoutDirectiveRegistry.getPublicDefinitions().flatMap((definition) => {
     const label = definition.editor.label.startsWith(':')
       ? definition.editor.label
@@ -49,8 +102,11 @@ export function getDirectiveCompletionOptions() {
   })
 }
 
-export function getDirectiveAttributeCompletionOptions(name: string): Completion[] {
-  const definition = layoutDirectiveRegistry.get(name)
+export function getDirectiveAttributeCompletionOptions(
+  name: string,
+  config: MarkdownEditorDirectiveConfig = {},
+): Completion[] {
+  const definition = layoutDirectiveRegistry.get(resolveName(name, config))
   const attributes = definition?.allowedAttributes ?? []
   const detailPrefix = getMarkerPrefix(name)
 
@@ -68,9 +124,12 @@ export function getDirectiveThemeValueCompletionOptions(
   attribute: string,
   config: MarkdownEditorDirectiveConfig = {},
 ): Completion[] {
-  const definition = layoutDirectiveRegistry.get(name)
+  const definition = layoutDirectiveRegistry.get(resolveName(name, config))
   const groupName = definition?.themeAttributes?.[attribute]
   const detailPrefix = getMarkerPrefix(name)
+
+  if (definition?.attributeTypes?.[attribute]?.type === 'docsKind')
+    return getKindCompletionOptions(definition.name === 'entry', config)
 
   if (attribute === 'palette' || attribute === 'iconPalette') return getPaletteCompletionOptions(config)
 
@@ -95,6 +154,20 @@ export function getDirectiveThemeValueCompletionOptions(
   }))
 }
 
+/** Kind names for `docs-table`; for `entry`, also the kinds' row kinds (`option`, `field`, …). */
+function getKindCompletionOptions(entry: boolean, config: MarkdownEditorDirectiveConfig): Completion[] {
+  const kinds = getDocsKindNames(config.docs)
+  const rowKinds = entry
+    ? Object.values(getDocsKindDefinitions(config.docs)).flatMap((kind) => (kind.entry ? [kind.entry] : []))
+    : []
+
+  return [...new Set([...kinds, ...rowKinds])].map((name) => ({
+    type: 'constant',
+    detail: rowKinds.includes(name) && !kinds.includes(name) ? 'entry kind' : 'docs-table kind',
+    label: name,
+  }))
+}
+
 /** Palette names: configured ones plus, once loaded, those managed in the admin. */
 export function getPaletteCompletionOptions(config: MarkdownEditorDirectiveConfig = {}): Completion[] {
   const names = getEditorPaletteNames(config) ?? config.palettes ?? []
@@ -108,12 +181,13 @@ function attributeCompletionSource(
 ) {
   const line = context.state.doc.lineAt(context.pos)
   const beforeCursor = line.text.slice(0, context.pos - line.from)
-  const containerMatch = beforeCursor.match(/^\s*:::(\w+)(?:\[[^\]]*\])?\s*\{([^}]*)$/)
-  const leafMatch = beforeCursor.match(LEAF_ATTRIBUTES_BEFORE_CURSOR)
+  const leafPatterns = config.directives ? getLeafPatterns(config) : DEFAULT_LEAF_PATTERNS
+  const containerMatch = beforeCursor.match(/^\s*:::([\w-]+)(?:\[[^\]]*\])?\s*\{([^}]*)$/)
+  const leafMatch = beforeCursor.match(leafPatterns.beforeCursor)
   const multilineMatch =
     containerMatch || leafMatch
       ? null
-      : findOpenDirectiveAttributeBlock(context, beforeCursor)
+      : findOpenDirectiveAttributeBlock(context, beforeCursor, leafPatterns.open)
   const directiveMatch = containerMatch
     ? {
         name: containerMatch[1],
@@ -140,7 +214,7 @@ function attributeCompletionSource(
   }
 
   const valueMatch = attributesBeforeCursor.match(
-    /(?:^|\s)(align|gap|theme|cardTheme|cellTheme|icon|iconPalette|iconPosition|interval|linkScope|newTab|palette|size|stack|stepTheme|style|tabTheme|target|type|variant|wrap)=["']?([^"'\s}]*)$/,
+    /(?:^|\s)(align|complete|dense|gap|theme|cardTheme|cellTheme|icon|iconPalette|iconPosition|interval|kind|layout|linkScope|newTab|open|palette|required|size|stack|stepTheme|striped|style|tabTheme|target|type|variant|wrap)=["']?([^"'\s}]*)$/,
   )
 
   if (valueMatch) {
@@ -157,7 +231,7 @@ function attributeCompletionSource(
 
   const attributeMatch = attributesBeforeCursor.match(/(?:^|\s)([\w-]*)$/)
   const typedAttribute = attributeMatch?.[1] ?? ''
-  const options = getDirectiveAttributeCompletionOptions(name)
+  const options = getDirectiveAttributeCompletionOptions(name, config)
 
   if (options.length === 0) return null
   if (!context.explicit && typedAttribute.length === 0) return null
@@ -171,6 +245,7 @@ function attributeCompletionSource(
 function findOpenDirectiveAttributeBlock(
   context: CompletionContext,
   attributesBeforeCursor: string,
+  leafOpen: RegExp,
 ): { attributesBeforeCursor: string; name: string } | null {
   const line = context.state.doc.lineAt(context.pos)
 
@@ -181,14 +256,14 @@ function findOpenDirectiveAttributeBlock(
     if (!trimmed) break
     if (trimmed.includes('}')) break
 
-    const containerMatch = previousLine.match(/^\s*:::(\w+)(?:\[[^\]]*\])?\s*\{/)
+    const containerMatch = previousLine.match(/^\s*:::([\w-]+)(?:\[[^\]]*\])?\s*\{/)
     if (containerMatch)
       return {
         name: containerMatch[1],
         attributesBeforeCursor,
       }
 
-    const leafMatch = previousLine.match(LEAF_ATTRIBUTES_OPEN)
+    const leafMatch = previousLine.match(leafOpen)
     if (leafMatch)
       return {
         name: leafMatch[1],
@@ -215,7 +290,7 @@ function directiveCompletionSource(
     if (!typedLeaf.startsWith(':::') && !beforeLeaf.trim())
       return {
         from: leafMatch.from,
-        options: getDirectiveCompletionOptions().filter((option) =>
+        options: getDirectiveCompletionOptions(config).filter((option) =>
           typeof option.label === 'string'
             ? option.label.startsWith('::') && !option.label.startsWith(':::')
             : false,
@@ -230,7 +305,7 @@ function directiveCompletionSource(
 
   return {
     from: match.from,
-    options: getDirectiveCompletionOptions().filter((option) =>
+    options: getDirectiveCompletionOptions(config).filter((option) =>
       typeof option.label === 'string' ? option.label.startsWith(':::') : true,
     ),
   }

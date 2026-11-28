@@ -7,7 +7,7 @@ import React, { useEffect, useRef } from 'react'
 
 import type { MarkdownEditorDirectiveConfig } from '../directiveConfig.js'
 
-import { directiveCloseLabels } from '../directives/closeLabels.js'
+import { createDirectiveCloseLabels } from '../directives/closeLabels.js'
 import { createDirectiveCompletions } from '../directives/completions.js'
 import { createDirectiveDiagnostics } from '../directives/diagnostics.js'
 import { payloadMarkdownTheme } from '../themes/payload.js'
@@ -50,7 +50,7 @@ export const MarkdownCodeMirrorClient: React.FC<MarkdownCodeMirrorClientProps> =
         cmPlaceholder(placeholder),
         payloadMarkdownTheme,
         readOnlyCompartment.current.of(readOnlyExtensions(readOnlyRef.current)),
-        directiveCloseLabels,
+        createDirectiveCloseLabels(directiveConfig),
         createDirectiveCompletions(directiveConfig),
         createDirectiveDiagnostics(directiveConfig),
         EditorView.updateListener.of((update) => {

@@ -24,18 +24,16 @@ Content stays Markdown.
 
 ## Attributes
 
-- `variant`: `note`, `info`, `tip`, `warning`, `danger`, or `success`
-- `theme`: callout theme name
-- `[Label]`: optional title displayed above the body, preferred for new Markdown
-- `title`: optional title retained for existing Markdown
-- `icon`: local icon reference such as `@fa-duotone/triangle-exclamation`, optionally with its own palette: `@fa-duotone/triangle-exclamation palette=amber`
-- `palette`: colour palette for the callout's surface, border, links and icon (see [Palettes](/configuration/palettes))
-- `iconPalette`: palette for the icon when it sets none
-
-Defaults:
-
-- `variant="note"`
-- `theme="soft"`
+::docs-table[callout attributes]{kind="options" #callout-attributes}
+| Attribute | Type | Default | Summary |
+| --- | --- | --- | --- |
+| `[Label]` | `text` | | Optional title displayed above the body, preferred for new Markdown. |
+| `variant` | `note\|info\|tip\|warning\|danger\|success` | `note` | Meaning of the callout, which sets its colour and default icon. |
+| `theme` | `string` | `soft` | Callout theme name. |
+| `title` | `text` | | Optional title retained for existing Markdown. |
+| `icon` | `icon` | | Local icon reference such as `@fa-duotone/triangle-exclamation`, optionally with its own palette: `@fa-duotone/triangle-exclamation palette=amber`. |
+| `palette` | `palette` | | Colour palette for the callout's surface, border, links and icon (see [Palettes](/configuration/palettes)). |
+| `iconPalette` | `palette` | | Palette for the icon when it sets none. |
 
 Unknown variants fall back to `note` and produce a non-fatal diagnostic where diagnostics are available.
 

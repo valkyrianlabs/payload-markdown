@@ -10,7 +10,8 @@
  * - `./server` and `./client` are bundler-only (CSS side-effect import, React
  *   client components); they must resolve, but are not imported here.
  * - `./styles.css` must resolve to a CSS file; `./directive-spec.json` must
- *   match `getDirectiveSpec()`.
+ *   match `getDirectiveSpec()`; `./docs-table-vectors.json` must parse, and
+ *   rendering each vector through `./render` must give its entries.
  *
  * - Admin component paths use the package's own (installed) name.
  *
@@ -131,6 +132,17 @@ try {
 }
 
 try {
+  const root = await import(PACKAGE)
+  const groups = ['CALLOUT', 'CARD', 'CARDS', 'CELL', 'COLUMNS', 'DETAILS', 'DOCS_TABLE', 'ENTRY', 'SECTION', 'STEPS', 'TAB', 'TABS', 'TOC']
+  const missing = groups.filter((group) => !Array.isArray(root[`DEFAULT_${group}_THEMES`]) || !root[`DEFAULT_${group}_THEMES`].length)
+
+  if (missing.length > 0) fail(`root export lacks theme groups: ${missing.join(', ')}`)
+  else ok(`root exports every theme group (${groups.length})`)
+} catch (error) {
+  fail(`theme groups: ${error?.message ?? error}`)
+}
+
+try {
   const { markdownField } = await import(PACKAGE)
   const component = markdownField().admin?.components?.Field
 
@@ -158,6 +170,25 @@ try {
   else ok(`directive-spec.json (specVersion ${spec.specVersion}, ${spec.directives.length} directives)`)
 } catch (error) {
   fail(`directive-spec.json: ${error?.message ?? error}`)
+}
+
+try {
+  const { renderMarkdown } = await import(`${PACKAGE}/render`)
+  const file = fileURLToPath(import.meta.resolve(`${PACKAGE}/docs-table-vectors.json`))
+  const vectors = JSON.parse(fs.readFileSync(file, 'utf8'))
+  let mismatches = 0
+
+  for (const vector of vectors.vectors ?? []) {
+    const result = await renderMarkdown(vector.markdown, { ...(vector.config ?? {}), settings: false })
+    if (JSON.stringify(result.entries) !== JSON.stringify(vector.entries)) mismatches += 1
+  }
+
+  if (vectors.format !== 'payload-markdown.docs-table-vectors/v1' || !vectors.vectors?.length)
+    fail('docs-table-vectors.json has an unexpected shape')
+  else if (mismatches > 0) fail(`docs-table-vectors.json: ${mismatches} vector(s) render different entries`)
+  else ok(`docs-table-vectors.json (${vectors.vectors.length} vectors render their entries)`)
+} catch (error) {
+  fail(`docs-table-vectors.json: ${error?.message ?? error}`)
 }
 
 for (const subpath of ['/server', '/client', '/styles.css']) {

@@ -2,6 +2,8 @@
 
 import { useEffect } from 'react'
 
+import { setupDocsTables } from './docsTables.client.js'
+
 export type MarkdownRendererClientProps = {
   containerId: string
 }
@@ -193,7 +195,11 @@ export function MarkdownRendererClient({ containerId }: MarkdownRendererClientPr
     root.addEventListener('click', handleTabsClick)
     root.addEventListener('keydown', handleTabsKeydown)
 
+    // Reference tables: disclosure, expand/collapse all, filter, deep links.
+    const cleanupDocsTables = setupDocsTables(root, timeoutIds)
+
     return () => {
+      cleanupDocsTables()
       root.removeEventListener('click', handleClick)
       root.removeEventListener('click', handleTabsClick)
       root.removeEventListener('keydown', handleTabsKeydown)

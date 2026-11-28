@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
-import { compileMarkdown } from '../src/core/renderMarkdown'
+import { compileMarkdown, renderMarkdownDocument } from '../src/core/renderMarkdown'
 import { lintMarkdownDirectives } from '../src/directives/diagnostics'
+import { DOCS_DIAGNOSTIC_CODES } from '../src/directives/docs/model'
+import { DOCS_TABLE_VECTOR_INPUTS } from '../src/directives/docs/vectorInputs'
 
 /**
  * Editor/renderer parity (CORE-9).
@@ -43,6 +45,7 @@ export const PARITY_VECTORS: Record<string, string> = {
   gridsInSection: ':::section\n:::2col\n## A\n:::3col\n## B\n:::endsection',
   htmlInLabel: ':::callout[<b>x</b>]\nhi\n:::',
   inlineCodeLedProse: '`:::toc` links to the same IDs.\n\n## Placement',
+  lazyBlockquoteCloser: ':::callout\n> quoted\n:::\nafter',
   lazyListDirective: '- item\n:::callout\nlazy\n:::',
   leafInList: '- ::button[Go]{href="/x"}',
   linkLedProse: '[:::toc](#x) explains it\n\n## A',
@@ -53,6 +56,7 @@ export const PARITY_VECTORS: Record<string, string> = {
   strayCloser: 'text\n\n:::',
   strayEndcol: ':::endcol',
   tableDirective: '| a | b |\n| - | - |\n| :::callout | x |',
+  tableRowCloser: ':::callout\n| a | b |\n| - | - |\n| 1 | 2 |\n:::\nafter',
   tabsDefaultUnicode: ':::tabs{default="日本"}\n:::tab[日本]\na\n:::\n:::tab[中文]\nb\n:::\n:::',
   tabsDefaultUnknown: ':::tabs{default="missing"}\n:::tab[日本]\na\n:::\n:::',
   tabsDuplicateValues: ':::tabs\n:::tab[A]{value="same"}\na\n:::\n:::tab[B]{value="same"}\nb\n:::\n:::',
@@ -61,7 +65,55 @@ export const PARITY_VECTORS: Record<string, string> = {
   unknownContainer: ':::not-real\nx\n:::',
   unknownLeaf: '::not-leaf[x]',
   unsafeCardHref: ':::card[Click]{href="javascript:alert(1)"}\nBody\n:::',
+  // Reference tables (docs-table, entry).
+  docsTableBadAttributes: '::docs-table{layout="grid" stack="x" expand="deep" bogus}\n| A | B |\n| - | - |\n| a | b |',
+  docsTableBadBindings: '::docs-table{from="x" keep="y" omit="z" complete="maybe"}\n| A | fact |\n| - | - |\n| a | rel |',
+  docsTableConflict: ':::docs-table\n\n| A | Default |\n| - | - |\n| a | 1 |\n\n:::entry[a]{default="2"}\nx\n:::\n\n:::',
+  docsTableDuplicate: ':::docs-table\n\n| A | B |\n| - | - |\n| a | 1 |\n| a | 2 |\n\n:::entry[b]\nx\n:::\n\n:::entry[b]\ny\n:::\n\n:::',
+  docsTableEmpty: ':::docs-table\n:::',
+  docsTableInList: '- ::docs-table{kind="options"}\n- :::entry[x]',
+  docsTableMultiple: ':::docs-table\n\n| A | B |\n| - | - |\n| a | b |\n\n| C | D |\n| - | - |\n| c | d |\n\n:::',
+  docsTableNoTable: 'Intro.\n\n::docs-table{kind="options"}\n\nNot a table.',
+  docsTableTextAfterLeaf: '::docs-table\nmore text\n\n| A | B |\n| - | - |\n| a | b |',
+  docsTableUnclosed: ':::docs-table\n\n| A | B |\n| - | - |\n| a | b |',
+  docsTableUnknownKindAndColumn: '::docs-table{kind="nope" columns="name,missing"}\n| A | B |\n| - | - |\n| a | b |',
+  docsTableUnknownTheme: ':::docs-table{theme="loud"}\n\n:::entry[a]{theme="louder"}\nx\n:::\n\n:::',
+  entryStandaloneWithChildren: ':::entry[parent]{fact="relative"}\nBody.\n\n:::entry[child]\nc\n:::\n\n:::',
 }
+
+/** Reference-table diagnostics (stable codes, Appendix A.5) must match in code and line. */
+function docsDiagnostics(diagnostics: Array<{ code?: string; line?: number; message: string }>) {
+  return diagnostics
+    .filter((diagnostic) => diagnostic.code && DOCS_DIAGNOSTIC_CODES.includes(diagnostic.code as never))
+    .map((diagnostic) => `${diagnostic.line}:${diagnostic.code}:${diagnostic.message}`)
+    .sort()
+}
+
+describe('reference tables: editor and renderer agree on codes and lines', () => {
+  const inputs = [
+    ...Object.entries(PARITY_VECTORS)
+      .filter(([name]) => name.startsWith('docsTable') || name.startsWith('entry'))
+      .map(([name, markdown]) => ({ name, config: undefined, markdown })),
+    ...DOCS_TABLE_VECTOR_INPUTS,
+  ]
+
+  for (const { name, config, markdown } of inputs)
+    it(`agrees on ${name}`, async () => {
+      const rendered = await renderMarkdownDocument(markdown, config ?? {})
+      const editor = lintMarkdownDirectives(markdown, config ?? {})
+
+      expect(docsDiagnostics(editor)).toEqual(docsDiagnostics(rendered.diagnostics))
+    })
+
+  it('reports every stable code somewhere in the vectors', () => {
+    const seen = new Set<string>()
+
+    for (const { config, markdown } of inputs)
+      for (const diagnostic of lintMarkdownDirectives(markdown, config ?? {})) if (diagnostic.code) seen.add(diagnostic.code)
+
+    for (const code of DOCS_DIAGNOSTIC_CODES) expect(seen, code).toContain(code)
+  })
+})
 
 describe('CORE-9: editor diagnostics cover renderer warnings', () => {
   for (const [name, markdown] of Object.entries(PARITY_VECTORS)) {
@@ -77,7 +129,6 @@ describe('CORE-9: editor diagnostics cover renderer warnings', () => {
   it('reports directive markers inside lists, blockquotes, tables and footnotes', async () => {
     const cases: Array<[string, string, string]> = [
       [PARITY_VECTORS.listDirective, ':::callout', 'list item'],
-      [PARITY_VECTORS.lazyListDirective, ':::callout', 'list item'],
       [PARITY_VECTORS.blockquoteDirective, ':::callout', 'blockquote'],
       [PARITY_VECTORS.leafInList, '::button', 'list item'],
       [PARITY_VECTORS.tableDirective, ':::callout', 'table'],
@@ -94,6 +145,18 @@ describe('CORE-9: editor diagnostics cover renderer warnings', () => {
 
       const diagnostic = editor.find((entry) => entry.message === expected)
       expect(markdown.slice(diagnostic?.from, diagnostic?.from === undefined ? 0 : diagnostic.from + 2)).toBe('::')
+    }
+  })
+
+  it('lifts container markers a table row or a lazy list/blockquote line swallowed', async () => {
+    for (const name of ['lazyListDirective', 'lazyBlockquoteCloser', 'tableRowCloser'] as const) {
+      const markdown = PARITY_VECTORS[name]
+      const rendered = await renderMarkdownDocument(markdown)
+
+      expect(rendered.diagnostics, name).toEqual([])
+      expect(lintMarkdownDirectives(markdown), name).toEqual([])
+      expect(rendered.html, name).toContain('data-directive="callout"')
+      expect(rendered.html, name).not.toContain(':::')
     }
   })
 

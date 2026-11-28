@@ -1,7 +1,9 @@
 import type {
+  MarkdownDirectivesConfig,
   MarkdownDirectiveTheme,
   MarkdownDirectiveThemeGroup,
   MarkdownDirectiveThemes,
+  MarkdownDocsConfig,
   MarkdownRenderConfig,
 } from '../types/core.js'
 
@@ -18,6 +20,10 @@ export const PAYLOAD_MARKDOWN_ADMIN_CUSTOM_KEY = 'payloadMarkdown'
 export type MarkdownEditorDirectiveConfig = {
   /** Slug of the "Markdown Appearance" global, whose palettes the editor loads at runtime. */
   appearanceSlug?: string
+  /** Directive presets (`directives.presets`): short names the editor accepts and completes. */
+  directives?: MarkdownDirectivesConfig
+  /** Reference-table kinds (`docs.kinds`), for `kind` completions and the linter. */
+  docs?: MarkdownDocsConfig
   /**
    * Runtime palette names (configured plus admin-managed), set by the field
    * component once loaded; `undefined` while they are still loading.
@@ -73,6 +79,10 @@ export function createEditorDirectiveConfig(
 
   return {
     ...(appearanceSlug ? { appearanceSlug } : {}),
+    ...(config?.directives?.presets && Object.keys(config.directives.presets).length > 0
+      ? { directives: { presets: config.directives.presets } }
+      : {}),
+    ...(config?.docs?.kinds && Object.keys(config.docs.kinds).length > 0 ? { docs: { kinds: config.docs.kinds } } : {}),
     iconPacks: (config?.icons?.packs ?? [])
       .map((pack) => pack.alias.trim())
       .filter((alias) => alias.length > 0),
@@ -97,6 +107,12 @@ export function readEditorDirectiveConfig(custom: unknown): MarkdownEditorDirect
 
   return {
     ...(typeof value.appearanceSlug === 'string' && value.appearanceSlug ? { appearanceSlug: value.appearanceSlug } : {}),
+    ...(isRecord(value.directives) && isRecord(value.directives.presets)
+      ? { directives: { presets: value.directives.presets as NonNullable<MarkdownDirectivesConfig['presets']> } }
+      : {}),
+    ...(isRecord(value.docs) && isRecord(value.docs.kinds)
+      ? { docs: { kinds: value.docs.kinds as NonNullable<MarkdownDocsConfig['kinds']> } }
+      : {}),
     ...(strings(value.palettes) ? { palettes: strings(value.palettes) } : {}),
     ...(Array.isArray(value.iconPacks)
       ? { iconPacks: value.iconPacks.filter((alias): alias is string => typeof alias === 'string') }

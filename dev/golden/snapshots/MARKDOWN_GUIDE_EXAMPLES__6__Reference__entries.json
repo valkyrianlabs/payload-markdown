@@ -1,0 +1,87 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 277,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 10,
+        "to": 277
+      },
+      {
+        "from": 282,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 12,
+        "to": 282
+      },
+      {
+        "from": 287,
+        "kind": "widget",
+        "label": "enddocs-table",
+        "line": 14,
+        "to": 287
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-commands-remote-add",
+          "fields": {
+            "args": "<name> <url>"
+          },
+          "key": "remote add",
+          "kind": "command",
+          "line": 3,
+          "name": "remote add",
+          "path": [
+            "remote add"
+          ],
+          "summary": "Add a remote and fetch its index.",
+          "values": {
+            "args": "<name> <url>"
+          },
+          "table": {
+            "caption": "orbit commands",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "orbit-commands-remote-add-mirror",
+          "fields": {
+            "type": "flag",
+            "since": "2.1"
+          },
+          "key": "remote add --mirror",
+          "kind": "option",
+          "line": 6,
+          "name": "--mirror",
+          "path": [
+            "remote add",
+            "--mirror"
+          ],
+          "summary": "Make this replica an exact copy of the remote.",
+          "values": {
+            "type": "flag",
+            "since": "2.1"
+          },
+          "parent": "orbit-commands-remote-add",
+          "table": {
+            "caption": "orbit commands",
+            "kind": "commands"
+          }
+        }
+      ],
+      "errors": [],
+      "headings": [],
+      "links": [],
+      "text": "orbit commands\n\nremote add\n\nAdd a remote and fetch its index.\n\n--mirror\n\nMake this replica an exact copy of the remote.\n\nFiles that exist only here are deleted on the next sync.",
+      "warnings": []
+    }
+  },
+  "source": "MARKDOWN_GUIDE_EXAMPLES[6] Reference entries"
+}

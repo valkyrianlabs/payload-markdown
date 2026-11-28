@@ -1,3 +1,4 @@
+@charset "UTF-8";
 pre.shiki.md-code-enhanced {
   background: var(--pmd-code-bg, var(--pmd-code-bg-nested, #18191c));
   padding: 0;
@@ -322,4 +323,789 @@ pre.shiki.md-code-enhanced code span.md-line .md-empty-line {
   margin-bottom: 0;
 }
 
-/*# sourceMappingURL=index.css.map */
+/* Reference tables (docs-table) and entries.
+   Tokens (all optional, scheme-agnostic like the other public tokens):
+   --pmd-docs-rule, --pmd-docs-head-bg, --pmd-docs-hover, --pmd-docs-stripe,
+   --pmd-docs-guide, --pmd-docs-indent, --pmd-docs-max-height (a scroll
+   context: the header then sticks), --pmd-docs-scroll-margin. */
+.vl-md-docs-table,
+.vl-md-entry {
+  --pmd-docs-accent-color: var(--pmd-accent, color-mix(in oklab, rgb(34, 211, 238) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(14, 116, 144)));
+  --pmd-docs-rule-color: var(--pmd-docs-rule, var(--pmd-border, color-mix(in oklab, rgba(255, 255, 255, 0.08) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(0, 0, 0, 0.08))));
+  --pmd-docs-muted-color: color-mix(in oklab, currentColor 62%, transparent);
+  --pmd-docs-chip-bg: color-mix(in oklab, rgba(255, 255, 255, 0.06) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(0, 0, 0, 0.04));
+  --pmd-docs-chip-border: color-mix(in oklab, rgba(255, 255, 255, 0.1) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(0, 0, 0, 0.08));
+  --pmd-docs-indent-size: var(--pmd-docs-indent, 1.375rem);
+  --pmd-docs-guide-color: var(--pmd-docs-guide, color-mix(in oklab, rgba(255, 255, 255, 0.1) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(0, 0, 0, 0.1)));
+}
+
+.vl-md-docs-table .sr-only,
+.vl-md-entry .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Frame: the scroll container is the table's frame (themes add a surface
+   around it; the plain theme drops it). */
+.vl-md-docs-table-scroll {
+  container-type: inline-size;
+  max-height: var(--pmd-docs-max-height, none);
+  overflow: auto;
+  border: 1px solid var(--pmd-docs-rule-color);
+  border-radius: 0.75rem;
+}
+
+.vl-md-docs-table--theme-plain .vl-md-docs-table-scroll {
+  border: 0;
+  border-radius: 0;
+}
+
+.vl-md-docs-table-grid {
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.vl-md-docs-table-grid caption {
+  caption-side: top;
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid var(--pmd-docs-rule-color);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: start;
+}
+.vl-md-docs-table-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.5rem 0.875rem;
+  border-bottom: 1px solid var(--pmd-docs-rule-color);
+  background: var(--pmd-docs-head-bg, color-mix(in oklab, rgb(24, 25, 28) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(250, 250, 250)));
+  color: var(--pmd-docs-muted-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: start;
+  white-space: nowrap;
+}
+.vl-md-docs-table-grid tbody tr {
+  border: 0;
+}
+.vl-md-docs-table-grid tbody :is(th, td) {
+  padding: 0.625rem 0.875rem;
+  border-top: 1px solid var(--pmd-docs-rule-color);
+  font-weight: 400;
+  text-align: start;
+  vertical-align: top;
+}
+.vl-md-docs-table-grid tbody tr:first-child > :is(th, td) {
+  border-top: 0;
+}
+.vl-md-docs-table-grid td:is([data-field=default], [data-field=shipped], [data-field=required], [data-field=since]) {
+  width: 1%;
+}
+.vl-md-docs-table-grid td[data-field=default],
+.vl-md-docs-table-grid td[data-field=shipped] {
+  white-space: nowrap;
+}
+.vl-md-docs-table-grid td[data-field=summary] {
+  min-width: 14rem;
+}
+.vl-md-docs-table-grid td > p:first-child {
+  margin-top: 0;
+}
+.vl-md-docs-table-grid td > p:last-child {
+  margin-bottom: 0;
+}
+
+.vl-md-docs-row {
+  scroll-margin-top: var(--pmd-docs-scroll-margin, 5rem);
+  transition: background-color 120ms ease;
+}
+
+.vl-md-docs-row > :is(th, td) {
+  transition: background-color 120ms ease;
+}
+
+@media (hover: hover) {
+  .vl-md-docs-row:hover > :is(th, td),
+  .vl-md-docs-row:hover + .vl-md-docs-detail-row > td {
+    background: var(--pmd-docs-hover, color-mix(in oklab, rgba(255, 255, 255, 0.025) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(0, 0, 0, 0.02)));
+  }
+}
+.vl-md-docs-table--striped .vl-md-docs-row--alt > :is(th, td) {
+  background: var(--pmd-docs-stripe, color-mix(in oklab, rgba(255, 255, 255, 0.03) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(0, 0, 0, 0.025)));
+}
+
+.vl-md-docs-row:target > :is(th, td),
+.vl-md-docs-row:target + .vl-md-docs-detail-row > td {
+  background: color-mix(in oklab, var(--pmd-docs-accent-color) 9%, transparent);
+}
+
+.vl-md-docs-row:target > th {
+  box-shadow: inset 3px 0 0 var(--pmd-docs-accent-color);
+}
+
+.vl-md-docs-row:focus {
+  outline: none;
+}
+
+.vl-md-docs-row:focus-visible > th {
+  box-shadow: inset 3px 0 0 var(--pmd-docs-accent-color);
+}
+
+/* The name cell: indentation with guides for depth, then toggle, name, badges. */
+.vl-md-docs-name-cell {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.vl-md-docs-table-grid .vl-md-docs-name {
+  flex-wrap: nowrap;
+}
+
+.vl-md-docs-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.375rem;
+  min-height: 1.5rem;
+  padding-inline-start: calc(var(--pmd-docs-depth, 0) * var(--pmd-docs-indent-size));
+}
+
+.vl-md-docs-table--layout-tree .vl-md-docs-name {
+  padding-inline-start: calc(var(--pmd-docs-depth, 0) * var(--pmd-docs-indent-size) + 1.625rem);
+  margin-block: -0.625rem;
+  padding-block: 0.625rem;
+  background-image: repeating-linear-gradient(to right, transparent 0 calc(0.6875rem - 0.5px), var(--pmd-docs-guide-color) calc(0.6875rem - 0.5px) calc(0.6875rem + 0.5px), transparent calc(0.6875rem + 0.5px) var(--pmd-docs-indent-size));
+  background-repeat: no-repeat;
+  background-size: calc(var(--pmd-docs-depth, 0) * var(--pmd-docs-indent-size)) 100%;
+}
+
+.vl-md-docs-table--layout-tree .vl-md-docs-name:has(> .vl-md-docs-toggle--children) {
+  padding-inline-start: calc(var(--pmd-docs-depth, 0) * var(--pmd-docs-indent-size));
+}
+
+.vl-md-docs-anchor {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.vl-md-docs-anchor:hover {
+  color: var(--pmd-docs-accent-color);
+}
+.vl-md-docs-anchor:focus-visible {
+  border-radius: 0.25rem;
+  outline: 2px solid var(--pmd-docs-accent-color);
+  outline-offset: 2px;
+}
+
+.vl-md-docs-anchor--code > code {
+  padding: 0;
+  background: transparent;
+  font-size: 0.9375em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.vl-md-docs-inline {
+  color: var(--pmd-docs-muted-color);
+}
+.vl-md-docs-inline code {
+  padding: 0;
+  background: transparent;
+  font-size: 0.875em;
+  font-weight: 400;
+}
+
+/* Copy-link button (added by the client next to every row permalink). */
+.vl-md-docs-copy {
+  order: 98;
+  display: inline-flex;
+  width: 1.375rem;
+  height: 1.375rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--pmd-docs-muted-color);
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+.vl-md-docs-copy:hover {
+  background: var(--pmd-docs-chip-bg);
+  color: var(--pmd-docs-accent-color);
+}
+.vl-md-docs-copy:focus-visible {
+  outline: 2px solid var(--pmd-docs-accent-color);
+  outline-offset: 1px;
+}
+.vl-md-docs-copy[data-copied=true] {
+  color: color-mix(in oklab, rgb(74, 222, 128) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(21, 128, 61));
+}
+
+@media (hover: hover) {
+  .vl-md-docs-copy {
+    opacity: 0;
+  }
+  .vl-md-docs-row:hover .vl-md-docs-copy,
+  .vl-md-entry-head:hover .vl-md-docs-copy,
+  .vl-md-docs-copy:focus-visible,
+  .vl-md-docs-copy[data-copied] {
+    opacity: 1;
+  }
+}
+/* Disclosure buttons: chevrons drawn with borders, rotated when open. */
+.vl-md-docs-toggle {
+  display: inline-flex;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--pmd-docs-muted-color);
+  cursor: pointer;
+  padding: 0;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+.vl-md-docs-toggle:hover {
+  background: var(--pmd-docs-chip-bg);
+  color: inherit;
+}
+.vl-md-docs-toggle:focus-visible {
+  outline: 2px solid var(--pmd-docs-accent-color);
+  outline-offset: 1px;
+}
+
+.vl-md-docs-toggle-icon {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateX(-1px) rotate(-45deg);
+  transition: transform 140ms ease;
+}
+
+.vl-md-docs-toggle[aria-expanded=true] .vl-md-docs-toggle-icon {
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.vl-md-docs-toggle--detail {
+  order: 99;
+  margin-inline-start: auto;
+  width: auto;
+  min-width: 1.25rem;
+  gap: 0.25rem;
+  padding-inline: 0.25rem;
+}
+.vl-md-docs-toggle--detail .vl-md-docs-toggle-icon {
+  transform: translateY(-1px) rotate(45deg);
+}
+.vl-md-docs-toggle--detail[aria-expanded=true] .vl-md-docs-toggle-icon {
+  transform: translateY(1px) rotate(225deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vl-md-docs-toggle-icon,
+  .vl-md-docs-row,
+  .vl-md-docs-row > :is(th, td) {
+    transition: none;
+  }
+}
+/* Typed values. */
+.vl-md-docs-types {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 18rem;
+}
+
+.vl-md-docs-type {
+  border: 1px solid color-mix(in oklab, var(--pmd-docs-accent-color) 28%, transparent);
+  border-radius: 0.375rem;
+  background: color-mix(in oklab, var(--pmd-docs-accent-color) 9%, transparent);
+  color: color-mix(in oklab, rgb(165, 243, 252) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(21, 94, 117));
+  padding: 0 0.375rem;
+  font-size: 0.8125em;
+  font-weight: 500;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+:where(.prose) .vl-md-docs-type {
+  padding: 0 0.375rem;
+}
+
+.vl-md-docs-type-link {
+  text-decoration: none;
+}
+.vl-md-docs-type-link:hover .vl-md-docs-type {
+  border-color: var(--pmd-docs-accent-color);
+}
+
+.vl-md-docs-type-sep {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+}
+
+.vl-md-docs-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--pmd-docs-badge-border, var(--pmd-docs-chip-border));
+  border-radius: 999px;
+  background: var(--pmd-docs-badge-bg, var(--pmd-docs-chip-bg));
+  color: var(--pmd-docs-muted-color);
+  padding: 0 0.5em;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.vl-md-docs-badge code {
+  padding: 0;
+  background: transparent;
+  font-size: 1em;
+}
+
+.vl-md-docs-badge[data-field=required] {
+  border-color: color-mix(in oklab, rgba(251, 113, 133, 0.35) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(225, 29, 72, 0.3));
+  background: color-mix(in oklab, rgba(251, 113, 133, 0.1) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(225, 29, 72, 0.06));
+  color: color-mix(in oklab, rgb(253, 164, 175) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(190, 18, 60));
+}
+
+.vl-md-docs-badge[data-field=deprecated] {
+  border-color: color-mix(in oklab, rgba(251, 191, 36, 0.35) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(217, 119, 6, 0.35));
+  background: color-mix(in oklab, rgba(251, 191, 36, 0.1) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(217, 119, 6, 0.08));
+  color: color-mix(in oklab, rgb(252, 211, 77) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(161, 98, 7));
+}
+
+.vl-md-docs-badge[data-field=since] {
+  border-color: color-mix(in oklab, var(--pmd-docs-accent-color) 30%, transparent);
+  background: color-mix(in oklab, var(--pmd-docs-accent-color) 8%, transparent);
+  color: color-mix(in oklab, rgb(165, 243, 252) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(21, 94, 117));
+}
+
+.vl-md-docs-name:has(> .vl-md-docs-badge[data-field=deprecated]) .vl-md-docs-anchor code,
+.vl-md-entry-head:has(> .vl-md-docs-badge[data-field=deprecated]) .vl-md-docs-anchor code {
+  text-decoration: line-through;
+  text-decoration-color: var(--pmd-docs-muted-color);
+}
+
+/* Support marks (matrix kind, boolean fields). */
+.vl-md-docs-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.vl-md-docs-mark::before {
+  display: inline-flex;
+  width: 1.125rem;
+  height: 1.125rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.vl-md-docs-mark[data-value=yes]::before {
+  content: "✓";
+  background: color-mix(in oklab, rgba(74, 222, 128, 0.14) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(22, 163, 74, 0.12));
+  color: color-mix(in oklab, rgb(134, 239, 172) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(21, 128, 61));
+}
+
+.vl-md-docs-mark[data-value=no] {
+  color: var(--pmd-docs-muted-color);
+}
+
+.vl-md-docs-mark[data-value=no]::before {
+  content: "✕";
+  background: var(--pmd-docs-chip-bg);
+}
+
+.vl-md-docs-mark[data-value=partial]::before {
+  content: "½";
+  background: color-mix(in oklab, rgba(251, 191, 36, 0.14) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(217, 119, 6, 0.12));
+  color: color-mix(in oklab, rgb(252, 211, 77) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(161, 98, 7));
+}
+
+/* Detail rows: attached to their row, indented to the name. */
+.vl-md-docs-detail-row > td {
+  border-top: 0;
+}
+
+.vl-md-docs-table-grid tbody .vl-md-docs-detail {
+  padding: 0 0.875rem 0.875rem calc(0.875rem + var(--pmd-docs-depth, 0) * var(--pmd-docs-indent-size));
+  color: color-mix(in oklab, currentColor 88%, transparent);
+}
+.vl-md-docs-table-grid tbody .vl-md-docs-detail > :first-child {
+  margin-top: 0;
+}
+.vl-md-docs-table-grid tbody .vl-md-docs-detail > :last-child {
+  margin-bottom: 0;
+}
+.vl-md-docs-table-grid tbody .vl-md-docs-detail > * + * {
+  margin-top: 0.625rem;
+}
+.vl-md-docs-table-grid tbody .vl-md-docs-detail pre {
+  margin-block: 0.75rem;
+}
+.vl-md-docs-table-grid tbody .vl-md-docs-detail :is(p, li) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.vl-md-docs-table--layout-tree .vl-md-docs-table-grid tbody .vl-md-docs-detail {
+  padding-inline-start: calc(2.5rem + var(--pmd-docs-depth, 0) * var(--pmd-docs-indent-size));
+  background-image: repeating-linear-gradient(to right, transparent 0 calc(0.6875rem - 0.5px), var(--pmd-docs-guide-color) calc(0.6875rem - 0.5px) calc(0.6875rem + 0.5px), transparent calc(0.6875rem + 0.5px) var(--pmd-docs-indent-size));
+  background-position: 0.875rem 0;
+  background-repeat: no-repeat;
+  background-size: calc(var(--pmd-docs-depth, 0) * var(--pmd-docs-indent-size)) 100%;
+}
+
+.vl-md-entry-fields {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0;
+  font-size: 0.875rem;
+}
+
+.vl-md-entry-field {
+  display: contents;
+}
+
+.vl-md-entry-field dt {
+  margin: 0;
+  color: var(--pmd-docs-muted-color);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.vl-md-entry-field dd {
+  margin: 0;
+  padding: 0;
+}
+
+/* Dense. */
+.vl-md-docs-table--dense .vl-md-docs-table-grid {
+  font-size: 0.8125rem;
+}
+.vl-md-docs-table--dense .vl-md-docs-table-grid tbody :is(th, td) {
+  padding-block: 0.3125rem;
+}
+.vl-md-docs-table--dense .vl-md-docs-table-grid thead th {
+  padding-block: 0.375rem;
+}
+
+.vl-md-docs-table--dense.vl-md-docs-table--layout-tree .vl-md-docs-name {
+  margin-block: -0.3125rem;
+  padding-block: 0.3125rem;
+}
+
+/* Toolbar (filter, status, expand / collapse all): shown by the client. */
+.vl-md-docs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.625rem;
+  font-size: 0.8125rem;
+}
+
+.vl-md-docs-toolbar[hidden] {
+  display: none;
+}
+
+.vl-md-docs-filter {
+  flex: 1 1 12rem;
+  max-width: 20rem;
+  min-width: 0;
+  border: 1px solid var(--pmd-docs-rule-color);
+  border-radius: 0.5rem;
+  background: var(--pmd-docs-chip-bg);
+  color: inherit;
+  padding: 0.375rem 0.625rem;
+  font: inherit;
+  line-height: 1.4;
+}
+.vl-md-docs-filter::placeholder {
+  color: var(--pmd-docs-muted-color);
+}
+.vl-md-docs-filter:focus-visible {
+  border-color: var(--pmd-docs-accent-color);
+  outline: 2px solid color-mix(in oklab, var(--pmd-docs-accent-color) 35%, transparent);
+  outline-offset: 1px;
+}
+
+.vl-md-docs-status {
+  color: var(--pmd-docs-muted-color);
+}
+
+.vl-md-docs-actions {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-inline-start: auto;
+}
+
+.vl-md-docs-action {
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--pmd-docs-muted-color);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  font: inherit;
+  font-weight: 500;
+}
+.vl-md-docs-action:hover {
+  border-color: var(--pmd-docs-rule-color);
+  color: inherit;
+}
+.vl-md-docs-action:focus-visible {
+  outline: 2px solid var(--pmd-docs-accent-color);
+  outline-offset: 1px;
+}
+
+/* List layout and standalone entries: one block per entry. */
+.vl-md-docs-list {
+  display: grid;
+  gap: 0.75rem;
+}
+.vl-md-docs-list > .vl-md-entry {
+  margin: 0;
+}
+
+.vl-md-docs-caption {
+  margin: 0 0 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.vl-md-entry {
+  scroll-margin-top: var(--pmd-docs-scroll-margin, 5rem);
+}
+.vl-md-entry:target {
+  box-shadow: 0 0 0 1px var(--pmd-docs-accent-color), 0 0 0 4px color-mix(in oklab, var(--pmd-docs-accent-color) 18%, transparent);
+}
+.vl-md-entry:focus {
+  outline: none;
+}
+.vl-md-entry:focus-visible {
+  outline: 2px solid var(--pmd-docs-accent-color);
+  outline-offset: 2px;
+}
+
+.vl-md-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+.vl-md-entry-head .vl-md-docs-anchor code {
+  font-size: 1em;
+}
+
+.vl-md-entry-summary > :first-child,
+.vl-md-entry-body > :first-child {
+  margin-top: 0.375rem;
+}
+.vl-md-entry-summary > :last-child,
+.vl-md-entry-body > :last-child {
+  margin-bottom: 0;
+}
+
+.vl-md-entry-summary p {
+  margin-bottom: 0;
+}
+
+.vl-md-entry-body {
+  color: color-mix(in oklab, currentColor 88%, transparent);
+}
+
+.vl-md-entry > .vl-md-entry-fields {
+  margin: 0.5rem 0 0;
+}
+
+.vl-md-entry-children {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  margin-inline-start: 0.5625rem;
+  border-inline-start: 1px solid var(--pmd-docs-guide-color);
+  padding-inline-start: 0.875rem;
+}
+.vl-md-entry-children > .vl-md-entry {
+  margin: 0;
+}
+
+/* Nothing is hidden without scripting or in print: the disclosure buttons need
+   the client component, so they are dropped and every row is shown.
+   Tailwind's preflight hides [hidden] with !important inside @layer base, and
+   an important declaration in a layer beats any unlayered one: so these rules
+   live in that same layer, where their specificity wins, and every declaration
+   is important (a normal one in a layer would lose to the unlayered styles).
+   (Without Tailwind, the layer is simply created.) */
+@layer base {
+  @media (scripting: none) {
+    .vl-md-docs-table tr[hidden] {
+      display: table-row !important;
+    }
+    .vl-md-docs-table div[hidden]:not([data-docs-toolbar]),
+    .vl-md-entry div[hidden] {
+      display: block !important;
+    }
+    .vl-md-docs-toggle {
+      display: none !important;
+    }
+    .vl-md-docs-table--layout-tree .vl-md-docs-name {
+      padding-inline-start: calc(var(--pmd-docs-depth, 0) * var(--pmd-docs-indent-size)) !important;
+    }
+  }
+  @media print {
+    .vl-md-docs-table tr[hidden] {
+      display: table-row !important;
+    }
+    .vl-md-docs-table div[hidden]:not([data-docs-toolbar]),
+    .vl-md-entry div[hidden] {
+      display: block !important;
+    }
+    .vl-md-docs-toggle,
+    .vl-md-docs-toolbar,
+    .vl-md-docs-copy {
+      display: none !important;
+    }
+    .vl-md-docs-table-scroll {
+      max-height: none !important;
+      overflow: visible !important;
+    }
+  }
+}
+/* A narrow container stacks table and tree rows (stack="auto", the default):
+   one block per entry, each value under its column's label. */
+@container (max-width: 36rem) {
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid,
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid caption,
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid tbody,
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid tr,
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid th,
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid td {
+    display: block;
+    width: 100%;
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid tr[hidden] {
+    display: none;
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid tbody tr.vl-md-docs-row {
+    border-top: 1px solid var(--pmd-docs-rule-color);
+    padding: 0.625rem 0.875rem;
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid tbody tr.vl-md-docs-row:first-child {
+    border-top: 0;
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid tbody tr > :is(th, td) {
+    border-top: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid tbody tr > td {
+    margin-top: 0.375rem;
+    padding-inline-start: calc(var(--pmd-docs-depth, 0) * var(--pmd-docs-indent-size));
+  }
+  .vl-md-docs-table--layout-tree[data-stack=auto] .vl-md-docs-table-grid tbody tr.vl-md-docs-row > td {
+    padding-inline-start: calc(var(--pmd-docs-depth, 0) * var(--pmd-docs-indent-size) + 1.625rem);
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid tbody tr > td[data-label]:not([data-field=summary], :empty) {
+    display: grid;
+    grid-template-columns: minmax(4.5rem, max-content) minmax(0, 1fr);
+    align-items: baseline;
+    justify-items: start;
+    gap: 0.75rem;
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid tbody tr > :is(th, td) {
+    background: none;
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid tbody tr.vl-md-docs-row:target,
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid tbody tr.vl-md-docs-row:target + .vl-md-docs-detail-row {
+    background: color-mix(in oklab, var(--pmd-docs-accent-color) 9%, transparent);
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid .vl-md-docs-detail {
+    background-image: none;
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid .vl-md-docs-name {
+    background-image: none;
+    flex-wrap: wrap;
+    margin-block: 0;
+    padding-block: 0;
+    white-space: normal;
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid .vl-md-docs-name-cell {
+    white-space: normal;
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid td[data-label]:empty {
+    display: none;
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--pmd-docs-muted-color);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid td[data-field=summary]::before {
+    content: none;
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid tbody tr.vl-md-docs-detail-row > td {
+    margin-top: 0;
+    padding: 0 0.875rem 0.75rem calc(0.875rem + var(--pmd-docs-depth, 0) * var(--pmd-docs-indent-size));
+  }
+  .vl-md-docs-table--layout-tree[data-stack=auto] .vl-md-docs-table-grid tbody tr.vl-md-docs-detail-row > td {
+    padding-inline-start: calc(2.5rem + var(--pmd-docs-depth, 0) * var(--pmd-docs-indent-size));
+  }
+  .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid tbody tr.vl-md-docs-detail-row > td::before {
+    content: none;
+  }
+}
+@layer base {
+  @media (scripting: none) {
+    @container (max-width: 36rem) {
+      .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid tr[hidden] {
+        display: block !important;
+      }
+    }
+  }
+  @media print {
+    @container (max-width: 36rem) {
+      .vl-md-docs-table[data-stack=auto] .vl-md-docs-table-grid tr[hidden] {
+        display: block !important;
+      }
+    }
+  }
+}

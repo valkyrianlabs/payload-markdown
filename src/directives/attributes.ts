@@ -9,6 +9,8 @@ export type ParsedDirectiveLine = {
   label?: string
   name: string
   rawAttributes?: string
+  /** The `[label]` source as written (between the brackets). */
+  rawLabel?: string
   /**
    * Text after the marker that is neither a `{…}` attribute block nor
    * `key=value` / `#id` / `.class` tokens, such as prose that happens to start
@@ -261,7 +263,7 @@ export function findDirectiveLabelEnd(value: string): number {
  */
 export function readDirectiveLabel(
   value: string,
-): { label: string | undefined; rest: string } | null {
+): { label: string | undefined; rawLabel?: string; rest: string } | null {
   if (!value.startsWith('[')) return { label: undefined, rest: value }
 
   const labelEnd = findDirectiveLabelEnd(value)
@@ -269,6 +271,7 @@ export function readDirectiveLabel(
 
   return {
     label: directiveLabelToText(value.slice(1, labelEnd)),
+    rawLabel: value.slice(1, labelEnd),
     rest: value.slice(labelEnd + 1),
   }
 }
@@ -311,6 +314,7 @@ export function parseDirectiveLine(text: string): null | ParsedDirectiveLine {
   if (!labelResult) return null
 
   const label = labelResult.label
+  const rawLabel = labelResult.rawLabel
   body = labelResult.rest.trimStart()
 
   const rawAttributes = body ? body : undefined
@@ -322,6 +326,7 @@ export function parseDirectiveLine(text: string): null | ParsedDirectiveLine {
       attributes: {},
       label,
       rawAttributes,
+      ...(rawLabel !== undefined ? { rawLabel } : {}),
       unexpectedText,
       warnings: [],
     }
@@ -333,6 +338,7 @@ export function parseDirectiveLine(text: string): null | ParsedDirectiveLine {
     attributes: attributes.attributes,
     label,
     rawAttributes,
+    ...(rawLabel !== undefined ? { rawLabel } : {}),
     warnings: attributes.warnings,
   }
 }

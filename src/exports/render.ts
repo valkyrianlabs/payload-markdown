@@ -9,7 +9,7 @@ export type {
   RenderDiagnosticSeverity,
   RenderDiagnosticSource,
 } from '../core/diagnostics.js'
-export type { MarkdownLink, MarkdownLinkKind } from '../core/renderData.js'
+export type { DocEntry, DocEntryTable, MarkdownLink, MarkdownLinkKind } from '../core/renderData.js'
 export { compileMarkdown, type RenderedMarkdown } from '../core/renderMarkdown.js'
 export { extractHeadingAnchors } from '../directives/extractHeadings.js'
 export {
@@ -24,6 +24,7 @@ export {
   type DirectiveSpec,
   type DirectiveSpecAttribute,
   type DirectiveSpecDirective,
+  type DirectiveSpecOptions,
   getDirectiveSpec,
 } from '../directives/spec.js'
 export { renderMarkdown, type RenderMarkdownConfig } from '../render/renderMarkdown.js'

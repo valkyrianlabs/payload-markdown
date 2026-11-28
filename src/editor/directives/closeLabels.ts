@@ -4,6 +4,8 @@ import type { DecorationSet, ViewUpdate } from '@codemirror/view'
 import { RangeSetBuilder, StateEffect } from '@codemirror/state'
 import { Decoration, EditorView, ViewPlugin, WidgetType } from '@codemirror/view'
 
+import type { MarkdownEditorDirectiveConfig } from '../directiveConfig.js'
+
 import { getDirectiveCloseLabels } from '../../directives/closeLabels.js'
 
 const closeLabelMark = Decoration.mark({
@@ -34,10 +36,10 @@ class CloseLabelWidget extends WidgetType {
   }
 }
 
-function buildCloseLabelDecorations(view: EditorView): DecorationSet {
+function buildCloseLabelDecorations(view: EditorView, config: MarkdownEditorDirectiveConfig): DecorationSet {
   const builder = new RangeSetBuilder<Decoration>()
 
-  for (const closeLabel of getDirectiveCloseLabels(view.state.doc.toString())) {
+  for (const closeLabel of getDirectiveCloseLabels(view.state.doc.toString(), config)) {
     if (closeLabel.kind === 'suffix') {
       builder.add(closeLabel.from, closeLabel.to, closeLabelMark)
       continue
@@ -66,13 +68,13 @@ const RELABEL_DELAY_MS = 120
 
 const relabelEffect = StateEffect.define<null>()
 
-const closeLabelPlugin = ViewPlugin.fromClass(
+const createCloseLabelPlugin = (config: MarkdownEditorDirectiveConfig) => ViewPlugin.fromClass(
   class {
     private timer: ReturnType<typeof setTimeout> | undefined
     decorations: DecorationSet
 
     constructor(private readonly view: EditorView) {
-      this.decorations = buildCloseLabelDecorations(view)
+      this.decorations = buildCloseLabelDecorations(view, config)
     }
 
     destroy(): void {
@@ -87,7 +89,7 @@ const closeLabelPlugin = ViewPlugin.fromClass(
       if (relabel || (update.docChanged && update.state.doc.length <= SYNC_RELABEL_MAX_LENGTH)) {
         if (this.timer !== undefined) clearTimeout(this.timer)
         this.timer = undefined
-        this.decorations = buildCloseLabelDecorations(update.view)
+        this.decorations = buildCloseLabelDecorations(update.view, config)
         return
       }
 
@@ -127,4 +129,10 @@ const closeLabelTheme = EditorView.baseTheme({
   },
 })
 
-export const directiveCloseLabels: Extension = [closeLabelPlugin, closeLabelTheme]
+/** Close labels that know the field's directive presets (`directives.presets`). */
+export const createDirectiveCloseLabels = (config: MarkdownEditorDirectiveConfig = {}): Extension => [
+  createCloseLabelPlugin(config),
+  closeLabelTheme,
+]
+
+export const directiveCloseLabels: Extension = createDirectiveCloseLabels()

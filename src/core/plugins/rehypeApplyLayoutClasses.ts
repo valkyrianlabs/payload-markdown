@@ -7,6 +7,7 @@ import type { ResolvedDirectiveTheme } from '../../directives/themes.js'
 import type { MarkdownRenderConfig } from '../../types/core.js'
 
 import { layoutDirectiveRegistry } from '../../directives/registry.js'
+import { getDirectiveRenderStore, recordRenderEntries } from '../renderData.js'
 
 function compactClassNames(...values: Array<string | undefined>): string[] {
   return values.flatMap((value) => value?.split(/\s+/).filter(Boolean) ?? [])
@@ -83,20 +84,28 @@ function groupChildrenIntoCells(
   return groups.map((group) => wrapAsCell(group, columnClassName, cellTheme))
 }
 
-function createIdRegistry(tree: Root) {
-  const used = new Set<string>()
+/** Id reservation for one render (exported for tests: `used` lets them count lookups). */
+export function createIdRegistry(tree: Root, used: Set<string> = new Set<string>()) {
 
   visit(tree, 'element', (node) => {
     const id = node.properties?.id
     if (typeof id === 'string' && id) used.add(id)
   })
 
+  // Where the suffix search of each base list resumes. Ids are never released,
+  // so every suffix below a list's last result is still taken: resuming there
+  // gives the same ids as searching from 0, without the quadratic retries.
+  const nextSuffix = new Map<string, number>()
+
   return (bases: string[]): string[] => {
-    for (let suffix = 0; ; ++suffix) {
+    const key = bases.join('\u0000')
+
+    for (let suffix = nextSuffix.get(key) ?? 0; ; ++suffix) {
       const ids = bases.map((base) => (suffix === 0 ? base : `${base}-${suffix}`))
 
       if (ids.every((id) => !used.has(id))) {
         for (const id of ids) used.add(id)
+        nextSuffix.set(key, suffix + 1)
         return ids
       }
     }
@@ -106,8 +115,9 @@ function createIdRegistry(tree: Root) {
 export const rehypeApplyLayoutClasses: Plugin<[MarkdownRenderConfig?], Root> = (
   config: MarkdownRenderConfig = {},
 ) => {
-  return (tree: Root) => {
+  return (tree: Root, file) => {
     const reserveIds = createIdRegistry(tree)
+    const store = getDirectiveRenderStore(file)
 
     visit(tree, 'element', (node) => {
       if (!isElement(node)) return
@@ -121,7 +131,9 @@ export const rehypeApplyLayoutClasses: Plugin<[MarkdownRenderConfig?], Root> = (
       definition.applyHast(node, config, {
         groupChildrenIntoCells,
         mergeClassNames,
+        recordEntries: (entries, order) => recordRenderEntries(file, entries, order),
         reserveIds,
+        store,
       })
     })
   }

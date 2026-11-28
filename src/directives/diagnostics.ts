@@ -1,35 +1,49 @@
-import type { Root } from 'mdast'
+import type { Root, RootContent } from 'mdast'
 
 import type { ScannedDirectiveLine, SourceIndex } from './lineScanner.js'
-import type { DirectiveLintFrame, LintMarkdownDirectivesOptions } from './types.js'
+import type { ResolvedDirectivePresets } from './presets.js'
+import type { DirectiveLintFrame, DirectiveLintResult, LintMarkdownDirectivesOptions } from './types.js'
 
 import { getLeafDirectiveName, getLeafDirectiveProblem } from './leafSyntax.js'
 import {
   createSourceIndex,
   findNestedDirectiveMarkers,
   getNestedDirectiveMarkerDiagnostic,
+  getSourceLine,
   scanDirectiveLineAt,
   splitParagraphIntoLines,
 } from './lineScanner.js'
 import { getIconLintDiagnostics, getPaletteLintDiagnostics } from './lint.js'
+import { expandDirectivePresetLine, resolveDirectivePresets } from './presets.js'
 import { layoutDirectiveRegistry } from './registry.js'
 import { parseDirectiveSourceTree } from './sourceTree.js'
 import { getUnknownThemeDiagnostics } from './themeDiagnostics.js'
+import { liftTrappedDirectiveMarkers } from './trappedMarkers.js'
 
 export type { LintMarkdownDirectivesOptions } from './types.js'
 
 export type DirectiveDiagnostic = {
+  /** Stable machine-readable identifier, when the renderer reports one too. */
+  code?: string
   from: number
   line: number
   message: string
-  severity: 'warning'
+  /** `info` for hints (the renderer reports them as info too). */
+  severity: 'info' | 'warning'
   to: number
 }
 
 type LintState = {
   currentHeadingDepth?: number
+  index: SourceIndex
   options: LintMarkdownDirectivesOptions
+  presets: ResolvedDirectivePresets
+  /** Reports hook results that carry their own line. */
+  report: (result: DirectiveLintResult, fallback: { from: number; line: number; to: number }) => void
+  source: string
   stack: DirectiveLintFrame[]
+  /** A wrapper leaf's frame, closed right after the block it wraps. */
+  wrapping?: DirectiveLintFrame
 }
 
 function findNearestFrameIndex(stack: DirectiveLintFrame[], predicate: (frame: DirectiveLintFrame) => boolean) {
@@ -42,12 +56,12 @@ function findNearestFrameIndex(stack: DirectiveLintFrame[], predicate: (frame: D
 }
 
 /** A directive's own checks when its frame closes (definition `lint.close`). */
-function finalizeFrame(frame: DirectiveLintFrame): string[] {
-  return layoutDirectiveRegistry.get(frame.name)?.lint?.close?.(frame) ?? []
+function finalizeFrame(frame: DirectiveLintFrame, options: LintMarkdownDirectivesOptions): DirectiveLintResult {
+  return layoutDirectiveRegistry.get(frame.name)?.lint?.close?.(frame, { options }) ?? []
 }
 
-function popFrames(stack: DirectiveLintFrame[], index: number): string[] {
-  return stack.splice(index).flatMap((frame) => finalizeFrame(frame))
+function popFrames(state: LintState, index: number): DirectiveLintResult {
+  return state.stack.splice(index).flatMap((frame) => finalizeFrame(frame, state.options))
 }
 
 function markTopFrameContent(state: LintState) {
@@ -56,7 +70,7 @@ function markTopFrameContent(state: LintState) {
 }
 
 /** Mirrors remarkCompileLayouts: a heading shallower than a grid's parent heading closes the grid. */
-function applyHeading(state: LintState, depth: number): string[] {
+function applyHeading(state: LintState, depth: number): DirectiveLintResult {
   markTopFrameContent(state)
 
   const top = state.stack[state.stack.length - 1]
@@ -65,7 +79,7 @@ function applyHeading(state: LintState, depth: number): string[] {
     layoutDirectiveRegistry.isGridName(top.name) &&
     typeof top.parentHeadingDepth === 'number' &&
     depth < top.parentHeadingDepth
-      ? popFrames(state.stack, state.stack.length - 1)
+      ? popFrames(state, state.stack.length - 1)
       : []
 
   state.currentHeadingDepth = depth
@@ -78,12 +92,12 @@ function updateOpenStack(
   text: string,
   line: number,
   from: number,
-): string[] {
+): { diagnostics: DirectiveLintResult; frame?: DirectiveLintFrame } {
   const { stack } = state
   const token = layoutDirectiveRegistry.parseMarkdownLineDetailed(text).token
-  const diagnostics: string[] = []
+  const diagnostics: DirectiveLintResult = []
 
-  if (!token) return diagnostics
+  if (!token) return { diagnostics }
 
   if (token.action === 'open') {
     markTopFrameContent(state)
@@ -91,6 +105,7 @@ function updateOpenStack(
     const isGrid = layoutDirectiveRegistry.isGridName(token.name)
     const frame: DirectiveLintFrame = {
       name: token.name,
+      column: from - (state.index.lineStarts[line] ?? 0) + 1,
       from,
       line,
       ...(isGrid ? { parentHeadingDepth: state.currentHeadingDepth ?? 1 } : {}),
@@ -102,6 +117,8 @@ function updateOpenStack(
         attributes: token.attributes ?? {},
         frame,
         label: token.label,
+        options: state.options,
+        ...(token.rawLabel !== undefined ? { rawLabel: token.rawLabel } : {}),
         stack,
       }) ?? []),
     )
@@ -114,17 +131,17 @@ function updateOpenStack(
       const sectionIndex = findNearestFrameIndex(stack, (open) => open.name === 'section')
 
       if (gridIndex >= 0 && sectionIndex >= 0 && gridIndex > sectionIndex)
-        diagnostics.push(...popFrames(stack, gridIndex))
+        diagnostics.push(...popFrames(state, gridIndex))
     }
 
     stack.push(frame)
-    return diagnostics
+    return { diagnostics, frame }
   }
 
   if (token.action === 'close') {
-    if (stack.length === 0) return ['Encountered ::: with no open layout block.']
+    if (stack.length === 0) return { diagnostics: ['Encountered ::: with no open layout block.'] }
 
-    return popFrames(stack, stack.length - 1)
+    return { diagnostics: popFrames(state, stack.length - 1) }
   }
 
   if (token.action === 'closeGrid') {
@@ -132,15 +149,15 @@ function updateOpenStack(
       layoutDirectiveRegistry.isGridName(frame.name),
     )
 
-    if (index < 0) return ['Encountered :::endcol with no open grid.']
+    if (index < 0) return { diagnostics: ['Encountered :::endcol with no open grid.'] }
 
-    return popFrames(stack, index)
+    return { diagnostics: popFrames(state, index) }
   }
 
   const index = findNearestFrameIndex(stack, (frame) => frame.name === 'section')
-  if (index < 0) return ['Encountered :::end or :::endsection with no open section.']
+  if (index < 0) return { diagnostics: ['Encountered :::end or :::endsection with no open section.'] }
 
-  return popFrames(stack, index)
+  return { diagnostics: popFrames(state, index) }
 }
 
 function getThemeDiagnostics(text: string, options: LintMarkdownDirectivesOptions): string[] {
@@ -156,24 +173,66 @@ function getThemeDiagnostics(text: string, options: LintMarkdownDirectivesOption
   ]
 }
 
-type DiagnosticSink = (message: string, from: number, to: number, line: number) => void
+type DiagnosticSink = (
+  message: string,
+  from: number,
+  to: number,
+  line: number,
+  code?: string,
+  severity?: 'info',
+) => void
 
-function lintContainerLine(state: LintState, scanned: ScannedDirectiveLine, push: DiagnosticSink) {
+function lintContainerLine(state: LintState, scanned: ScannedDirectiveLine, text: string, push: DiagnosticSink) {
   const report = (message: string) => push(message, scanned.from, scanned.to, scanned.startLine)
-  const result = layoutDirectiveRegistry.parseMarkdownLineDetailed(scanned.text)
+  const at = { from: scanned.from, line: scanned.startLine, to: scanned.to }
+  const result = layoutDirectiveRegistry.parseMarkdownLineDetailed(text)
 
   for (const message of result.diagnostics) report(message)
-  for (const message of getThemeDiagnostics(scanned.text, state.options)) report(message)
-  for (const message of updateOpenStack(state, scanned.text, scanned.startLine, scanned.from))
-    report(message)
+  for (const message of getThemeDiagnostics(text, state.options)) report(message)
+
+  const opened = updateOpenStack(state, text, scanned.startLine, scanned.from)
+
+  state.report(opened.diagnostics, at)
 
   // Tokens that do not open/close anything render as prose inside the frame.
   if (!result.token) markTopFrameContent(state)
+
+  return opened.frame
 }
 
-function lintLeafLine(state: LintState, scanned: ScannedDirectiveLine, push: DiagnosticSink) {
+/**
+ * Mirrors remarkDirectiveLines for a wrapper leaf (`leaf.wraps`): directly
+ * above a block of that type it opens the container form, which closes right
+ * after the block; otherwise it is reported and stays text.
+ */
+function lintWrapperLeaf(
+  state: LintState,
+  scanned: ScannedDirectiveLine,
+  text: string,
+  wraps: { missing: { code: string; message: string }; wraps: string },
+  isLast: boolean,
+  push: DiagnosticSink,
+  next?: RootContent,
+) {
+  if (!isLast || next?.type !== wraps.wraps) {
+    push(wraps.missing.message, scanned.from, scanned.to, scanned.startLine, wraps.missing.code)
+    return
+  }
+
+  const frame = lintContainerLine(state, scanned, layoutDirectiveRegistry.toContainerLine(text), push)
+  if (frame) state.wrapping = frame
+}
+
+function lintLeafLine(
+  state: LintState,
+  scanned: ScannedDirectiveLine,
+  text: string,
+  isLast: boolean,
+  push: DiagnosticSink,
+  next?: RootContent,
+) {
   const report = (message: string) => push(message, scanned.from, scanned.to, scanned.startLine)
-  const leafName = getLeafDirectiveName(scanned.text)
+  const leafName = getLeafDirectiveName(text)
 
   markTopFrameContent(state)
 
@@ -186,38 +245,70 @@ function lintLeafLine(state: LintState, scanned: ScannedDirectiveLine, push: Dia
     return
   }
 
-  const problem = getLeafDirectiveProblem(scanned.text, leafName)
+  const problem = getLeafDirectiveProblem(text, leafName)
 
   if (problem) {
     report(problem)
     return
   }
 
-  for (const message of leaf.lint(scanned.text, state.options)) report(message)
+  if ('wraps' in leaf) {
+    lintWrapperLeaf(state, scanned, text, leaf, isLast, push, next)
+    return
+  }
+
+  for (const message of leaf.lint(text, state.options)) report(message)
 }
 
 function lintParagraph(
   state: LintState,
   paragraph: Root['children'][number],
-  index: SourceIndex,
   push: DiagnosticSink,
+  next?: RootContent,
 ) {
   if (paragraph.type !== 'paragraph') return
 
   const lines = splitParagraphIntoLines(paragraph)
 
   for (let lineIndex = 0; lineIndex < lines.length; ++lineIndex) {
-    const scanned = scanDirectiveLineAt(lines, lineIndex, index)
+    const scanned = scanDirectiveLineAt(lines, lineIndex, state.index)
 
     if (!scanned) {
       markTopFrameContent(state)
       continue
     }
 
-    if (scanned.kind === 'container') lintContainerLine(state, scanned, push)
-    else lintLeafLine(state, scanned, push)
+    const text = expandDirectivePresetLine(scanned.text, state.presets).text
+
+    if (scanned.kind === 'container') lintContainerLine(state, scanned, text, push)
+    else lintLeafLine(state, scanned, text, scanned.phrasingEnd === lines.length - 1, push, next)
 
     lineIndex = scanned.phrasingEnd
+  }
+}
+
+/** A top-level block that is not a paragraph or heading: the innermost frame's `block` hook sees it. */
+function lintBlock(state: LintState, node: RootContent) {
+  const frame = state.stack[state.stack.length - 1]
+
+  markTopFrameContent(state)
+
+  if (frame) {
+    const line = ('position' in node ? node.position?.start.line : undefined) ?? frame.line
+    const from = state.index.lineStarts[line] ?? frame.from
+    const result =
+      layoutDirectiveRegistry.get(frame.name)?.lint?.block?.({ frame, node, options: state.options, source: state.source }) ?? []
+
+    state.report(result, { from, line, to: from + (getSourceLine(state.index, line)?.length ?? 0) })
+  }
+
+  const wrapping = state.wrapping
+
+  if (wrapping) {
+    state.wrapping = undefined
+
+    const index = state.stack.indexOf(wrapping)
+    if (index >= 0) state.report(popFrames(state, index), { from: wrapping.from, line: wrapping.line, to: wrapping.from })
   }
 }
 
@@ -234,12 +325,41 @@ export function lintMarkdownDirectives(
   options: LintMarkdownDirectivesOptions = {},
 ): DirectiveDiagnostic[] {
   const diagnostics: DirectiveDiagnostic[] = []
-  const state: LintState = { options, stack: [] }
   const index = createSourceIndex(markdown)
-  const tree = parseDirectiveSourceTree(markdown)
+  const presets = resolveDirectivePresets(options.directives, layoutDirectiveRegistry.isSupportedDirectiveName)
+  const parsed = parseDirectiveSourceTree(markdown)
+  // The cached parse is shared and must not be mutated: lift into a new root.
+  const tree: Root = { ...parsed, children: liftTrappedDirectiveMarkers(parsed, markdown, index, presets) }
 
-  const push: DiagnosticSink = (message, from, to, line) =>
-    diagnostics.push({ from, line, message, severity: 'warning', to })
+  const push: DiagnosticSink = (message, from, to, line, code, severity) =>
+    diagnostics.push({ ...(code ? { code } : {}), from, line, message, severity: severity ?? 'warning', to })
+
+  const lineEnd = (line: number) => (index.lineStarts[line] ?? 0) + (getSourceLine(index, line)?.length ?? 0)
+  const state: LintState = {
+    index,
+    options,
+    presets,
+    report(result, fallback) {
+      for (const entry of result) {
+        if (typeof entry === 'string') {
+          push(entry, fallback.from, fallback.to, fallback.line)
+          continue
+        }
+
+        if (entry.line === undefined || entry.line === fallback.line && entry.column === undefined) {
+          push(entry.message, fallback.from, fallback.to, fallback.line, entry.code, entry.severity)
+          continue
+        }
+
+        const start = index.lineStarts[entry.line] ?? 0
+        const from = start + Math.max(0, (entry.column ?? 1) - 1)
+
+        push(entry.message, from, Math.max(from, lineEnd(entry.line)), entry.line, entry.code, entry.severity)
+      }
+    },
+    source: markdown,
+    stack: [],
+  }
 
   const nested = findNestedDirectiveMarkers(tree, index)
   let nestedIndex = 0
@@ -251,34 +371,34 @@ export function lintMarkdownDirectives(
     }
   }
 
-  for (const node of tree.children) {
+  tree.children.forEach((node, position) => {
     flushNestedBefore(
       ('position' in node ? node.position?.start.line : undefined) ?? Number.POSITIVE_INFINITY,
     )
 
     if (node.type === 'paragraph') {
-      lintParagraph(state, node, index, push)
-      continue
+      lintParagraph(state, node, push, tree.children[position + 1])
+      return
     }
 
     if (node.type === 'heading') {
       const line = node.position?.start.line ?? 1
       const from = index.lineStarts[line] ?? 0
 
-      for (const message of applyHeading(state, node.depth)) push(message, from, from, line)
-      continue
+      state.report(applyHeading(state, node.depth), { from, line, to: from })
+      return
     }
 
-    markTopFrameContent(state)
-  }
+    lintBlock(state, node)
+  })
 
   flushNestedBefore(Number.POSITIVE_INFINITY)
 
   for (const frame of state.stack) {
-    for (const message of finalizeFrame(frame))
-      push(message, frame.from, frame.from + frame.name.length + 3, frame.line)
+    const at = { from: frame.from, line: frame.line, to: frame.from + frame.name.length + 3 }
 
-    push(`Unclosed directive "${frame.name}".`, frame.from, frame.from + frame.name.length + 3, frame.line)
+    state.report(finalizeFrame(frame, options), at)
+    push(`Unclosed directive "${frame.name}".`, at.from, at.to, at.line)
   }
 
   return diagnostics

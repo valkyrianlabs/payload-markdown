@@ -1,0 +1,5873 @@
+{
+  "format": "payload-markdown.docs-table-vectors/v1",
+  "notes": [
+    "tables[] are the docs-table blocks in source order; rows[] are in tree order (parent is an index into rows).",
+    "cells[field].raw is the field as authored (a cell's Markdown source, or an attribute value); value is its comparable value; blank means value is \"\"; empty also counts the kind's empty marks (for explicit null).",
+    "A field missing from cells is absent (the row has no such column or attribute), which is not the same as blank.",
+    "implicit is the id implicit binding gives a row without an explicit fact in a table with from (never a synthetic row); fact.id is the resolved explicit binding.",
+    "entries[] is RenderedMarkdown.entries; diagnostics[] are every renderer diagnostic with its code and line."
+  ],
+  "specVersion": 1,
+  "vectors": [
+    {
+      "name": "leaf-form",
+      "description": "The one-line form directly above a pipe table (no blank line), with a binding prefix.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-remote-retention-set-mode",
+          "fields": {
+            "type": "`off\\|daily-snapshots\\|remote-history`",
+            "range": ""
+          },
+          "key": "--mode",
+          "kind": "option",
+          "line": 4,
+          "name": "--mode",
+          "path": [
+            "--mode"
+          ],
+          "summary": "Retention mode.",
+          "values": {
+            "type": "off|daily-snapshots|remote-history",
+            "range": ""
+          },
+          "table": {
+            "caption": "orbit remote retention set",
+            "from": "cli:remote retention set",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-remote-retention-set-keep-count",
+          "fields": {
+            "type": "`n`",
+            "range": "`1..20`"
+          },
+          "key": "--keep-count",
+          "kind": "option",
+          "line": 5,
+          "name": "--keep-count",
+          "path": [
+            "--keep-count"
+          ],
+          "summary": "",
+          "values": {
+            "type": "n",
+            "range": "1..20"
+          },
+          "table": {
+            "caption": "orbit remote retention set",
+            "from": "cli:remote retention set",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-remote-retention-set-yes",
+          "fields": {
+            "type": "`flag`",
+            "range": ""
+          },
+          "key": "--yes",
+          "kind": "option",
+          "line": 6,
+          "name": "--yes",
+          "path": [
+            "--yes"
+          ],
+          "summary": "Needed when there is no terminal.",
+          "values": {
+            "type": "flag",
+            "range": ""
+          },
+          "table": {
+            "caption": "orbit remote retention set",
+            "from": "cli:remote retention set",
+            "kind": "options"
+          }
+        }
+      ],
+      "markdown": "::docs-table[orbit remote retention set]{kind=\"options\" from=\"cli:remote retention set\"}\n| Option | Type | Range | Summary |\n| --- | --- | --- | --- |\n| `--mode` | `off\\|daily-snapshots\\|remote-history` | | Retention mode. |\n| `--keep-count` | `n` | `1..20` | |\n| `--yes` | `flag` | | Needed when there is no terminal. |\n\nIn a terminal you type `PRUNE HISTORY` to confirm.\n",
+      "tables": [
+        {
+          "caption": "orbit remote retention set",
+          "columns": [
+            "name",
+            "type",
+            "range",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "from": "cli:remote retention set",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "type",
+              "text": "Type"
+            },
+            {
+              "field": "range",
+              "text": "Range"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`off\\|daily-snapshots\\|remote-history`",
+                  "value": "off|daily-snapshots|remote-history"
+                },
+                "range": {
+                  "blank": true,
+                  "empty": true,
+                  "raw": "",
+                  "value": ""
+                }
+              },
+              "depth": 0,
+              "implicit": "cli:remote retention set --mode",
+              "key": "--mode",
+              "line": 4,
+              "name": "--mode",
+              "path": [
+                "--mode"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Retention mode."
+              }
+            },
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`n`",
+                  "value": "n"
+                },
+                "range": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`1..20`",
+                  "value": "1..20"
+                }
+              },
+              "depth": 0,
+              "implicit": "cli:remote retention set --keep-count",
+              "key": "--keep-count",
+              "line": 5,
+              "name": "--keep-count",
+              "path": [
+                "--keep-count"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": true,
+                "raw": ""
+              }
+            },
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`flag`",
+                  "value": "flag"
+                },
+                "range": {
+                  "blank": true,
+                  "empty": true,
+                  "raw": "",
+                  "value": ""
+                }
+              },
+              "depth": 0,
+              "implicit": "cli:remote retention set --yes",
+              "key": "--yes",
+              "line": 6,
+              "name": "--yes",
+              "path": [
+                "--yes"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Needed when there is no terminal."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leaf-form-blank-line",
+      "description": "A blank line between the one-line form and its table is allowed.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-home",
+          "fields": {
+            "default": "`~/.orbit`"
+          },
+          "key": "ORBIT_HOME",
+          "kind": "env",
+          "line": 5,
+          "name": "ORBIT_HOME",
+          "path": [
+            "ORBIT_HOME"
+          ],
+          "summary": "State directory.",
+          "values": {
+            "default": "~/.orbit"
+          },
+          "table": {
+            "kind": "env"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"env\"}\n\n| Variable | Default | Meaning |\n| --- | --- | --- |\n| `ORBIT_HOME` | `~/.orbit` | State directory. |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "default",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Variable"
+            },
+            {
+              "field": "default",
+              "text": "Default"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            }
+          ],
+          "keep": [],
+          "kind": "env",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`~/.orbit`",
+                  "value": "~/.orbit"
+                }
+              },
+              "depth": 0,
+              "key": "ORBIT_HOME",
+              "line": 5,
+              "name": "ORBIT_HOME",
+              "path": [
+                "ORBIT_HOME"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "State directory."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leaf-form-multiline-attributes",
+      "description": "The attribute block of the one-line form may span lines; the table follows its closing brace.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "limits-limits",
+          "fields": {},
+          "key": "limits",
+          "kind": "field",
+          "name": "limits",
+          "path": [
+            "limits"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Limits",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "limits-limits-max-upload",
+          "fields": {
+            "default": "`64 MiB`"
+          },
+          "key": "limits.max_upload",
+          "kind": "field",
+          "line": 7,
+          "name": "limits.max_upload",
+          "path": [
+            "limits",
+            "max_upload"
+          ],
+          "summary": "Largest upload.",
+          "values": {
+            "default": "64 MiB"
+          },
+          "parent": "limits-limits",
+          "table": {
+            "caption": "Limits",
+            "from": "config:",
+            "kind": "fields"
+          }
+        }
+      ],
+      "markdown": "::docs-table[Limits]{\n  kind=\"fields\"\n  from=\"config:\"\n}\n| Key | Default | Meaning |\n| --- | --- | --- |\n| `limits.max_upload` | `64 MiB` | Largest upload. |\n",
+      "tables": [
+        {
+          "caption": "Limits",
+          "columns": [
+            "name",
+            "default",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "from": "config:",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Key"
+            },
+            {
+              "field": "default",
+              "text": "Default"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            }
+          ],
+          "keep": [],
+          "kind": "fields",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "limits",
+              "name": "limits",
+              "path": [
+                "limits"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`64 MiB`",
+                  "value": "64 MiB"
+                }
+              },
+              "depth": 1,
+              "implicit": "config:limits.max_upload",
+              "key": "limits.max_upload",
+              "line": 7,
+              "name": "limits.max_upload",
+              "parent": 0,
+              "path": [
+                "limits",
+                "max_upload"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Largest upload."
+              }
+            }
+          ],
+          "tree": "."
+        }
+      ]
+    },
+    {
+      "name": "leaf-form-without-table",
+      "description": "The one-line form not followed by a pipe table: docs-table-no-table, and the line stays text.",
+      "diagnostics": [
+        {
+          "code": "docs-table-no-table",
+          "line": 1,
+          "message": "\"::docs-table\" must be directly above a pipe table (a blank line between is fine); the line is rendered as text."
+        }
+      ],
+      "entries": [],
+      "markdown": "::docs-table{kind=\"options\"}\n\nJust a paragraph.\n",
+      "tables": []
+    },
+    {
+      "name": "leaf-form-text-after",
+      "description": "A paragraph line after the one-line form (in the same paragraph) means no table follows it.",
+      "diagnostics": [
+        {
+          "code": "docs-table-no-table",
+          "line": 1,
+          "message": "\"::docs-table\" must be directly above a pipe table (a blank line between is fine); the line is rendered as text."
+        }
+      ],
+      "entries": [],
+      "markdown": "::docs-table{kind=\"options\"}\nsome text\n\n| A | B |\n| - | - |\n| a | b |\n",
+      "tables": []
+    },
+    {
+      "name": "container-table",
+      "description": "The container form around a table, with Markdown above and below the table.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "exit-codes-65",
+          "fields": {},
+          "key": "65",
+          "kind": "exit-code",
+          "line": 7,
+          "name": "65",
+          "path": [
+            "65"
+          ],
+          "summary": "A damaged or incomplete transfer.",
+          "values": {},
+          "table": {
+            "caption": "Exit codes",
+            "kind": "exit-codes"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "exit-codes-69",
+          "fields": {},
+          "key": "69",
+          "kind": "exit-code",
+          "line": 8,
+          "name": "69",
+          "path": [
+            "69"
+          ],
+          "summary": "The remote is read-only here.",
+          "values": {},
+          "table": {
+            "caption": "Exit codes",
+            "kind": "exit-codes"
+          }
+        }
+      ],
+      "markdown": ":::docs-table[Exit codes]{kind=\"exit-codes\"}\n\nCodes `orbit fs` returns.\n\n| Code | Meaning |\n| --- | --- |\n| `65` | A damaged or incomplete transfer. |\n| `69` | The remote is read-only here. |\n\nOther codes are global.\n\n:::\n",
+      "tables": [
+        {
+          "caption": "Exit codes",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Code"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            }
+          ],
+          "keep": [],
+          "kind": "exit-codes",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "65",
+              "line": 7,
+              "name": "65",
+              "path": [
+                "65"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "A damaged or incomplete transfer."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "69",
+              "line": 8,
+              "name": "69",
+              "path": [
+                "69"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "The remote is read-only here."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nested-entries",
+      "description": "Rows from nested :::entry blocks only: hierarchy from nesting, attributes as fields, first paragraph as summary.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-remote-retention-retention-set",
+          "fields": {
+            "args": "<remote>",
+            "effect": "write",
+            "perm": "remote.manage"
+          },
+          "key": "retention set",
+          "kind": "command",
+          "line": 3,
+          "name": "retention set",
+          "path": [
+            "retention set"
+          ],
+          "summary": "Change a remote's history-retention settings.",
+          "values": {
+            "args": "<remote>",
+            "effect": "write",
+            "perm": "remote.manage"
+          },
+          "table": {
+            "caption": "orbit remote retention",
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "orbit-remote-retention-retention-set-mode",
+          "fields": {
+            "type": "off|daily-snapshots|remote-history"
+          },
+          "key": "retention set --mode",
+          "kind": "option",
+          "line": 6,
+          "name": "--mode",
+          "path": [
+            "retention set",
+            "--mode"
+          ],
+          "summary": "Retention mode.",
+          "values": {
+            "type": "off|daily-snapshots|remote-history"
+          },
+          "parent": "orbit-remote-retention-retention-set",
+          "table": {
+            "caption": "orbit remote retention",
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "orbit-remote-retention-retention-set-retention",
+          "fields": {
+            "type": "duration",
+            "since": "1.24",
+            "required": "true"
+          },
+          "key": "retention set --retention",
+          "kind": "option",
+          "line": 12,
+          "name": "--retention",
+          "path": [
+            "retention set",
+            "--retention"
+          ],
+          "summary": "How long history is kept.",
+          "values": {
+            "type": "duration",
+            "since": "1.24",
+            "required": "true"
+          },
+          "parent": "orbit-remote-retention-retention-set",
+          "table": {
+            "caption": "orbit remote retention",
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        }
+      ],
+      "markdown": ":::docs-table[orbit remote retention]{kind=\"commands\" layout=\"tree\" expand=\"1\" from=\"cli:remote\"}\n\n:::entry[retention set]{args=\"<remote>\" effect=\"write\" perm=\"remote.manage\"}\nChange a remote's history-retention settings.\n\n:::entry[--mode]{type=\"off|daily-snapshots|remote-history\"}\nRetention mode.\n\n`remote-history` prints a storage estimate first.\n:::\n\n:::entry[--retention]{type=\"duration\" since=\"1.24\" required}\nHow long history is kept.\n:::\n\n:::\n\n:::\n",
+      "tables": [
+        {
+          "caption": "orbit remote retention",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "from": "cli:remote",
+          "headers": [],
+          "keep": [],
+          "kind": "commands",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "args": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "<remote>",
+                  "value": "<remote>"
+                },
+                "effect": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "write",
+                  "value": "write"
+                },
+                "perm": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "remote.manage",
+                  "value": "remote.manage"
+                }
+              },
+              "depth": 0,
+              "implicit": "cli:remote retention set",
+              "key": "retention set",
+              "line": 3,
+              "name": "retention set",
+              "path": [
+                "retention set"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Change a remote's history-retention settings."
+              }
+            },
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "off|daily-snapshots|remote-history",
+                  "value": "off|daily-snapshots|remote-history"
+                }
+              },
+              "depth": 1,
+              "implicit": "cli:remote retention set --mode",
+              "key": "retention set --mode",
+              "line": 6,
+              "name": "--mode",
+              "parent": 0,
+              "path": [
+                "retention set",
+                "--mode"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Retention mode."
+              }
+            },
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "duration",
+                  "value": "duration"
+                },
+                "since": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "1.24",
+                  "value": "1.24"
+                },
+                "required": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "true",
+                  "value": "true"
+                }
+              },
+              "depth": 1,
+              "implicit": "cli:remote retention set --retention",
+              "key": "retention set --retention",
+              "line": 12,
+              "name": "--retention",
+              "parent": 0,
+              "path": [
+                "retention set",
+                "--retention"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "How long history is kept."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "join-table-and-entries",
+      "description": "A table joined with entries by name: an entry adds fields and the detail, an unmatched entry becomes a new row, a different value for a cell is entry-field-conflict.",
+      "diagnostics": [
+        {
+          "code": "entry-field-conflict",
+          "line": 12,
+          "message": "Entry \"65\" sets \"since\" to \"1.1\", but its row in \"docs-table\" says \"1.0\". The table cell is rendered."
+        },
+        {
+          "code": "entry-unmatched",
+          "line": 16,
+          "message": "Entry \"77\" matches no row of the table in \"docs-table\"; it is added as a new row. Check the name if it was meant to join a row."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-fs-65",
+          "fields": {
+            "since": "1.0"
+          },
+          "key": "65",
+          "kind": "exit-code",
+          "line": 5,
+          "name": "65",
+          "path": [
+            "65"
+          ],
+          "summary": "A damaged or incomplete transfer.",
+          "values": {
+            "since": "1.0"
+          },
+          "table": {
+            "caption": "orbit fs",
+            "kind": "exit-codes"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-fs-69",
+          "fields": {
+            "since": "1.2",
+            "scope": "put, rm, mv"
+          },
+          "key": "69",
+          "kind": "exit-code",
+          "line": 6,
+          "name": "69",
+          "path": [
+            "69"
+          ],
+          "summary": "The remote is read-only here.",
+          "values": {
+            "since": "1.2",
+            "scope": "put, rm, mv"
+          },
+          "table": {
+            "caption": "orbit fs",
+            "kind": "exit-codes"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-fs-77",
+          "fields": {},
+          "key": "77",
+          "kind": "exit-code",
+          "line": 16,
+          "name": "77",
+          "path": [
+            "77"
+          ],
+          "summary": "Permission denied.",
+          "values": {},
+          "table": {
+            "caption": "orbit fs",
+            "kind": "exit-codes"
+          }
+        }
+      ],
+      "markdown": ":::docs-table[orbit fs]{kind=\"exit-codes\"}\n\n| Code | Meaning | Since |\n| --- | --- | --- |\n| `65` | A damaged or incomplete transfer. | 1.0 |\n| `69` | The remote is read-only here. | |\n\n:::entry[69]{since=\"1.2\" scope=\"put, rm, mv\"}\nApplies to `put`, `rm` and `mv`.\n:::\n\n:::entry[`65`]{since=\"1.1\"}\nRetry the transfer.\n:::\n\n:::entry[77]\nPermission denied.\n:::\n\n:::\n",
+      "tables": [
+        {
+          "caption": "orbit fs",
+          "columns": [
+            "name",
+            "summary",
+            "since"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Code"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            },
+            {
+              "field": "since",
+              "text": "Since"
+            }
+          ],
+          "keep": [],
+          "kind": "exit-codes",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "since": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "1.0",
+                  "value": "1.0"
+                }
+              },
+              "depth": 0,
+              "key": "65",
+              "line": 5,
+              "name": "65",
+              "path": [
+                "65"
+              ],
+              "source": "row+entry",
+              "summary": {
+                "blank": false,
+                "raw": "A damaged or incomplete transfer."
+              }
+            },
+            {
+              "cells": {
+                "since": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "1.2",
+                  "value": "1.2"
+                },
+                "scope": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "put, rm, mv",
+                  "value": "put, rm, mv"
+                }
+              },
+              "depth": 0,
+              "key": "69",
+              "line": 6,
+              "name": "69",
+              "path": [
+                "69"
+              ],
+              "source": "row+entry",
+              "summary": {
+                "blank": false,
+                "raw": "The remote is read-only here."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "77",
+              "line": 16,
+              "name": "77",
+              "path": [
+                "77"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Permission denied."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tree-synthesis",
+      "description": "tree=\".\" splits names into paths and synthesises missing parents; an entry fills a synthetic parent.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "transfer-settings-transfer",
+          "fields": {},
+          "key": "transfer",
+          "kind": "field",
+          "name": "transfer",
+          "path": [
+            "transfer"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Transfer settings",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "transfer-settings-transfer-max-chunk-bytes",
+          "fields": {
+            "default": "`8388608`"
+          },
+          "key": "transfer.max_chunk_bytes",
+          "kind": "field",
+          "line": 5,
+          "name": "transfer.max_chunk_bytes",
+          "path": [
+            "transfer",
+            "max_chunk_bytes"
+          ],
+          "summary": "Largest chunk sent in one request.",
+          "values": {
+            "default": "8388608"
+          },
+          "parent": "transfer-settings-transfer",
+          "table": {
+            "caption": "Transfer settings",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "transfer-settings-transfer-media",
+          "fields": {},
+          "key": "transfer.media",
+          "kind": "field",
+          "line": 9,
+          "name": "transfer.media",
+          "path": [
+            "transfer",
+            "media"
+          ],
+          "summary": "Media transfer settings.",
+          "values": {},
+          "parent": "transfer-settings-transfer",
+          "table": {
+            "caption": "Transfer settings",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "transfer-settings-transfer-media-checksum",
+          "fields": {
+            "default": "`sha256`"
+          },
+          "key": "transfer.media.checksum",
+          "kind": "field",
+          "line": 6,
+          "name": "transfer.media.checksum",
+          "path": [
+            "transfer",
+            "media",
+            "checksum"
+          ],
+          "summary": "How transferred bytes are verified.",
+          "values": {
+            "default": "sha256"
+          },
+          "parent": "transfer-settings-transfer-media",
+          "table": {
+            "caption": "Transfer settings",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "transfer-settings-transfer-media-source",
+          "fields": {
+            "default": "`nearest`"
+          },
+          "key": "transfer.media.source",
+          "kind": "field",
+          "line": 7,
+          "name": "transfer.media.source",
+          "path": [
+            "transfer",
+            "media",
+            "source"
+          ],
+          "summary": "Which remote serves a file that is not stored locally.",
+          "values": {
+            "default": "nearest"
+          },
+          "parent": "transfer-settings-transfer-media",
+          "table": {
+            "caption": "Transfer settings",
+            "from": "config:",
+            "kind": "fields"
+          }
+        }
+      ],
+      "markdown": ":::docs-table[Transfer settings]{kind=\"fields\" from=\"config:\"}\n\n| Key | Default | Meaning |\n| --- | --- | --- |\n| `transfer.max_chunk_bytes` | `8388608` | Largest chunk sent in one request. |\n| `transfer.media.checksum` | `sha256` | How transferred bytes are verified. |\n| `transfer.media.source` | `nearest` | Which remote serves a file that is not stored locally. |\n\n:::entry[transfer.media]\nMedia transfer settings.\n:::\n\n:::\n",
+      "tables": [
+        {
+          "caption": "Transfer settings",
+          "columns": [
+            "name",
+            "default",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "from": "config:",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Key"
+            },
+            {
+              "field": "default",
+              "text": "Default"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            }
+          ],
+          "keep": [],
+          "kind": "fields",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "transfer",
+              "name": "transfer",
+              "path": [
+                "transfer"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`8388608`",
+                  "value": "8388608"
+                }
+              },
+              "depth": 1,
+              "implicit": "config:transfer.max_chunk_bytes",
+              "key": "transfer.max_chunk_bytes",
+              "line": 5,
+              "name": "transfer.max_chunk_bytes",
+              "parent": 0,
+              "path": [
+                "transfer",
+                "max_chunk_bytes"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Largest chunk sent in one request."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 1,
+              "implicit": "config:transfer.media",
+              "key": "transfer.media",
+              "line": 9,
+              "name": "transfer.media",
+              "parent": 0,
+              "path": [
+                "transfer",
+                "media"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Media transfer settings."
+              }
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`sha256`",
+                  "value": "sha256"
+                }
+              },
+              "depth": 2,
+              "implicit": "config:transfer.media.checksum",
+              "key": "transfer.media.checksum",
+              "line": 6,
+              "name": "transfer.media.checksum",
+              "parent": 2,
+              "path": [
+                "transfer",
+                "media",
+                "checksum"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "How transferred bytes are verified."
+              }
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`nearest`",
+                  "value": "nearest"
+                }
+              },
+              "depth": 2,
+              "implicit": "config:transfer.media.source",
+              "key": "transfer.media.source",
+              "line": 7,
+              "name": "transfer.media.source",
+              "parent": 2,
+              "path": [
+                "transfer",
+                "media",
+                "source"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Which remote serves a file that is not stored locally."
+              }
+            }
+          ],
+          "tree": "."
+        }
+      ]
+    },
+    {
+      "name": "tree-path-separator",
+      "description": "tree=\"/\" for paths: a leading separator does not make an empty segment.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "runtime-paths-var",
+          "fields": {},
+          "key": "/var",
+          "kind": "path",
+          "name": "/var",
+          "path": [
+            "/var"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Runtime paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "runtime-paths-var-lib",
+          "fields": {},
+          "key": "/var/lib",
+          "kind": "path",
+          "name": "/var/lib",
+          "path": [
+            "/var",
+            "lib"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "runtime-paths-var",
+          "table": {
+            "caption": "Runtime paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "runtime-paths-var-lib-orbit",
+          "fields": {
+            "owner": "`orbit`",
+            "mode": "`0750`"
+          },
+          "key": "/var/lib/orbit",
+          "kind": "path",
+          "line": 4,
+          "name": "/var/lib/orbit",
+          "path": [
+            "/var",
+            "lib",
+            "orbit"
+          ],
+          "summary": "State.",
+          "values": {
+            "owner": "orbit",
+            "mode": "0750"
+          },
+          "parent": "runtime-paths-var-lib",
+          "table": {
+            "caption": "Runtime paths",
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 3,
+          "id": "runtime-paths-var-lib-orbit-keys",
+          "fields": {
+            "owner": "`orbit`",
+            "mode": "`0700`"
+          },
+          "key": "/var/lib/orbit/keys",
+          "kind": "path",
+          "line": 5,
+          "name": "/var/lib/orbit/keys",
+          "path": [
+            "/var",
+            "lib",
+            "orbit",
+            "keys"
+          ],
+          "summary": "Keys.",
+          "values": {
+            "owner": "orbit",
+            "mode": "0700"
+          },
+          "parent": "runtime-paths-var-lib-orbit",
+          "table": {
+            "caption": "Runtime paths",
+            "kind": "paths"
+          }
+        }
+      ],
+      "markdown": "::docs-table[Runtime paths]{kind=\"paths\"}\n| Path | Owner | Mode | Purpose |\n| --- | --- | --- | --- |\n| `/var/lib/orbit` | `orbit` | `0750` | State. |\n| `/var/lib/orbit/keys` | `orbit` | `0700` | Keys. |\n",
+      "tables": [
+        {
+          "caption": "Runtime paths",
+          "columns": [
+            "name",
+            "owner",
+            "mode",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Path"
+            },
+            {
+              "field": "owner",
+              "text": "Owner"
+            },
+            {
+              "field": "mode",
+              "text": "Mode"
+            },
+            {
+              "field": "summary",
+              "text": "Purpose"
+            }
+          ],
+          "keep": [],
+          "kind": "paths",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "/var",
+              "name": "/var",
+              "path": [
+                "/var"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 1,
+              "key": "/var/lib",
+              "name": "/var/lib",
+              "parent": 0,
+              "path": [
+                "/var",
+                "lib"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {
+                "owner": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`orbit`",
+                  "value": "orbit"
+                },
+                "mode": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`0750`",
+                  "value": "0750"
+                }
+              },
+              "depth": 2,
+              "key": "/var/lib/orbit",
+              "line": 4,
+              "name": "/var/lib/orbit",
+              "parent": 1,
+              "path": [
+                "/var",
+                "lib",
+                "orbit"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "State."
+              }
+            },
+            {
+              "cells": {
+                "owner": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`orbit`",
+                  "value": "orbit"
+                },
+                "mode": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`0700`",
+                  "value": "0700"
+                }
+              },
+              "depth": 3,
+              "key": "/var/lib/orbit/keys",
+              "line": 5,
+              "name": "/var/lib/orbit/keys",
+              "parent": 2,
+              "path": [
+                "/var",
+                "lib",
+                "orbit",
+                "keys"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Keys."
+              }
+            }
+          ],
+          "tree": "/"
+        }
+      ]
+    },
+    {
+      "name": "fact-column",
+      "description": "A column headed fact holds explicit ids (full, or relative to from); it is not rendered. A blank fact cell leaves the row to implicit binding.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "fact": "config:peer.port",
+          "id": "ports-peer-listener-port",
+          "fields": {
+            "default": "`7421`"
+          },
+          "key": "Peer listener port",
+          "kind": "field",
+          "line": 4,
+          "name": "Peer listener port",
+          "path": [
+            "Peer listener port"
+          ],
+          "values": {
+            "default": "7421"
+          },
+          "table": {
+            "caption": "Ports",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 0,
+          "fact": "config:sync_server.port",
+          "id": "ports-sync-port",
+          "fields": {
+            "default": "`7420`"
+          },
+          "key": "Sync port",
+          "kind": "field",
+          "line": 5,
+          "name": "Sync port",
+          "path": [
+            "Sync port"
+          ],
+          "values": {
+            "default": "7420"
+          },
+          "table": {
+            "caption": "Ports",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "ports-admin",
+          "fields": {},
+          "key": "admin",
+          "kind": "field",
+          "name": "admin",
+          "path": [
+            "admin"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Ports",
+            "from": "config:",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "ports-admin-port",
+          "fields": {
+            "default": "`7422`"
+          },
+          "key": "admin.port",
+          "kind": "field",
+          "line": 6,
+          "name": "admin.port",
+          "path": [
+            "admin",
+            "port"
+          ],
+          "values": {
+            "default": "7422"
+          },
+          "parent": "ports-admin",
+          "table": {
+            "caption": "Ports",
+            "from": "config:",
+            "kind": "fields"
+          }
+        }
+      ],
+      "markdown": "::docs-table[Ports]{kind=\"fields\" from=\"config:\"}\n| Setting | Default | fact |\n| --- | --- | --- |\n| Peer listener port | `7421` | `config:peer.port` |\n| Sync port | `7420` | sync_server.port |\n| `admin.port` | `7422` | |\n",
+      "tables": [
+        {
+          "caption": "Ports",
+          "columns": [
+            "name",
+            "default"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "from": "config:",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Setting"
+            },
+            {
+              "field": "default",
+              "text": "Default"
+            },
+            {
+              "field": "fact",
+              "text": "fact"
+            }
+          ],
+          "keep": [],
+          "kind": "fields",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`7421`",
+                  "value": "7421"
+                }
+              },
+              "depth": 0,
+              "fact": {
+                "id": "config:peer.port",
+                "raw": "`config:peer.port`"
+              },
+              "key": "Peer listener port",
+              "line": 4,
+              "name": "Peer listener port",
+              "path": [
+                "Peer listener port"
+              ],
+              "source": "row"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`7420`",
+                  "value": "7420"
+                }
+              },
+              "depth": 0,
+              "fact": {
+                "id": "config:sync_server.port",
+                "raw": "sync_server.port"
+              },
+              "key": "Sync port",
+              "line": 5,
+              "name": "Sync port",
+              "path": [
+                "Sync port"
+              ],
+              "source": "row"
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "admin",
+              "name": "admin",
+              "path": [
+                "admin"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`7422`",
+                  "value": "7422"
+                }
+              },
+              "depth": 1,
+              "implicit": "config:admin.port",
+              "key": "admin.port",
+              "line": 6,
+              "name": "admin.port",
+              "parent": 2,
+              "path": [
+                "admin",
+                "port"
+              ],
+              "source": "row"
+            }
+          ],
+          "tree": "."
+        }
+      ]
+    },
+    {
+      "name": "unbound-rows-in-bound-table",
+      "description": "Bindings are optional per row and per cell: blank cells and rows without a fact are fine.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-user-remove-reassign-to-user",
+          "fields": {
+            "type": "`user`",
+            "default": ""
+          },
+          "key": "--reassign-to",
+          "kind": "option",
+          "line": 4,
+          "name": "--reassign-to <user>",
+          "path": [
+            "--reassign-to <user>"
+          ],
+          "summary": "Who receives the replicas.",
+          "values": {
+            "type": "user",
+            "default": ""
+          },
+          "table": {
+            "caption": "orbit user remove",
+            "from": "cli:user remove",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-user-remove-yes",
+          "fields": {
+            "type": "",
+            "default": "`false`"
+          },
+          "key": "--yes",
+          "kind": "option",
+          "line": 5,
+          "name": "--yes",
+          "path": [
+            "--yes"
+          ],
+          "summary": "Skip the confirmation.",
+          "values": {
+            "type": "",
+            "default": "false"
+          },
+          "table": {
+            "caption": "orbit user remove",
+            "from": "cli:user remove",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "fact": "cli:user remove --dry-run",
+          "id": "orbit-user-remove-dry-run",
+          "fields": {
+            "type": "`flag`",
+            "default": "—"
+          },
+          "key": "Dry run",
+          "kind": "option",
+          "line": 6,
+          "name": "Dry run",
+          "path": [
+            "Dry run"
+          ],
+          "summary": "Print what would happen.",
+          "values": {
+            "type": "flag",
+            "default": "—"
+          },
+          "table": {
+            "caption": "orbit user remove",
+            "from": "cli:user remove",
+            "kind": "options"
+          }
+        }
+      ],
+      "markdown": "::docs-table[orbit user remove]{kind=\"options\" from=\"cli:user remove\" keep=\"--reassign-to:type\" omit=\"--json, --owner\" complete}\n| Option | Type | Default | Summary | fact |\n| --- | --- | --- | --- | --- |\n| `--reassign-to <user>` | `user` | | Who receives the replicas. | |\n| `--yes` | | `false` | Skip the confirmation. | |\n| Dry run | `flag` | — | Print what would happen. | `cli:user remove --dry-run` |\n",
+      "tables": [
+        {
+          "caption": "orbit user remove",
+          "columns": [
+            "name",
+            "type",
+            "default",
+            "summary"
+          ],
+          "complete": true,
+          "form": "leaf",
+          "from": "cli:user remove",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "type",
+              "text": "Type"
+            },
+            {
+              "field": "default",
+              "text": "Default"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            },
+            {
+              "field": "fact",
+              "text": "fact"
+            }
+          ],
+          "keep": [
+            {
+              "field": "type",
+              "row": "--reassign-to"
+            }
+          ],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [
+            "--json",
+            "--owner"
+          ],
+          "rows": [
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`user`",
+                  "value": "user"
+                },
+                "default": {
+                  "blank": true,
+                  "empty": true,
+                  "raw": "",
+                  "value": ""
+                }
+              },
+              "depth": 0,
+              "implicit": "cli:user remove --reassign-to",
+              "key": "--reassign-to",
+              "line": 4,
+              "name": "--reassign-to <user>",
+              "path": [
+                "--reassign-to <user>"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Who receives the replicas."
+              }
+            },
+            {
+              "cells": {
+                "type": {
+                  "blank": true,
+                  "empty": true,
+                  "raw": "",
+                  "value": ""
+                },
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`false`",
+                  "value": "false"
+                }
+              },
+              "depth": 0,
+              "implicit": "cli:user remove --yes",
+              "key": "--yes",
+              "line": 5,
+              "name": "--yes",
+              "path": [
+                "--yes"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Skip the confirmation."
+              }
+            },
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`flag`",
+                  "value": "flag"
+                },
+                "default": {
+                  "blank": false,
+                  "empty": true,
+                  "raw": "—",
+                  "value": "—"
+                }
+              },
+              "depth": 0,
+              "fact": {
+                "id": "cli:user remove --dry-run",
+                "raw": "`cli:user remove --dry-run`"
+              },
+              "key": "Dry run",
+              "line": 6,
+              "name": "Dry run",
+              "path": [
+                "Dry run"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Print what would happen."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "entry-fact",
+      "description": "fact on :::entry, relative to the table and full; a fact on a standalone entry must be full.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "fact": "cli:remote create",
+          "id": "orbit-remote-create-name",
+          "fields": {},
+          "key": "create",
+          "kind": "command",
+          "line": 3,
+          "name": "create <name>",
+          "path": [
+            "create <name>"
+          ],
+          "summary": "Create a remote.",
+          "values": {},
+          "table": {
+            "caption": "orbit remote",
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "fact": "cli:remote rm",
+          "id": "orbit-remote-remove-a-remote",
+          "fields": {},
+          "key": "Remove a remote",
+          "kind": "command",
+          "line": 7,
+          "name": "Remove a remote",
+          "path": [
+            "Remove a remote"
+          ],
+          "summary": "Remove a remote.",
+          "values": {},
+          "table": {
+            "caption": "orbit remote",
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "fact": "api:GET /v1/replicas",
+          "id": "get-v1-replicas",
+          "fields": {},
+          "key": "GET /v1/replicas",
+          "kind": "endpoint",
+          "line": 13,
+          "name": "GET /v1/replicas",
+          "path": [
+            "GET /v1/replicas"
+          ],
+          "summary": "Lists replicas.",
+          "values": {}
+        }
+      ],
+      "markdown": ":::docs-table[orbit remote]{kind=\"commands\" from=\"cli:remote\"}\n\n:::entry[create <name>]{fact=\"create\"}\nCreate a remote.\n:::\n\n:::entry[Remove a remote]{fact=\"cli:remote rm\"}\nRemove a remote.\n:::\n\n:::\n\n:::entry[GET /v1/replicas]{fact=\"api:GET /v1/replicas\" kind=\"endpoint\"}\nLists replicas.\n:::\n",
+      "tables": [
+        {
+          "caption": "orbit remote",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "from": "cli:remote",
+          "headers": [],
+          "keep": [],
+          "kind": "commands",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "fact": {
+                "id": "cli:remote create",
+                "raw": "create"
+              },
+              "key": "create",
+              "line": 3,
+              "name": "create <name>",
+              "path": [
+                "create <name>"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Create a remote."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "fact": {
+                "id": "cli:remote rm",
+                "raw": "cli:remote rm"
+              },
+              "key": "Remove a remote",
+              "line": 7,
+              "name": "Remove a remote",
+              "path": [
+                "Remove a remote"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Remove a remote."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid-bindings",
+      "description": "Malformed from, keep, omit, complete and fact values are invalid-binding.",
+      "diagnostics": [
+        {
+          "code": "invalid-binding",
+          "line": 1,
+          "message": "Invalid binding: from=\"no-colon\" must be \"<source>:\" or \"<source>:<prefix>\"."
+        },
+        {
+          "code": "invalid-binding",
+          "line": 1,
+          "message": "Invalid binding: keep item \"--mode\" must be \"<row key>:<field>\"."
+        },
+        {
+          "code": "invalid-binding",
+          "line": 1,
+          "message": "Invalid binding: complete=\"maybe\" must be true or false."
+        },
+        {
+          "code": "invalid-binding",
+          "line": 6,
+          "message": "Invalid binding: omit needs from on the same table."
+        },
+        {
+          "code": "invalid-binding",
+          "line": 9,
+          "message": "Invalid binding: fact \"relative-without-from\" of \"--x\" is relative but the table has no valid from."
+        },
+        {
+          "code": "invalid-binding",
+          "line": 11,
+          "message": "Invalid binding: fact \"relative\" of \"lonely\" must be a full \"<source>:<id>\" outside a docs-table with from."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "mode",
+          "fields": {},
+          "key": "--mode",
+          "kind": "entry",
+          "line": 4,
+          "name": "--mode",
+          "path": [
+            "--mode"
+          ],
+          "summary": "Mode.",
+          "values": {},
+          "table": {
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "x",
+          "fields": {},
+          "key": "--x",
+          "kind": "entry",
+          "line": 9,
+          "name": "--x",
+          "path": [
+            "--x"
+          ],
+          "summary": "X.",
+          "values": {},
+          "table": {
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "lonely",
+          "fields": {},
+          "key": "lonely",
+          "kind": "entry",
+          "line": 11,
+          "name": "lonely",
+          "path": [
+            "lonely"
+          ],
+          "summary": "Body.",
+          "values": {}
+        }
+      ],
+      "markdown": "::docs-table{from=\"no-colon\" keep=\"--mode\" complete=\"maybe\"}\n| Option | Summary |\n| --- | --- |\n| `--mode` | Mode. |\n\n::docs-table{omit=\"--json\"}\n| Option | Summary | fact |\n| --- | --- | --- |\n| `--x` | X. | relative-without-from |\n\n:::entry[lonely]{fact=\"relative\"}\nBody.\n:::\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "generic",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "--mode",
+              "line": 4,
+              "name": "--mode",
+              "path": [
+                "--mode"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Mode."
+              }
+            }
+          ]
+        },
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            },
+            {
+              "field": "fact",
+              "text": "fact"
+            }
+          ],
+          "keep": [],
+          "kind": "generic",
+          "layout": "table",
+          "line": 6,
+          "omit": [
+            "--json"
+          ],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "fact": {
+                "raw": "relative-without-from"
+              },
+              "key": "--x",
+              "line": 9,
+              "name": "--x",
+              "path": [
+                "--x"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "X."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "escaped-pipes-and-code",
+      "description": "Escaped pipes in cells split type alternatives; values compare without code marks or escapes.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "cost-alert",
+          "fields": {
+            "type": "`<amount>\\|none`",
+            "default": "`none`"
+          },
+          "key": "--cost-alert",
+          "kind": "option",
+          "line": 4,
+          "name": "--cost-alert",
+          "path": [
+            "--cost-alert"
+          ],
+          "summary": "Alert threshold, *in USD*.",
+          "values": {
+            "type": "<amount>|none",
+            "default": "none"
+          },
+          "table": {
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "quiet",
+          "fields": {
+            "type": "flag",
+            "default": "`false`"
+          },
+          "key": "--quiet",
+          "kind": "option",
+          "line": 5,
+          "name": "--quiet",
+          "path": [
+            "--quiet"
+          ],
+          "summary": "Print less: `a \\| b`.",
+          "values": {
+            "type": "flag",
+            "default": "false"
+          },
+          "table": {
+            "kind": "options"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"options\"}\n| Option | Type | Default | Summary |\n| --- | --- | --- | --- |\n| `--cost-alert` | `<amount>\\|none` | `none` | Alert threshold, *in USD*. |\n| **--quiet** | flag | `false` | Print less: `a \\| b`. |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "type",
+            "default",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "type",
+              "text": "Type"
+            },
+            {
+              "field": "default",
+              "text": "Default"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`<amount>\\|none`",
+                  "value": "<amount>|none"
+                },
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`none`",
+                  "value": "none"
+                }
+              },
+              "depth": 0,
+              "key": "--cost-alert",
+              "line": 4,
+              "name": "--cost-alert",
+              "path": [
+                "--cost-alert"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Alert threshold, *in USD*."
+              }
+            },
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "flag",
+                  "value": "flag"
+                },
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`false`",
+                  "value": "false"
+                }
+              },
+              "depth": 0,
+              "key": "--quiet",
+              "line": 5,
+              "name": "--quiet",
+              "path": [
+                "--quiet"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Print less: `a \\| b`."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "code-fence-is-not-a-directive",
+      "description": "Directive markers inside a code fence are text.",
+      "diagnostics": [],
+      "entries": [],
+      "markdown": "```text\n::docs-table{kind=\"options\"}\n| A | B |\n| - | - |\n| a | b |\n```\n",
+      "tables": []
+    },
+    {
+      "name": "markers-inside-a-list",
+      "description": "Markers inside a list item are not directives (nested-directive-marker); the table after the list is plain.",
+      "diagnostics": [
+        {
+          "code": "nested-directive-marker",
+          "line": 1,
+          "message": "Directive marker \":::docs-table\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line."
+        },
+        {
+          "code": "nested-directive-marker",
+          "line": 2,
+          "message": "Directive marker \"::docs-table\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line."
+        }
+      ],
+      "entries": [],
+      "markdown": "- :::docs-table\n- ::docs-table{kind=\"options\"}\n\n| A | B |\n| - | - |\n| a | b |\n",
+      "tables": []
+    },
+    {
+      "name": "closer-after-last-row",
+      "description": "A ::: directly after the last row (no blank line) closes the table: a whole-line container marker at column 0 that GFM would read as a row ends the table instead.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "options-yes",
+          "fields": {},
+          "key": "--yes",
+          "kind": "option",
+          "line": 4,
+          "name": "--yes",
+          "path": [
+            "--yes"
+          ],
+          "summary": "Skip the prompt.",
+          "values": {},
+          "table": {
+            "caption": "Options",
+            "kind": "options"
+          }
+        }
+      ],
+      "markdown": ":::docs-table[Options]{kind=\"options\"}\n| Option | Summary |\n| --- | --- |\n| `--yes` | Skip the prompt. |\n:::\n\nAfter.\n",
+      "tables": [
+        {
+          "caption": "Options",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "--yes",
+              "line": 4,
+              "name": "--yes",
+              "path": [
+                "--yes"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Skip the prompt."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "entry-after-last-row",
+      "description": "An :::entry opened directly after the last row ends the table and joins its row (a pipe inside its attributes does not make it a row); the closers that follow are directive lines too.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "mode",
+          "fields": {
+            "type": "`off\\|on`",
+            "since": "1.2"
+          },
+          "key": "--mode",
+          "kind": "option",
+          "line": 4,
+          "name": "--mode",
+          "path": [
+            "--mode"
+          ],
+          "summary": "Retention mode.",
+          "values": {
+            "type": "off|on",
+            "since": "1.2"
+          },
+          "table": {
+            "kind": "options"
+          }
+        }
+      ],
+      "markdown": ":::docs-table{kind=\"options\"}\n| Option | Type | Summary |\n| --- | --- | --- |\n| `--mode` | `off\\|on` | Retention mode. |\n:::entry[--mode]{type=\"off|on\" since=\"1.2\"}\nRetention mode.\n\nTurning it on prints a cost notice first.\n:::\n:::\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "type",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "type",
+              "text": "Type"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`off\\|on`",
+                  "value": "off|on"
+                },
+                "since": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "1.2",
+                  "value": "1.2"
+                }
+              },
+              "depth": 0,
+              "key": "--mode",
+              "line": 4,
+              "name": "--mode",
+              "path": [
+                "--mode"
+              ],
+              "source": "row+entry",
+              "summary": {
+                "blank": false,
+                "raw": "Retention mode."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "closer-after-list-item",
+      "description": "A ::: directly after a list item (a lazy continuation line in CommonMark) ends the list and closes the table; the list renders below the table.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-home",
+          "fields": {},
+          "key": "ORBIT_HOME",
+          "kind": "env",
+          "line": 5,
+          "name": "ORBIT_HOME",
+          "path": [
+            "ORBIT_HOME"
+          ],
+          "summary": "State directory.",
+          "values": {},
+          "table": {
+            "kind": "env"
+          }
+        }
+      ],
+      "markdown": ":::docs-table{kind=\"env\"}\n\n| Variable | Meaning |\n| --- | --- |\n| `ORBIT_HOME` | State directory. |\n\n- Relative paths resolve against the working directory.\n:::\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Variable"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            }
+          ],
+          "keep": [],
+          "kind": "env",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "ORBIT_HOME",
+              "line": 5,
+              "name": "ORBIT_HOME",
+              "path": [
+                "ORBIT_HOME"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "State directory."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "marker-inside-a-cell",
+      "description": "A marker inside a cell (| ::: |) or indented under a list item is still text: nested-directive-marker, and the table is closed at the end of the document.",
+      "diagnostics": [
+        {
+          "code": "nested-directive-marker",
+          "line": 4,
+          "message": "Directive marker \":::\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line."
+        },
+        {
+          "code": "nested-directive-marker",
+          "line": 7,
+          "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line."
+        },
+        {
+          "code": "unclosed-directive",
+          "line": 1,
+          "message": "Auto-closing unclosed layout block: docs-table"
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "entry",
+          "fields": {
+            "b": "x"
+          },
+          "key": ":::",
+          "kind": "entry",
+          "line": 4,
+          "name": ":::",
+          "path": [
+            ":::"
+          ],
+          "values": {
+            "b": "x"
+          },
+          "table": {
+            "kind": "generic"
+          }
+        }
+      ],
+      "markdown": ":::docs-table\n| A | B |\n| - | - |\n| ::: | x |\n\n- item\n  :::\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "b"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [
+            {
+              "field": "name",
+              "text": "A"
+            },
+            {
+              "field": "b",
+              "text": "B"
+            }
+          ],
+          "keep": [],
+          "kind": "generic",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "b": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "x",
+                  "value": "x"
+                }
+              },
+              "depth": 0,
+              "key": ":::",
+              "line": 4,
+              "name": ":::",
+              "path": [
+                ":::"
+              ],
+              "source": "row"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pipe-in-code-span",
+      "description": "GFM splits cells at an unescaped | even inside a code span: the row gets an extra cell (ignored beyond the header). Write \\| for a pipe in a cell.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "mode",
+          "fields": {
+            "type": "`off"
+          },
+          "key": "--mode",
+          "kind": "option",
+          "line": 4,
+          "name": "--mode",
+          "path": [
+            "--mode"
+          ],
+          "summary": "on`",
+          "values": {
+            "type": "`off"
+          },
+          "table": {
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "level",
+          "fields": {
+            "type": "`low\\|high`"
+          },
+          "key": "--level",
+          "kind": "option",
+          "line": 5,
+          "name": "--level",
+          "path": [
+            "--level"
+          ],
+          "summary": "Level.",
+          "values": {
+            "type": "low|high"
+          },
+          "table": {
+            "kind": "options"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"options\"}\n| Option | Type | Summary |\n| --- | --- | --- |\n| `--mode` | `off|on` | Mode. |\n| `--level` | `low\\|high` | Level. |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "type",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "type",
+              "text": "Type"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`off",
+                  "value": "`off"
+                }
+              },
+              "depth": 0,
+              "key": "--mode",
+              "line": 4,
+              "name": "--mode",
+              "path": [
+                "--mode"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "on`"
+              }
+            },
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`low\\|high`",
+                  "value": "low|high"
+                }
+              },
+              "depth": 0,
+              "key": "--level",
+              "line": 5,
+              "name": "--level",
+              "path": [
+                "--level"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Level."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "positional-in-cell",
+      "description": "An un-coded <positional> in a name cell is literal text, as in an :::entry label, so the two join; the key drops it.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-remote-set-remote",
+          "fields": {
+            "perm": "remote.manage"
+          },
+          "key": "set",
+          "kind": "command",
+          "line": 4,
+          "name": "set <remote>",
+          "path": [
+            "set <remote>"
+          ],
+          "summary": "Change a remote.",
+          "values": {
+            "perm": "remote.manage"
+          },
+          "table": {
+            "caption": "orbit remote",
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-remote-status-remote",
+          "fields": {},
+          "key": "status",
+          "kind": "command",
+          "line": 5,
+          "name": "status <remote>",
+          "path": [
+            "status <remote>"
+          ],
+          "summary": "Show a remote.",
+          "values": {},
+          "table": {
+            "caption": "orbit remote",
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        }
+      ],
+      "markdown": ":::docs-table[orbit remote]{kind=\"commands\" from=\"cli:remote\"}\n| Command | Summary |\n| --- | --- |\n| set <remote> | Change a remote. |\n| status <remote> | Show a remote. |\n\n:::entry[set <remote>]{perm=\"remote.manage\"}\nChange a remote.\n\nPrints the new settings.\n:::\n\n:::\n",
+      "tables": [
+        {
+          "caption": "orbit remote",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "from": "cli:remote",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Command"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "commands",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "perm": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "remote.manage",
+                  "value": "remote.manage"
+                }
+              },
+              "depth": 0,
+              "implicit": "cli:remote set",
+              "key": "set",
+              "line": 4,
+              "name": "set <remote>",
+              "path": [
+                "set <remote>"
+              ],
+              "source": "row+entry",
+              "summary": {
+                "blank": false,
+                "raw": "Change a remote."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "implicit": "cli:remote status",
+              "key": "status",
+              "line": 5,
+              "name": "status <remote>",
+              "path": [
+                "status <remote>"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Show a remote."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "empty-header-cells",
+      "description": "A blank header cell maps to column-<n>; a blank first header still names the name column.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "a",
+          "fields": {
+            "type": "`string`",
+            "column-3": "Note."
+          },
+          "key": "a",
+          "kind": "entry",
+          "line": 4,
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "values": {
+            "type": "string",
+            "column-3": "Note."
+          },
+          "table": {
+            "kind": "generic"
+          }
+        }
+      ],
+      "markdown": "::docs-table\n| | Type | |\n| --- | --- | --- |\n| `a` | `string` | Note. |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "type",
+            "column-3"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": ""
+            },
+            {
+              "field": "type",
+              "text": "Type"
+            },
+            {
+              "field": "column-3",
+              "text": ""
+            }
+          ],
+          "keep": [],
+          "kind": "generic",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`string`",
+                  "value": "string"
+                },
+                "column-3": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "Note.",
+                  "value": "Note."
+                }
+              },
+              "depth": 0,
+              "key": "a",
+              "line": 4,
+              "name": "a",
+              "path": [
+                "a"
+              ],
+              "source": "row"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tabs-and-trailing-whitespace",
+      "description": "Tabs and trailing spaces around cells are not part of the value; inner whitespace collapses to one space.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-home",
+          "fields": {
+            "default": "`~/.orbit`"
+          },
+          "key": "ORBIT_HOME",
+          "kind": "env",
+          "line": 4,
+          "name": "ORBIT_HOME",
+          "path": [
+            "ORBIT_HOME"
+          ],
+          "summary": "State\t  directory.",
+          "values": {
+            "default": "~/.orbit"
+          },
+          "table": {
+            "kind": "env"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"env\"}\n| Variable |\tDefault | Meaning |   \n| --- | --- | --- |\n|\t`ORBIT_HOME`\t| `~/.orbit`   |  State\t  directory.   |  \n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "default",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Variable"
+            },
+            {
+              "field": "default",
+              "text": "Default"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            }
+          ],
+          "keep": [],
+          "kind": "env",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`~/.orbit`",
+                  "value": "~/.orbit"
+                }
+              },
+              "depth": 0,
+              "key": "ORBIT_HOME",
+              "line": 4,
+              "name": "ORBIT_HOME",
+              "path": [
+                "ORBIT_HOME"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "State\t  directory."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tree-empty-segments",
+      "description": "With tree=\".\", empty segments are dropped: a..b is a > b, a trailing separator is ignored, and a leading one stays on the first segment.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "a",
+          "fields": {},
+          "key": "a",
+          "kind": "field",
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "a-b",
+          "fields": {},
+          "key": "a.b",
+          "kind": "field",
+          "line": 4,
+          "name": "a..b",
+          "path": [
+            "a",
+            "b"
+          ],
+          "summary": "Double dot.",
+          "values": {},
+          "parent": "a",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "c",
+          "fields": {},
+          "key": "c",
+          "kind": "field",
+          "line": 5,
+          "name": "c.",
+          "path": [
+            "c"
+          ],
+          "summary": "Trailing dot.",
+          "values": {},
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "d",
+          "fields": {},
+          "key": ".d",
+          "kind": "field",
+          "name": ".d",
+          "path": [
+            ".d"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "d-e",
+          "fields": {},
+          "key": ".d.e",
+          "kind": "field",
+          "line": 6,
+          "name": ".d.e",
+          "path": [
+            ".d",
+            "e"
+          ],
+          "summary": "Leading dot.",
+          "values": {},
+          "parent": "d",
+          "table": {
+            "kind": "fields"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"fields\"}\n| Key | Meaning |\n| --- | --- |\n| `a..b` | Double dot. |\n| `c.` | Trailing dot. |\n| `.d.e` | Leading dot. |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Key"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            }
+          ],
+          "keep": [],
+          "kind": "fields",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "a",
+              "name": "a",
+              "path": [
+                "a"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 1,
+              "key": "a.b",
+              "line": 4,
+              "name": "a..b",
+              "parent": 0,
+              "path": [
+                "a",
+                "b"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Double dot."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "c",
+              "line": 5,
+              "name": "c.",
+              "path": [
+                "c"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Trailing dot."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": ".d",
+              "name": ".d",
+              "path": [
+                ".d"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 1,
+              "key": ".d.e",
+              "line": 6,
+              "name": ".d.e",
+              "parent": 3,
+              "path": [
+                ".d",
+                "e"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Leading dot."
+              }
+            }
+          ],
+          "tree": "."
+        }
+      ]
+    },
+    {
+      "name": "slug-collisions",
+      "description": "Names that slug alike get -1, -2 in order (--force and force), and names without ASCII letters or digits slug to entry.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "force",
+          "fields": {},
+          "key": "--force",
+          "kind": "option",
+          "line": 4,
+          "name": "--force",
+          "path": [
+            "--force"
+          ],
+          "summary": "Force.",
+          "values": {},
+          "table": {
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "force-1",
+          "fields": {},
+          "key": "force",
+          "kind": "option",
+          "line": 5,
+          "name": "force",
+          "path": [
+            "force"
+          ],
+          "summary": "Also force.",
+          "values": {},
+          "table": {
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "entry",
+          "fields": {},
+          "key": "日本",
+          "kind": "option",
+          "line": 6,
+          "name": "日本",
+          "path": [
+            "日本"
+          ],
+          "summary": "Japanese.",
+          "values": {},
+          "table": {
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "entry-1",
+          "fields": {},
+          "key": "中文",
+          "kind": "option",
+          "line": 7,
+          "name": "中文",
+          "path": [
+            "中文"
+          ],
+          "summary": "Chinese.",
+          "values": {},
+          "table": {
+            "kind": "options"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"options\"}\n| Option | Summary |\n| --- | --- |\n| `--force` | Force. |\n| `force` | Also force. |\n| `日本` | Japanese. |\n| `中文` | Chinese. |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "--force",
+              "line": 4,
+              "name": "--force",
+              "path": [
+                "--force"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Force."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "force",
+              "line": 5,
+              "name": "force",
+              "path": [
+                "force"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Also force."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "日本",
+              "line": 6,
+              "name": "日本",
+              "path": [
+                "日本"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Japanese."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "中文",
+              "line": 7,
+              "name": "中文",
+              "path": [
+                "中文"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Chinese."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "same-caption-twice",
+      "description": "Two tables with the same caption share the id prefix; the second table's rows are made unique.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "flags-a",
+          "fields": {},
+          "key": "a",
+          "kind": "entry",
+          "line": 4,
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "summary": "First table.",
+          "values": {},
+          "table": {
+            "caption": "Flags",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "flags-a-1",
+          "fields": {},
+          "key": "a",
+          "kind": "entry",
+          "line": 9,
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "summary": "Second table.",
+          "values": {},
+          "table": {
+            "caption": "Flags",
+            "kind": "generic"
+          }
+        }
+      ],
+      "markdown": "::docs-table[Flags]\n| Name | Summary |\n| --- | --- |\n| `a` | First table. |\n\n::docs-table[Flags]\n| Name | Summary |\n| --- | --- |\n| `a` | Second table. |\n",
+      "tables": [
+        {
+          "caption": "Flags",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Name"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "generic",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "a",
+              "line": 4,
+              "name": "a",
+              "path": [
+                "a"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "First table."
+              }
+            }
+          ]
+        },
+        {
+          "caption": "Flags",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Name"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "generic",
+          "layout": "table",
+          "line": 6,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "a",
+              "line": 9,
+              "name": "a",
+              "path": [
+                "a"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Second table."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "id-overrides-are-slugged",
+      "description": "An #id is slugged and must start with a letter (invalid-id when it changes): #T-A--detail becomes t-a-detail, so an authored id can never take a generated --detail id; __next_f and 2fa are made safe too.",
+      "diagnostics": [
+        {
+          "code": "invalid-id",
+          "line": 9,
+          "message": "The id \"T-A--detail\" on \"entry\" is used as \"t-a-detail\": ids are lowercase letters, digits and \"-\", starting with a letter."
+        },
+        {
+          "code": "invalid-id",
+          "line": 13,
+          "message": "The id \"__next_f\" on \"entry\" is used as \"next-f\": ids are lowercase letters, digits and \"-\", starting with a letter."
+        },
+        {
+          "code": "invalid-id",
+          "line": 17,
+          "message": "The id \"2fa\" on \"entry\" is used as \"id-2fa\": ids are lowercase letters, digits and \"-\", starting with a letter."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "t-a",
+          "fields": {},
+          "key": "a",
+          "kind": "entry",
+          "line": 3,
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "summary": "Summary.",
+          "values": {},
+          "table": {
+            "caption": "T",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "t-a-detail",
+          "fields": {},
+          "key": "b",
+          "kind": "entry",
+          "line": 9,
+          "name": "b",
+          "path": [
+            "b"
+          ],
+          "summary": "B.",
+          "values": {},
+          "table": {
+            "caption": "T",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "next-f",
+          "fields": {},
+          "key": "c",
+          "kind": "entry",
+          "line": 13,
+          "name": "c",
+          "path": [
+            "c"
+          ],
+          "summary": "C.",
+          "values": {},
+          "table": {
+            "caption": "T",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "id-2fa",
+          "fields": {},
+          "key": "d",
+          "kind": "entry",
+          "line": 17,
+          "name": "d",
+          "path": [
+            "d"
+          ],
+          "summary": "D.",
+          "values": {},
+          "table": {
+            "caption": "T",
+            "kind": "generic"
+          }
+        }
+      ],
+      "markdown": ":::docs-table[T]\n\n:::entry[a]\nSummary.\n\nDetail of a.\n:::\n\n:::entry[b]{#T-A--detail}\nB.\n:::\n\n:::entry[c]{#__next_f}\nC.\n:::\n\n:::entry[d]{#2fa}\nD.\n:::\n\n:::\n",
+      "tables": [
+        {
+          "caption": "T",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [],
+          "keep": [],
+          "kind": "generic",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "a",
+              "line": 3,
+              "name": "a",
+              "path": [
+                "a"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Summary."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "b",
+              "line": 9,
+              "name": "b",
+              "path": [
+                "b"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "B."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "c",
+              "line": 13,
+              "name": "c",
+              "path": [
+                "c"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "C."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "d",
+              "line": 17,
+              "name": "d",
+              "path": [
+                "d"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "D."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "depth-limit",
+      "description": "Paths deeper than 16 levels are cut: segments past the 15th join the 16th, and docs-table-too-deep is reported once.",
+      "diagnostics": [
+        {
+          "code": "docs-table-too-deep",
+          "line": 4,
+          "message": "Rows in \"docs-table\" nest deeper than 16 levels; deeper rows are attached at level 16."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "k1",
+          "fields": {},
+          "key": "k1",
+          "kind": "field",
+          "name": "k1",
+          "path": [
+            "k1"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "k1-k2",
+          "fields": {},
+          "key": "k1.k2",
+          "kind": "field",
+          "name": "k1.k2",
+          "path": [
+            "k1",
+            "k2"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "k1-k2-k3",
+          "fields": {},
+          "key": "k1.k2.k3",
+          "kind": "field",
+          "name": "k1.k2.k3",
+          "path": [
+            "k1",
+            "k2",
+            "k3"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 3,
+          "id": "k1-k2-k3-k4",
+          "fields": {},
+          "key": "k1.k2.k3.k4",
+          "kind": "field",
+          "name": "k1.k2.k3.k4",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 4,
+          "id": "k1-k2-k3-k4-k5",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 5,
+          "id": "k1-k2-k3-k4-k5-k6",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 6,
+          "id": "k1-k2-k3-k4-k5-k6-k7",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 7,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 8,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 9,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8-k9",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 10,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 11,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11",
+            "k12"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 12,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12-k13",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11",
+            "k12",
+            "k13"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 13,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12-k13-k14",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11",
+            "k12",
+            "k13",
+            "k14"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12-k13",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 14,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12-k13-k14-k15",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15",
+          "kind": "field",
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11",
+            "k12",
+            "k13",
+            "k14",
+            "k15"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12-k13-k14",
+          "table": {
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 15,
+          "id": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12-k13-k14-k15-k16-k17-k18-k19-k20",
+          "fields": {},
+          "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15.k16.k17.k18.k19.k20",
+          "kind": "field",
+          "line": 4,
+          "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15.k16.k17.k18.k19.k20",
+          "path": [
+            "k1",
+            "k2",
+            "k3",
+            "k4",
+            "k5",
+            "k6",
+            "k7",
+            "k8",
+            "k9",
+            "k10",
+            "k11",
+            "k12",
+            "k13",
+            "k14",
+            "k15",
+            "k16.k17.k18.k19.k20"
+          ],
+          "summary": "Deep.",
+          "values": {},
+          "parent": "k1-k2-k3-k4-k5-k6-k7-k8-k9-k10-k11-k12-k13-k14-k15",
+          "table": {
+            "kind": "fields"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"fields\"}\n| Key | Meaning |\n| --- | --- |\n| `k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15.k16.k17.k18.k19.k20` | Deep. |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Key"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            }
+          ],
+          "keep": [],
+          "kind": "fields",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "k1",
+              "name": "k1",
+              "path": [
+                "k1"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 1,
+              "key": "k1.k2",
+              "name": "k1.k2",
+              "parent": 0,
+              "path": [
+                "k1",
+                "k2"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 2,
+              "key": "k1.k2.k3",
+              "name": "k1.k2.k3",
+              "parent": 1,
+              "path": [
+                "k1",
+                "k2",
+                "k3"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 3,
+              "key": "k1.k2.k3.k4",
+              "name": "k1.k2.k3.k4",
+              "parent": 2,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 4,
+              "key": "k1.k2.k3.k4.k5",
+              "name": "k1.k2.k3.k4.k5",
+              "parent": 3,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 5,
+              "key": "k1.k2.k3.k4.k5.k6",
+              "name": "k1.k2.k3.k4.k5.k6",
+              "parent": 4,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 6,
+              "key": "k1.k2.k3.k4.k5.k6.k7",
+              "name": "k1.k2.k3.k4.k5.k6.k7",
+              "parent": 5,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 7,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8",
+              "parent": 6,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 8,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9",
+              "parent": 7,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 9,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10",
+              "parent": 8,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9",
+                "k10"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 10,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11",
+              "parent": 9,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9",
+                "k10",
+                "k11"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 11,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12",
+              "parent": 10,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9",
+                "k10",
+                "k11",
+                "k12"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 12,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13",
+              "parent": 11,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9",
+                "k10",
+                "k11",
+                "k12",
+                "k13"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 13,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14",
+              "parent": 12,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9",
+                "k10",
+                "k11",
+                "k12",
+                "k13",
+                "k14"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 14,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15",
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15",
+              "parent": 13,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9",
+                "k10",
+                "k11",
+                "k12",
+                "k13",
+                "k14",
+                "k15"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {},
+              "depth": 15,
+              "key": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15.k16.k17.k18.k19.k20",
+              "line": 4,
+              "name": "k1.k2.k3.k4.k5.k6.k7.k8.k9.k10.k11.k12.k13.k14.k15.k16.k17.k18.k19.k20",
+              "parent": 14,
+              "path": [
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5",
+                "k6",
+                "k7",
+                "k8",
+                "k9",
+                "k10",
+                "k11",
+                "k12",
+                "k13",
+                "k14",
+                "k15",
+                "k16.k17.k18.k19.k20"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Deep."
+              }
+            }
+          ],
+          "tree": "."
+        }
+      ]
+    },
+    {
+      "name": "duplicate-keys",
+      "description": "In a table with from, rows without a fact that share a key (positionals are ignored) are duplicate-key; an explicit fact on one resolves it.",
+      "diagnostics": [
+        {
+          "code": "duplicate-key",
+          "line": 5,
+          "message": "Rows \"set <remote>\" and \"set <pattern>\" in \"docs-table\" both bind to \"set\" (positionals are ignored). Give one of them an explicit fact."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "set-remote",
+          "fields": {},
+          "key": "set",
+          "kind": "command",
+          "line": 4,
+          "name": "set <remote>",
+          "path": [
+            "set <remote>"
+          ],
+          "summary": "Change one remote.",
+          "values": {},
+          "table": {
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "set-pattern",
+          "fields": {},
+          "key": "set",
+          "kind": "command",
+          "line": 5,
+          "name": "set <pattern>",
+          "path": [
+            "set <pattern>"
+          ],
+          "summary": "Change matching remotes.",
+          "values": {},
+          "table": {
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "get-remote",
+          "fields": {},
+          "key": "get",
+          "kind": "command",
+          "line": 6,
+          "name": "get <remote>",
+          "path": [
+            "get <remote>"
+          ],
+          "summary": "Show one remote.",
+          "values": {},
+          "table": {
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "fact": "cli:remote get-many",
+          "id": "get-pattern",
+          "fields": {},
+          "key": "get",
+          "kind": "command",
+          "line": 7,
+          "name": "get <pattern>",
+          "path": [
+            "get <pattern>"
+          ],
+          "summary": "Show matching remotes.",
+          "values": {},
+          "table": {
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"commands\" from=\"cli:remote\"}\n| Command | Summary | fact |\n| --- | --- | --- |\n| `set <remote>` | Change one remote. | |\n| `set <pattern>` | Change matching remotes. | |\n| `get <remote>` | Show one remote. | |\n| `get <pattern>` | Show matching remotes. | get-many |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "from": "cli:remote",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Command"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            },
+            {
+              "field": "fact",
+              "text": "fact"
+            }
+          ],
+          "keep": [],
+          "kind": "commands",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "implicit": "cli:remote set",
+              "key": "set",
+              "line": 4,
+              "name": "set <remote>",
+              "path": [
+                "set <remote>"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Change one remote."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "implicit": "cli:remote set",
+              "key": "set",
+              "line": 5,
+              "name": "set <pattern>",
+              "path": [
+                "set <pattern>"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Change matching remotes."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "implicit": "cli:remote get",
+              "key": "get",
+              "line": 6,
+              "name": "get <remote>",
+              "path": [
+                "get <remote>"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Show one remote."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "fact": {
+                "id": "cli:remote get-many",
+                "raw": "get-many"
+              },
+              "key": "get",
+              "line": 7,
+              "name": "get <pattern>",
+              "path": [
+                "get <pattern>"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Show matching remotes."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "entry-summary-attribute-and-typos",
+      "description": "summary=\"…\" is the summary when the body has no first paragraph; an attribute one edit away from a reserved one is entry-attribute-typo (info); an entry matching no row is entry-unmatched (info).",
+      "diagnostics": [
+        {
+          "code": "entry-attribute-typo",
+          "line": 6,
+          "message": "Entry \"--yse\" has \"kidn\", which is rendered as a field. Did you mean \"kind\"?"
+        },
+        {
+          "code": "entry-unmatched",
+          "line": 6,
+          "message": "Entry \"--yse\" matches no row of the table in \"docs-table\"; it is added as a new row. Check the name if it was meant to join a row."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "yes",
+          "fields": {},
+          "key": "--yes",
+          "kind": "option",
+          "line": 4,
+          "name": "--yes",
+          "path": [
+            "--yes"
+          ],
+          "summary": "Skip the prompt.",
+          "values": {},
+          "table": {
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "yse",
+          "fields": {
+            "kidn": "option"
+          },
+          "key": "--yse",
+          "kind": "option",
+          "line": 6,
+          "name": "--yse",
+          "path": [
+            "--yse"
+          ],
+          "summary": "A typo of --yes.",
+          "values": {
+            "kidn": "option"
+          },
+          "table": {
+            "kind": "options"
+          }
+        }
+      ],
+      "markdown": ":::docs-table{kind=\"options\"}\n| Option | Summary |\n| --- | --- |\n| `--yes` | Skip the prompt. |\n\n:::entry[--yse]{summary=\"A typo of --yes.\" kidn=\"option\"}\n:::\n\n:::\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "--yes",
+              "line": 4,
+              "name": "--yes",
+              "path": [
+                "--yes"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Skip the prompt."
+              }
+            },
+            {
+              "cells": {
+                "kidn": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "option",
+                  "value": "option"
+                }
+              },
+              "depth": 0,
+              "key": "--yse",
+              "line": 6,
+              "name": "--yse",
+              "path": [
+                "--yse"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "A typo of --yes."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "duplicates",
+      "description": "The same name twice is duplicate-entry: both render, joins use the first.",
+      "diagnostics": [
+        {
+          "code": "duplicate-entry",
+          "line": 6,
+          "message": "Duplicate entry \"a\" in \"docs-table\". Joins and links use the first one."
+        },
+        {
+          "code": "entry-unmatched",
+          "line": 8,
+          "message": "Entry \"b\" matches no row of the table in \"docs-table\"; it is added as a new row. Check the name if it was meant to join a row."
+        },
+        {
+          "code": "duplicate-entry",
+          "line": 12,
+          "message": "Duplicate entry \"b\" in \"docs-table\". Joins and links use the first one."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "a",
+          "fields": {},
+          "key": "a",
+          "kind": "entry",
+          "line": 5,
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "summary": "First.",
+          "values": {},
+          "table": {
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "a-1",
+          "fields": {},
+          "key": "a",
+          "kind": "entry",
+          "line": 6,
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "summary": "Second.",
+          "values": {},
+          "table": {
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "b",
+          "fields": {},
+          "key": "b",
+          "kind": "entry",
+          "line": 8,
+          "name": "b",
+          "path": [
+            "b"
+          ],
+          "summary": "One.",
+          "values": {},
+          "table": {
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "b-1",
+          "fields": {},
+          "key": "b",
+          "kind": "entry",
+          "line": 12,
+          "name": "b",
+          "path": [
+            "b"
+          ],
+          "summary": "Two.",
+          "values": {},
+          "table": {
+            "kind": "generic"
+          }
+        }
+      ],
+      "markdown": ":::docs-table\n\n| Name | Summary |\n| --- | --- |\n| `a` | First. |\n| `a` | Second. |\n\n:::entry[b]\nOne.\n:::\n\n:::entry[b]\nTwo.\n:::\n\n:::\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Name"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "generic",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "a",
+              "line": 5,
+              "name": "a",
+              "path": [
+                "a"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "First."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "a",
+              "line": 6,
+              "name": "a",
+              "path": [
+                "a"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Second."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "b",
+              "line": 8,
+              "name": "b",
+              "path": [
+                "b"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "One."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "b",
+              "line": 12,
+              "name": "b",
+              "path": [
+                "b"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Two."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "multiple-tables",
+      "description": "A second table in one docs-table is docs-table-multiple-tables and renders as a plain table.",
+      "diagnostics": [
+        {
+          "code": "docs-table-multiple-tables",
+          "line": 7,
+          "message": "Directive \"docs-table\" holds 2 pipe tables; rows come from the first, the others render as plain tables."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "a",
+          "fields": {
+            "b": "b"
+          },
+          "key": "a",
+          "kind": "entry",
+          "line": 5,
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "values": {
+            "b": "b"
+          },
+          "table": {
+            "kind": "generic"
+          }
+        }
+      ],
+      "markdown": ":::docs-table\n\n| A | B |\n| - | - |\n| a | b |\n\n| C | D |\n| - | - |\n| c | d |\n\n:::\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "b"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [
+            {
+              "field": "name",
+              "text": "A"
+            },
+            {
+              "field": "b",
+              "text": "B"
+            }
+          ],
+          "keep": [],
+          "kind": "generic",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "b": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "b",
+                  "value": "b"
+                }
+              },
+              "depth": 0,
+              "key": "a",
+              "line": 5,
+              "name": "a",
+              "path": [
+                "a"
+              ],
+              "source": "row"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "kind-and-columns-errors",
+      "description": "An unknown kind falls back to generic; an unknown key in columns is dropped.",
+      "diagnostics": [
+        {
+          "code": "unknown-kind",
+          "line": 1,
+          "message": "Unknown kind \"flagz\" on \"docs-table\". Falling back to \"generic\". Known kinds: commands, env, errors, exit-codes, fields, generic, matrix, options, params, paths, problems, returns, terms."
+        },
+        {
+          "code": "unknown-column",
+          "line": 1,
+          "message": "Unknown column \"typo\" in columns on \"docs-table\". Columns are field keys: name, summary, the kind's fields, the table's headers or entry attributes."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "a",
+          "fields": {},
+          "key": "--a",
+          "kind": "entry",
+          "line": 4,
+          "name": "--a",
+          "path": [
+            "--a"
+          ],
+          "summary": "A.",
+          "values": {},
+          "table": {
+            "kind": "generic"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"flagz\" columns=\"name,typo,summary\"}\n| Option | Summary |\n| --- | --- |\n| `--a` | A. |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "generic",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "--a",
+              "line": 4,
+              "name": "--a",
+              "path": [
+                "--a"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "A."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "columns-and-free-fields",
+      "description": "columns picks fields in order (name first); other fields are badges or labelled detail lines.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "flags-force",
+          "fields": {
+            "type": "flag",
+            "perm": "admin",
+            "platform": "linux",
+            "since": "2.0",
+            "deprecated": "true"
+          },
+          "key": "--force",
+          "kind": "option",
+          "line": 3,
+          "name": "--force",
+          "path": [
+            "--force"
+          ],
+          "summary": "Overwrite without asking.",
+          "values": {
+            "type": "flag",
+            "perm": "admin",
+            "platform": "linux",
+            "since": "2.0",
+            "deprecated": "true"
+          },
+          "table": {
+            "caption": "Flags",
+            "kind": "options"
+          }
+        }
+      ],
+      "markdown": ":::docs-table[Flags]{kind=\"options\" columns=\"type,perm,summary\"}\n\n:::entry[--force]{type=\"flag\" perm=\"admin\" platform=\"linux\" since=\"2.0\" deprecated}\nOverwrite without asking.\n:::\n\n:::\n",
+      "tables": [
+        {
+          "caption": "Flags",
+          "columns": [
+            "name",
+            "type",
+            "perm",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [],
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "flag",
+                  "value": "flag"
+                },
+                "perm": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "admin",
+                  "value": "admin"
+                },
+                "platform": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "linux",
+                  "value": "linux"
+                },
+                "since": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "2.0",
+                  "value": "2.0"
+                },
+                "deprecated": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "true",
+                  "value": "true"
+                }
+              },
+              "depth": 0,
+              "key": "--force",
+              "line": 3,
+              "name": "--force",
+              "path": [
+                "--force"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Overwrite without asking."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "standalone-entry",
+      "description": "An :::entry outside a table is a reference block; one with children is entry-outside-table-with-children.",
+      "diagnostics": [
+        {
+          "code": "entry-outside-table-with-children",
+          "line": 1,
+          "message": "Entry \"GET /v1/replicas\" has child entries but is not inside a \"docs-table\"; they render as separate reference blocks. Wrap them in :::docs-table for a tree."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "get-v1-replicas",
+          "fields": {
+            "perm": "replica.read"
+          },
+          "key": "GET /v1/replicas",
+          "kind": "endpoint",
+          "line": 1,
+          "name": "GET /v1/replicas",
+          "path": [
+            "GET /v1/replicas"
+          ],
+          "summary": "Lists the replicas the caller can see.",
+          "values": {
+            "perm": "replica.read"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "page",
+          "fields": {},
+          "key": "page",
+          "kind": "entry",
+          "line": 4,
+          "name": "page",
+          "path": [
+            "page"
+          ],
+          "summary": "Page number.",
+          "values": {}
+        }
+      ],
+      "markdown": ":::entry[GET /v1/replicas]{kind=\"endpoint\" perm=\"replica.read\"}\nLists the replicas the caller can see.\n\n:::entry[page]\nPage number.\n:::\n\n:::\n",
+      "tables": []
+    },
+    {
+      "config": {
+        "directives": {
+          "presets": {
+            "flags": {
+              "attributes": {
+                "kind": "options"
+              },
+              "use": "docs-table"
+            },
+            "settings": {
+              "attributes": {
+                "kind": "fields",
+                "layout": "table"
+              },
+              "use": "docs-table"
+            }
+          }
+        }
+      },
+      "name": "presets",
+      "description": "Presets from config are valid in both forms and add their attributes; written attributes win.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-remote-create-quota",
+          "fields": {
+            "type": "`size`"
+          },
+          "key": "--quota",
+          "kind": "option",
+          "line": 4,
+          "name": "--quota",
+          "path": [
+            "--quota"
+          ],
+          "summary": "Storage quota.",
+          "values": {
+            "type": "size"
+          },
+          "table": {
+            "caption": "orbit remote create",
+            "from": "cli:remote create",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "server-server",
+          "fields": {},
+          "key": "server",
+          "kind": "field",
+          "name": "server",
+          "path": [
+            "server"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Server",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "server-server-port",
+          "fields": {
+            "default": "`8080`"
+          },
+          "key": "server.port",
+          "kind": "field",
+          "line": 10,
+          "name": "server.port",
+          "path": [
+            "server",
+            "port"
+          ],
+          "summary": "Listener port.",
+          "values": {
+            "default": "8080"
+          },
+          "parent": "server-server",
+          "table": {
+            "caption": "Server",
+            "kind": "fields"
+          }
+        }
+      ],
+      "markdown": "::flags[orbit remote create]{from=\"cli:remote create\"}\n| Option | Type | Summary |\n| --- | --- | --- |\n| `--quota` | `size` | Storage quota. |\n\n:::settings[Server]{layout=\"tree\"}\n\n| Key | Default | Meaning |\n| --- | --- | --- |\n| `server.port` | `8080` | Listener port. |\n\n:::\n",
+      "tables": [
+        {
+          "caption": "orbit remote create",
+          "columns": [
+            "name",
+            "type",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "from": "cli:remote create",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Option"
+            },
+            {
+              "field": "type",
+              "text": "Type"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`size`",
+                  "value": "size"
+                }
+              },
+              "depth": 0,
+              "implicit": "cli:remote create --quota",
+              "key": "--quota",
+              "line": 4,
+              "name": "--quota",
+              "path": [
+                "--quota"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Storage quota."
+              }
+            }
+          ]
+        },
+        {
+          "caption": "Server",
+          "columns": [
+            "name",
+            "default",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Key"
+            },
+            {
+              "field": "default",
+              "text": "Default"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            }
+          ],
+          "keep": [],
+          "kind": "fields",
+          "layout": "tree",
+          "line": 6,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "server",
+              "name": "server",
+              "path": [
+                "server"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`8080`",
+                  "value": "8080"
+                }
+              },
+              "depth": 1,
+              "key": "server.port",
+              "line": 10,
+              "name": "server.port",
+              "parent": 0,
+              "path": [
+                "server",
+                "port"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Listener port."
+              }
+            }
+          ],
+          "tree": "."
+        }
+      ]
+    },
+    {
+      "config": {
+        "docs": {
+          "kinds": {
+            "permissions": {
+              "columns": [
+                "name",
+                "scope",
+                "summary"
+              ],
+              "entry": "permission",
+              "extends": "generic",
+              "fields": {
+                "name": {
+                  "label": "Permission"
+                },
+                "scope": {
+                  "aliases": [
+                    "applies to"
+                  ],
+                  "label": "Scope",
+                  "render": "code"
+                }
+              }
+            }
+          }
+        }
+      },
+      "name": "configured-kind",
+      "description": "A kind added in config (docs.kinds) with its own columns, aliases and row kind.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "permissions-replica-read",
+          "fields": {
+            "scope": "replica"
+          },
+          "key": "replica.read",
+          "kind": "permission",
+          "line": 4,
+          "name": "replica.read",
+          "path": [
+            "replica.read"
+          ],
+          "summary": "Read files.",
+          "values": {
+            "scope": "replica"
+          },
+          "table": {
+            "caption": "Permissions",
+            "kind": "permissions"
+          }
+        }
+      ],
+      "markdown": "::docs-table[Permissions]{kind=\"permissions\"}\n| Permission | Applies to | Meaning |\n| --- | --- | --- |\n| `replica.read` | replica | Read files. |\n",
+      "tables": [
+        {
+          "caption": "Permissions",
+          "columns": [
+            "name",
+            "scope",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Permission"
+            },
+            {
+              "field": "scope",
+              "text": "Applies to"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            }
+          ],
+          "keep": [],
+          "kind": "permissions",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "scope": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "replica",
+                  "value": "replica"
+                }
+              },
+              "depth": 0,
+              "key": "replica.read",
+              "line": 4,
+              "name": "replica.read",
+              "path": [
+                "replica.read"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Read files."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "matrix-and-empty-marks",
+      "description": "matrix cells render as yes/no/partial marks; \"—\" is one of the kind's empty marks.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "platforms-fuse-mount",
+          "fields": {
+            "linux": "yes",
+            "macos": "partial"
+          },
+          "key": "FUSE mount",
+          "kind": "row",
+          "line": 4,
+          "name": "FUSE mount",
+          "path": [
+            "FUSE mount"
+          ],
+          "values": {
+            "linux": "yes",
+            "macos": "partial"
+          },
+          "table": {
+            "caption": "Platforms",
+            "kind": "matrix"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "platforms-tray-icon",
+          "fields": {
+            "linux": "no",
+            "macos": "—"
+          },
+          "key": "Tray icon",
+          "kind": "row",
+          "line": 5,
+          "name": "Tray icon",
+          "path": [
+            "Tray icon"
+          ],
+          "values": {
+            "linux": "no",
+            "macos": "—"
+          },
+          "table": {
+            "caption": "Platforms",
+            "kind": "matrix"
+          }
+        }
+      ],
+      "markdown": "::docs-table[Platforms]{kind=\"matrix\"}\n| Feature | Linux | macOS |\n| --- | --- | --- |\n| FUSE mount | yes | partial |\n| Tray icon | no | — |\n",
+      "tables": [
+        {
+          "caption": "Platforms",
+          "columns": [
+            "name",
+            "linux",
+            "macos"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Feature"
+            },
+            {
+              "field": "linux",
+              "text": "Linux"
+            },
+            {
+              "field": "macos",
+              "text": "macOS"
+            }
+          ],
+          "keep": [],
+          "kind": "matrix",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "linux": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "yes",
+                  "value": "yes"
+                },
+                "macos": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "partial",
+                  "value": "partial"
+                }
+              },
+              "depth": 0,
+              "key": "FUSE mount",
+              "line": 4,
+              "name": "FUSE mount",
+              "path": [
+                "FUSE mount"
+              ],
+              "source": "row"
+            },
+            {
+              "cells": {
+                "linux": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "no",
+                  "value": "no"
+                },
+                "macos": {
+                  "blank": false,
+                  "empty": true,
+                  "raw": "—",
+                  "value": "—"
+                }
+              },
+              "depth": 0,
+              "key": "Tray icon",
+              "line": 5,
+              "name": "Tray icon",
+              "path": [
+                "Tray icon"
+              ],
+              "source": "row"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "crlf",
+      "description": "CRLF line endings: same rows, same lines.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "a",
+          "fields": {},
+          "key": "A",
+          "kind": "env",
+          "line": 4,
+          "name": "A",
+          "path": [
+            "A"
+          ],
+          "summary": "First.",
+          "values": {},
+          "table": {
+            "kind": "env"
+          }
+        }
+      ],
+      "markdown": "::docs-table{kind=\"env\"}\r\n| Variable | Meaning |\r\n| --- | --- |\r\n| `A` | First. |\r\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Variable"
+            },
+            {
+              "field": "summary",
+              "text": "Meaning"
+            }
+          ],
+          "keep": [],
+          "kind": "env",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "A",
+              "line": 4,
+              "name": "A",
+              "path": [
+                "A"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "First."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "id-overrides",
+      "description": "#id on the table sets the id prefix and the wrapper id; #id on an entry sets its id.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "alpha-flag",
+          "fields": {},
+          "key": "--alpha",
+          "kind": "option",
+          "line": 3,
+          "name": "--alpha",
+          "path": [
+            "--alpha"
+          ],
+          "summary": "Alpha.",
+          "values": {},
+          "table": {
+            "caption": "Long caption here",
+            "id": "cli-flags",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "cli-flags-beta",
+          "fields": {},
+          "key": "--beta",
+          "kind": "option",
+          "line": 7,
+          "name": "--beta",
+          "path": [
+            "--beta"
+          ],
+          "summary": "Beta.",
+          "values": {},
+          "table": {
+            "caption": "Long caption here",
+            "id": "cli-flags",
+            "kind": "options"
+          }
+        }
+      ],
+      "markdown": ":::docs-table[Long caption here]{#cli-flags kind=\"options\"}\n\n:::entry[--alpha]{#alpha-flag}\nAlpha.\n:::\n\n:::entry[--beta]\nBeta.\n:::\n\n:::\n",
+      "tables": [
+        {
+          "caption": "Long caption here",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [],
+          "id": "cli-flags",
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "--alpha",
+              "line": 3,
+              "name": "--alpha",
+              "path": [
+                "--alpha"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Alpha."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "--beta",
+              "line": 7,
+              "name": "--beta",
+              "path": [
+                "--beta"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Beta."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

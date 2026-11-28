@@ -1,0 +1,810 @@
+{
+  "configured": {
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "var",
+          "fields": {},
+          "key": "/var",
+          "kind": "path",
+          "name": "/var",
+          "path": [
+            "/var"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "var-lib",
+          "fields": {},
+          "key": "/var/lib",
+          "kind": "path",
+          "name": "/var/lib",
+          "path": [
+            "/var",
+            "lib"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "var",
+          "table": {
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "var-lib-exampled",
+          "fields": {
+            "owner": "`exampled`",
+            "mode": "`0750`"
+          },
+          "key": "/var/lib/exampled",
+          "kind": "path",
+          "line": 6,
+          "name": "/var/lib/exampled",
+          "path": [
+            "/var",
+            "lib",
+            "exampled"
+          ],
+          "summary": "State.",
+          "values": {
+            "owner": "exampled",
+            "mode": "0750"
+          },
+          "parent": "var-lib",
+          "table": {
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 3,
+          "id": "var-lib-exampled-keys",
+          "fields": {
+            "owner": "`exampled`",
+            "mode": "`0700`"
+          },
+          "key": "/var/lib/exampled/keys",
+          "kind": "path",
+          "line": 7,
+          "name": "/var/lib/exampled/keys",
+          "path": [
+            "/var",
+            "lib",
+            "exampled",
+            "keys"
+          ],
+          "summary": "Signing keys.",
+          "values": {
+            "owner": "exampled",
+            "mode": "0700"
+          },
+          "parent": "var-lib-exampled",
+          "table": {
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "var-log",
+          "fields": {},
+          "key": "/var/log",
+          "kind": "path",
+          "name": "/var/log",
+          "path": [
+            "/var",
+            "log"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "var",
+          "table": {
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "var-log-exampled",
+          "fields": {
+            "owner": "`exampled`",
+            "mode": "`0750`"
+          },
+          "key": "/var/log/exampled",
+          "kind": "path",
+          "line": 8,
+          "name": "/var/log/exampled",
+          "path": [
+            "/var",
+            "log",
+            "exampled"
+          ],
+          "summary": "Logs.",
+          "values": {
+            "owner": "exampled",
+            "mode": "0750"
+          },
+          "parent": "var-log",
+          "table": {
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "platform-support-mount",
+          "fields": {
+            "linux": "yes",
+            "macos": "partial",
+            "windows": "no"
+          },
+          "key": "Mount",
+          "kind": "row",
+          "line": 14,
+          "name": "Mount",
+          "path": [
+            "Mount"
+          ],
+          "values": {
+            "linux": "yes",
+            "macos": "partial",
+            "windows": "no"
+          },
+          "table": {
+            "caption": "Platform support",
+            "kind": "matrix"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "platform-support-tray-icon",
+          "fields": {
+            "linux": "no",
+            "macos": "yes",
+            "windows": "—"
+          },
+          "key": "Tray icon",
+          "kind": "row",
+          "line": 15,
+          "name": "Tray icon",
+          "path": [
+            "Tray icon"
+          ],
+          "values": {
+            "linux": "no",
+            "macos": "yes",
+            "windows": "—"
+          },
+          "table": {
+            "caption": "Platform support",
+            "kind": "matrix"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "glossary-replica",
+          "fields": {},
+          "key": "Replica",
+          "kind": "term",
+          "line": 21,
+          "name": "Replica",
+          "path": [
+            "Replica"
+          ],
+          "summary": "A named storage space with its own key.",
+          "values": {},
+          "table": {
+            "caption": "Glossary",
+            "kind": "terms"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "glossary-lane",
+          "fields": {
+            "aliases": "channel"
+          },
+          "key": "Lane",
+          "kind": "term",
+          "line": 27,
+          "name": "Lane",
+          "path": [
+            "Lane"
+          ],
+          "summary": "A transfer path between a client and the server.",
+          "values": {
+            "aliases": "channel"
+          },
+          "table": {
+            "caption": "Glossary",
+            "kind": "terms"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "tree-collapsed-root",
+          "fields": {
+            "type": "object"
+          },
+          "key": "root",
+          "kind": "entry",
+          "line": 35,
+          "name": "root",
+          "path": [
+            "root"
+          ],
+          "summary": "Top-level object.",
+          "values": {
+            "type": "object"
+          },
+          "table": {
+            "caption": "Tree, collapsed",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "tree-collapsed-root-child",
+          "fields": {
+            "type": "string",
+            "platform": "linux"
+          },
+          "key": "root child",
+          "kind": "entry",
+          "line": 38,
+          "name": "child",
+          "path": [
+            "root",
+            "child"
+          ],
+          "summary": "A child field.",
+          "values": {
+            "type": "string",
+            "platform": "linux"
+          },
+          "parent": "tree-collapsed-root",
+          "table": {
+            "caption": "Tree, collapsed",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "get-v1-items",
+          "fields": {
+            "perm": "items.read",
+            "since": "1.0"
+          },
+          "key": "GET /v1/items",
+          "kind": "endpoint",
+          "line": 48,
+          "name": "GET /v1/items",
+          "path": [
+            "GET /v1/items"
+          ],
+          "summary": "Lists items.",
+          "values": {
+            "perm": "items.read",
+            "since": "1.0"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "alpha-row",
+          "fields": {},
+          "key": "alpha",
+          "kind": "entry",
+          "line": 62,
+          "name": "alpha",
+          "path": [
+            "alpha"
+          ],
+          "summary": "First.",
+          "values": {},
+          "table": {
+            "caption": "Anchored",
+            "id": "anchored-table",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "golden-preset-golden",
+          "fields": {
+            "type": "flag"
+          },
+          "key": "--golden",
+          "kind": "option",
+          "line": 74,
+          "name": "--golden",
+          "path": [
+            "--golden"
+          ],
+          "summary": "Uses the configured preset and kind.",
+          "values": {
+            "type": "flag"
+          },
+          "table": {
+            "caption": "Golden preset",
+            "kind": "options"
+          }
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "reference-layouts",
+          "depth": 1,
+          "text": "Reference layouts"
+        }
+      ],
+      "links": [],
+      "text": "Reference layouts\n\nPath\tOwner\tMode\tPurpose\n\n/var/lib/exampled\texampled\t0750\tState.\n\n/var/lib/exampled/keys\texampled\t0700\tSigning keys.\n\n/var/log/exampled\texampled\t0750\tLogs.\n\nPlatform support\n\nFeature\tLinux\tmacOS\tWindows\n\nMount\tyes\tpartial\tno\n\nTray icon\tno\tyes\t—\n\nGlossary\n\nReplica\n\nA named storage space with its own key.\n\nReplicas can be local or remote.\n\nLane\n\nA transfer path between a client and the server.\n\nTree, collapsed\n\nroot\n\nTop-level object.\n\nchild\n\nA child field.\n\nDetail paragraph for the child.\n\nGET /v1/items\n\nLists items.\n\n{ \"items\": [] }\n\nThe #id shorthand also works:\n\nAnchored\n\nName\tSummary\n\nalpha\tFirst.\n\nalpha\n\nAlpha detail.\n\nWith the golden config, :::flags is a preset for docs-table with kind=\"options\":\n\nGolden preset\n\n--golden\n\nUses the configured preset and kind.",
+      "warnings": []
+    }
+  },
+  "default": {
+    "closeLabels": [
+      {
+        "from": 517,
+        "kind": "widget",
+        "label": "enddocs-table",
+        "line": 17,
+        "to": 517
+      },
+      {
+        "from": 653,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 25,
+        "to": 653
+      },
+      {
+        "from": 741,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 29,
+        "to": 741
+      },
+      {
+        "from": 746,
+        "kind": "widget",
+        "label": "enddocs-table",
+        "line": 31,
+        "to": 746
+      },
+      {
+        "from": 1007,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 42,
+        "to": 1007
+      },
+      {
+        "from": 1012,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 44,
+        "to": 1012
+      },
+      {
+        "from": 1017,
+        "kind": "widget",
+        "label": "enddocs-table",
+        "line": 46,
+        "to": 1017
+      },
+      {
+        "from": 1149,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 54,
+        "to": 1149
+      },
+      {
+        "from": 1331,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 66,
+        "to": 1331
+      },
+      {
+        "from": 1336,
+        "kind": "widget",
+        "label": "enddocs-table",
+        "line": 68,
+        "to": 1336
+      },
+      {
+        "from": 1523,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 76,
+        "to": 1523
+      }
+    ],
+    "lint": [
+      {
+        "from": 1426,
+        "line": 72,
+        "message": "Unknown directive \"flags\".",
+        "severity": "warning",
+        "to": 1449
+      },
+      {
+        "from": 1525,
+        "line": 78,
+        "message": "Encountered ::: with no open layout block.",
+        "severity": "warning",
+        "to": 1528
+      }
+    ],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Unknown directive \"flags\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "message": "Encountered ::: with no open layout block.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 78,
+          "column": 1,
+          "code": "stray-directive-close"
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "var",
+          "fields": {},
+          "key": "/var",
+          "kind": "path",
+          "name": "/var",
+          "path": [
+            "/var"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "var-lib",
+          "fields": {},
+          "key": "/var/lib",
+          "kind": "path",
+          "name": "/var/lib",
+          "path": [
+            "/var",
+            "lib"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "var",
+          "table": {
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "var-lib-exampled",
+          "fields": {
+            "owner": "`exampled`",
+            "mode": "`0750`"
+          },
+          "key": "/var/lib/exampled",
+          "kind": "path",
+          "line": 6,
+          "name": "/var/lib/exampled",
+          "path": [
+            "/var",
+            "lib",
+            "exampled"
+          ],
+          "summary": "State.",
+          "values": {
+            "owner": "exampled",
+            "mode": "0750"
+          },
+          "parent": "var-lib",
+          "table": {
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 3,
+          "id": "var-lib-exampled-keys",
+          "fields": {
+            "owner": "`exampled`",
+            "mode": "`0700`"
+          },
+          "key": "/var/lib/exampled/keys",
+          "kind": "path",
+          "line": 7,
+          "name": "/var/lib/exampled/keys",
+          "path": [
+            "/var",
+            "lib",
+            "exampled",
+            "keys"
+          ],
+          "summary": "Signing keys.",
+          "values": {
+            "owner": "exampled",
+            "mode": "0700"
+          },
+          "parent": "var-lib-exampled",
+          "table": {
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "var-log",
+          "fields": {},
+          "key": "/var/log",
+          "kind": "path",
+          "name": "/var/log",
+          "path": [
+            "/var",
+            "log"
+          ],
+          "synthetic": true,
+          "values": {},
+          "parent": "var",
+          "table": {
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 2,
+          "id": "var-log-exampled",
+          "fields": {
+            "owner": "`exampled`",
+            "mode": "`0750`"
+          },
+          "key": "/var/log/exampled",
+          "kind": "path",
+          "line": 8,
+          "name": "/var/log/exampled",
+          "path": [
+            "/var",
+            "log",
+            "exampled"
+          ],
+          "summary": "Logs.",
+          "values": {
+            "owner": "exampled",
+            "mode": "0750"
+          },
+          "parent": "var-log",
+          "table": {
+            "kind": "paths"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "platform-support-mount",
+          "fields": {
+            "linux": "yes",
+            "macos": "partial",
+            "windows": "no"
+          },
+          "key": "Mount",
+          "kind": "row",
+          "line": 14,
+          "name": "Mount",
+          "path": [
+            "Mount"
+          ],
+          "values": {
+            "linux": "yes",
+            "macos": "partial",
+            "windows": "no"
+          },
+          "table": {
+            "caption": "Platform support",
+            "kind": "matrix"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "platform-support-tray-icon",
+          "fields": {
+            "linux": "no",
+            "macos": "yes",
+            "windows": "—"
+          },
+          "key": "Tray icon",
+          "kind": "row",
+          "line": 15,
+          "name": "Tray icon",
+          "path": [
+            "Tray icon"
+          ],
+          "values": {
+            "linux": "no",
+            "macos": "yes",
+            "windows": "—"
+          },
+          "table": {
+            "caption": "Platform support",
+            "kind": "matrix"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "glossary-replica",
+          "fields": {},
+          "key": "Replica",
+          "kind": "term",
+          "line": 21,
+          "name": "Replica",
+          "path": [
+            "Replica"
+          ],
+          "summary": "A named storage space with its own key.",
+          "values": {},
+          "table": {
+            "caption": "Glossary",
+            "kind": "terms"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "glossary-lane",
+          "fields": {
+            "aliases": "channel"
+          },
+          "key": "Lane",
+          "kind": "term",
+          "line": 27,
+          "name": "Lane",
+          "path": [
+            "Lane"
+          ],
+          "summary": "A transfer path between a client and the server.",
+          "values": {
+            "aliases": "channel"
+          },
+          "table": {
+            "caption": "Glossary",
+            "kind": "terms"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "tree-collapsed-root",
+          "fields": {
+            "type": "object"
+          },
+          "key": "root",
+          "kind": "entry",
+          "line": 35,
+          "name": "root",
+          "path": [
+            "root"
+          ],
+          "summary": "Top-level object.",
+          "values": {
+            "type": "object"
+          },
+          "table": {
+            "caption": "Tree, collapsed",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "tree-collapsed-root-child",
+          "fields": {
+            "type": "string",
+            "platform": "linux"
+          },
+          "key": "root child",
+          "kind": "entry",
+          "line": 38,
+          "name": "child",
+          "path": [
+            "root",
+            "child"
+          ],
+          "summary": "A child field.",
+          "values": {
+            "type": "string",
+            "platform": "linux"
+          },
+          "parent": "tree-collapsed-root",
+          "table": {
+            "caption": "Tree, collapsed",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "get-v1-items",
+          "fields": {
+            "perm": "items.read",
+            "since": "1.0"
+          },
+          "key": "GET /v1/items",
+          "kind": "endpoint",
+          "line": 48,
+          "name": "GET /v1/items",
+          "path": [
+            "GET /v1/items"
+          ],
+          "summary": "Lists items.",
+          "values": {
+            "perm": "items.read",
+            "since": "1.0"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "alpha-row",
+          "fields": {},
+          "key": "alpha",
+          "kind": "entry",
+          "line": 62,
+          "name": "alpha",
+          "path": [
+            "alpha"
+          ],
+          "summary": "First.",
+          "values": {},
+          "table": {
+            "caption": "Anchored",
+            "id": "anchored-table",
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "golden",
+          "fields": {
+            "type": "flag"
+          },
+          "key": "--golden",
+          "kind": "entry",
+          "line": 74,
+          "name": "--golden",
+          "path": [
+            "--golden"
+          ],
+          "summary": "Uses the configured preset and kind.",
+          "values": {
+            "type": "flag"
+          }
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "reference-layouts",
+          "depth": 1,
+          "text": "Reference layouts"
+        }
+      ],
+      "links": [],
+      "text": "Reference layouts\n\nPath\tOwner\tMode\tPurpose\n\n/var/lib/exampled\texampled\t0750\tState.\n\n/var/lib/exampled/keys\texampled\t0700\tSigning keys.\n\n/var/log/exampled\texampled\t0750\tLogs.\n\nPlatform support\n\nFeature\tLinux\tmacOS\tWindows\n\nMount\tyes\tpartial\tno\n\nTray icon\tno\tyes\t—\n\nGlossary\n\nReplica\n\nA named storage space with its own key.\n\nReplicas can be local or remote.\n\nLane\n\nA transfer path between a client and the server.\n\nTree, collapsed\n\nroot\n\nTop-level object.\n\nchild\n\nA child field.\n\nDetail paragraph for the child.\n\nGET /v1/items\n\nLists items.\n\n{ \"items\": [] }\n\nThe #id shorthand also works:\n\nAnchored\n\nName\tSummary\n\nalpha\tFirst.\n\nalpha\n\nAlpha detail.\n\nWith the golden config, :::flags is a preset for docs-table with kind=\"options\":\n\n:::flags[Golden preset]\n\n--golden\n\nUses the configured preset and kind.",
+      "warnings": [
+        "Unknown directive \"flags\".",
+        "Encountered ::: with no open layout block."
+      ]
+    }
+  },
+  "source": "dev/golden/reference-layouts.md"
+}

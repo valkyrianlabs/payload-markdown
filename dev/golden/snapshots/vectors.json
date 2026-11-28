@@ -971,100 +971,73 @@
       }
     }
   },
-  "lazyListDirective": {
+  "lazyBlockquoteCloser": {
     "default": {
-      "closeLabels": [],
-      "lint": [
-        {
-          "from": 7,
-          "line": 2,
-          "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-          "severity": "warning",
-          "to": 17
-        },
+      "closeLabels": [
         {
           "from": 23,
-          "line": 4,
-          "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-          "severity": "warning",
-          "to": 26
+          "kind": "widget",
+          "label": "endcallout",
+          "line": 3,
+          "to": 23
         }
       ],
+      "lint": [],
       "render": {
-        "diagnostics": [
-          {
-            "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-            "severity": "warning",
-            "source": "directive",
-            "line": 2,
-            "column": 1,
-            "code": "nested-directive-marker"
-          },
-          {
-            "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-            "severity": "warning",
-            "source": "directive",
-            "line": 4,
-            "column": 1,
-            "code": "nested-directive-marker"
-          }
-        ],
+        "diagnostics": [],
         "errors": [],
         "headings": [],
-        "html": "<ul>\n<li>item\n:::callout\nlazy\n:::</li>\n</ul>",
+        "html": "<div data-vl-layout=\"callout\" data-directive=\"callout\" data-theme=\"soft\" data-variant=\"note\" class=\"vl-md-callout vl-md-callout--theme-soft my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:color-mix(in_oklab,var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))_70%,transparent)] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.24)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.04))] px-4 py-3 bg-linear-to-r from-slate-500/10 to-slate-500/10 inset-ring inset-ring-[color:color-mix(in_oklab,rgb(148_163_184/0.15)_calc(var(--pmd-scheme-dark,1)*100%),rgb(100_116_139/0.2))] text-[color:color-mix(in_oklab,rgb(248_250_252)_calc(var(--pmd-scheme-dark,1)*100%),rgb(15_23_42))] [&#x26;>[data-directive-title]]:text-[color:color-mix(in_oklab,rgb(203_213_225)_calc(var(--pmd-scheme-dark,1)*100%),rgb(71_85_105))]\"><div class=\"[&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]\" data-directive-body=\"callout\"><blockquote>\n<p>quoted</p>\n</blockquote></div></div>\n<p>after</p>",
         "links": [],
-        "text": "item\n:::callout\nlazy\n:::",
-        "warnings": [
-          "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-          "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line."
-        ]
+        "text": "quoted\n\nafter",
+        "warnings": []
       }
     },
     "configured": {
-      "lint": [
+      "lint": [],
+      "render": {
+        "diagnostics": [],
+        "errors": [],
+        "headings": [],
+        "html": "<div data-vl-layout=\"callout\" data-directive=\"callout\" data-theme=\"soft\" data-variant=\"note\" class=\"vl-md-callout vl-md-callout--theme-soft my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:color-mix(in_oklab,var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))_70%,transparent)] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.24)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.04))] px-4 py-3 bg-linear-to-r from-slate-500/10 to-slate-500/10 inset-ring inset-ring-[color:color-mix(in_oklab,rgb(148_163_184/0.15)_calc(var(--pmd-scheme-dark,1)*100%),rgb(100_116_139/0.2))] text-[color:color-mix(in_oklab,rgb(248_250_252)_calc(var(--pmd-scheme-dark,1)*100%),rgb(15_23_42))] [&#x26;>[data-directive-title]]:text-[color:color-mix(in_oklab,rgb(203_213_225)_calc(var(--pmd-scheme-dark,1)*100%),rgb(71_85_105))]\"><div class=\"[&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]\" data-directive-body=\"callout\"><blockquote>\n<p>quoted</p>\n</blockquote></div></div>\n<p>after</p>",
+        "links": [],
+        "text": "quoted\n\nafter",
+        "warnings": []
+      }
+    }
+  },
+  "lazyListDirective": {
+    "default": {
+      "closeLabels": [
         {
-          "from": 7,
-          "line": 2,
-          "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-          "severity": "warning",
-          "to": 17
-        },
-        {
-          "from": 23,
+          "from": 26,
+          "kind": "widget",
+          "label": "endcallout",
           "line": 4,
-          "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-          "severity": "warning",
           "to": 26
         }
       ],
+      "lint": [],
       "render": {
-        "diagnostics": [
-          {
-            "message": "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-            "severity": "warning",
-            "source": "directive",
-            "line": 2,
-            "column": 1,
-            "code": "nested-directive-marker"
-          },
-          {
-            "message": "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-            "severity": "warning",
-            "source": "directive",
-            "line": 4,
-            "column": 1,
-            "code": "nested-directive-marker"
-          }
-        ],
+        "diagnostics": [],
         "errors": [],
         "headings": [],
-        "html": "<ul>\n<li>item\n:::callout\nlazy\n:::</li>\n</ul>",
+        "html": "<ul>\n<li>item</li>\n</ul>\n<div data-vl-layout=\"callout\" data-directive=\"callout\" data-theme=\"soft\" data-variant=\"note\" class=\"vl-md-callout vl-md-callout--theme-soft my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:color-mix(in_oklab,var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))_70%,transparent)] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.24)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.04))] px-4 py-3 bg-linear-to-r from-slate-500/10 to-slate-500/10 inset-ring inset-ring-[color:color-mix(in_oklab,rgb(148_163_184/0.15)_calc(var(--pmd-scheme-dark,1)*100%),rgb(100_116_139/0.2))] text-[color:color-mix(in_oklab,rgb(248_250_252)_calc(var(--pmd-scheme-dark,1)*100%),rgb(15_23_42))] [&#x26;>[data-directive-title]]:text-[color:color-mix(in_oklab,rgb(203_213_225)_calc(var(--pmd-scheme-dark,1)*100%),rgb(71_85_105))]\"><div class=\"[&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]\" data-directive-body=\"callout\"><p>lazy</p></div></div>",
         "links": [],
-        "text": "item\n:::callout\nlazy\n:::",
-        "warnings": [
-          "Directive marker \":::callout\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-          "Directive marker \":::\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line."
-        ]
+        "text": "item\n\nlazy",
+        "warnings": []
+      }
+    },
+    "configured": {
+      "lint": [],
+      "render": {
+        "diagnostics": [],
+        "errors": [],
+        "headings": [],
+        "html": "<ul>\n<li>item</li>\n</ul>\n<div data-vl-layout=\"callout\" data-directive=\"callout\" data-theme=\"soft\" data-variant=\"note\" class=\"vl-md-callout vl-md-callout--theme-soft my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:color-mix(in_oklab,var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))_70%,transparent)] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.24)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.04))] px-4 py-3 bg-linear-to-r from-slate-500/10 to-slate-500/10 inset-ring inset-ring-[color:color-mix(in_oklab,rgb(148_163_184/0.15)_calc(var(--pmd-scheme-dark,1)*100%),rgb(100_116_139/0.2))] text-[color:color-mix(in_oklab,rgb(248_250_252)_calc(var(--pmd-scheme-dark,1)*100%),rgb(15_23_42))] [&#x26;>[data-directive-title]]:text-[color:color-mix(in_oklab,rgb(203_213_225)_calc(var(--pmd-scheme-dark,1)*100%),rgb(71_85_105))]\"><div class=\"[&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]\" data-directive-body=\"callout\"><p>lazy</p></div></div>",
+        "links": [],
+        "text": "item\n\nlazy",
+        "warnings": []
       }
     }
   },
@@ -1631,6 +1604,41 @@
         "warnings": [
           "Directive marker \":::callout\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line."
         ]
+      }
+    }
+  },
+  "tableRowCloser": {
+    "default": {
+      "closeLabels": [
+        {
+          "from": 44,
+          "kind": "widget",
+          "label": "endcallout",
+          "line": 5,
+          "to": 44
+        }
+      ],
+      "lint": [],
+      "render": {
+        "diagnostics": [],
+        "errors": [],
+        "headings": [],
+        "html": "<div data-vl-layout=\"callout\" data-directive=\"callout\" data-theme=\"soft\" data-variant=\"note\" class=\"vl-md-callout vl-md-callout--theme-soft my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:color-mix(in_oklab,var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))_70%,transparent)] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.24)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.04))] px-4 py-3 bg-linear-to-r from-slate-500/10 to-slate-500/10 inset-ring inset-ring-[color:color-mix(in_oklab,rgb(148_163_184/0.15)_calc(var(--pmd-scheme-dark,1)*100%),rgb(100_116_139/0.2))] text-[color:color-mix(in_oklab,rgb(248_250_252)_calc(var(--pmd-scheme-dark,1)*100%),rgb(15_23_42))] [&#x26;>[data-directive-title]]:text-[color:color-mix(in_oklab,rgb(203_213_225)_calc(var(--pmd-scheme-dark,1)*100%),rgb(71_85_105))]\"><div class=\"[&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]\" data-directive-body=\"callout\"><div class=\"pmd-table overflow-x-auto\"><table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</tbody>\n</table></div></div></div>\n<p>after</p>",
+        "links": [],
+        "text": "a\tb\n\n1\t2\n\nafter",
+        "warnings": []
+      }
+    },
+    "configured": {
+      "lint": [],
+      "render": {
+        "diagnostics": [],
+        "errors": [],
+        "headings": [],
+        "html": "<div data-vl-layout=\"callout\" data-directive=\"callout\" data-theme=\"soft\" data-variant=\"note\" class=\"vl-md-callout vl-md-callout--theme-soft my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:color-mix(in_oklab,var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))_70%,transparent)] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.24)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.04))] px-4 py-3 bg-linear-to-r from-slate-500/10 to-slate-500/10 inset-ring inset-ring-[color:color-mix(in_oklab,rgb(148_163_184/0.15)_calc(var(--pmd-scheme-dark,1)*100%),rgb(100_116_139/0.2))] text-[color:color-mix(in_oklab,rgb(248_250_252)_calc(var(--pmd-scheme-dark,1)*100%),rgb(15_23_42))] [&#x26;>[data-directive-title]]:text-[color:color-mix(in_oklab,rgb(203_213_225)_calc(var(--pmd-scheme-dark,1)*100%),rgb(71_85_105))]\"><div class=\"[&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]\" data-directive-body=\"callout\"><div class=\"pmd-table overflow-x-auto\"><table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</tbody>\n</table></div></div></div>\n<p>after</p>",
+        "links": [],
+        "text": "a\tb\n\n1\t2\n\nafter",
+        "warnings": []
       }
     }
   },
@@ -4769,98 +4777,36 @@
   },
   "tableInsideCard": {
     "default": {
-      "closeLabels": [],
-      "lint": [
+      "closeLabels": [
         {
-          "from": 41,
+          "from": 44,
+          "kind": "widget",
+          "label": "endcard",
           "line": 5,
-          "message": "Directive marker \":::\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-          "severity": "warning",
           "to": 44
-        },
-        {
-          "from": 0,
-          "line": 1,
-          "message": "Unclosed directive \"card\".",
-          "severity": "warning",
-          "to": 7
         }
       ],
+      "lint": [],
       "render": {
-        "diagnostics": [
-          {
-            "message": "Directive marker \":::\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-            "severity": "warning",
-            "source": "directive",
-            "line": 5,
-            "column": 1,
-            "code": "nested-directive-marker"
-          },
-          {
-            "message": "Auto-closing unclosed layout block: card",
-            "severity": "warning",
-            "source": "directive",
-            "line": 1,
-            "column": 1,
-            "code": "unclosed-directive"
-          }
-        ],
+        "diagnostics": [],
         "errors": [],
         "headings": [],
-        "html": "<article data-vl-layout=\"card\" data-directive=\"card\" data-title=\"T\" data-theme=\"default\" class=\"my-6 vl-md-card vl-md-card--theme-default group rounded-2xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] p-5 transition-colors\"><h3 class=\"not-prose mb-3 text-lg font-semibold tracking-tight text-(--tw-prose-headings)\" data-directive-title=\"card\">T</h3><div class=\"[&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]\" data-directive-body=\"card\"><div class=\"pmd-table overflow-x-auto\"><table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n<tr>\n<td>:::</td>\n<td></td>\n</tr>\n</tbody>\n</table></div></div></article>",
+        "html": "<article data-vl-layout=\"card\" data-directive=\"card\" data-title=\"T\" data-theme=\"default\" class=\"my-6 vl-md-card vl-md-card--theme-default group rounded-2xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] p-5 transition-colors\"><h3 class=\"not-prose mb-3 text-lg font-semibold tracking-tight text-(--tw-prose-headings)\" data-directive-title=\"card\">T</h3><div class=\"[&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]\" data-directive-body=\"card\"><div class=\"pmd-table overflow-x-auto\"><table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</tbody>\n</table></div></div></article>",
         "links": [],
-        "text": "T\n\na\tb\n\n1\t2\n\n:::",
-        "warnings": [
-          "Directive marker \":::\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-          "Auto-closing unclosed layout block: card"
-        ]
+        "text": "T\n\na\tb\n\n1\t2",
+        "warnings": []
       }
     },
     "configured": {
-      "lint": [
-        {
-          "from": 41,
-          "line": 5,
-          "message": "Directive marker \":::\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-          "severity": "warning",
-          "to": 44
-        },
-        {
-          "from": 0,
-          "line": 1,
-          "message": "Unclosed directive \"card\".",
-          "severity": "warning",
-          "to": 7
-        }
-      ],
+      "lint": [],
       "render": {
-        "diagnostics": [
-          {
-            "message": "Directive marker \":::\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-            "severity": "warning",
-            "source": "directive",
-            "line": 5,
-            "column": 1,
-            "code": "nested-directive-marker"
-          },
-          {
-            "message": "Auto-closing unclosed layout block: card",
-            "severity": "warning",
-            "source": "directive",
-            "line": 1,
-            "column": 1,
-            "code": "unclosed-directive"
-          }
-        ],
+        "diagnostics": [],
         "errors": [],
         "headings": [],
-        "html": "<article data-vl-layout=\"card\" data-directive=\"card\" data-title=\"T\" data-theme=\"flat\" class=\"my-6 vl-md-card vl-md-card--theme-flat golden-card-flat\"><h3 class=\"not-prose mb-3 text-lg font-semibold tracking-tight text-(--tw-prose-headings)\" data-directive-title=\"card\">T</h3><div class=\"[&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]\" data-directive-body=\"card\"><div class=\"pmd-table overflow-x-auto\"><table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n<tr>\n<td>:::</td>\n<td></td>\n</tr>\n</tbody>\n</table></div></div></article>",
+        "html": "<article data-vl-layout=\"card\" data-directive=\"card\" data-title=\"T\" data-theme=\"flat\" class=\"my-6 vl-md-card vl-md-card--theme-flat golden-card-flat\"><h3 class=\"not-prose mb-3 text-lg font-semibold tracking-tight text-(--tw-prose-headings)\" data-directive-title=\"card\">T</h3><div class=\"[&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]\" data-directive-body=\"card\"><div class=\"pmd-table overflow-x-auto\"><table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</tbody>\n</table></div></div></article>",
         "links": [],
-        "text": "T\n\na\tb\n\n1\t2\n\n:::",
-        "warnings": [
-          "Directive marker \":::\" inside a table is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
-          "Auto-closing unclosed layout block: card"
-        ]
+        "text": "T\n\na\tb\n\n1\t2",
+        "warnings": []
       }
     }
   },

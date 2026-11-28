@@ -1,0 +1,922 @@
+{
+  "configured": {
+    "lint": [
+      {
+        "code": "docs-table-no-table",
+        "from": 25,
+        "line": 3,
+        "message": "\"::docs-table\" must be directly above a pipe table (a blank line between is fine); the line is rendered as text.",
+        "severity": "warning",
+        "to": 53
+      },
+      {
+        "from": 99,
+        "line": 7,
+        "message": "Unsupported docs-table layout \"grid\". Falling back to the kind's layout.",
+        "severity": "warning",
+        "to": 199
+      },
+      {
+        "from": 99,
+        "line": 7,
+        "message": "Unsupported docs-table stack \"sometimes\". Falling back to \"auto\".",
+        "severity": "warning",
+        "to": 199
+      },
+      {
+        "from": 99,
+        "line": 7,
+        "message": "Invalid docs-table expand \"deep\". Use all, none or a depth (0, 1, 2, …); showing every row.",
+        "severity": "warning",
+        "to": 199
+      },
+      {
+        "code": "unknown-kind",
+        "from": 99,
+        "line": 7,
+        "message": "Unknown kind \"nope\" on \"docs-table\". Falling back to \"generic\". Known kinds: commands, env, errors, exit-codes, fields, generic, matrix, options, params, paths, problems, returns, terms, permissions.",
+        "severity": "warning",
+        "to": 199
+      },
+      {
+        "code": "docs-table-multiple-tables",
+        "from": 301,
+        "line": 14,
+        "message": "Directive \"docs-table\" holds 2 pipe tables; rows come from the first, the others render as plain tables.",
+        "severity": "warning",
+        "to": 319
+      },
+      {
+        "code": "duplicate-entry",
+        "from": 273,
+        "line": 12,
+        "message": "Duplicate entry \"a\" in \"docs-table\". Joins and links use the first one.",
+        "severity": "warning",
+        "to": 299
+      },
+      {
+        "code": "entry-field-conflict",
+        "from": 345,
+        "line": 18,
+        "message": "Entry \"a\" sets \"default\" to \"3\", but its row in \"docs-table\" says \"1\". The table cell is rendered.",
+        "severity": "warning",
+        "to": 369
+      },
+      {
+        "code": "unknown-column",
+        "from": 99,
+        "line": 7,
+        "message": "Unknown column \"nope\" in columns on \"docs-table\". Columns are field keys: name, summary, the kind's fields, the table's headers or entry attributes.",
+        "severity": "warning",
+        "to": 199
+      },
+      {
+        "code": "invalid-binding",
+        "from": 401,
+        "line": 24,
+        "message": "Invalid binding: from=\"nope\" must be \"<source>:\" or \"<source>:<prefix>\".",
+        "severity": "warning",
+        "to": 468
+      },
+      {
+        "code": "invalid-binding",
+        "from": 401,
+        "line": 24,
+        "message": "Invalid binding: keep item \"broken\" must be \"<row key>:<field>\".",
+        "severity": "warning",
+        "to": 468
+      },
+      {
+        "code": "invalid-binding",
+        "from": 401,
+        "line": 24,
+        "message": "Invalid binding: complete=\"perhaps\" must be true or false.",
+        "severity": "warning",
+        "to": 468
+      },
+      {
+        "code": "invalid-binding",
+        "from": 517,
+        "line": 27,
+        "message": "Invalid binding: fact \"relative\" of \"--x\" is relative but the table has no valid from.",
+        "severity": "warning",
+        "to": 542
+      },
+      {
+        "code": "invalid-binding",
+        "from": 543,
+        "line": 28,
+        "message": "Invalid binding: fact \":missing-source\" of \"--y\" must be \"<source>:<id>\" or an id relative to the table's from.",
+        "severity": "warning",
+        "to": 575
+      },
+      {
+        "code": "entry-outside-table-with-children",
+        "from": 577,
+        "line": 30,
+        "message": "Entry \"standalone\" has child entries but is not inside a \"docs-table\"; they render as separate reference blocks. Wrap them in :::docs-table for a tree.",
+        "severity": "warning",
+        "to": 614
+      },
+      {
+        "code": "invalid-binding",
+        "from": 577,
+        "line": 30,
+        "message": "Invalid binding: fact \"relative\" of \"standalone\" must be a full \"<source>:<id>\" outside a docs-table with from.",
+        "severity": "warning",
+        "to": 614
+      },
+      {
+        "from": 685,
+        "line": 39,
+        "message": "Directive marker \"::docs-table\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 713
+      },
+      {
+        "from": 716,
+        "line": 40,
+        "message": "Directive marker \":::entry\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 735
+      },
+      {
+        "code": "docs-table-no-table",
+        "from": 799,
+        "line": 48,
+        "message": "Directive \"docs-table\" has no pipe table and no \"entry\" blocks.",
+        "severity": "warning",
+        "to": 812
+      }
+    ],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Unsupported docs-table layout \"grid\". Falling back to the kind's layout.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "message": "Unsupported docs-table stack \"sometimes\". Falling back to \"auto\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "message": "Invalid docs-table expand \"deep\". Use all, none or a depth (0, 1, 2, …); showing every row.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "message": "\"::docs-table\" must be directly above a pipe table (a blank line between is fine); the line is rendered as text.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 3,
+          "column": 1,
+          "code": "docs-table-no-table"
+        },
+        {
+          "message": "Directive marker \"::docs-table\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 39,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::entry\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 40,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Unknown kind \"nope\" on \"docs-table\". Falling back to \"generic\". Known kinds: commands, env, errors, exit-codes, fields, generic, matrix, options, params, paths, problems, returns, terms, permissions.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 7,
+          "column": 1,
+          "code": "unknown-kind"
+        },
+        {
+          "message": "Directive \"docs-table\" holds 2 pipe tables; rows come from the first, the others render as plain tables.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 14,
+          "column": 1,
+          "code": "docs-table-multiple-tables"
+        },
+        {
+          "message": "Duplicate entry \"a\" in \"docs-table\". Joins and links use the first one.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 12,
+          "column": 1,
+          "code": "duplicate-entry"
+        },
+        {
+          "message": "Entry \"a\" sets \"default\" to \"3\", but its row in \"docs-table\" says \"1\". The table cell is rendered.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 18,
+          "column": 1,
+          "code": "entry-field-conflict"
+        },
+        {
+          "message": "Unknown column \"nope\" in columns on \"docs-table\". Columns are field keys: name, summary, the kind's fields, the table's headers or entry attributes.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 7,
+          "column": 1,
+          "code": "unknown-column"
+        },
+        {
+          "message": "Invalid binding: from=\"nope\" must be \"<source>:\" or \"<source>:<prefix>\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 24,
+          "column": 1,
+          "code": "invalid-binding"
+        },
+        {
+          "message": "Invalid binding: keep item \"broken\" must be \"<row key>:<field>\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 24,
+          "column": 1,
+          "code": "invalid-binding"
+        },
+        {
+          "message": "Invalid binding: complete=\"perhaps\" must be true or false.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 24,
+          "column": 1,
+          "code": "invalid-binding"
+        },
+        {
+          "message": "Invalid binding: fact \"relative\" of \"--x\" is relative but the table has no valid from.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 27,
+          "column": 1,
+          "code": "invalid-binding"
+        },
+        {
+          "message": "Invalid binding: fact \":missing-source\" of \"--y\" must be \"<source>:<id>\" or an id relative to the table's from.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 28,
+          "column": 1,
+          "code": "invalid-binding"
+        },
+        {
+          "message": "Entry \"standalone\" has child entries but is not inside a \"docs-table\"; they render as separate reference blocks. Wrap them in :::docs-table for a tree.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 30,
+          "column": 1,
+          "code": "entry-outside-table-with-children"
+        },
+        {
+          "message": "Invalid binding: fact \"relative\" of \"standalone\" must be a full \"<source>:<id>\" outside a docs-table with from.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 30,
+          "column": 1,
+          "code": "invalid-binding"
+        },
+        {
+          "message": "Directive \"docs-table\" has no pipe table and no \"entry\" blocks.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 48,
+          "column": 1,
+          "code": "docs-table-no-table"
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "a",
+          "fields": {
+            "default": "`1`"
+          },
+          "key": "a",
+          "kind": "entry",
+          "line": 11,
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "summary": "First.",
+          "values": {
+            "default": "1"
+          },
+          "table": {
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "a-1",
+          "fields": {
+            "default": "`2`"
+          },
+          "key": "a",
+          "kind": "entry",
+          "line": 12,
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "summary": "Duplicate.",
+          "values": {
+            "default": "2"
+          },
+          "table": {
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "x",
+          "fields": {},
+          "key": "--x",
+          "kind": "entry",
+          "line": 27,
+          "name": "--x",
+          "path": [
+            "--x"
+          ],
+          "summary": "X.",
+          "values": {},
+          "table": {
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "y",
+          "fields": {},
+          "key": "--y",
+          "kind": "entry",
+          "line": 28,
+          "name": "--y",
+          "path": [
+            "--y"
+          ],
+          "summary": "Y.",
+          "values": {},
+          "table": {
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "standalone",
+          "fields": {},
+          "key": "standalone",
+          "kind": "entry",
+          "line": 30,
+          "name": "standalone",
+          "path": [
+            "standalone"
+          ],
+          "summary": "Has a child, which needs a table.",
+          "values": {}
+        },
+        {
+          "depth": 0,
+          "id": "child",
+          "fields": {},
+          "key": "child",
+          "kind": "entry",
+          "line": 33,
+          "name": "child",
+          "path": [
+            "child"
+          ],
+          "summary": "Child.",
+          "values": {}
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "reference-diagnostics",
+          "depth": 1,
+          "text": "Reference diagnostics"
+        }
+      ],
+      "links": [],
+      "text": "Reference diagnostics\n\n::docs-table{kind=\"options\"}\n\nNot a table, so the line above stays text.\n\nName\tSummary\tDefault\n\na\tFirst.\t1\n\na\tDuplicate.\t2\n\nSecond\tTable\n\nx\ty\n\na\n\nConflicting default.\n\nOption\tSummary\n\n--x\tX.\n\n--y\tY.\n\nstandalone\n\nHas a child, which needs a table.\n\nchild\n\nChild.\n\n::docs-table{kind=\"options\"}\n\n:::entry[in a list]\n\n::docs-table{kind=\"options\"}\n| a | b |\n| - | - |",
+      "warnings": [
+        "Unsupported docs-table layout \"grid\". Falling back to the kind's layout.",
+        "Unsupported docs-table stack \"sometimes\". Falling back to \"auto\".",
+        "Invalid docs-table expand \"deep\". Use all, none or a depth (0, 1, 2, …); showing every row.",
+        "\"::docs-table\" must be directly above a pipe table (a blank line between is fine); the line is rendered as text.",
+        "Directive marker \"::docs-table\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::entry\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Unknown kind \"nope\" on \"docs-table\". Falling back to \"generic\". Known kinds: commands, env, errors, exit-codes, fields, generic, matrix, options, params, paths, problems, returns, terms, permissions.",
+        "Directive \"docs-table\" holds 2 pipe tables; rows come from the first, the others render as plain tables.",
+        "Duplicate entry \"a\" in \"docs-table\". Joins and links use the first one.",
+        "Entry \"a\" sets \"default\" to \"3\", but its row in \"docs-table\" says \"1\". The table cell is rendered.",
+        "Unknown column \"nope\" in columns on \"docs-table\". Columns are field keys: name, summary, the kind's fields, the table's headers or entry attributes.",
+        "Invalid binding: from=\"nope\" must be \"<source>:\" or \"<source>:<prefix>\".",
+        "Invalid binding: keep item \"broken\" must be \"<row key>:<field>\".",
+        "Invalid binding: complete=\"perhaps\" must be true or false.",
+        "Invalid binding: fact \"relative\" of \"--x\" is relative but the table has no valid from.",
+        "Invalid binding: fact \":missing-source\" of \"--y\" must be \"<source>:<id>\" or an id relative to the table's from.",
+        "Entry \"standalone\" has child entries but is not inside a \"docs-table\"; they render as separate reference blocks. Wrap them in :::docs-table for a tree.",
+        "Invalid binding: fact \"relative\" of \"standalone\" must be a full \"<source>:<id>\" outside a docs-table with from.",
+        "Directive \"docs-table\" has no pipe table and no \"entry\" blocks."
+      ]
+    }
+  },
+  "default": {
+    "closeLabels": [
+      {
+        "from": 394,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 20,
+        "to": 394
+      },
+      {
+        "from": 399,
+        "kind": "widget",
+        "label": "enddocs-table",
+        "line": 22,
+        "to": 399
+      },
+      {
+        "from": 676,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 35,
+        "to": 676
+      },
+      {
+        "from": 681,
+        "kind": "widget",
+        "label": "endentry",
+        "line": 37,
+        "to": 681
+      },
+      {
+        "from": 816,
+        "kind": "widget",
+        "label": "enddocs-table",
+        "line": 49,
+        "to": 816
+      }
+    ],
+    "lint": [
+      {
+        "code": "docs-table-no-table",
+        "from": 25,
+        "line": 3,
+        "message": "\"::docs-table\" must be directly above a pipe table (a blank line between is fine); the line is rendered as text.",
+        "severity": "warning",
+        "to": 53
+      },
+      {
+        "from": 99,
+        "line": 7,
+        "message": "Unsupported docs-table layout \"grid\". Falling back to the kind's layout.",
+        "severity": "warning",
+        "to": 199
+      },
+      {
+        "from": 99,
+        "line": 7,
+        "message": "Unsupported docs-table stack \"sometimes\". Falling back to \"auto\".",
+        "severity": "warning",
+        "to": 199
+      },
+      {
+        "from": 99,
+        "line": 7,
+        "message": "Invalid docs-table expand \"deep\". Use all, none or a depth (0, 1, 2, …); showing every row.",
+        "severity": "warning",
+        "to": 199
+      },
+      {
+        "code": "unknown-kind",
+        "from": 99,
+        "line": 7,
+        "message": "Unknown kind \"nope\" on \"docs-table\". Falling back to \"generic\". Known kinds: commands, env, errors, exit-codes, fields, generic, matrix, options, params, paths, problems, returns, terms.",
+        "severity": "warning",
+        "to": 199
+      },
+      {
+        "code": "docs-table-multiple-tables",
+        "from": 301,
+        "line": 14,
+        "message": "Directive \"docs-table\" holds 2 pipe tables; rows come from the first, the others render as plain tables.",
+        "severity": "warning",
+        "to": 319
+      },
+      {
+        "code": "duplicate-entry",
+        "from": 273,
+        "line": 12,
+        "message": "Duplicate entry \"a\" in \"docs-table\". Joins and links use the first one.",
+        "severity": "warning",
+        "to": 299
+      },
+      {
+        "code": "entry-field-conflict",
+        "from": 345,
+        "line": 18,
+        "message": "Entry \"a\" sets \"default\" to \"3\", but its row in \"docs-table\" says \"1\". The table cell is rendered.",
+        "severity": "warning",
+        "to": 369
+      },
+      {
+        "code": "unknown-column",
+        "from": 99,
+        "line": 7,
+        "message": "Unknown column \"nope\" in columns on \"docs-table\". Columns are field keys: name, summary, the kind's fields, the table's headers or entry attributes.",
+        "severity": "warning",
+        "to": 199
+      },
+      {
+        "code": "invalid-binding",
+        "from": 401,
+        "line": 24,
+        "message": "Invalid binding: from=\"nope\" must be \"<source>:\" or \"<source>:<prefix>\".",
+        "severity": "warning",
+        "to": 468
+      },
+      {
+        "code": "invalid-binding",
+        "from": 401,
+        "line": 24,
+        "message": "Invalid binding: keep item \"broken\" must be \"<row key>:<field>\".",
+        "severity": "warning",
+        "to": 468
+      },
+      {
+        "code": "invalid-binding",
+        "from": 401,
+        "line": 24,
+        "message": "Invalid binding: complete=\"perhaps\" must be true or false.",
+        "severity": "warning",
+        "to": 468
+      },
+      {
+        "code": "invalid-binding",
+        "from": 517,
+        "line": 27,
+        "message": "Invalid binding: fact \"relative\" of \"--x\" is relative but the table has no valid from.",
+        "severity": "warning",
+        "to": 542
+      },
+      {
+        "code": "invalid-binding",
+        "from": 543,
+        "line": 28,
+        "message": "Invalid binding: fact \":missing-source\" of \"--y\" must be \"<source>:<id>\" or an id relative to the table's from.",
+        "severity": "warning",
+        "to": 575
+      },
+      {
+        "code": "entry-outside-table-with-children",
+        "from": 577,
+        "line": 30,
+        "message": "Entry \"standalone\" has child entries but is not inside a \"docs-table\"; they render as separate reference blocks. Wrap them in :::docs-table for a tree.",
+        "severity": "warning",
+        "to": 614
+      },
+      {
+        "code": "invalid-binding",
+        "from": 577,
+        "line": 30,
+        "message": "Invalid binding: fact \"relative\" of \"standalone\" must be a full \"<source>:<id>\" outside a docs-table with from.",
+        "severity": "warning",
+        "to": 614
+      },
+      {
+        "from": 685,
+        "line": 39,
+        "message": "Directive marker \"::docs-table\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 713
+      },
+      {
+        "from": 716,
+        "line": 40,
+        "message": "Directive marker \":::entry\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "severity": "warning",
+        "to": 735
+      },
+      {
+        "code": "docs-table-no-table",
+        "from": 799,
+        "line": 48,
+        "message": "Directive \"docs-table\" has no pipe table and no \"entry\" blocks.",
+        "severity": "warning",
+        "to": 812
+      }
+    ],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Unsupported docs-table layout \"grid\". Falling back to the kind's layout.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "message": "Unsupported docs-table stack \"sometimes\". Falling back to \"auto\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "message": "Invalid docs-table expand \"deep\". Use all, none or a depth (0, 1, 2, …); showing every row.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "message": "\"::docs-table\" must be directly above a pipe table (a blank line between is fine); the line is rendered as text.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 3,
+          "column": 1,
+          "code": "docs-table-no-table"
+        },
+        {
+          "message": "Directive marker \"::docs-table\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 39,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Directive marker \":::entry\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 40,
+          "column": 3,
+          "code": "nested-directive-marker"
+        },
+        {
+          "message": "Unknown kind \"nope\" on \"docs-table\". Falling back to \"generic\". Known kinds: commands, env, errors, exit-codes, fields, generic, matrix, options, params, paths, problems, returns, terms.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 7,
+          "column": 1,
+          "code": "unknown-kind"
+        },
+        {
+          "message": "Directive \"docs-table\" holds 2 pipe tables; rows come from the first, the others render as plain tables.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 14,
+          "column": 1,
+          "code": "docs-table-multiple-tables"
+        },
+        {
+          "message": "Duplicate entry \"a\" in \"docs-table\". Joins and links use the first one.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 12,
+          "column": 1,
+          "code": "duplicate-entry"
+        },
+        {
+          "message": "Entry \"a\" sets \"default\" to \"3\", but its row in \"docs-table\" says \"1\". The table cell is rendered.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 18,
+          "column": 1,
+          "code": "entry-field-conflict"
+        },
+        {
+          "message": "Unknown column \"nope\" in columns on \"docs-table\". Columns are field keys: name, summary, the kind's fields, the table's headers or entry attributes.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 7,
+          "column": 1,
+          "code": "unknown-column"
+        },
+        {
+          "message": "Invalid binding: from=\"nope\" must be \"<source>:\" or \"<source>:<prefix>\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 24,
+          "column": 1,
+          "code": "invalid-binding"
+        },
+        {
+          "message": "Invalid binding: keep item \"broken\" must be \"<row key>:<field>\".",
+          "severity": "warning",
+          "source": "directive",
+          "line": 24,
+          "column": 1,
+          "code": "invalid-binding"
+        },
+        {
+          "message": "Invalid binding: complete=\"perhaps\" must be true or false.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 24,
+          "column": 1,
+          "code": "invalid-binding"
+        },
+        {
+          "message": "Invalid binding: fact \"relative\" of \"--x\" is relative but the table has no valid from.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 27,
+          "column": 1,
+          "code": "invalid-binding"
+        },
+        {
+          "message": "Invalid binding: fact \":missing-source\" of \"--y\" must be \"<source>:<id>\" or an id relative to the table's from.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 28,
+          "column": 1,
+          "code": "invalid-binding"
+        },
+        {
+          "message": "Entry \"standalone\" has child entries but is not inside a \"docs-table\"; they render as separate reference blocks. Wrap them in :::docs-table for a tree.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 30,
+          "column": 1,
+          "code": "entry-outside-table-with-children"
+        },
+        {
+          "message": "Invalid binding: fact \"relative\" of \"standalone\" must be a full \"<source>:<id>\" outside a docs-table with from.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 30,
+          "column": 1,
+          "code": "invalid-binding"
+        },
+        {
+          "message": "Directive \"docs-table\" has no pipe table and no \"entry\" blocks.",
+          "severity": "warning",
+          "source": "directive",
+          "line": 48,
+          "column": 1,
+          "code": "docs-table-no-table"
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "a",
+          "fields": {
+            "default": "`1`"
+          },
+          "key": "a",
+          "kind": "entry",
+          "line": 11,
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "summary": "First.",
+          "values": {
+            "default": "1"
+          },
+          "table": {
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "a-1",
+          "fields": {
+            "default": "`2`"
+          },
+          "key": "a",
+          "kind": "entry",
+          "line": 12,
+          "name": "a",
+          "path": [
+            "a"
+          ],
+          "summary": "Duplicate.",
+          "values": {
+            "default": "2"
+          },
+          "table": {
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "x",
+          "fields": {},
+          "key": "--x",
+          "kind": "entry",
+          "line": 27,
+          "name": "--x",
+          "path": [
+            "--x"
+          ],
+          "summary": "X.",
+          "values": {},
+          "table": {
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "y",
+          "fields": {},
+          "key": "--y",
+          "kind": "entry",
+          "line": 28,
+          "name": "--y",
+          "path": [
+            "--y"
+          ],
+          "summary": "Y.",
+          "values": {},
+          "table": {
+            "kind": "generic"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "standalone",
+          "fields": {},
+          "key": "standalone",
+          "kind": "entry",
+          "line": 30,
+          "name": "standalone",
+          "path": [
+            "standalone"
+          ],
+          "summary": "Has a child, which needs a table.",
+          "values": {}
+        },
+        {
+          "depth": 0,
+          "id": "child",
+          "fields": {},
+          "key": "child",
+          "kind": "entry",
+          "line": 33,
+          "name": "child",
+          "path": [
+            "child"
+          ],
+          "summary": "Child.",
+          "values": {}
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "reference-diagnostics",
+          "depth": 1,
+          "text": "Reference diagnostics"
+        }
+      ],
+      "links": [],
+      "text": "Reference diagnostics\n\n::docs-table{kind=\"options\"}\n\nNot a table, so the line above stays text.\n\nName\tSummary\tDefault\n\na\tFirst.\t1\n\na\tDuplicate.\t2\n\nSecond\tTable\n\nx\ty\n\na\n\nConflicting default.\n\nOption\tSummary\n\n--x\tX.\n\n--y\tY.\n\nstandalone\n\nHas a child, which needs a table.\n\nchild\n\nChild.\n\n::docs-table{kind=\"options\"}\n\n:::entry[in a list]\n\n::docs-table{kind=\"options\"}\n| a | b |\n| - | - |",
+      "warnings": [
+        "Unsupported docs-table layout \"grid\". Falling back to the kind's layout.",
+        "Unsupported docs-table stack \"sometimes\". Falling back to \"auto\".",
+        "Invalid docs-table expand \"deep\". Use all, none or a depth (0, 1, 2, …); showing every row.",
+        "\"::docs-table\" must be directly above a pipe table (a blank line between is fine); the line is rendered as text.",
+        "Directive marker \"::docs-table\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Directive marker \":::entry\" inside a list item is not supported and is rendered as text. Directives must start at the beginning of a top-level line.",
+        "Unknown kind \"nope\" on \"docs-table\". Falling back to \"generic\". Known kinds: commands, env, errors, exit-codes, fields, generic, matrix, options, params, paths, problems, returns, terms.",
+        "Directive \"docs-table\" holds 2 pipe tables; rows come from the first, the others render as plain tables.",
+        "Duplicate entry \"a\" in \"docs-table\". Joins and links use the first one.",
+        "Entry \"a\" sets \"default\" to \"3\", but its row in \"docs-table\" says \"1\". The table cell is rendered.",
+        "Unknown column \"nope\" in columns on \"docs-table\". Columns are field keys: name, summary, the kind's fields, the table's headers or entry attributes.",
+        "Invalid binding: from=\"nope\" must be \"<source>:\" or \"<source>:<prefix>\".",
+        "Invalid binding: keep item \"broken\" must be \"<row key>:<field>\".",
+        "Invalid binding: complete=\"perhaps\" must be true or false.",
+        "Invalid binding: fact \"relative\" of \"--x\" is relative but the table has no valid from.",
+        "Invalid binding: fact \":missing-source\" of \"--y\" must be \"<source>:<id>\" or an id relative to the table's from.",
+        "Entry \"standalone\" has child entries but is not inside a \"docs-table\"; they render as separate reference blocks. Wrap them in :::docs-table for a tree.",
+        "Invalid binding: fact \"relative\" of \"standalone\" must be a full \"<source>:<id>\" outside a docs-table with from.",
+        "Directive \"docs-table\" has no pipe table and no \"entry\" blocks."
+      ]
+    }
+  },
+  "source": "dev/golden/reference-invalid.md"
+}

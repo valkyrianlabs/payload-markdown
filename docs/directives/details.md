@@ -24,16 +24,14 @@ These steps are only needed when running from source.
 
 ## Attributes
 
-- `[Label]`: summary text, preferred for new Markdown
-- `title`: summary text retained for existing Markdown
-- `open`: use `open="true"` to render initially open
-- `theme`: details theme name
-- `palette`: colour palette for the surface, border and links (see [Palettes](/configuration/palettes))
-
-Defaults:
-
-- `title="Details"`
-- `theme="default"`
+::docs-table[details attributes]{kind="options" #details-attributes}
+| Attribute | Type | Default | Summary |
+| --- | --- | --- | --- |
+| `[Label]` | `text` | `Details` | Summary text, preferred for new Markdown. |
+| `title` | `text` | `Details` | Summary text retained for existing Markdown. |
+| `open` | `boolean` | `false` | Use `open="true"` to render initially open. |
+| `theme` | `string` | `default` | Details theme name. |
+| `palette` | `palette` | | Colour palette for the surface, border and links (see [Palettes](/configuration/palettes)). |
 
 ## Native Behavior
 

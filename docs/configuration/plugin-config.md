@@ -165,6 +165,38 @@ Paid or pro icon files should stay local and gitignored. CI-safe tests and fixtu
 
 The server renderer emits sanitized inline SVG in the rendered HTML. Icon files are parsed with an HTML parser and filtered through a strict SVG allowlist: only the first top-level `<svg>` is kept; `<script>`, `<style>`, `<foreignObject>`, animation elements, images, event-handler attributes, and non-`#fragment` `href`s are removed. Icons that rely on an embedded `<style>` block (for example duotone class rules) should express those styles as SVG presentation attributes or in your site CSS. If your app needs a bundler-backed static import registry for SVG component workflows, use the advanced icon registry helper to generate static imports from your local pack layout. Those imports rely on your host app's SVG support, such as Next, SVGR, Webpack, Turbopack, or an equivalent loader. Keep generated files that import paid icons out of source control.
 
+## Reference Tables
+
+`docs.kinds` adds reference-table kinds or changes built-in ones field by field, and `directives.presets` defines short directive names. Both apply in the renderer, the editor and its linter, and both are written into the directive spec that agents read (`markdownGuide`, `getDirectiveSpec({ docs, directives })`).
+
+```ts
+payloadMarkdown({
+  docs: {
+    kinds: {
+      permissions: {
+        columns: ['name', 'scope', 'summary'],
+        description: 'Permissions and what they allow.',
+        entry: 'permission',
+        fields: {
+          name: { label: 'Permission' },
+          scope: { aliases: ['applies to'], label: 'Scope', render: 'code' },
+        },
+      },
+      // Change a built-in kind: options tables show an "Env" column.
+      options: { fields: { env: { label: 'Env', render: 'code' } } },
+    },
+  },
+  directives: {
+    presets: {
+      flags: { use: 'docs-table', attributes: { kind: 'options' } },
+      settings: { use: 'docs-table', attributes: { kind: 'fields', layout: 'table' } },
+    },
+  },
+})
+```
+
+A kind extends `generic` unless `extends` names another kind. A preset name must not already be a directive and must `use` one; attributes written on the directive line win over the preset's. Invalid presets are ignored and reported once per render with `source: 'config'`. Collections and render calls can add their own layers, merged like `themes`. See [Reference Tables](/directives/reference-tables).
+
 ## Collection Options
 
 Collection entries can be `true` or an object:

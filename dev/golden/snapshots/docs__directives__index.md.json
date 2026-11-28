@@ -9,74 +9,81 @@
         "to": 547
       },
       {
-        "from": 2790,
+        "from": 2925,
         "kind": "widget",
         "label": "endcard",
-        "line": 125,
-        "to": 2790
+        "line": 127,
+        "to": 2925
       },
       {
-        "from": 2899,
+        "from": 3034,
         "kind": "widget",
         "label": "endcard",
-        "line": 129,
-        "to": 2899
+        "line": 131,
+        "to": 3034
       },
       {
-        "from": 3016,
+        "from": 3151,
         "kind": "widget",
         "label": "endcard",
-        "line": 133,
-        "to": 3016
+        "line": 135,
+        "to": 3151
       },
       {
-        "from": 3123,
+        "from": 3258,
         "kind": "widget",
         "label": "endcard",
-        "line": 137,
-        "to": 3123
+        "line": 139,
+        "to": 3258
       },
       {
-        "from": 3209,
+        "from": 3344,
         "kind": "widget",
         "label": "endcard",
-        "line": 141,
-        "to": 3209
+        "line": 143,
+        "to": 3344
       },
       {
-        "from": 3320,
+        "from": 3455,
         "kind": "widget",
         "label": "endcard",
-        "line": 145,
-        "to": 3320
+        "line": 147,
+        "to": 3455
       },
       {
-        "from": 3448,
+        "from": 3583,
         "kind": "widget",
         "label": "endcard",
-        "line": 149,
-        "to": 3448
+        "line": 151,
+        "to": 3583
       },
       {
-        "from": 3547,
+        "from": 3682,
         "kind": "widget",
         "label": "endcard",
-        "line": 153,
-        "to": 3547
+        "line": 155,
+        "to": 3682
       },
       {
-        "from": 3663,
+        "from": 3850,
         "kind": "widget",
         "label": "endcard",
-        "line": 157,
-        "to": 3663
+        "line": 159,
+        "to": 3850
       },
       {
-        "from": 3668,
+        "from": 3966,
+        "kind": "widget",
+        "label": "endcard",
+        "line": 163,
+        "to": 3966
+      },
+      {
+        "from": 3971,
         "kind": "widget",
         "label": "endcards",
-        "line": 159,
-        "to": 3668
+        "line": 165,
+        "to": 3971
       }
     ],
     "lint": [],
@@ -86,7 +93,7 @@
           "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
           "severity": "info",
           "source": "code",
-          "line": 39,
+          "line": 41,
           "column": 1
         }
       ],
@@ -163,10 +170,14 @@
         },
         {
           "kind": "directive",
+          "url": "/directives/reference-tables"
+        },
+        {
+          "kind": "directive",
           "url": "/directives/layout"
         }
       ],
-      "text": "title: Directives\nnavTitle: Directives\ndescription: Use registry-backed Markdown directives for structured content while keeping source portable.\norder: 200\nstatus: published\ntags:\n\ndirectives\n\nDirectives\n\nDirectives are Markdown primitives powered by the plugin directive registry. They keep content portable while giving the renderer enough structure for components such as callouts, details, tables of contents, steps, cards, buttons, badges, tabs, sections, columns, and cells.\n\nOn this page\n\nPublic Directives\n\n:::callout\n\n:::details\n\n:::toc\n\n:::steps\n\n:::cards\n\n:::card\n\n::button\n\n:::buttons\n\n::badge\n\n:::badges\n\n:::tabs\n\n:::tab\n\n:::section\n\n:::2col\n\n:::3col\n\n:::cell\n\nBasic Syntax\n\n:::callout[Read this first]{variant=\"warning\"}\nContent stays Markdown.\n:::\n\nUse [Label] for visible directive titles, and put attributes in braces. Expanded multiline attributes are preferred when a directive has more than one or two attributes:\n\n:::card[Markdown Field]{\n  href=\"/getting-started/fields-and-blocks\"\n  theme=\"cyan\"\n}\nPortable Markdown content.\n:::\n\nThe older title=\"\" form remains valid for existing Markdown, but snippets and docs prefer [Label].\n\nQuoted values are supported. Boolean-style attributes are supported where a directive defines them, such as open=\"true\" on details, numbered on card steps, or disabled on a tab.\n\nRendering Guarantees\n\nDirectives render server-side.\n\nDirectives do not require client hydration except for progressive tab and copy-button behavior.\n\nNested Markdown remains Markdown.\n\nUnknown or malformed attributes warn where possible and fall back safely.\n\nStable selectors are emitted for testing and styling, such as data-directive, data-theme, and vl-md-* classes.\n\nMarkdown-In-Markdown Examples\n\nUse four backticks when documenting Markdown that itself contains fenced code blocks:\n\n````md\n:::steps{\n  variant=\"cards\"\n  stepTheme=\"glass\"\n}\n\n### Install\n\n```bash\npnpm add payload-markdown\n```\n\n### Configure\n\n:::callout[Keep config in source]{variant=\"tip\"}\nAuthors select themes by name. They do not need to write Tailwind classes.\n:::\n\n:::\n````\n\nThe outer fence shows the literal Markdown. The inner fence remains part of the example content.\n\nHeading Anchors\n\nHeadings render with deterministic IDs:\n\n## Install\n\n## Install\n\nConceptual output:\n\n<h2 id=\"install\">Install</h2>\n<h2 id=\"install-1\">Install</h2>\n\nThe table of contents directive uses those same heading IDs.\n\nDirective Pages\n\nCallout\n\nNotes, tips, warnings, danger messages, and success states.\n\nDetails\n\nNative disclosure blocks for optional or advanced content.\n\nTable Of Contents\n\nGenerated page-local navigation from headings.\n\nSteps\n\nOrdered flows, install procedures, and card-based tutorials.\n\nCards\n\nCard grids and standalone card content.\n\nButtons\n\nLink buttons and grouped primary links with local SVG icons.\n\nBadges\n\nimg.shields.io badges with curated resolvers and strict Shields escape hatches.\n\nTabs\n\nAccessible tabbed content with server-rendered panels.\n\nLayout\n\nSections, two-column grids, three-column grids, and explicit cells.",
+      "text": "title: Directives\nnavTitle: Directives\ndescription: Use registry-backed Markdown directives for structured content while keeping source portable.\norder: 200\nstatus: published\ntags:\n\ndirectives\n\nDirectives\n\nDirectives are Markdown primitives powered by the plugin directive registry. They keep content portable while giving the renderer enough structure for components such as callouts, details, tables of contents, steps, cards, buttons, badges, tabs, sections, columns, and cells.\n\nOn this page\n\nPublic Directives\n\n:::callout\n\n:::details\n\n:::toc\n\n:::steps\n\n:::cards\n\n:::card\n\n::button\n\n:::buttons\n\n::badge\n\n:::badges\n\n:::tabs\n\n:::tab\n\n:::docs-table (and ::docs-table above a pipe table)\n\n:::entry\n\n:::section\n\n:::2col\n\n:::3col\n\n:::cell\n\nBasic Syntax\n\n:::callout[Read this first]{variant=\"warning\"}\nContent stays Markdown.\n:::\n\nUse [Label] for visible directive titles, and put attributes in braces. Expanded multiline attributes are preferred when a directive has more than one or two attributes:\n\n:::card[Markdown Field]{\n  href=\"/getting-started/fields-and-blocks\"\n  theme=\"cyan\"\n}\nPortable Markdown content.\n:::\n\nThe older title=\"\" form remains valid for existing Markdown, but snippets and docs prefer [Label].\n\nQuoted values are supported. Boolean-style attributes are supported where a directive defines them, such as open=\"true\" on details, numbered on card steps, or disabled on a tab.\n\nRendering Guarantees\n\nDirectives render server-side.\n\nDirectives do not require client hydration except for progressive tab, copy-button and reference-table behavior; without it every row and panel stays readable.\n\nNested Markdown remains Markdown.\n\nUnknown or malformed attributes warn where possible and fall back safely.\n\nStable selectors are emitted for testing and styling, such as data-directive, data-theme, and vl-md-* classes.\n\nMarkdown-In-Markdown Examples\n\nUse four backticks when documenting Markdown that itself contains fenced code blocks:\n\n````md\n:::steps{\n  variant=\"cards\"\n  stepTheme=\"glass\"\n}\n\n### Install\n\n```bash\npnpm add payload-markdown\n```\n\n### Configure\n\n:::callout[Keep config in source]{variant=\"tip\"}\nAuthors select themes by name. They do not need to write Tailwind classes.\n:::\n\n:::\n````\n\nThe outer fence shows the literal Markdown. The inner fence remains part of the example content.\n\nHeading Anchors\n\nHeadings render with deterministic IDs:\n\n## Install\n\n## Install\n\nConceptual output:\n\n<h2 id=\"install\">Install</h2>\n<h2 id=\"install-1\">Install</h2>\n\nThe table of contents directive uses those same heading IDs.\n\nDirective Pages\n\nCallout\n\nNotes, tips, warnings, danger messages, and success states.\n\nDetails\n\nNative disclosure blocks for optional or advanced content.\n\nTable Of Contents\n\nGenerated page-local navigation from headings.\n\nSteps\n\nOrdered flows, install procedures, and card-based tutorials.\n\nCards\n\nCard grids and standalone card content.\n\nButtons\n\nLink buttons and grouped primary links with local SVG icons.\n\nBadges\n\nimg.shields.io badges with curated resolvers and strict Shields escape hatches.\n\nTabs\n\nAccessible tabbed content with server-rendered panels.\n\nReference Tables\n\nOptions, config keys, commands and other reference material with anchors, typed values and details.\n\nLayout\n\nSections, two-column grids, three-column grids, and explicit cells.",
       "warnings": [
         "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
       ]

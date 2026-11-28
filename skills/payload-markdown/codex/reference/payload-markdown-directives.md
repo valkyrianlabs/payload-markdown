@@ -8,7 +8,8 @@ Payload Markdown directives are Markdown-native structure. Use labels for visibl
 - Use multiline attributes when a directive has more than one or two attributes.
 - Boolean attributes may be bare only where the directive supports them.
 - Close container directives with `:::` unless a specific structural closer is clearer.
-- Start directive lines at the beginning of a top-level line. Markers inside list items or blockquotes render as text.
+- Start directive lines at the beginning of a top-level line. Markers inside list items, blockquotes or table cells render as text.
+- A `:::` (or `:::entry[…]`) at column 0 directly after the last table row, or directly after a list item, closes or opens a directive as written: the table or list ends there. An indented `:::` under a list item is still part of the item.
 - Wrap attributes in `{…}`. Other text after `:::name` makes the line render as text.
 - `directive-spec.json` in this folder lists every directive, attribute, allowed value and close marker; it is generated from the renderer.
 
@@ -42,6 +43,8 @@ Install, configure, ship.
 - `:::2col`
 - `:::3col`
 - `:::cell`
+- `:::docs-table` (and `::docs-table` above a pipe table)
+- `:::entry`
 
 ## Colour Palettes
 
@@ -299,6 +302,48 @@ npm install package-name
 
 :::
 ````
+
+## Reference Tables
+
+Use `docs-table` for reference material: options, config keys, commands, parameters, env vars, paths, error and exit codes, support matrices, problems and glossaries. Rows get stable anchors (`#orbit-push-format`), typed values and collapsible details; the Markdown still reads as a table.
+
+Write the table where it belongs in the page, not in a separate dump. Keep rows the reader needs; leave out internal or redundant ones.
+
+- Upgrade an existing pipe table with one line above it (no closer needed):
+
+```md
+::docs-table[orbit push]{kind="options"}
+| Option | Type | Default | Summary |
+| --- | --- | --- | --- |
+| `--format` | `table\|json\|yaml` | `table` | Output format. |
+| `--dry-run` | `flag` | | Print what would be sent. |
+```
+
+- Use `:::entry` blocks when a row needs prose, code or callouts; the first paragraph is the summary, the rest is the detail. Nested entries are child rows (options under a command):
+
+````md
+:::docs-table[orbit commands]{kind="commands" expand="1"}
+
+:::entry[remote add]{args="<name> <url>"}
+Add a remote and fetch its index.
+
+:::entry[--mirror]{type="flag" since="2.1"}
+Make this replica an exact copy of the remote.
+
+Files that exist only here are deleted on the next sync.
+:::
+
+:::
+
+:::
+````
+
+- Join both: a pipe table for the brief list, plus `:::entry[name]` blocks with the same names for details.
+- Kinds: `options`, `params`, `fields` (tree by `.`), `commands`, `returns`, `errors`, `exit-codes`, `env`, `paths` (tree by `/`), `matrix` (yes/no/partial marks), `problems` and `terms` (list layout), `generic`. `directive-spec.json` (`docsTable.kinds`) has their columns and header aliases, plus any site kinds and presets.
+- Attributes: `layout` (`table`, `tree`, `list`), `tree="."`, `expand` (`all`, `none`, a depth), `details` (`closed`, `open`), `filter`, `columns`, `dense`, `striped`, `stack="never"`, `#id`. On `entry`, any attribute other than `kind`, `fact`, `id`, `open`, `theme`, `palette` is a field: `type` (alternatives split on `|`), `default`, `required`, `since`, `deprecated`, `aliases`, `args`, `summary`, or your own.
+- `:::entry` on its own is a single reference block (one endpoint, one function).
+- Source bindings are optional: `from="cli:push"` on the table, a `fact` column, or `fact="…"` on an entry name the source fact a row documents, for `pmdocs facts check`. Bind only what the source knows; unbound rows and blank cells are fine, and the values stay written in the Markdown. When the docs are right and the source is wrong, fix the source.
+- With collapsed rows, the page needs the package stylesheet and the client component (as for tabs); `details="open"` with the default `expand` is fully static.
 
 ## Layout
 
