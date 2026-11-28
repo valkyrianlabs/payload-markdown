@@ -564,6 +564,8 @@ describe('layout directive registry', () => {
       'card',
       'tabs',
       'tab',
+      'docs-table',
+      'entry',
     ])
 
     expect(layoutDirectiveRegistry.parseMarkdownLine(':::section')).toMatchObject({
@@ -841,6 +843,8 @@ Ignored body.
       'card',
       'tabs',
       'tab',
+      'docs-table',
+      'entry',
     ])
 
     const completions = getDirectiveCompletionOptions()
@@ -866,6 +870,10 @@ Ignored body.
       ':::card',
       ':::tabs',
       ':::tab',
+      ':::docs-table',
+      '::docs-table',
+      ':::docs-table (entries)',
+      ':::entry',
     ])
     expect(completions.map((completion) => completion.label)).not.toContain(':button')
     expect(completions.map((completion) => completion.label)).not.toContain(':::button')

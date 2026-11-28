@@ -12,7 +12,7 @@ import type {
   StaticDirectiveName,
 } from '../src/directives/types'
 
-import { sanitizeSchema } from '../src/core/sanitizeSchema'
+import { createSanitizeSchema, sanitizeSchema } from '../src/core/sanitizeSchema'
 import { layoutDirectiveRegistry } from '../src/directives/registry'
 
 /**
@@ -53,24 +53,46 @@ function effectiveDefinitions(definitions: readonly AttributeDefinition[] | unde
   return Object.fromEntries([...byName].sort(([a], [b]) => a.localeCompare(b)))
 }
 
+/** Directives added after 1.8.1; their allowlists are the only difference from the frozen schema. */
+const ADDED_AFTER_1_8_1 = new Set(['docs-table', 'entry'])
+const schema181 = createSanitizeSchema(layoutDirectiveRegistry.all.filter((definition) => !ADDED_AFTER_1_8_1.has(definition.name)))
+
 describe('derived sanitize schema', () => {
   it('keeps exactly the properties 1.8.1 kept, with the same first definitions', () => {
-    const tags = new Set([...Object.keys(frozen.attributes ?? {}), ...Object.keys(sanitizeSchema.attributes ?? {})])
+    const tags = new Set([...Object.keys(frozen.attributes ?? {}), ...Object.keys(schema181.attributes ?? {})])
 
     for (const tag of tags)
       expect(
-        effectiveDefinitions(sanitizeSchema.attributes?.[tag] as AttributeDefinition[] | undefined),
+        effectiveDefinitions(schema181.attributes?.[tag] as AttributeDefinition[] | undefined),
         `attributes.${tag}`,
       ).toStrictEqual(effectiveDefinitions(frozen.attributes?.[tag] as AttributeDefinition[] | undefined))
   })
 
   it('allows the same tag names and keeps every other schema option', () => {
-    expect(new Set(sanitizeSchema.tagNames)).toStrictEqual(new Set(frozen.tagNames))
+    expect(new Set(schema181.tagNames)).toStrictEqual(new Set(frozen.tagNames))
 
-    const { attributes: _a, tagNames: _t, ...rest } = sanitizeSchema
+    const { attributes: _a, tagNames: _t, ...rest } = schema181
     const { attributes: _fa, tagNames: _ft, ...frozenRest } = frozen
 
     expect(rest).toStrictEqual(frozenRest)
+  })
+
+  it('only adds the newer directives\' own properties (pipeline markers only) to it', () => {
+    const added: Record<string, string[]> = {}
+
+    for (const [tag, definitions] of Object.entries(sanitizeSchema.attributes ?? {})) {
+      const before = new Set(Object.keys(effectiveDefinitions(schema181.attributes?.[tag] as AttributeDefinition[] | undefined)))
+      const extra = Object.keys(effectiveDefinitions(definitions as AttributeDefinition[])).filter((name) => !before.has(name))
+
+      if (extra.length > 0) added[tag] = extra.sort()
+    }
+
+    expect(added).toEqual({
+      div: ['dataVlDocsEntry', 'dataVlDocsField', 'dataVlDocsFields', 'dataVlDocsStandalone', 'dataVlDocsTable'],
+      p: ['dataVlDocsSummary'],
+      tr: ['dataVlDocsHead', 'dataVlDocsRow'],
+    })
+    expect(new Set(sanitizeSchema.tagNames)).toStrictEqual(new Set(schema181.tagNames))
   })
 
   it('takes every directive-specific property from a definition', () => {
@@ -102,6 +124,8 @@ describe('directive definitions', () => {
       | 'cards'
       | 'cell'
       | 'details'
+      | 'docs-table'
+      | 'entry'
       | 'section'
       | 'steps'
       | 'tab'
@@ -111,7 +135,20 @@ describe('directive definitions', () => {
     expectTypeOf<GridDirectiveName>().toEqualTypeOf<'2col' | '3col'>()
     expectTypeOf<LayoutDirectiveName>().toEqualTypeOf<'2col' | '3col' | 'cell' | 'section'>()
     expectTypeOf<StaticDirectiveName>().toEqualTypeOf<
-      'badge' | 'badges' | 'button' | 'buttons' | 'callout' | 'card' | 'cards' | 'details' | 'steps' | 'tab' | 'tabs' | 'toc'
+      | 'badge'
+      | 'badges'
+      | 'button'
+      | 'buttons'
+      | 'callout'
+      | 'card'
+      | 'cards'
+      | 'details'
+      | 'docs-table'
+      | 'entry'
+      | 'steps'
+      | 'tab'
+      | 'tabs'
+      | 'toc'
     >()
     expectTypeOf<LayoutDirectiveKind>().toEqualTypeOf<
       | 'badge'
@@ -123,6 +160,8 @@ describe('directive definitions', () => {
       | 'cards'
       | 'cell'
       | 'details'
+      | 'docs-table'
+      | 'entry'
       | 'grid'
       | 'section'
       | 'steps'
@@ -170,14 +209,22 @@ describe('directive definitions', () => {
     }
   })
 
-  it('give leaf directives a builder and an editor lint', () => {
+  it('give leaf directives a builder and an editor lint, or a wrapped block', () => {
     for (const name of layoutDirectiveRegistry.leafDirectiveNames) {
-      const leaf = layoutDirectiveRegistry.get(name)?.leaf
+      const definition = layoutDirectiveRegistry.get(name)
+      const leaf = definition?.leaf
+
+      if (leaf && 'wraps' in leaf) {
+        // A wrapper leaf is the container form around the next block.
+        expect(definition?.container, name).toBeDefined()
+        expect(leaf.missing.code, name).toMatch(/^[a-z-]+$/)
+        continue
+      }
 
       expect(typeof leaf?.build, name).toBe('function')
       expect(typeof leaf?.lint, name).toBe('function')
       // The marker only exists to run applyHast.
-      if (leaf?.marker) expect(typeof layoutDirectiveRegistry.get(name)?.applyHast, name).toBe('function')
+      if (leaf?.marker) expect(typeof definition?.applyHast, name).toBe('function')
     }
   })
 })

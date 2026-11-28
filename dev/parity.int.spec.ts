@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
-import { compileMarkdown } from '../src/core/renderMarkdown'
+import { compileMarkdown, renderMarkdownDocument } from '../src/core/renderMarkdown'
 import { lintMarkdownDirectives } from '../src/directives/diagnostics'
+import { DOCS_DIAGNOSTIC_CODES } from '../src/directives/docs/model'
+import { DOCS_TABLE_VECTOR_INPUTS } from '../src/directives/docs/vectorInputs'
 
 /**
  * Editor/renderer parity (CORE-9).
@@ -61,7 +63,55 @@ export const PARITY_VECTORS: Record<string, string> = {
   unknownContainer: ':::not-real\nx\n:::',
   unknownLeaf: '::not-leaf[x]',
   unsafeCardHref: ':::card[Click]{href="javascript:alert(1)"}\nBody\n:::',
+  // Reference tables (docs-table, entry).
+  docsTableBadAttributes: '::docs-table{layout="grid" stack="x" expand="deep" bogus}\n| A | B |\n| - | - |\n| a | b |',
+  docsTableBadBindings: '::docs-table{from="x" keep="y" omit="z" complete="maybe"}\n| A | fact |\n| - | - |\n| a | rel |',
+  docsTableConflict: ':::docs-table\n\n| A | Default |\n| - | - |\n| a | 1 |\n\n:::entry[a]{default="2"}\nx\n:::\n\n:::',
+  docsTableDuplicate: ':::docs-table\n\n| A | B |\n| - | - |\n| a | 1 |\n| a | 2 |\n\n:::entry[b]\nx\n:::\n\n:::entry[b]\ny\n:::\n\n:::',
+  docsTableEmpty: ':::docs-table\n:::',
+  docsTableInList: '- ::docs-table{kind="options"}\n- :::entry[x]',
+  docsTableMultiple: ':::docs-table\n\n| A | B |\n| - | - |\n| a | b |\n\n| C | D |\n| - | - |\n| c | d |\n\n:::',
+  docsTableNoTable: 'Intro.\n\n::docs-table{kind="options"}\n\nNot a table.',
+  docsTableTextAfterLeaf: '::docs-table\nmore text\n\n| A | B |\n| - | - |\n| a | b |',
+  docsTableUnclosed: ':::docs-table\n\n| A | B |\n| - | - |\n| a | b |',
+  docsTableUnknownKindAndColumn: '::docs-table{kind="nope" columns="name,missing"}\n| A | B |\n| - | - |\n| a | b |',
+  docsTableUnknownTheme: ':::docs-table{theme="loud"}\n\n:::entry[a]{theme="louder"}\nx\n:::\n\n:::',
+  entryStandaloneWithChildren: ':::entry[parent]{fact="relative"}\nBody.\n\n:::entry[child]\nc\n:::\n\n:::',
 }
+
+/** Reference-table diagnostics (stable codes, Appendix A.5) must match in code and line. */
+function docsDiagnostics(diagnostics: Array<{ code?: string; line?: number; message: string }>) {
+  return diagnostics
+    .filter((diagnostic) => diagnostic.code && DOCS_DIAGNOSTIC_CODES.includes(diagnostic.code as never))
+    .map((diagnostic) => `${diagnostic.line}:${diagnostic.code}:${diagnostic.message}`)
+    .sort()
+}
+
+describe('reference tables: editor and renderer agree on codes and lines', () => {
+  const inputs = [
+    ...Object.entries(PARITY_VECTORS)
+      .filter(([name]) => name.startsWith('docsTable') || name.startsWith('entry'))
+      .map(([name, markdown]) => ({ name, config: undefined, markdown })),
+    ...DOCS_TABLE_VECTOR_INPUTS,
+  ]
+
+  for (const { name, config, markdown } of inputs)
+    it(`agrees on ${name}`, async () => {
+      const rendered = await renderMarkdownDocument(markdown, config ?? {})
+      const editor = lintMarkdownDirectives(markdown, config ?? {})
+
+      expect(docsDiagnostics(editor)).toEqual(docsDiagnostics(rendered.diagnostics))
+    })
+
+  it('reports every stable code somewhere in the vectors', () => {
+    const seen = new Set<string>()
+
+    for (const { config, markdown } of inputs)
+      for (const diagnostic of lintMarkdownDirectives(markdown, config ?? {})) if (diagnostic.code) seen.add(diagnostic.code)
+
+    for (const code of DOCS_DIAGNOSTIC_CODES) expect(seen, code).toContain(code)
+  })
+})
 
 describe('CORE-9: editor diagnostics cover renderer warnings', () => {
   for (const [name, markdown] of Object.entries(PARITY_VECTORS)) {

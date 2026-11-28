@@ -15,6 +15,7 @@ describe('package exports', () => {
         './advanced',
         './client',
         './directive-spec.json',
+        './docs-table-vectors.json',
         './render',
         './server',
         './styles.css',

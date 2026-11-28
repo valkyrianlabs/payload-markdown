@@ -29,6 +29,14 @@ describe('generated directive spec', () => {
     expect(fs.readFileSync('dist/directive-spec.json', 'utf8')).toBe(specJson)
   })
 
+  it.skipIf(!fs.existsSync('dist/docs-table-vectors.json'))('matches the built dist/docs-table-vectors.json', async () => {
+    const { buildDocsTableVectors } = await import('../src/directives/docs/vectors')
+
+    expect(fs.readFileSync('dist/docs-table-vectors.json', 'utf8')).toBe(
+      `${JSON.stringify(await buildDocsTableVectors(), null, 2)}\n`,
+    )
+  })
+
   it('describes every registry directive, attribute and close marker', () => {
     const spec = getDirectiveSpec()
 
@@ -36,9 +44,18 @@ describe('generated directive spec', () => {
     expect(spec.directives.map((directive) => directive.name)).toEqual(
       layoutDirectiveRegistry.all.map((definition) => definition.name),
     )
-    expect(spec.directives.filter((directive) => directive.kind === 'leaf').map((d) => d.name)).toEqual(
-      layoutDirectiveRegistry.leafDirectiveNames,
-    )
+    // A directive with both forms is listed once, as its container form, with `forms` and `leaf`.
+    expect(
+      spec.directives
+        .filter((directive) => directive.kind === 'leaf' || directive.forms?.includes('leaf'))
+        .map((d) => d.name),
+    ).toEqual(layoutDirectiveRegistry.leafDirectiveNames)
+    expect(spec.directives.find((directive) => directive.name === 'docs-table')).toMatchObject({
+      forms: ['container', 'leaf'],
+      kind: 'container',
+      leaf: { open: '::docs-table', wraps: 'table' },
+      open: ':::docs-table',
+    })
     expect(spec.closeMarkers.map((marker) => marker.marker).sort()).toEqual([
       ':::',
       ':::end',

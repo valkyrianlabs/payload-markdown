@@ -194,6 +194,7 @@ describe('renderMarkdown: headless structured render API', () => {
       diagnostics: [
         { code: 'render-failed', message: expect.any(String), severity: 'error', source: 'render' },
       ],
+      entries: [],
       errors: [result.diagnostics[0].message],
       headings: [],
       html: '<p>Failed to render markdown.</p>',

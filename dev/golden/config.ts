@@ -12,6 +12,13 @@ export const GOLDEN_RENDER_CONFIG: MarkdownRenderConfig = {
   className: 'golden-markdown',
   code: { enhanced: true, fullBleed: true, lineNumbers: false, shikiTheme: 'github-light' },
   columnClassName: 'golden-column',
+  directives: { presets: { flags: { attributes: { kind: 'options', layout: 'list' }, use: 'docs-table' } } },
+  docs: {
+    kinds: {
+      options: { fields: { summary: { label: 'What it does' } } },
+      permissions: { columns: ['name', 'scope', 'summary'], entry: 'permission', fields: { scope: { render: 'code' } } },
+    },
+  },
   icons: {
     baseDir: 'tests/fixtures/icons',
     packs: [
@@ -34,6 +41,8 @@ export const GOLDEN_RENDER_CONFIG: MarkdownRenderConfig = {
     cell: [{ name: 'boxed', classes: 'golden-cell-boxed' }],
     columns: [{ name: 'wide', classes: 'golden-columns-wide grid gap-10' }],
     details: [{ name: 'plain', classes: 'golden-details-plain' }],
+    docsTable: [{ name: 'panel', classes: 'golden-docs-table-panel' }],
+    entry: [{ name: 'muted', classes: 'golden-entry-muted' }],
     section: [{ name: 'default', classes: 'golden-section-default-override' }],
     steps: [{ name: 'timeline', classes: 'golden-steps-timeline' }],
     tab: [{ name: 'bare', classes: 'golden-tab-bare' }],
@@ -43,12 +52,16 @@ export const GOLDEN_RENDER_CONFIG: MarkdownRenderConfig = {
 }
 
 export const GOLDEN_LINT_OPTIONS: LintMarkdownDirectivesOptions = {
+  directives: GOLDEN_RENDER_CONFIG.directives,
+  docs: GOLDEN_RENDER_CONFIG.docs,
   iconPacks: ['fa-duotone', 'brand'],
   palettes: ['ocean', 'forest', 'sky', 'emerald'],
   themes: GOLDEN_RENDER_CONFIG.themes,
 }
 
 export const GOLDEN_EDITOR_CONFIG: MarkdownEditorDirectiveConfig = {
+  directives: GOLDEN_RENDER_CONFIG.directives,
+  docs: GOLDEN_RENDER_CONFIG.docs,
   iconPacks: ['fa-duotone', 'brand'],
   palettes: ['ocean', 'forest'],
   themes: GOLDEN_RENDER_CONFIG.themes,

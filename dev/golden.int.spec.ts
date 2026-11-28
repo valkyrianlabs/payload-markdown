@@ -6,6 +6,7 @@ import { MARKDOWN_GUIDE_EXAMPLES } from '../src/agent/guide'
 import { renderMarkdownDocument } from '../src/core/renderMarkdown'
 import { getDirectiveCloseLabels } from '../src/directives/closeLabels'
 import { lintMarkdownDirectives } from '../src/directives/diagnostics'
+import { buildDocsTableVectors } from '../src/directives/docs/vectors'
 import { layoutDirectiveRegistry } from '../src/directives/registry'
 import { getDirectiveSpec } from '../src/directives/spec'
 import {
@@ -94,12 +95,14 @@ function serialize(value: unknown): string {
 }
 
 async function renderEntry(markdown: string, config?: typeof GOLDEN_RENDER_CONFIG) {
-  const { diagnostics, errors, headings, html, links, text, warnings } = await renderMarkdownDocument(
+  const { diagnostics, entries, errors, headings, html, links, text, warnings } = await renderMarkdownDocument(
     markdown,
     config,
   )
 
-  return { diagnostics, errors, headings, html, links, text, warnings }
+  // `entries` (reference rows) is pinned only where there are some, so the
+  // snapshots of documents without docs-table/entry keep their 1.8.1 shape.
+  return { diagnostics, ...(entries.length > 0 ? { entries } : {}), errors, headings, html, links, text, warnings }
 }
 
 /** Inputs also rendered and linted under the golden config (the stress files and vectors). */
@@ -231,7 +234,8 @@ describe('golden corpus', () => {
     expect(new Set(sources.map(snapshotName)).size).toBe(sources.length)
     expect(sources.filter((source) => source.startsWith('docs/')).length).toBeGreaterThan(30)
     expect(sources.filter((source) => source.startsWith('dev/demos/')).length).toBeGreaterThan(5)
-    expect(sources.filter((source) => source.startsWith('dev/golden/')).length).toBe(4)
+    // Four stress files from 1.8.1, plus the reference-docs inputs (docs-table, entry).
+    expect(sources.filter((source) => source.startsWith('dev/golden/')).length).toBe(7)
     expect(sources.filter((source) => source.includes('#')).length).toBe(4)
     expect(sources.filter((source) => source.startsWith('MARKDOWN_GUIDE_EXAMPLES')).length).toBe(
       MARKDOWN_GUIDE_EXAMPLES.length,
@@ -271,6 +275,10 @@ describe('golden corpus', () => {
 
   it('pins getDirectiveSpec()', () => {
     expectSnapshot('directive-spec.json', getDirectiveSpec())
+  })
+
+  it('pins the docs-table vectors', async () => {
+    expectSnapshot('docs-table-vectors.json', await buildDocsTableVectors())
   })
 
   it('pins the editor completion tables', () => {
