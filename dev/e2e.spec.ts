@@ -1,3 +1,5 @@
+import type { Locator, Page } from '@playwright/test'
+
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 import { expect, test } from '@playwright/test'
@@ -485,7 +487,7 @@ test('card grids collapse on container width, keeping the requested maximum', as
 test('demo pages do not scroll sideways on a phone', async ({ page }) => {
   await page.setViewportSize({ height: 844, width: 390 })
 
-  for (const demo of ['kitchen-sink', 'typography', 'cards', 'tabs', 'buttons-badges']) {
+  for (const demo of ['kitchen-sink', 'typography', 'cards', 'tabs', 'buttons-badges', 'reference-tables']) {
     for (const theme of ['light', 'dark']) {
       await page.goto(`/posts/demo-${demo}?theme=${theme}`)
       await expect(page.locator('[id^="payload-markdown-"]')).toBeVisible()
@@ -612,4 +614,169 @@ test('an MCP agent creates a palette and paints one icon of a multi-icon card, l
     await call('markdownPaletteDelete', { name: palette }).catch(() => undefined)
     await client.close()
   }
+})
+
+// Reference tables (docs-table, entry) on /reference-tables: the client
+// behaviour of Appendix A.7 and the no-script and narrow layouts.
+test.describe('reference tables', () => {
+  const ready = async (page: Page, url = '/reference-tables?theme=light') => {
+    await page.goto(url)
+    await expect(page.locator('[data-docs-toolbar]').first()).toBeVisible()
+  }
+  const commands = (page: Page) => page.locator('[data-directive="docs-table"][data-kind="commands"]')
+
+  test('toggles children and details with the mouse and the keyboard', async ({ page }) => {
+    await ready(page)
+
+    const add = page.locator('#orbit-commands-remote-add')
+    const childrenToggle = add.locator('[data-docs-toggle="children"]')
+    const mirror = page.locator('#orbit-commands-remote-add-mirror')
+
+    // expand="1": depth 2 starts collapsed.
+    await expect(mirror).toBeHidden()
+    await expect(childrenToggle).toHaveAttribute('aria-expanded', 'false')
+    await childrenToggle.click()
+    await expect(mirror).toBeVisible()
+    await expect(childrenToggle).toHaveAttribute('aria-expanded', 'true')
+
+    const detailToggle = mirror.locator('[data-docs-toggle="detail"]')
+    const detail = page.locator('#orbit-commands-remote-add-mirror--detail')
+
+    await expect(detail).toBeHidden()
+    await detailToggle.focus()
+    await page.keyboard.press('Enter')
+    await expect(detail).toBeVisible()
+    await expect(detail).toContainText('read-only replicas')
+    await page.keyboard.press('Space')
+    await expect(detail).toBeHidden()
+
+    // Collapsing a parent hides its whole subtree, details included.
+    await page.keyboard.press('Space')
+    await childrenToggle.click()
+    await expect(mirror).toBeHidden()
+    await expect(detail).toBeHidden()
+    await childrenToggle.click()
+    await expect(detail).toBeVisible()
+  })
+
+  test('expands and collapses everything', async ({ page }) => {
+    await ready(page)
+
+    const table = commands(page)
+
+    await table.getByRole('button', { name: 'Expand all' }).click()
+    await expect(table.locator('tr[data-entry][hidden]')).toHaveCount(0)
+    await expect(table.locator('tr[data-entry-detail][hidden]')).toHaveCount(0)
+    await expect(table.locator('[data-docs-toggle][aria-expanded="false"]')).toHaveCount(0)
+
+    await table.getByRole('button', { name: 'Collapse all' }).click()
+    await expect(table.locator('tr[data-entry]:not([hidden])')).toHaveCount(2)
+    await expect(table.locator('tr[data-entry-detail]:not([hidden])')).toHaveCount(0)
+  })
+
+  test('filters by name and summary, keeps ancestors, and restores the expansion', async ({ page }) => {
+    await ready(page)
+
+    const table = commands(page)
+    const input = table.getByRole('searchbox', { name: 'Filter orbit commands' })
+    const status = table.locator('[data-docs-status]')
+
+    await input.fill('KEY USED')
+    await expect(page.locator('#orbit-commands-remote-add-key')).toBeVisible()
+    await expect(page.locator('#orbit-commands-remote-add')).toBeVisible()
+    await expect(page.locator('#orbit-commands-remote')).toBeVisible()
+    await expect(page.locator('#orbit-commands-status')).toBeHidden()
+    await expect(page.locator('#orbit-commands-remote-add-mirror')).toBeHidden()
+    await expect(status).toHaveText('1 of 8 entries')
+    await expect(status).toHaveAttribute('role', 'status')
+
+    await input.fill('nothing like this')
+    await expect(status).toHaveText('No entries match')
+    await expect(table.locator('tr[data-entry]:not([hidden])')).toHaveCount(0)
+
+    await input.press('Escape')
+    await expect(input).toHaveValue('')
+    await expect(status).toHaveText('')
+    await expect(page.locator('#orbit-commands-status')).toBeVisible()
+    // Back to expand="1": the depth-2 rows the filter opened are collapsed again.
+    await expect(page.locator('#orbit-commands-remote-add-key')).toBeHidden()
+    await expect(page.locator('#orbit-commands-remote-add [data-docs-toggle="children"]')).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  test('reveals, scrolls to and focuses the row in the URL fragment', async ({ page }) => {
+    await ready(page, '/reference-tables?theme=light#orbit-commands-remote-add-mirror')
+
+    const mirror = page.locator('#orbit-commands-remote-add-mirror')
+
+    await expect(mirror).toBeVisible()
+    await expect(mirror).toBeInViewport()
+    await expect(mirror).toBeFocused()
+    await expect(page.locator('#orbit-commands-remote-add-mirror--detail')).toBeVisible()
+
+    // A row in an inactive tab: the tab opens. hashchange works without a reload.
+    await page.evaluate(() => {
+      window.location.hash = 'macos-paths-home-library-caches-orbit'
+    })
+
+    const row = page.locator('#macos-paths-home-library-caches-orbit')
+
+    await expect(row).toBeVisible()
+    await expect(row).toBeFocused()
+    await expect(page.locator('[data-tab-trigger]', { hasText: 'macOS' })).toHaveAttribute('aria-selected', 'true')
+  })
+
+  test('keeps a table\'s state across a tabs switch, and adds copy-link buttons', async ({ page }) => {
+    await ready(page)
+
+    const etc = page.locator('#linux-paths-etc')
+    const toml = page.locator('#linux-paths-etc-orbit-orbit-toml')
+
+    await etc.locator('[data-docs-toggle="children"]').click()
+    await expect(toml).toBeHidden()
+    await page.locator('[data-tab-trigger]', { hasText: 'macOS' }).click()
+    await page.locator('[data-tab-trigger]', { hasText: 'Linux' }).click()
+    await expect(etc).toBeVisible()
+    await expect(toml).toBeHidden()
+
+    await expect(page.getByRole('button', { name: 'Copy link to --remote' }).first()).toBeAttached()
+  })
+
+  test('shows every row without JavaScript', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false })
+    const page = await context.newPage()
+
+    try {
+      await page.goto('/reference-tables?theme=light')
+
+      await expect(page.locator('#orbit-commands-remote-add-mirror')).toBeVisible()
+      await expect(page.locator('#orbit-commands-remote-add-mirror--detail')).toBeVisible()
+      await expect(page.locator('#configuration-sync-conflicts-strategy--detail')).toBeVisible()
+      await expect(page.locator('[data-docs-toolbar]').first()).toBeHidden()
+      await expect(page.locator('[data-docs-toggle]').first()).toBeHidden()
+    } finally {
+      await context.close()
+    }
+  })
+
+  test('stacks rows in a narrow container', async ({ page }) => {
+    await page.setViewportSize({ height: 900, width: 1280 })
+    await ready(page)
+
+    const narrow = page.getByTestId('reference-narrow')
+    const wide = page.locator('[data-directive="docs-table"]').filter({ hasText: 'Concurrent uploads' }).first()
+    const display = (locator: Locator) => locator.evaluate((element) => getComputedStyle(element).display)
+
+    expect(await display(narrow.locator('table'))).toBe('block')
+    expect(await display(narrow.locator('tbody tr').first())).toBe('block')
+    expect(await narrow.locator('thead').evaluate((element) => element.getBoundingClientRect().height)).toBeLessThanOrEqual(1)
+    await expect(narrow.locator('td[data-field="type"]').first()).toBeVisible()
+    // The same table in the wide column keeps its table layout.
+    expect(await display(wide.locator('table'))).toBe('table')
+    // Table semantics survive display:block.
+    await expect(narrow.getByRole('row', { name: '--remote' })).toBeAttached()
+
+    const overflow = await narrow.evaluate((element) => element.scrollWidth - element.clientWidth)
+
+    expect(overflow).toBe(0)
+  })
 })
