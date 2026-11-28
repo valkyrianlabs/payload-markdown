@@ -24,24 +24,24 @@ tags:</p>
 <div data-vl-layout="callout" data-directive="callout" data-theme="soft" data-title="Install the agent skill" data-variant="tip" class="vl-md-callout vl-md-callout--theme-soft my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:color-mix(in_oklab,var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))_70%,transparent)] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.24)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.04))] px-4 py-3 bg-linear-to-r from-violet-500/10 to-violet-500/10 inset-ring inset-ring-[color:color-mix(in_oklab,rgb(167_139_250/0.15)_calc(var(--pmd-scheme-dark,1)*100%),rgb(124_58_237/0.2))] text-[color:color-mix(in_oklab,rgb(245_243_255)_calc(var(--pmd-scheme-dark,1)*100%),rgb(46_16_101))] [&#x26;>[data-directive-title]]:text-[color:color-mix(in_oklab,rgb(196_181_253)_calc(var(--pmd-scheme-dark,1)*100%),rgb(109_40_217))]"><div class="not-prose mb-2 flex items-start gap-2 text-sm font-semibold tracking-wide" data-directive-title="callout">Install the agent skill</div><div class="[&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="callout"><p>If you use Payload MCP or let AI agents such as Claude Code or Codex work in your repo, install the skill that ships with the package. It teaches agents every directive, theme and the MCP content workflow.</p><pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#B392F0">npx</span><span style="color:#9ECBFF"> payload-markdown</span><span style="color:#9ECBFF"> skill</span><span style="color:#9ECBFF"> install</span></span></code></pre><p>Run it again after upgrading the package. See <a href="/agents#agent-skill">Agent Skill</a> for drift checks and options.</p></div></div>
 <h2 id="package-names" data-heading-anchor="package-names">Package Names</h2>
 <p>The package is published under two names from the same build, always at the same version:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Package</th><th>Install</th></tr></thead><tbody><tr><td><code>payload-markdown</code></td><td><code>pnpm add payload-markdown</code></td></tr><tr><td><code>@valkyrianlabs/payload-markdown</code></td><td><code>pnpm add @valkyrianlabs/payload-markdown</code></td></tr></tbody></table></div>
+<div class="pmd-table overflow-x-auto"><table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>payload-markdown</code></td>
+<td><code>pnpm add payload-markdown</code></td>
+</tr>
+<tr>
+<td><code>@valkyrianlabs/payload-markdown</code></td>
+<td><code>pnpm add @valkyrianlabs/payload-markdown</code></td>
+</tr>
+</tbody>
+</table></div>
 <p>Both are fully supported and behave identically. Import from the name you installed: these docs use <code>payload-markdown</code>, so with the scoped package write <code>@valkyrianlabs/payload-markdown/server</code> instead of <code>payload-markdown/server</code>, and so on. The Payload admin components follow whichever name is installed, so the import map needs no extra configuration.</p>
 <p>Switching an existing app from one name to the other: replace the dependency and the imports, update the Tailwind <code>@source</code> path, then run <code>payload generate:importmap</code> so the admin import map points at the new name.</p>
 <div data-vl-layout="callout" data-directive="callout" data-theme="soft" data-title="Install one name" data-variant="warning" class="vl-md-callout vl-md-callout--theme-soft my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:color-mix(in_oklab,var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))_70%,transparent)] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.24)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.04))] px-4 py-3 bg-linear-to-r from-amber-500/10 to-amber-500/10 inset-ring inset-ring-[color:color-mix(in_oklab,rgb(251_191_36/0.15)_calc(var(--pmd-scheme-dark,1)*100%),rgb(217_119_6/0.2))] text-[color:color-mix(in_oklab,rgb(255_251_235)_calc(var(--pmd-scheme-dark,1)*100%),rgb(69_26_3))] [&#x26;>[data-directive-title]]:text-[color:color-mix(in_oklab,rgb(252_211_77)_calc(var(--pmd-scheme-dark,1)*100%),rgb(146_64_14))]"><div class="not-prose mb-2 flex items-start gap-2 text-sm font-semibold tracking-wide" data-directive-title="callout">Install one name</div><div class="[&#x26;>:first-child]:mt-0 [&#x26;>:last-child]:mb-0 [&#x26;>h2]:text-xl [&#x26;>h3]:text-lg [&#x26;>h4]:text-base [&#x26;>:is(h2,h3,h4)]:mt-6 [&#x26;>:is(h2,h3,h4)]:mb-2 [&#x26;_pre]:my-4 [&#x26;_pre]:rounded-lg [--pmd-code-bg-nested:#121316]" data-directive-body="callout"><p>Installing both names loads two copies of the plugin. Pick one per app.</p></div></div>

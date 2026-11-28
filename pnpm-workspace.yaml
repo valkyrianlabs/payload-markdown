@@ -1,0 +1,22 @@
+# pnpm 12 settings (pnpm no longer reads the "pnpm" field of package.json or non-auth .npmrc keys).
+
+# Dependencies allowed to run install scripts; any other dependency with one fails the install.
+allowBuilds:
+  '@swc/core': true
+  esbuild: true
+
+# Supply-chain policy, the same as every Valkyrian Labs Payload site (valkyrianlabs/site-maint
+# policy/pnpm-policy.yaml).
+#
+# No version younger than one day: strict, so a too-new version fails resolution and a frozen
+# install fails lockfile verification (pnpm's default would silently exclude it instead).
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
+# Fail when a package's publish trust drops (e.g. it lost provenance / trusted publishing), the
+# signature of a hijacked maintainer account. Versions older than 30 days are not re-checked.
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 43200
+# No git or tarball-URL dependencies deep in the tree.
+blockExoticSubdeps: true
+# Unapproved install scripts fail the install instead of being skipped.
+strictDepBuilds: true

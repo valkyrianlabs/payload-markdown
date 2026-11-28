@@ -9,6 +9,12 @@ on:
 permissions:
   contents: read
 
+# One run per pull request: a new push cancels the PR's superseded run, which would otherwise
+# hold a slot on the shared self-hosted runners. Runs on main (one group per commit) always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 # Every build, test and browser step runs inside the disposable CI container (`./ci/run-ci`,
 # rootless Podman; see ci/README.md), so neither job needs host sudo, host packages or Docker.
 #
@@ -25,12 +31,12 @@ jobs:
     name: Build, lint, typecheck, test
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || fromJSON('["self-hosted","Linux","X64","ubuntu-latest-lts"]') }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Reject invalid workflow files (unknown contexts, bad expressions) before they reach main;
       # GitHub otherwise reports them only as a failed run with no jobs.
       - name: Lint workflows
-        run: ./ci/run-ci bash -c 'bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.7/scripts/download-actionlint.bash) 1.7.7 && ./actionlint -color -shellcheck='
+        run: ./ci/run-ci bash -c 'bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12 && ./actionlint -color -shellcheck='
 
       - name: Install dependencies
         run: ./ci/run-ci pnpm install --frozen-lockfile --prefer-offline
@@ -70,7 +76,7 @@ jobs:
     env:
       PAYLOAD_SECRET: ci-secret
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install dependencies
         run: ./ci/run-ci pnpm install --frozen-lockfile --prefer-offline
@@ -87,7 +93,7 @@ jobs:
 
       - name: Upload Playwright report
         if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-report-${{ github.run_attempt }}
           path: |

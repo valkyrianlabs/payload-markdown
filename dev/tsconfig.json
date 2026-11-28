@@ -17,7 +17,6 @@
   "compilerOptions": {
     "module": "esnext",
     "moduleResolution": "bundler",
-    "baseUrl": "./",
     "paths": {
       "@payload-config": [
         "./payload.config.ts"

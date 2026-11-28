@@ -21,42 +21,42 @@ tags:</p>
 </ol></nav>
 <h2 id="the-operations" data-heading-anchor="the-operations">The Operations</h2>
 <pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#F97583">import</span><span style="color:#E1E4E8"> {</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">  getMarkdownGuide,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">  publishMarkdown,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">  readMarkdownDocuments,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span style="color:#E1E4E8">  validateMarkdown,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span style="color:#E1E4E8">  writeMarkdown,</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span style="color:#E1E4E8">} </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> 'payload-markdown/mcp'</span></span></code></pre>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="pmd-table overflow-x-auto"><table><thead><tr><th>Function</th><th>MCP tool</th><th>Returns</th></tr></thead><tbody><tr><td><code>getMarkdownGuide({ payload, collection? })</code></td><td><code>markdownGuide</code></td><td>Guide Markdown string.</td></tr><tr><td><code>readMarkdownDocuments({ req, collection, id | search | where })</code></td><td><code>markdownRead</code></td><td><code>{ docs, totalDocs }</code></td></tr><tr><td><code>validateMarkdown(markdown, { payload, collection?, scope? })</code></td><td><code>markdownValidate</code></td><td><code>{ ok, counts, diagnostics, errors, headings }</code></td></tr><tr><td><code>writeMarkdown({ req, collection, id, edits, … })</code></td><td><code>markdownWrite</code></td><td><code>{ saved, status, edits, adminUrl, … }</code></td></tr><tr><td><code>publishMarkdown({ req, collection, id })</code></td><td><code>markdownPublish</code></td><td><code>{ saved, status, … }</code></td></tr></tbody></table></div>
+<div class="pmd-table overflow-x-auto"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>MCP tool</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getMarkdownGuide({ payload, collection? })</code></td>
+<td><code>markdownGuide</code></td>
+<td>Guide Markdown string.</td>
+</tr>
+<tr>
+<td><code>readMarkdownDocuments({ req, collection, id | search | where })</code></td>
+<td><code>markdownRead</code></td>
+<td><code>{ docs, totalDocs }</code></td>
+</tr>
+<tr>
+<td><code>validateMarkdown(markdown, { payload, collection?, scope? })</code></td>
+<td><code>markdownValidate</code></td>
+<td><code>{ ok, counts, diagnostics, errors, headings }</code></td>
+</tr>
+<tr>
+<td><code>writeMarkdown({ req, collection, id, edits, … })</code></td>
+<td><code>markdownWrite</code></td>
+<td><code>{ saved, status, edits, adminUrl, … }</code></td>
+</tr>
+<tr>
+<td><code>publishMarkdown({ req, collection, id })</code></td>
+<td><code>markdownPublish</code></td>
+<td><code>{ saved, status, … }</code></td>
+</tr>
+</tbody>
+</table></div>
 <p>The document operations take a <code>PayloadRequest</code> with a user and always run with <code>overrideAccess: false</code>, so they act exactly as that user could in the admin. They throw <code>MarkdownAgentError</code> with a <code>code</code> (see <a href="/agents/mcp-tools#error-codes">error codes</a>).</p>
 <h2 id="example-a-server-endpoint" data-heading-anchor="example-a-server-endpoint">Example: A Server Endpoint</h2>
 <p>A Payload endpoint that applies an agent's edits for the logged-in user:</p>
