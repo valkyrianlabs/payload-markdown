@@ -28,7 +28,7 @@ import { getInlineRecordIndex, transformInlineDirectives } from './scan.js'
 export const INLINE_STORE_KEY = 'inline'
 
 type Handlers = NonNullable<RemarkRehypeOptions['handlers']>
-type Handler = NonNullable<Handlers[string]>
+type Handler = NonNullable<Handlers['textDirective']>
 
 const textDirectiveHandler: Handler = (state, node) => {
   const index = getInlineRecordIndex(node)

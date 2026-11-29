@@ -130,6 +130,19 @@ export const MARKDOWN_GUIDE_EXAMPLES: Array<{ markdown: string; title: string }>
     ].join('\n'),
     title: 'Reference entries (first paragraph is the summary, the rest the detail; nested entries are child rows)',
   },
+  {
+    markdown: [
+      'Press :kbd[Ctrl+C] to stop a sync. Pushing a single file works :since[2.4];',
+      'see :ref[--format] for machine-readable output.',
+      '',
+      '::docs-table[orbit push]{kind="options"}',
+      '| Option | Default | Summary |',
+      '| --- | --- | --- |',
+      '| `--format` | :fact[`table`]{id="cli:push --format" field="default"} | Output format. |',
+      '| `--parts` | :fact[`4`]{id="cli:push --parts" field="default"} | Parallel uploads. |',
+    ].join('\n'),
+    title: 'Inline roles (:kbd keys, :since/:deprecated versions, :ref links to an entry on the page, :fact values bound for pmdocs facts check)',
+  },
 ]
 
 const WORKFLOW = `## Workflow
@@ -265,6 +278,14 @@ function describeDirectives(): string[] {
     '## Syntax rules',
     '',
     ...spec.constraints.map((rule) => `- ${rule}`),
+    '',
+    `## Inline roles (\`${spec.inline.form}\`)`,
+    '',
+    ...spec.inline.roles.map(
+      (role) => `- \`:${role.name}[…]\` — ${role.description} Label: ${role.label} Attributes: ${role.attributes.join(', ') || 'none'}.`,
+    ),
+    '',
+    ...spec.inline.recognition.map((rule) => `- ${rule}`),
   )
 
   return lines

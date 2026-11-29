@@ -1109,3 +1109,49 @@ pre.shiki.md-code-enhanced code span.md-line .md-empty-line {
     }
   }
 }
+/* Inline roles (:kbd, :since, :deprecated, :ref). Without this stylesheet they
+   read as plain text: "Ctrl+C", "Since 1.24", a link. */
+.vl-md-kbd {
+  font: inherit;
+  white-space: nowrap;
+}
+.vl-md-kbd > kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  margin: 0 0.125em;
+  padding: 0 0.375em;
+  border: 1px solid color-mix(in oklab, rgba(255, 255, 255, 0.18) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(0, 0, 0, 0.18));
+  border-bottom-width: 2px;
+  border-radius: 0.3125rem;
+  background: color-mix(in oklab, rgba(255, 255, 255, 0.06) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(0, 0, 0, 0.03));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125em;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.vl-md-version {
+  display: inline-block;
+  border: 1px solid color-mix(in oklab, var(--pmd-accent, color-mix(in oklab, rgb(34, 211, 238) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(14, 116, 144))) 30%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--pmd-accent, color-mix(in oklab, rgb(34, 211, 238) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(14, 116, 144))) 8%, transparent);
+  color: color-mix(in oklab, rgb(165, 243, 252) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(21, 94, 117));
+  padding: 0 0.5em;
+  font-size: 0.75em;
+  font-weight: 500;
+  line-height: 1.6;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+}
+
+.vl-md-deprecated {
+  border-color: color-mix(in oklab, rgba(251, 191, 36, 0.35) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(217, 119, 6, 0.35));
+  background: color-mix(in oklab, rgba(251, 191, 36, 0.1) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(217, 119, 6, 0.08));
+  color: color-mix(in oklab, rgb(252, 211, 77) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(161, 98, 7));
+}
+
+.vl-md-ref {
+  text-decoration-style: dotted;
+  text-underline-offset: 0.2em;
+}

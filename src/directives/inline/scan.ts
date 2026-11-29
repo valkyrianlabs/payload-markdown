@@ -479,7 +479,7 @@ type AttributeEnd = 'crosses' | 'unclosed' | { child: number; index: number }
 function findAttributeEnd(parent: Parent, child: number, open: number, context: ScanContext): AttributeEnd {
   const { index, source } = context
   const line = lineOf(index, open)
-  const parentEnd = (parent as Nodes).position?.end.offset
+  const parentEnd = parent.position?.end.offset
   const lineEnd = index.lineStarts[line] + (index.lines[line]?.length ?? 0)
   const close = findAttributeBlockEnd(source, open, Math.min(lineEnd, typeof parentEnd === 'number' ? parentEnd : lineEnd))
 
@@ -499,7 +499,7 @@ function findAttributeEnd(parent: Parent, child: number, open: number, context: 
       continue
     }
 
-    const end = node.position?.end.offset
+    const end = (node as { position?: { end: { offset?: number } } }).position?.end.offset
     if (typeof end !== 'number' || end > close) return 'crosses'
   }
 

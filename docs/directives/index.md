@@ -35,6 +35,7 @@ Directives are Markdown primitives powered by the plugin directive registry. The
 - `:::2col`
 - `:::3col`
 - `:::cell`
+- Inline roles: `:kbd`, `:since`, `:deprecated`, `:ref`, `:fact`
 
 ## Basic Syntax
 
@@ -156,6 +157,10 @@ Accessible tabbed content with server-rendered panels.
 
 :::card[Reference Tables]{href="/directives/reference-tables"}
 Options, config keys, commands and other reference material with anchors, typed values and details.
+:::
+
+:::card[Inline Roles]{href="/directives/inline-roles"}
+Key caps, version badges, links to entries and source-bound values inside sentences and cells.
 :::
 
 :::card[Layout]{href="/directives/layout"}
