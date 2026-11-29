@@ -1,0 +1,3 @@
+# Golden render snapshots are generated test fixtures (PMD_GOLDEN_UPDATE=1). Keep them out of
+# GitHub's language statistics and collapse them in pull-request diffs.
+dev/golden/snapshots/** linguist-generated=true
