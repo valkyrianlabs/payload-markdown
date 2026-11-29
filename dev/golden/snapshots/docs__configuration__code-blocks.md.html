@@ -1,7 +1,7 @@
 <hr>
 <p>title: Code Blocks
 navTitle: Code Blocks
-description: Configure Shiki-powered fenced code rendering, languages, themes, line numbers, and full-bleed code.
+description: Configure Shiki-powered fenced code rendering, languages, themes, line numbers and full-bleed code, and use fence meta for titles, line marks and terminal sessions.
 order: 130
 status: published
 tags:</p>
@@ -19,6 +19,10 @@ tags:</p>
 <li data-toc-level="1"><a href="#options">Options</a></li>
 <li data-toc-level="1"><a href="#default-languages">Default Languages</a></li>
 <li data-toc-level="1"><a href="#language-fences">Language Fences</a></li>
+<li data-toc-level="1"><a href="#fence-meta">Fence Meta</a></li>
+<li data-toc-level="2"><a href="#terminal-sessions">Terminal Sessions</a></li>
+<li data-toc-level="2"><a href="#with-enhanced-rendering-off">With Enhanced Rendering Off</a></li>
+<li data-toc-level="2"><a href="#meta-diagnostics">Meta Diagnostics</a></li>
 <li data-toc-level="1"><a href="#enhanced-rendering">Enhanced Rendering</a></li>
 <li data-toc-level="1"><a href="#full-bleed-code">Full-Bleed Code</a></li>
 <li data-toc-level="1"><a href="#legacy-aliases">Legacy Aliases</a></li>
@@ -48,6 +52,66 @@ tags:</p>
 <p>Use standard fenced code blocks with a language identifier:</p>
 <pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>```ts</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>export function sum(a: number, b: number) {</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  return a + b</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>```</span></span></code></pre>
 <p>The language hint is passed to Shiki during Markdown compilation.</p>
+<h2 id="fence-meta" data-heading-anchor="fence-meta">Fence Meta</h2>
+<p>Words after the language on the opening fence line are the block's meta. They add a title, mark lines, and change how one block is shown:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>```yaml title="orbit.yaml" {3-4} ins={6}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>remote:</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  name: origin</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>  url: https://example.com/orbit.git</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>  mode: mirror</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>sync:</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span>  interval: 15m</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">8</span><span>```</span></span></code></pre>
+<div class="pmd-table overflow-x-auto"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title="…"</code></td>
+<td>A caption above the block. Single quotes and a bare word (<code>title=orbit.yaml</code>) work too. The title is text, never HTML</td>
+</tr>
+<tr>
+<td><code>{3-4}</code>, <code>{1,3-5}</code></td>
+<td>Highlighted lines: 1-based, ranges inclusive</td>
+</tr>
+<tr>
+<td><code>ins={6}</code>, <code>del={2-3}</code></td>
+<td>Inserted and removed lines, marked with <code>+</code> and <code>−</code> in the gutter as well as a tint</td>
+</tr>
+<tr>
+<td><code>wrap</code></td>
+<td>Long lines wrap under the line number instead of scrolling</td>
+</tr>
+<tr>
+<td><code>nolines</code></td>
+<td>No line numbers for this block</td>
+</tr>
+<tr>
+<td><code>terminal</code></td>
+<td>A terminal session: commands and their output (see below)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tokens are separated by whitespace; a quoted title or a <code>{…}</code> group may hold spaces. Groups of the same kind merge (<code>{1} {3}</code> is <code>{1,3}</code>), the last title wins, and lines past the end of the block are ignored.</p>
+<p>A fence needs a language to carry meta: the first word is always the language. Use <code>text</code> for a block that should not be highlighted:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>```text title="Output" nolines</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>Synced 3 remotes.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>```</span></span></code></pre>
+<p>A titled block renders as a figure, so the caption stays attached to the code:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">figure</span><span style="color:#B392F0"> data-code-figure</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"md-code-figure"</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">  &#x3C;</span><span style="color:#85E89D">figcaption</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"md-code-title"</span><span style="color:#E1E4E8">>orbit.yaml&#x3C;/</span><span style="color:#85E89D">figcaption</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">  &#x3C;</span><span style="color:#85E89D">pre</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"shiki …"</span><span style="color:#E1E4E8">>…&#x3C;/</span><span style="color:#85E89D">pre</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">figure</span><span style="color:#E1E4E8">></span></span></code></pre>
+<p>Untitled blocks keep rendering as a bare <code>&#x3C;pre></code>. Line marks are classes on the line spans (<code>md-line-highlight</code>, <code>md-line-ins</code>, <code>md-line-del</code>) and <code>wrap</code> adds <code>md-code-wrap</code> to the <code>&#x3C;pre></code>. The tints are translucent, so they read on light and dark code themes; override them with <code>--pmd-code-highlight</code>, <code>--pmd-code-ins</code> and <code>--pmd-code-del</code>, and the caption with <code>--pmd-code-title-bg</code> and <code>--pmd-code-title-color</code>.</p>
+<h3 id="terminal-sessions" data-heading-anchor="terminal-sessions">Terminal Sessions</h3>
+<p><code>terminal</code> separates what a reader types from what the program prints:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>```bash terminal</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>$ orbit remote add origin https://example.com/orbit.git \</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>    --mode mirror</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>Added remote "origin".</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>$ orbit sync</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>Synced 1 remote.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span>```</span></span></code></pre>
+<ul>
+<li>A line starting with <code>$ </code> is a command. The prompt is its own span, which cannot be selected.</li>
+<li>A command line ending in <code>\</code> continues on the next line.</li>
+<li>Every other line is output: plain text, never highlighted as shell.</li>
+</ul>
+<p>The copy button copies only the commands, without prompts, one per line (continuation lines kept), so the copied text runs as is. A terminal block with no command lines copies everything. The <code>&#x3C;pre></code> carries <code>data-terminal</code>.</p>
+<h3 id="with-enhanced-rendering-off" data-heading-anchor="with-enhanced-rendering-off">With Enhanced Rendering Off</h3>
+<p>With <code>code.enhanced: false</code> the title, line marks, <code>wrap</code> and the terminal structure are still rendered and styled; <code>nolines</code> has nothing to remove, since that mode shows no line numbers.</p>
+<h3 id="meta-diagnostics" data-heading-anchor="meta-diagnostics">Meta Diagnostics</h3>
+<ul>
+<li>An unknown token is ignored and reported once as <code>unknown-code-meta</code>. It is information only and never fails a strict check, so meta written for other tools (<code>copy</code>, <code>filename=…</code>) does no harm.</li>
+<li>A malformed range (<code>{a-b}</code>, <code>{5-2}</code>, <code>{0}</code>) is ignored and reported as <code>invalid-code-meta</code>.</li>
+</ul>
+<p>The editor linter and the skills' checker report the same two diagnostics.</p>
 <h2 id="enhanced-rendering" data-heading-anchor="enhanced-rendering">Enhanced Rendering</h2>
 <p>Enhanced rendering provides:</p>
 <ul>
@@ -55,7 +119,7 @@ tags:</p>
 <li>normalized spacing and layout</li>
 <li>optional line numbers</li>
 <li>empty-line normalization</li>
-<li>copy button behavior from the renderer client helper</li>
+<li>copy button behavior from the renderer client helper (commands only for <code>terminal</code> blocks)</li>
 <li>server-rendered HTML output</li>
 </ul>
 <p>Disable it when you want output closer to raw Shiki:</p>

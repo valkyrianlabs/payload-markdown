@@ -93,6 +93,34 @@
       "marker": ":::endsection"
     }
   ],
+  "codeFences": {
+    "diagnostics": [
+      "unknown-code-meta",
+      "invalid-code-meta"
+    ],
+    "flags": [
+      "nolines",
+      "terminal",
+      "wrap"
+    ],
+    "meta": [
+      "The info string after a fence's language is its meta: whitespace-separated tokens (a quoted value or a {…} group may hold spaces). A fence needs a language to carry meta; use text for a plain block. A usage fence takes no meta.",
+      "title=\"…\" (double or single quotes, or a bare word): a caption above the block. The block renders as <figure data-code-figure class=\"md-code-figure\"><figcaption class=\"md-code-title\">Title</figcaption><pre>…</pre></figure>; the title is text, never HTML. The last title wins; an empty one is no title.",
+      "{3-4}, {1,3-5}: highlighted lines; ins={6}, del={2-3}: inserted and removed lines. Lines are 1-based, ranges inclusive, repeated groups merge; lines past the end of the block are ignored. Marks are classes on the line spans (md-line-highlight, md-line-ins, md-line-del).",
+      "wrap: long lines wrap instead of scrolling (md-code-wrap on the pre). nolines: no line numbers for this block. terminal: a terminal session (see terminal).",
+      "Unknown tokens are ignored and reported as unknown-code-meta (info; never fails a strict check); an unknown key=value is reported by its key. A malformed range group ({a-b}, reversed, zero, empty, or past line 10000) is ignored as a whole and reported as invalid-code-meta. Each distinct message is reported once per document, at its first fence.",
+      "A block without meta (or with an empty one) renders exactly as before. With enhanced code blocks off, the title, line marks, wrap and terminal structure are still emitted; nolines is moot (there are no numbers)."
+    ],
+    "rangeKeys": [
+      "del",
+      "ins"
+    ],
+    "terminal": [
+      "A line starting with \"$ \" is a command; a command line ending in \"\\\" continues on the next line (which may continue again); every other line is output.",
+      "The pre carries data-terminal. Commands are highlighted in the fence language without their prompt, which is its own unselectable span (md-terminal-prompt); output lines are plain text (md-terminal-output). Line spans carry md-terminal-command, md-terminal-continuation or md-terminal-output.",
+      "The copy button copies only the commands, without prompts, one per line, continuation lines kept; a terminal block with no command lines copies everything."
+    ]
+  },
   "constraints": [
     "Directive markers are recognised only at the start of a line of a top-level paragraph. Markers inside lists, blockquotes, tables or footnotes render as text and are reported.",
     "Exception: a source line that starts at column 0 with a valid container marker (:::, :::name…, :::endcol, :::end, :::endsection, or a preset) and that Markdown would read as a body row of a top-level table, or as a lazy continuation line of a paragraph in a top-level list or blockquote, ends that table, list or blockquote and is a directive line; the rest of the document is read as if a blank line preceded it. A marker inside a cell (| ::: |), indented under a list item, after > in a blockquote, or in code is unchanged.",
@@ -1059,6 +1087,47 @@
       "kind": "container",
       "open": ":::entry",
       "openAttributes": true,
+      "supportsAttributes": true
+    },
+    {
+      "name": "usage",
+      "attributes": [],
+      "closeMarkers": [],
+      "description": "CLI synopsis that wraps at group boundaries with a hanging indent; options link to their reference-table rows. A ```usage fence is the multi-line form.",
+      "kind": "leaf",
+      "open": "::usage",
+      "supportsAttributes": false
+    },
+    {
+      "name": "exchange",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "palette",
+          "type": "string",
+          "format": "palette"
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "themeGroup": "exchange"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        }
+      ],
+      "closeLabel": "endexchange",
+      "closeMarkers": [
+        ":::"
+      ],
+      "description": "Request and response(s): the first code block is the request, the others its responses; side by side when wide, stacked when narrow, with status and method badges read from the block titles.",
+      "kind": "container",
+      "labelAttribute": "title",
+      "open": ":::exchange",
       "supportsAttributes": true
     }
   ],
@@ -2594,6 +2663,33 @@
       "An :::entry outside a docs-table is a reference block of its own; one with child entries is entry-outside-table-with-children (they render as separate blocks)."
     ]
   },
+  "exchange": {
+    "badges": [
+      "A block title (fence title=\"…\") starting with a three-digit HTTP status gets a status badge classed by range: vl-md-exchange-status--1xx … --5xx.",
+      "A title starting with an HTTP method gets a method badge (vl-md-exchange-method--post, …). A request block whose title starts with neither gets the method of its first line when that line reads METHOD /path (or a URL, or *).",
+      "Badges wrap the start of the caption, so its text is unchanged; a method read from the first line is put in front of the title. Untitled blocks get no badge."
+    ],
+    "diagnostics": [
+      "exchange-needs-pair"
+    ],
+    "methods": [
+      "GET",
+      "HEAD",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE",
+      "OPTIONS",
+      "TRACE",
+      "CONNECT"
+    ],
+    "panes": [
+      ":::exchange[Title]{#id theme palette} pairs the code blocks directly inside it: the first is the request pane, the others its response panes. A usage fence is not a pane. Other Markdown renders above the panes, in source order.",
+      "The [Title] (or title attribute) is a label, not a heading: it never enters the TOC or the heading ids.",
+      "Output: <div data-directive=\"exchange\" class=\"vl-md-exchange\" data-panes=\"N\">, then div.vl-md-exchange-title, div.vl-md-exchange-body, div.vl-md-exchange-panes holding div.vl-md-exchange-pane--request and div.vl-md-exchange-responses of div.vl-md-exchange-pane--response. Side by side when the container is wide, stacked when it is narrow; without CSS: the title, then the blocks in order.",
+      "Fewer than two code blocks directly inside is exchange-needs-pair; it still renders what it has."
+    ]
+  },
   "headings": {
     "slug": [
       "Lowercase; remove quotes; replace every run of characters other than a-z and 0-9 with \"-\"; trim \"-\"; an empty result becomes \"section\".",
@@ -2728,6 +2824,15 @@
       ],
       "fallback": "default"
     },
+    "exchange": {
+      "builtIn": [
+        "default",
+        "muted",
+        "glass",
+        "plain"
+      ],
+      "fallback": "default"
+    },
     "section": {
       "builtIn": [
         "default",
@@ -2771,5 +2876,28 @@
       ],
       "fallback": "default"
     }
+  },
+  "usage": {
+    "diagnostics": [
+      "usage-empty",
+      "usage-unbalanced"
+    ],
+    "fence": "usage",
+    "grammar": [
+      "::usage[synopsis] is a leaf (no attributes). The label is read as written: <name> is a placeholder, not HTML; backslash escapes make a character literal. Nested [ ] balance inside the label.",
+      "A fence with language usage is the multi-line form: newlines inside one synopsis are whitespace, a blank line separates synopses. It renders exactly like the leaf, anywhere a fence may stand.",
+      "Tokens: the command path (the leading bare words); options --flag and -f (--flag=value splits at =); an option value (the word, <placeholder> or a|b|c chain right after an option, after one space or its =); positionals <name> elsewhere; other bare words are literal arguments; optional groups [ … ] (nestable); a standalone | between alternatives; repetition ... (attached, <file>..., or alone). - and -- are arguments.",
+      "Whitespace runs collapse to one space. A [, ] or < that does not balance makes the synopsis unbalanced: usage-unbalanced, and it renders as plain code. No synopsis at all is usage-empty (an empty block renders)."
+    ],
+    "links": [
+      "Each option links to the row of the nearest docs-table that documents it: among rows whose name, a comma- or space-separated token of the name (text after = dropped), or a token of the aliases field equals the flag, the table nearest to the usage block by source line (a table spans from its marker to its last row; one holding the block is at distance 0; ties go to the table that follows); its first such row. Standalone entries are not tables.",
+      "A link is <a class=\"vl-md-usage-link\" href=\"#row-id\" title=\"summary as plain text\">. An option with no matching row stays plain text and reports nothing."
+    ],
+    "output": [
+      "<div data-directive=\"usage\" class=\"vl-md-usage\"> holding one <code> per synopsis; the code's text content is exactly the normalised synopsis.",
+      "Spans per token: vl-md-usage-command, vl-md-usage-arg, vl-md-usage-option, vl-md-usage-value, vl-md-usage-group (brackets included), vl-md-usage-sep, vl-md-usage-repeat. Lines wrap between items with a hanging indent; a group only breaks inside when it is wider than the line.",
+      "The render result's text has the synopses, one per line.",
+      "Synopses are never generated from commands entries."
+    ]
   }
 }

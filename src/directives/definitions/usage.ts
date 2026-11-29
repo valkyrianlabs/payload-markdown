@@ -4,12 +4,15 @@ import type { LeafDirective } from 'mdast-util-directive'
 import type { Position } from 'unist'
 
 import type { DocEntry, DocEntryTable } from '../../core/renderData.js'
+import type { DocsTableModel } from '../docs/model.js'
+import type { DirectiveLintReport, DirectiveMessageSink, DirectiveRenderStore } from '../types.js'
 import type { UsagePiece, UsageReport, UsageSynopsis } from '../usageSynopsis.js'
 
 import { getUnknownAttributeWarnings } from '../attributeDiagnostics.js'
 import { parseDirectiveAttributesDetailed, readDirectiveLabel } from '../attributes.js'
+import { DOCS_TABLE_STORE_KEY } from '../docs/mdast.js'
 import { attributeToComparable } from '../docs/text.js'
-import { defineDirective, type DirectiveLintReport, type DirectiveMessageSink } from '../types.js'
+import { defineDirective } from '../types.js'
 import { getUsageReports, parseUsageSynopsis, splitUsageFence } from '../usageSynopsis.js'
 
 export const USAGE_FENCE_LANG = 'usage'
@@ -145,13 +148,32 @@ function getEntryFlags(entry: DocEntry): string[] {
     .filter(Boolean)
 }
 
+/** Source extent of a reference table: its marker line and the lines of its rows. */
+export type UsageTableExtent = { rows: ReadonlySet<number>; start?: number }
+
+/** Extents of the page's docs-tables, from the models their mdast stage stored. */
+function readTableExtents(store: DirectiveRenderStore): UsageTableExtent[] {
+  const models = (store.get(DOCS_TABLE_STORE_KEY) as DocsTableModel[] | undefined) ?? []
+
+  return models.map((model) => ({
+    rows: new Set(model.entries.flatMap((entry) => (entry.place ? [entry.place.line] : []))),
+    ...(model.place ? { start: model.place.line } : {}),
+  }))
+}
+
 /**
  * The row an option links to: among the reference-table rows that answer to
- * `flag`, the one of the table nearest to `line` (by the source lines of its
- * rows; a table holding the line is at distance 0). Ties go to the table that
- * follows. Standalone entries are not tables and never match.
+ * `flag`, the one of the table nearest to `line`. A table spans from its
+ * marker to its last row (a table holding the line is at distance 0); ties go
+ * to the table that follows. Standalone entries are not tables and never
+ * match.
  */
-export function findUsageEntry(flag: string, entries: readonly DocEntry[], line: number | undefined): DocEntry | undefined {
+export function findUsageEntry(
+  flag: string,
+  entries: readonly DocEntry[],
+  line: number | undefined,
+  extents: readonly UsageTableExtent[] = [],
+): DocEntry | undefined {
   const tables = new Map<DocEntryTable, { first?: DocEntry; max: number; min: number }>()
 
   for (const entry of entries) {
@@ -160,7 +182,9 @@ export function findUsageEntry(flag: string, entries: readonly DocEntry[], line:
     const table = tables.get(entry.table) ?? { max: Number.NEGATIVE_INFINITY, min: Number.POSITIVE_INFINITY }
 
     if (typeof entry.line === 'number') {
-      table.min = Math.min(table.min, entry.line)
+      const extent = extents.find((candidate) => candidate.rows.has(entry.line!))
+
+      table.min = Math.min(table.min, extent?.start ?? entry.line, entry.line)
       table.max = Math.max(table.max, entry.line)
     }
 
@@ -227,14 +251,15 @@ export const usageDirective = defineDirective({
       },
     ],
   },
-  finalizeHast(node, _config, { entries }) {
+  finalizeHast(node, _config, { entries, store }) {
     if (entries.length === 0) return
 
     const line = node.position?.start.line
+    const extents = readTableExtents(store)
 
     for (const option of collectOptions(node)) {
       const flag = plainText(option)
-      const entry = findUsageEntry(flag, entries, line)
+      const entry = findUsageEntry(flag, entries, line, extents)
       if (!entry) continue
 
       const summary = entry.summary ? attributeToComparable(entry.summary) : ''

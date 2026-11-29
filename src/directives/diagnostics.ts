@@ -1,10 +1,10 @@
 import type { Root, RootContent } from 'mdast'
 
+import { visit } from 'unist-util-visit'
+
 import type { ScannedDirectiveLine, SourceIndex } from './lineScanner.js'
 import type { ResolvedDirectivePresets } from './presets.js'
 import type { DirectiveLintFrame, DirectiveLintResult, LintMarkdownDirectivesOptions } from './types.js'
-
-import { visit } from 'unist-util-visit'
 
 import { parseCodeMeta } from '../core/codeMeta.js'
 import { lintUsageFence, USAGE_FENCE_LANG } from './definitions/usage.js'

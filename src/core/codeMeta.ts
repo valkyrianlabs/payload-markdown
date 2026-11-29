@@ -104,7 +104,7 @@ function unquote(value: string): string {
 }
 
 function merge(target: number[], lines: readonly number[]): number[] {
-  return [...new Set([...target, ...lines])].sort((left, right) => left - right)
+  return [...new Set([...lines, ...target])].sort((left, right) => left - right)
 }
 
 /**

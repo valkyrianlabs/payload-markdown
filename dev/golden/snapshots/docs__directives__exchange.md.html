@@ -1,0 +1,105 @@
+<hr>
+<p>title: Exchange
+navTitle: Exchange
+description: Pair a request with its responses using :::exchange, side by side when there is room, with status and method badges read from the block titles.
+order: 267
+status: published
+tags:</p>
+<ul>
+<li>directives</li>
+<li>reference</li>
+<li>exchange</li>
+</ul>
+<hr>
+<h1 id="exchange" data-heading-anchor="exchange">Exchange</h1>
+<p><code>:::exchange</code> pairs the code blocks inside it: the first is a request, the others are its responses. They sit side by side when the container is wide and stack when it is narrow.</p>
+<nav data-vl-layout="toc" aria-label="On this page" data-directive="toc" data-theme="compact" data-title="On this page" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-compact my-4 rounded-lg border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-3 py-2 text-sm"><p>On this page</p><ol>
+<li data-toc-level="0"><a href="#exchange">Exchange</a></li>
+<li data-toc-level="1"><a href="#basic-use">Basic Use</a></li>
+<li data-toc-level="1"><a href="#panes">Panes</a></li>
+<li data-toc-level="1"><a href="#badges">Badges</a></li>
+<li data-toc-level="1"><a href="#attributes">Attributes</a></li>
+<li data-toc-level="1"><a href="#output">Output</a></li>
+<li data-toc-level="1"><a href="#diagnostics">Diagnostics</a></li>
+</ol></nav>
+<h2 id="basic-use" data-heading-anchor="basic-use">Basic Use</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span>:::exchange[Create a remote]</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span>```text title="Request"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span>POST /v1/remotes</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span>{ "name": "origin", "url": "https://example.com/orbit.git" }</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span>```</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span>```json title="201 Created"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span>{ "name": "origin", "mode": "mirror" }</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span>```</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">11</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">12</span><span>```json title="409 Conflict"</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">13</span><span>{ "error": "remote_exists" }</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">14</span><span>```</span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">15</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">16</span><span>:::</span></span></code></pre>
+<div data-vl-layout="exchange" data-directive="exchange" data-theme="default" data-panes="3" class="vl-md-exchange vl-md-exchange--theme-default my-6 rounded-xl border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface,var(--color-card,color-mix(in_oklab,#18191c_calc(var(--pmd-scheme-dark,1)*100%),#ffffff)))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.35)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.06))] p-4"><div class="vl-md-exchange-title not-prose" data-directive-title="exchange">Create a remote</div><div class="vl-md-exchange-panes"><div class="vl-md-exchange-pane vl-md-exchange-pane--request" data-exchange-pane="request"><figure class="md-code-figure" data-code-figure=""><figcaption class="md-code-title not-prose"><span class="vl-md-exchange-method vl-md-exchange-method--post">POST</span> Request</figcaption><pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>POST /v1/remotes</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>{ "name": "origin", "url": "https://example.com/orbit.git" }</span></span></code></pre></figure></div><div class="vl-md-exchange-responses"><div class="vl-md-exchange-pane vl-md-exchange-pane--response" data-exchange-pane="response"><figure class="md-code-figure" data-code-figure=""><figcaption class="md-code-title not-prose"><span class="vl-md-exchange-status vl-md-exchange-status--2xx">201</span> Created</figcaption><pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#E1E4E8">{ </span><span style="color:#79B8FF">"name"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"origin"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"mode"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"mirror"</span><span style="color:#E1E4E8"> }</span></span></code></pre></figure></div><div class="vl-md-exchange-pane vl-md-exchange-pane--response" data-exchange-pane="response"><figure class="md-code-figure" data-code-figure=""><figcaption class="md-code-title not-prose"><span class="vl-md-exchange-status vl-md-exchange-status--4xx">409</span> Conflict</figcaption><pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#E1E4E8">{ </span><span style="color:#79B8FF">"error"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"remote_exists"</span><span style="color:#E1E4E8"> }</span></span></code></pre></figure></div></div></div></div>
+<p>Titles come from <a href="/configuration/code-blocks#fence-meta">fence meta</a>. An <code>http</code> fence highlights request lines once <code>http</code> is in <code>code.langs</code>; <code>text</code> works without it.</p>
+<h2 id="panes" data-heading-anchor="panes">Panes</h2>
+<ul>
+<li>The first code block directly inside the exchange is the request pane; every later one is a response pane, stacked in the second column.</li>
+<li>Other Markdown inside (a sentence, a callout) renders above the panes, in source order.</li>
+<li>A <code>usage</code> fence is a synopsis, not a pane. Code blocks inside a list or a nested directive are not panes either.</li>
+<li>Without the stylesheet the exchange reads as its title, then the blocks in order.</li>
+</ul>
+<h2 id="badges" data-heading-anchor="badges">Badges</h2>
+<p>Badges are read from the block titles:</p>
+<div class="pmd-table overflow-x-auto"><table>
+<thead>
+<tr>
+<th>Title starts with</th>
+<th>Badge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A three-digit status (<code>201 Created</code>)</td>
+<td>A status badge coloured by range: <code>2xx</code>, <code>3xx</code>, <code>4xx</code>, <code>5xx</code></td>
+</tr>
+<tr>
+<td>An HTTP method (<code>DELETE /v1/remotes/origin</code>)</td>
+<td>A method badge</td>
+</tr>
+<tr>
+<td>Anything else, on the request block</td>
+<td>The method of the block's first line, when it reads <code>METHOD /path</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The badge wraps the start of the caption, so the caption's text does not change; a method read from the first line is put in front of the title (<code>POST Request</code>). Untitled blocks get no badge.</p>
+<h2 id="attributes" data-heading-anchor="attributes">Attributes</h2>
+<div class="pmd-table overflow-x-auto"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[Title]</code> or <code>title</code></td>
+<td>A label above the panes. It is not a heading: it never enters the table of contents or the heading ids</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>default</code>, <code>muted</code>, <code>glass</code> or <code>plain</code> (no frame); themes are configured under <code>themes.exchange</code></td>
+</tr>
+<tr>
+<td><code>palette</code></td>
+<td>A palette for the frame and the method badges</td>
+</tr>
+<tr>
+<td><code>#id</code></td>
+<td>An anchor for the whole exchange, slugged like generated ids</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="output" data-heading-anchor="output">Output</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-2 line"><span class="md-line-number">1</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">div</span><span style="color:#B392F0"> data-directive</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"exchange"</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"vl-md-exchange vl-md-exchange--theme-default"</span><span style="color:#B392F0"> data-panes</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"3"</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">  &#x3C;</span><span style="color:#85E89D">div</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"vl-md-exchange-title"</span><span style="color:#E1E4E8">>Create a remote&#x3C;/</span><span style="color:#85E89D">div</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">  &#x3C;</span><span style="color:#85E89D">div</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"vl-md-exchange-body"</span><span style="color:#E1E4E8">>…&#x3C;/</span><span style="color:#85E89D">div</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">  &#x3C;</span><span style="color:#85E89D">div</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"vl-md-exchange-panes"</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">5</span><span style="color:#E1E4E8">    &#x3C;</span><span style="color:#85E89D">div</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"vl-md-exchange-pane vl-md-exchange-pane--request"</span><span style="color:#B392F0"> data-exchange-pane</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"request"</span><span style="color:#E1E4E8">>…&#x3C;/</span><span style="color:#85E89D">div</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">6</span><span style="color:#E1E4E8">    &#x3C;</span><span style="color:#85E89D">div</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"vl-md-exchange-responses"</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">7</span><span style="color:#E1E4E8">      &#x3C;</span><span style="color:#85E89D">div</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"vl-md-exchange-pane vl-md-exchange-pane--response"</span><span style="color:#B392F0"> data-exchange-pane</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"response"</span><span style="color:#E1E4E8">>…&#x3C;/</span><span style="color:#85E89D">div</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">8</span><span style="color:#E1E4E8">    &#x3C;/</span><span style="color:#85E89D">div</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">9</span><span style="color:#E1E4E8">  &#x3C;/</span><span style="color:#85E89D">div</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-2 line"><span class="md-line-number">10</span><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">div</span><span style="color:#E1E4E8">></span></span></code></pre>
+<p>Badges are <code>span.vl-md-exchange-status--2xx</code> (…<code>--5xx</code>) and <code>span.vl-md-exchange-method--post</code> (and so on) inside the block's caption.</p>
+<h2 id="diagnostics" data-heading-anchor="diagnostics">Diagnostics</h2>
+<div class="pmd-table overflow-x-auto"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exchange-needs-pair</code></td>
+<td>Fewer than two code blocks directly inside; the exchange still renders what it has</td>
+</tr>
+</tbody>
+</table></div>

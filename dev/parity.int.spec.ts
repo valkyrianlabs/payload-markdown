@@ -4,6 +4,7 @@ import { compileMarkdown, renderMarkdownDocument } from '../src/core/renderMarkd
 import { lintMarkdownDirectives } from '../src/directives/diagnostics'
 import { DOCS_DIAGNOSTIC_CODES } from '../src/directives/docs/model'
 import { DOCS_TABLE_VECTOR_INPUTS } from '../src/directives/docs/vectorInputs'
+import { CODE_COMPANION_CODES, CODE_COMPANION_VECTORS } from './helpers/codeCompanionVectors'
 
 /**
  * Editor/renderer parity (CORE-9).
@@ -18,6 +19,12 @@ import { DOCS_TABLE_VECTOR_INPUTS } from '../src/directives/docs/vectorInputs'
  *
  * Message mapping: the renderer's "Auto-closing unclosed layout block: X" is
  * the editor's "Unclosed directive "X"." at the opening marker.
+ *
+ * Code fence meta (`unknown-code-meta`, `invalid-code-meta`) is a code
+ * diagnostic the editor does report: each distinct message once per
+ * document, at its first fence, as the renderer does. The renderer reports
+ * it from the highlighter, after the directive diagnostics, so only the set
+ * (not the order) is compared.
  */
 function isCodeDiagnostic(warning: string): boolean {
   return /^(?:Code block language|Unknown Shiki|Failed to load the configured Shiki)/.test(warning)
@@ -79,7 +86,33 @@ export const PARITY_VECTORS: Record<string, string> = {
   docsTableUnknownKindAndColumn: '::docs-table{kind="nope" columns="name,missing"}\n| A | B |\n| - | - |\n| a | b |',
   docsTableUnknownTheme: ':::docs-table{theme="loud"}\n\n:::entry[a]{theme="louder"}\nx\n:::\n\n:::',
   entryStandaloneWithChildren: ':::entry[parent]{fact="relative"}\nBody.\n\n:::entry[child]\nc\n:::\n\n:::',
+  // Code fences, usage synopses and exchanges (stable codes: CODE_COMPANION_CODES).
+  ...CODE_COMPANION_VECTORS,
 }
+
+
+describe('code fences, usage and exchange: editor and renderer agree on codes and lines', () => {
+  const pick = (diagnostics: Array<{ code?: string; line?: number; message: string; severity: string }>) =>
+    diagnostics
+      .filter((diagnostic) => diagnostic.code && (CODE_COMPANION_CODES as readonly string[]).includes(diagnostic.code))
+      .map((diagnostic) => `${diagnostic.line}:${diagnostic.code}:${diagnostic.severity}:${diagnostic.message}`)
+      .sort()
+  const vectors = Object.entries(CODE_COMPANION_VECTORS)
+
+  for (const [name, markdown] of vectors)
+    it(`agrees on ${name}`, async () => {
+      const rendered = await renderMarkdownDocument(markdown)
+
+      expect(pick(lintMarkdownDirectives(markdown))).toEqual(pick(rendered.diagnostics))
+      expect(pick(rendered.diagnostics).length, name).toBeGreaterThan(0)
+    })
+
+  it('reports every stable code somewhere in the vectors', () => {
+    const seen = new Set(vectors.flatMap(([, markdown]) => lintMarkdownDirectives(markdown).map((entry) => entry.code)))
+
+    for (const code of CODE_COMPANION_CODES) expect(seen, code).toContain(code)
+  })
+})
 
 /** Reference-table diagnostics (stable codes, Appendix A.5) must match in code and line. */
 function docsDiagnostics(diagnostics: Array<{ code?: string; line?: number; message: string }>) {

@@ -1,0 +1,23 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 164,
+        "kind": "widget",
+        "label": "endexchange",
+        "line": 11,
+        "to": 164
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [],
+      "links": [],
+      "text": "Create a remote\n\n{ \"name\": \"origin\" }\n\n{ \"name\": \"origin\", \"mode\": \"mirror\" }",
+      "warnings": []
+    }
+  },
+  "source": "MARKDOWN_GUIDE_EXAMPLES[9] Request and response"
+}

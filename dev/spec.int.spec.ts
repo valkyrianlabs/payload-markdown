@@ -6,11 +6,12 @@ import { describe, expect, it } from 'vitest'
 
 import type { DocsTableVectors } from '../src/directives/docs/vectors'
 
-import { compileMarkdown } from '../src/core/renderMarkdown'
+import { compileMarkdown, renderMarkdownDocument } from '../src/core/renderMarkdown'
 import { buildDocsTableVectors } from '../src/directives/docs/vectors'
 import { layoutDirectiveRegistry } from '../src/directives/registry'
 import { resolveShieldsBadge, SHIELDS_BADGE_TARGETS } from '../src/directives/shields'
 import { getDirectiveSpec } from '../src/directives/spec'
+import { CODE_COMPANION_CODES, CODE_COMPANION_VECTORS } from './helpers/codeCompanionVectors'
 
 const SKILL_SPEC_PATHS = [
   'skills/payload-markdown/claude/reference/directive-spec.json',
@@ -309,6 +310,59 @@ describe.skipIf(!python)('Python doc checker', () => {
           expect({ name: vector.name, findings: findings.map((finding) => finding.message) }).toEqual({ name: vector.name, findings: [] })
       }
     }
+  })
+
+  /**
+   * Code fence meta, usage synopses and exchanges (agent code, Phase 2): the
+   * checker reports the renderer's codes on the same lines with the same
+   * messages, and info findings (unknown-code-meta) never fail the check.
+   */
+  const COMPANION_CODES = new Set<string>(CODE_COMPANION_CODES)
+
+  it('agrees with the renderer on code fence, usage and exchange vectors', async () => {
+    const vectorDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pmd-companions-'))
+    const spec = path.join(vectorDir, 'spec.json')
+    const extra: Record<string, string> = {
+      cleanCompanions:
+        '::usage[orbit push [--force]]\n\n```usage\norbit pull\n```\n\n:::exchange\n\n```text title="GET /x"\na\n```\n\n```json title="200 OK"\n{}\n```\n\n:::\n\n```ts title="a.ts" {1} ins={2} del={3} wrap nolines\nx\n```',
+      nestedFenceMeta: '````md\n```ts bogus {x}\n```\n````',
+    }
+
+    fs.writeFileSync(spec, JSON.stringify(getDirectiveSpec()))
+
+    const vectors = [
+      ...Object.entries(CODE_COMPANION_VECTORS),
+      ...Object.entries(extra),
+    ]
+
+    for (const [name, markdown] of vectors) {
+      const file = path.join(vectorDir, `${name}.md`)
+      fs.writeFileSync(file, markdown)
+
+      const { diagnostics } = await renderMarkdownDocument(markdown)
+      const renderer = diagnostics
+        .filter((diagnostic) => diagnostic.code && COMPANION_CODES.has(diagnostic.code))
+        .map((diagnostic) => `${diagnostic.line}:${diagnostic.code}:${diagnostic.severity}:${diagnostic.message}`)
+        .sort()
+
+      for (const script of CHECKER_PATHS) {
+        const result = spawnSync('python3', [script, '--spec', spec, '--json', '--fragment', file], { encoding: 'utf8' })
+        const findings = JSON.parse(result.stdout || '[]') as Array<{ code: null | string; line: number; message: string; severity: string }>
+        const checker = findings
+          .filter((finding) => finding.code && COMPANION_CODES.has(finding.code))
+          .map((finding) => `${finding.line}:${finding.code}:${finding.severity}:${finding.message}`)
+          .sort()
+
+        expect({ name, script, stderr: result.stderr }).toEqual({ name, script, stderr: '' })
+        expect({ name, checker }).toEqual({ name, checker: renderer })
+        expect({ name, status: result.status }).toEqual({
+          name,
+          status: findings.some((finding) => finding.severity !== 'info') ? 1 : 0,
+        })
+      }
+    }
+
+    expect(vectors.length).toBeGreaterThan(8)
   })
 
   it('reports nothing for the repository docs and skill examples', () => {

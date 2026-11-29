@@ -37,9 +37,14 @@ export const USAGE_EMPTY_MESSAGE =
 export const USAGE_UNBALANCED_MESSAGE =
   'Usage synopsis has an unbalanced "[", "]" or "<"; it renders as plain code.'
 
-type Lexeme = { literal?: boolean; text: string; type: 'close' | 'ellipsis' | 'open' | 'pipe' | 'placeholder' | 'space' | 'word' }
+type Lexeme = { text: string; type: 'close' | 'ellipsis' | 'open' | 'pipe' | 'placeholder' | 'space' | 'word' }
 
-const ESCAPABLE = /[!-/:-@[-`{-~]/
+/** ASCII punctuation: what a CommonMark backslash escape can make literal. */
+const PUNCTUATION = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~'
+
+function isEscapable(char: string | undefined): boolean {
+  return Boolean(char) && PUNCTUATION.includes(char!)
+}
 
 /** Collapses whitespace runs to one space and trims; backslash escapes are kept for the lexer. */
 export function normalizeUsageSource(source: string): string {
@@ -59,10 +64,10 @@ function lex(source: string, escapes: boolean): Lexeme[] | undefined {
     if (!word) return
 
     // A trailing `...` is repetition, not part of the word.
-    const match = /^(.*?)(\.\.\.)$/.exec(word)
+    const match = /^(.*?)\.\.\.$/.exec(word)
 
-    if (match && match[1]) lexemes.push({ text: match[1], type: 'word' }, { text: '...', type: 'ellipsis' })
-    else lexemes.push({ text: word, type: word === '...' ? 'ellipsis' : 'word' })
+    if (match && match[1]) lexemes.push({ type: 'word', text: match[1] }, { type: 'ellipsis', text: '...' })
+    else lexemes.push({ type: word === '...' ? 'ellipsis' : 'word', text: word })
 
     word = ''
   }
@@ -70,7 +75,7 @@ function lex(source: string, escapes: boolean): Lexeme[] | undefined {
   for (let index = 0; index < source.length; ++index) {
     const char = source[index]
 
-    if (escapes && char === '\\' && ESCAPABLE.test(source[index + 1] ?? '')) {
+    if (escapes && char === '\\' && isEscapable(source[index + 1])) {
       word += source[index + 1]
       index += 1
       continue
@@ -78,13 +83,13 @@ function lex(source: string, escapes: boolean): Lexeme[] | undefined {
 
     if (char === ' ') {
       flushWord()
-      lexemes.push({ text: ' ', type: 'space' })
+      lexemes.push({ type: 'space', text: ' ' })
       continue
     }
 
     if (char === '[' || char === ']' || char === '|') {
       flushWord()
-      lexemes.push({ text: char, type: char === '[' ? 'open' : char === ']' ? 'close' : 'pipe' })
+      lexemes.push({ type: char === '[' ? 'open' : char === ']' ? 'close' : 'pipe', text: char })
       continue
     }
 
@@ -93,7 +98,7 @@ function lex(source: string, escapes: boolean): Lexeme[] | undefined {
       if (end < 0) return undefined
 
       flushWord()
-      lexemes.push({ text: source.slice(index, end + 1), type: 'placeholder' })
+      lexemes.push({ type: 'placeholder', text: source.slice(index, end + 1) })
       index = end
       continue
     }
@@ -109,14 +114,14 @@ function lex(source: string, escapes: boolean): Lexeme[] | undefined {
 type Group = { children: Array<Group | Lexeme>; type: 'group' }
 
 function nest(lexemes: Lexeme[]): Group | undefined {
-  const root: Group = { children: [], type: 'group' }
+  const root: Group = { type: 'group', children: [] }
   const stack: Group[] = [root]
 
   for (const lexeme of lexemes) {
     const top = stack[stack.length - 1]
 
     if (lexeme.type === 'open') {
-      const group: Group = { children: [], type: 'group' }
+      const group: Group = { type: 'group', children: [] }
       top.children.push(group)
       stack.push(group)
     } else if (lexeme.type === 'close') {
@@ -277,7 +282,16 @@ export function usagePiecesToText(pieces: readonly UsagePiece[]): string {
 
 /** Display text of a synopsis that does not parse: whitespace collapsed, escapes decoded. */
 function plainText(source: string, escapes: boolean): string {
-  return escapes ? source.replace(/\\([!-/:-@[-`{-~])/g, '$1') : source
+  if (!escapes) return source
+
+  let text = ''
+
+  for (let index = 0; index < source.length; ++index) {
+    if (source[index] === '\\' && isEscapable(source[index + 1])) index += 1
+    text += source[index]
+  }
+
+  return text
 }
 
 /**

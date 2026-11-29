@@ -116,6 +116,7 @@ Collection themes merge after plugin-level themes. If a collection theme has the
 - `details`
 - `docsTable` (`:::docs-table` wrappers)
 - `entry` (standalone `:::entry` blocks and the blocks of a `layout="list"` table)
+- `exchange` (`:::exchange` wrappers)
 - `section`
 - `steps`
 - `tab`

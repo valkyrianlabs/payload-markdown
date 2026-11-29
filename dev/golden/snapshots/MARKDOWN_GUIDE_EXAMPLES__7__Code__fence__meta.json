@@ -1,0 +1,15 @@
+{
+  "default": {
+    "closeLabels": [],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [],
+      "links": [],
+      "text": "remote:\n  url: https://example.com/orbit.git\n  mode: mirror\n\n$ orbit sync --remote origin\nSynced 1 remote.",
+      "warnings": []
+    }
+  },
+  "source": "MARKDOWN_GUIDE_EXAMPLES[7] Code fence meta"
+}

@@ -104,7 +104,7 @@ describe('derived sanitize schema', () => {
         'dataVlDocsTable',
       ],
       p: ['dataVlDocsSummary'],
-      pre: [...CODE_META_SANITIZE_ATTRIBUTES.pre!].sort(),
+      pre: [...CODE_META_SANITIZE_ATTRIBUTES.pre].sort(),
       table: ['dataVlDocsSource'],
       tr: ['dataVlDocsHead', 'dataVlDocsRow'],
     })

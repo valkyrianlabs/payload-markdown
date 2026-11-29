@@ -45,6 +45,8 @@ Install, configure, ship.
 - `:::cell`
 - `:::docs-table` (and `::docs-table` above a pipe table)
 - `:::entry`
+- `::usage` (and the ```` ```usage ```` fence)
+- `:::exchange`
 
 ## Colour Palettes
 
@@ -344,6 +346,47 @@ Files that exist only here are deleted on the next sync.
 - `:::entry` on its own is a single reference block (one endpoint, one function).
 - Source bindings are optional: `from="cli:push"` on the table, a `fact` column, or `fact="…"` on an entry name the source fact a row documents, for `pmdocs facts check`. Bind only what the source knows; unbound rows and blank cells are fine, and the values stay written in the Markdown. When the docs are right and the source is wrong, fix the source.
 - With collapsed rows, the page needs the package stylesheet and the client component (as for tabs); `details="open"` with the default `expand` is fully static.
+
+## Code Fences
+
+Fence meta follows the language: ```` ```yaml title="orbit.yaml" {3-4} ins={6} del={2} wrap nolines ````. `title` is a caption, `{…}` highlights lines, `ins`/`del` mark added and removed lines, `wrap` soft-wraps, `nolines` hides numbers. A fence needs a language to carry meta (`text` for plain blocks). Unknown tokens are `unknown-code-meta` (info), malformed ranges `invalid-code-meta`.
+
+Use `terminal` for shell sessions: `$ ` starts a command (a trailing `\` continues it), every other line is output. The copy button then copies only the commands.
+
+````md
+```bash terminal
+$ orbit sync --remote origin
+Synced 1 remote.
+```
+````
+
+## Usage Synopses
+
+Write a command synopsis with `::usage[…]` (or a ```` ```usage ```` fence for several lines; a blank line separates synopses) instead of aligning continuation lines by hand. Options link to the nearest `docs-table` row with the same name or alias.
+
+```md
+::usage[orbit remote add <name> <url> [--mode mirror|two-way|read-only] [--yes]]
+```
+
+`<name>` is a placeholder, `[…]` an optional group, `a|b` alternatives, `...` repetition. No attributes. Diagnostics: `usage-empty`, `usage-unbalanced`.
+
+## Request and Response
+
+`:::exchange[Title]` pairs code blocks: the first is the request, the others its responses (side by side when wide). Titles that start with a status (`201 Created`) or a method (`DELETE /v1/x`) get badges. Fewer than two code blocks is `exchange-needs-pair`.
+
+`````md
+:::exchange[Create a remote]
+
+```text title="POST /v1/remotes"
+{ "name": "origin" }
+```
+
+```json title="201 Created"
+{ "name": "origin", "mode": "mirror" }
+```
+
+:::
+`````
 
 ## Layout
 

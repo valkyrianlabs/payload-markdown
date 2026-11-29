@@ -1,9 +1,9 @@
+import type { Element } from 'hast'
+
 import { fromHtml } from 'hast-util-from-html'
 import { toString } from 'hast-util-to-string'
 import { visit } from 'unist-util-visit'
 import { describe, expect, it } from 'vitest'
-
-import type { Element } from 'hast'
 
 import { classifyTerminalLines, parseCodeMeta, parseCodeMetaRange, tokenizeCodeMeta } from '../src/core/codeMeta'
 import { renderMarkdownDocument } from '../src/core/renderMarkdown'
