@@ -427,7 +427,7 @@ HTML_TAG_RE = re.compile(
 AUTOLINK_RE = re.compile(r"<[A-Za-z][A-Za-z0-9+.-]{1,31}:[^\s<>]*>|<[\w.!#$%&'*+/=?^`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*>")
 BARE_URL_RE = re.compile(r"(?:https?://|www\.)[^\s<]*", re.IGNORECASE)
 LINK_DEFINITION_RE = re.compile(r"^ {0,3}\[(?!\^)((?:[^\]\\]|\\.)+)\]:")
-FOOTNOTE_DEFINITION_RE = re.compile(r"^ {0,3}\[\^[^\]]+\]:")
+FOOTNOTE_DEFINITION_RE = re.compile(r"^ {0,3}\[\^([^\]]+)\]:")
 HTML_BLOCK_STARTS = [
     (re.compile(r"^ {0,3}<(?:script|pre|style|textarea)(?:\s|>|$)", re.IGNORECASE), re.compile(r"</(?:script|pre|style|textarea)>", re.IGNORECASE)),
     (re.compile(r"^ {0,3}<!--"), re.compile(r"-->")),
@@ -450,6 +450,28 @@ HTML_BLOCK_7_RE = re.compile(
 
 def normalize_label(value: str) -> str:
     return re.sub(r"\s+", " ", value.strip()).lower()
+
+
+def image_end(segment: str, start: int) -> int:
+    """End of an image `![alt](destination)` starting at `start` (balanced alt brackets), or -1."""
+    depth = 0
+    index = start + 1
+    while index < len(segment):
+        char = segment[index]
+        if char == "\\":
+            index += 2
+            continue
+        if char == "[":
+            depth += 1
+        elif char == "]":
+            depth -= 1
+            if depth == 0:
+                break
+        index += 1
+    if depth != 0 or not segment.startswith("(", index + 1):
+        return -1
+    close = segment.find(")", index + 2)
+    return close + 1 if close > 0 else -1
 
 
 def inline_mask(segment: str) -> list[bool]:
@@ -480,6 +502,14 @@ def inline_mask(segment: str) -> list[bool]:
                 for position in range(index, match.end()):
                     mask[position] = True
                 index = match.end()
+                continue
+        if char == "!" and segment.startswith("![", index):
+            end = image_end(segment, index)
+            if end > 0:
+                # Image alt text is not prose (the renderer keeps it as an attribute).
+                for position in range(index, end):
+                    mask[position] = True
+                index = end
                 continue
         if char in "hHwW" and (index == 0 or segment[index - 1] in " \t*_~(\"'"):
             match = BARE_URL_RE.match(segment, index)
@@ -640,6 +670,8 @@ def check_inline_directives(lines: list[tuple[int, str, bool]], spec: Spec, repo
     if not any(":" in line and "[" in line for _, line, _ in lines):
         return
     definitions = {normalize_label(match.group(1)) for _, line, in_fence in lines if not in_fence for match in [LINK_DEFINITION_RE.match(line)] if match}
+    # `[^note]` naming a footnote definition is a footnote reference, not a label.
+    definitions |= {f"^{normalize_label(match.group(1))}" for _, line, in_fence in lines if not in_fence for match in [FOOTNOTE_DEFINITION_RE.match(line)] if match}
     html_end: re.Pattern | None = None
     html_until_blank = False
     in_table = False
