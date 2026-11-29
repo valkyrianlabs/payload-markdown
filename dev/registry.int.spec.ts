@@ -90,6 +90,8 @@ describe('derived sanitize schema', () => {
     expect(added).toEqual({
       div: ['dataVlDocsEntry', 'dataVlDocsField', 'dataVlDocsFields', 'dataVlDocsStandalone', 'dataVlDocsTable'],
       p: ['dataVlDocsSummary'],
+      // The inline-role marker (src/directives/inline; raw HTML loses it at the trust boundary).
+      span: ['dataVlInline'],
       table: ['dataVlDocsSource'],
       tr: ['dataVlDocsHead', 'dataVlDocsRow'],
     })

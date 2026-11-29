@@ -144,7 +144,7 @@ function copyVersionField(entry: DocEntry, record: InlineDirectiveRecord) {
 type PendingRef = { inLink: boolean; node: Element; record: InlineDirectiveRecord }
 
 /** State the two passes share (kept in the render store). */
-type InlineHastState = { refs: PendingRef[]; unwrap: WeakSet<Element> }
+type InlineHastState = { refs: PendingRef[]; touched: boolean; unwrap: WeakSet<Element> }
 
 const STATE_KEY = 'inline-hast'
 
@@ -174,7 +174,7 @@ function unwrapMarked(tree: Root, unwrap: WeakSet<Element>) {
  */
 export function applyInlineRoles(tree: Root, store: DirectiveRenderStore, entries: readonly DocEntry[]) {
   const records = getRecords(store)
-  const state: InlineHastState = { refs: [], unwrap: new WeakSet() }
+  const state: InlineHastState = { refs: [], touched: records.length > 0, unwrap: new WeakSet() }
 
   store.set(STATE_KEY, state)
   if (records.length === 0) return
@@ -252,7 +252,7 @@ export async function resolveInlineRefs(
   },
 ) {
   const state = store.get(STATE_KEY) as InlineHastState | undefined
-  if (!state) return
+  if (!state?.touched) return
 
   const hostResults = new Map<string, Promise<unknown>>()
 

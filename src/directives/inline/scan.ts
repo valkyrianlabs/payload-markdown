@@ -783,6 +783,9 @@ function scanParent(parent: Parent, context: ScanContext) {
  * place) and returns the records and diagnostics, in source order.
  */
 export function transformInlineDirectives(tree: Parent, source: string, options: InlineScanOptions = {}): InlineScanResult {
+  // Candidates are literal `:name[` in the source: without one there is nothing to map.
+  if (!mayContainInlineDirective(source)) return { records: [], reports: [] }
+
   const context: ScanContext = {
     index: createSourceIndex(source),
     maps: new Map(),
@@ -792,7 +795,7 @@ export function transformInlineDirectives(tree: Parent, source: string, options:
     source,
   }
 
-  if (mayContainInlineDirective(source)) scanParent(tree, context)
+  scanParent(tree, context)
 
   return { records: context.records, reports: context.reports }
 }

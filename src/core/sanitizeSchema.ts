@@ -66,8 +66,7 @@ const BASE_ATTRIBUTES: Readonly<Record<string, readonly string[]>> = {
   p: ['className', 'dataDirectiveEyebrow'],
   pre: ['className', 'tabindex'],
   section: ['dataCellTheme', 'dataStack', 'dataTabValue', 'dataVlCellHeadingDepth', 'role'],
-  // dataVlInline: the inline-role marker (rebuilt after sanitizing; raw HTML loses it at the trust boundary).
-  span: ['className', 'dataStepNumber', 'dataVlInline', 'style'],
+  span: ['className', 'dataStepNumber', 'style'],
   summary: ['className'],
 }
 
@@ -131,4 +130,18 @@ export function createSanitizeSchema(definitions: readonly LayoutDirectiveDefini
   }
 }
 
-export const sanitizeSchema: Schema = createSanitizeSchema(layoutDirectiveRegistry.all)
+/**
+ * Inline roles (`:kbd[…]` …) reach the sanitizer as `span[data-vl-inline]`
+ * and are rebuilt after it; raw HTML loses the marker at the trust boundary.
+ * They have their own registry, so their allowlist is added here.
+ */
+function withInlineRoles(schema: Schema): Schema {
+  const attributes = { ...(schema.attributes ?? {}) }
+
+  attributes.span = [...(attributes.span ?? []), 'dataVlInline']
+
+  // span is a base tag name already.
+  return { ...schema, attributes }
+}
+
+export const sanitizeSchema: Schema = withInlineRoles(createSanitizeSchema(layoutDirectiveRegistry.all))
