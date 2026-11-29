@@ -2,6 +2,6 @@
   "name": "payload-markdown",
   "package": "@valkyrianlabs/payload-markdown",
   "variant": "claude",
-  "version": "1.9.2",
+  "version": "1.9.3",
   "sha256": "37b3c7c2d0fe0bb397f75c547b3a9e8a1d65fef53eb5a8939b8a66b658a46742"
 }
