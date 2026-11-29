@@ -158,6 +158,11 @@ tags:</p>
 <td>info</td>
 <td>A <code>:ref</code> that matches several entries equally well</td>
 </tr>
+<tr>
+<td><code>ref-resolve-failed</code></td>
+<td>warning</td>
+<td>The host's <code>resolve.ref</code> threw or rejected; the label renders as plain text</td>
+</tr>
 </tbody>
 </table></div>
-<p>The editor linter reports the same codes. It matches references against the page's entries too; pass <code>externalRefs: true</code> to <code>lintMarkdownDirectives</code> when the host resolves references to other pages. The skills' checker reports what one line shows (labels, attributes, <code>:fact</code> syntax).</p>
+<p>The editor linter reports the same codes, except <code>ref-resolve-failed</code>, which happens at render time only. It matches references against the page's entries too; pass <code>externalRefs: true</code> to <code>lintMarkdownDirectives</code> when the host resolves references to other pages. The skills' checker reports what one line shows (labels, attributes, <code>:fact</code> syntax).</p>

@@ -108,7 +108,7 @@
       "title=\"…\" (double or single quotes, or a bare word): a caption above the block. The block renders as <figure data-code-figure class=\"md-code-figure\"><figcaption class=\"md-code-title\">Title</figcaption><pre>…</pre></figure>; the title is text, never HTML. The last title wins; an empty one is no title.",
       "{3-4}, {1,3-5}: highlighted lines; ins={6}, del={2-3}: inserted and removed lines. Lines are 1-based, ranges inclusive, repeated groups merge; lines past the end of the block are ignored. Marks are classes on the line spans (md-line-highlight, md-line-ins, md-line-del).",
       "wrap: long lines wrap instead of scrolling (md-code-wrap on the pre). nolines: no line numbers for this block. terminal: a terminal session (see terminal).",
-      "Unknown tokens are ignored and reported as unknown-code-meta (info; never fails a strict check); an unknown key=value is reported by its key. A malformed range group ({a-b}, reversed, zero, empty, or past line 10000) is ignored as a whole and reported as invalid-code-meta. Each distinct message is reported once per document, at its first fence.",
+      "Unknown tokens are ignored and reported as unknown-code-meta; an unknown key=value is reported by its key. A malformed range group ({a-b}, reversed, zero, empty, or past line 10000) or a title with an unterminated quote (title=\"a b) is ignored as a whole and reported as invalid-code-meta. Both are info: fence meta never fails a strict check. Each distinct message is reported once per document, at its first fence.",
       "A block without meta (or with an empty one) renders exactly as before. With enhanced code blocks off, the title, line marks, wrap and terminal structure are still emitted; nolines is moot (there are no numbers)."
     ],
     "rangeKeys": [
@@ -2821,7 +2821,8 @@
     "rules": [
       ":::index lists the reference entries of the page (docs-table rows and standalone :::entry blocks, in document order; synthetic tree parents are left out) as links to their row ids, the name as code and the summary as plain text. It is closed right after its marker; authored content inside renders after the list (index-has-content).",
       "kind=\"a, b\" keeps entries whose kind is one of the values; a table kind name stands for its row kind (commands = command). since=\"x\" keeps entries whose since field equals x. deprecated keeps entries whose deprecated field is set (not blank, not the kind's empty mark, not false). Filters combine.",
-      "sort=\"source\" (default) keeps document order; sort=\"name\" sorts by name. When the matches come from more than one table, they are grouped under each table's caption (standalone entries form one group without a caption), sorted within each group.",
+      "sort=\"source\" (default) keeps document order; sort=\"name\" sorts by name. When the matches come from more than one table, they are grouped under each table's caption (standalone entries form one group without a caption); groups always stay in the order they first appear in the document, and sort=\"name\" sorts the items within each group.",
+      "A summary is shown as plain text: inline Markdown and inline directives (:since[…], :kbd[…], :ref[…], …) are reduced to their text, as everywhere text is derived.",
       "No match renders a \"No entries.\" line and reports index-empty (info). Page scope only: entries of other pages are not listed."
     ],
     "sorts": [
@@ -2838,7 +2839,8 @@
         "invalid-binding",
         "blank-fact",
         "unresolved-ref",
-        "ambiguous-ref"
+        "ambiguous-ref",
+        "ref-resolve-failed"
       ],
       "info": [
         "blank-fact",
@@ -2884,7 +2886,8 @@
       "Any other target is compared with every entry of the page except synthetic tree parents. Normalisation (target and entries): \"<…>\" positionals removed, whitespace collapsed, then split into space-separated tokens; comparison is case-sensitive.",
       "An entry matches with score -1 when the target equals its explicit fact id; with score 0 when the normalised target equals its key; otherwise when the target's tokens equal the last tokens of the entry's sequence (the table caption's tokens, then the tokens of the path joined by spaces) and cover at least the entry's own name (the last path segment). The score is then the number of sequence tokens before the matched ones.",
       "The lowest score wins. Several entries with the lowest score are ambiguous-ref (info): the first in document order is used.",
-      "With no match on the page the host is asked (resolve.ref(target), sync or async); a result with a safe href is used (its title too). Otherwise unresolved-ref (warning), and the label renders as plain inline content.",
+      "With no match on the page the host is asked (resolve.ref(target), sync or async), once per target and render; a result with a safe href (relative, or an allowed protocol) is used, its title too. A resolver that throws or rejects is ref-resolve-failed (warning). Otherwise unresolved-ref (warning; the message says when the host's href was rejected as unsafe). In both cases the label renders as plain inline content.",
+      "Without a resolve.ref in the render config (the MCP markdownValidate and markdownWrite tools use the site's), every off-page reference is unresolved-ref. The editor linter never asks a host; it takes externalRefs: true to leave such references out.",
       "A resolved reference renders <a class=\"vl-md-ref\" href=\"#id\" title=\"…\">label</a>: an entry's title is its summary as plain text; a heading has no title. A label that is plain text and names the target itself (no to) is wrapped in <code>; any other label renders as written. Inside a link the reference renders its label without an anchor."
     ],
     "roles": [
@@ -2939,13 +2942,14 @@
   "related": {
     "diagnostics": [
       "related-no-links",
-      "related-item-no-link"
+      "related-item-no-link",
+      "related-resolve-failed"
     ],
     "rules": [
       "Each item of a list directly inside :::related is one card. The first link of the item's first paragraph is the card's title and target; the rest of the item (its first paragraph without the link, a leading \"—\", \"–\", \"-\" or \":\" dropped, and any further blocks) is the description. Reference-style links count as text.",
       "The [Title] (or title=\"…\") is a label, default \"Related\": it is not a heading and never enters the TOC or heading ids.",
       "An item without a link renders as a plain item (related-item-no-link). A block whose lists have no link at all renders its content as is (related-no-links). Other Markdown in the block renders in place.",
-      "The links stay ordinary Markdown links (they are in the render result's links). resolve.page(href) in the render config, given the URL as authored, supplies the title when the link text is empty or the URL itself, and the description when the item has none; without it, or when it returns nothing, the card shows what was authored."
+      "The links stay ordinary Markdown links (they are in the render result's links). resolve.page(href) in the render config, given the URL as authored, supplies the title when the link text is empty or the URL itself, and the description when the item has none; without it, or when it returns nothing, the card shows what was authored. A lookup that throws is related-resolve-failed (a warning at the item's line; render time only, so the editor linter and the checker never report it)."
     ]
   },
   "specVersion": 1,

@@ -81,7 +81,7 @@ tags:</p>
 </tr>
 <tr>
 <td><code>#id</code></td>
-<td>An anchor for the whole exchange, slugged like generated ids</td>
+<td>An anchor for the whole exchange, slugged like generated ids (<code>invalid-id</code> when the value had to change)</td>
 </tr>
 </tbody>
 </table></div>
@@ -100,6 +100,10 @@ tags:</p>
 <tr>
 <td><code>exchange-needs-pair</code></td>
 <td>Fewer than two code blocks directly inside; the exchange still renders what it has</td>
+</tr>
+<tr>
+<td><code>invalid-id</code></td>
+<td>An <code>#id</code> that is not lowercase letters, digits and <code>-</code> starting with a letter (it is slugged), or has no letters or digits (it is dropped)</td>
 </tr>
 </tbody>
 </table></div>

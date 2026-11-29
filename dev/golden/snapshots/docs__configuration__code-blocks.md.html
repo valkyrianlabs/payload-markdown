@@ -109,8 +109,9 @@ tags:</p>
 <h3 id="meta-diagnostics" data-heading-anchor="meta-diagnostics">Meta Diagnostics</h3>
 <ul>
 <li>An unknown token is ignored and reported once as <code>unknown-code-meta</code>. It is information only and never fails a strict check, so meta written for other tools (<code>copy</code>, <code>filename=…</code>) does no harm.</li>
-<li>A malformed range (<code>{a-b}</code>, <code>{5-2}</code>, <code>{0}</code>) is ignored and reported as <code>invalid-code-meta</code>.</li>
+<li>A malformed range (<code>{a-b}</code>, <code>{5-2}</code>, <code>{0}</code>) or an unterminated quoted title (<code>title="a b</code>) is ignored and reported as <code>invalid-code-meta</code>, also information only.</li>
 </ul>
+<p>Neither ever fails a strict check: content written before fence meta was read (<code>```jsx {props}</code>) keeps validating.</p>
 <p>The editor linter and the skills' checker report the same two diagnostics.</p>
 <h2 id="enhanced-rendering" data-heading-anchor="enhanced-rendering">Enhanced Rendering</h2>
 <p>Enhanced rendering provides:</p>
