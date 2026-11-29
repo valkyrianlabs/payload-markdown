@@ -4,6 +4,7 @@ import { compileMarkdown, renderMarkdownDocument } from '../src/core/renderMarkd
 import { lintMarkdownDirectives } from '../src/directives/diagnostics'
 import { DOCS_DIAGNOSTIC_CODES } from '../src/directives/docs/model'
 import { DOCS_TABLE_VECTOR_INPUTS } from '../src/directives/docs/vectorInputs'
+import { BLOCKS_PARITY_CODES, BLOCKS_PARITY_VECTORS } from './blocks-vectors'
 
 /**
  * Editor/renderer parity (CORE-9).
@@ -14,13 +15,21 @@ import { DOCS_TABLE_VECTOR_INPUTS } from '../src/directives/docs/vectorInputs'
  * does not have, are excluded from these vectors:
  * - icon file resolution ("Unknown icon ...", icon pack config validation)
  *   happens on the server filesystem;
- * - code fence language / Shiki configuration diagnostics.
+ * - code fence language / Shiki configuration diagnostics;
+ * - `index-empty` (info): whether an `:::index` matches anything depends on
+ *   every reference entry of the page, which the line-stream linter does not
+ *   build (the renderer reports it).
  *
  * Message mapping: the renderer's "Auto-closing unclosed layout block: X" is
  * the editor's "Unclosed directive "X"." at the opening marker.
  */
 function isCodeDiagnostic(warning: string): boolean {
   return /^(?:Code block language|Unknown Shiki|Failed to load the configured Shiki)/.test(warning)
+}
+
+/** Renderer diagnostics that need the whole page's entries (see the header). */
+function isPageDiagnostic(warning: string): boolean {
+  return warning.startsWith('Directive "index" matches no reference entries')
 }
 
 function toEditorMessage(rendererWarning: string): string {
@@ -79,7 +88,30 @@ export const PARITY_VECTORS: Record<string, string> = {
   docsTableUnknownKindAndColumn: '::docs-table{kind="nope" columns="name,missing"}\n| A | B |\n| - | - |\n| a | b |',
   docsTableUnknownTheme: ':::docs-table{theme="loud"}\n\n:::entry[a]{theme="louder"}\nx\n:::\n\n:::',
   entryStandaloneWithChildren: ':::entry[parent]{fact="relative"}\nBody.\n\n:::entry[child]\nc\n:::\n\n:::',
+  // tabs sync, related, index (dev/blocks-vectors.ts).
+  ...BLOCKS_PARITY_VECTORS,
 }
+
+describe('tabs sync, related and index: editor and renderer agree on codes and lines', () => {
+  const pick = (diagnostics: Array<{ code?: string; line?: number; message: string }>) =>
+    diagnostics
+      .filter((diagnostic) => diagnostic.code && (BLOCKS_PARITY_CODES as readonly string[]).includes(diagnostic.code))
+      .map((diagnostic) => `${diagnostic.line}:${diagnostic.code}:${diagnostic.message}`)
+      .sort()
+
+  for (const [name, markdown] of Object.entries(BLOCKS_PARITY_VECTORS))
+    it(`agrees on ${name}`, async () => {
+      const rendered = await renderMarkdownDocument(markdown)
+
+      expect(pick(lintMarkdownDirectives(markdown))).toEqual(pick(rendered.diagnostics))
+    })
+
+  it('reports every code somewhere in the vectors', () => {
+    const seen = new Set(Object.values(BLOCKS_PARITY_VECTORS).flatMap((markdown) => lintMarkdownDirectives(markdown).map((diagnostic) => diagnostic.code)))
+
+    for (const code of BLOCKS_PARITY_CODES) expect(seen, code).toContain(code)
+  })
+})
 
 /** Reference-table diagnostics (stable codes, Appendix A.5) must match in code and line. */
 function docsDiagnostics(diagnostics: Array<{ code?: string; line?: number; message: string }>) {
@@ -121,7 +153,7 @@ describe('CORE-9: editor diagnostics cover renderer warnings', () => {
       const rendered = await compileMarkdown(markdown)
       const editorMessages = lintMarkdownDirectives(markdown).map((diagnostic) => diagnostic.message)
 
-      for (const warning of rendered.warnings.filter((entry) => !isCodeDiagnostic(entry)))
+      for (const warning of rendered.warnings.filter((entry) => !isCodeDiagnostic(entry) && !isPageDiagnostic(entry)))
         expect(editorMessages).toContain(toEditorMessage(warning))
     })
   }

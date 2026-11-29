@@ -1109,3 +1109,166 @@ pre.shiki.md-code-enhanced code span.md-line .md-empty-line {
     }
   }
 }
+/* Related links (:::related): one compact card per list item. The whole card
+   is the link's target (a stretched ::after over the card); links in the
+   description stay clickable above it. Without the stylesheet it is a plain
+   list of links. Themes: default and muted cards, plain (no card surface). */
+.vl-md-related {
+  --pmd-related-border: var(--pmd-border, color-mix(in oklab, rgba(255, 255, 255, 0.08) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(0, 0, 0, 0.08)));
+  --pmd-related-surface: var(--pmd-surface, color-mix(in oklab, #18191c calc(var(--pmd-scheme-dark, 1) * 100%), #ffffff));
+  --pmd-related-hover: var(--pmd-accent, color-mix(in oklab, rgb(34, 211, 238) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(14, 116, 144)));
+  --pmd-related-muted: color-mix(in oklab, currentColor 70%, transparent);
+}
+
+.vl-md-related--theme-muted {
+  --pmd-related-surface: var(--pmd-surface-muted, color-mix(in oklab, rgba(24, 25, 28, 0.8) calc(var(--pmd-scheme-dark, 1) * 100%), #fafafa));
+}
+
+.vl-md-related-title {
+  margin: 0 0 0.5rem;
+  color: color-mix(in oklab, var(--tw-prose-body, currentColor) 80%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.vl-md-related-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vl-md-related-item {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--pmd-related-border);
+  border-radius: 0.75rem;
+  background: var(--pmd-related-surface);
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  transition: border-color 150ms ease;
+}
+.vl-md-related-item:has(> .vl-md-related-link:hover), .vl-md-related-item:has(> .vl-md-related-link:focus-visible) {
+  border-color: color-mix(in oklab, var(--pmd-related-hover) 55%, transparent);
+}
+.vl-md-related-item p {
+  margin: 0;
+}
+.vl-md-related-item code {
+  border-radius: 0.25rem;
+  background: color-mix(in oklab, rgba(255, 255, 255, 0.1) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(0, 0, 0, 0.05));
+  padding: 0.05rem 0.3rem;
+  font-size: 0.85em;
+}
+.vl-md-related-item ul,
+.vl-md-related-item ol {
+  margin: 0.25rem 0 0;
+  padding-inline-start: 1.25rem;
+}
+
+.vl-md-related-item--plain {
+  border-style: dashed;
+}
+
+.vl-md-related-link {
+  color: var(--tw-prose-headings, currentColor);
+  font-weight: 600;
+  text-decoration: none;
+}
+.vl-md-related-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.vl-md-related-link:hover {
+  color: var(--pmd-related-hover);
+}
+.vl-md-related-link:focus-visible {
+  outline: none;
+}
+
+.vl-md-related-item:has(> .vl-md-related-link:focus-visible) {
+  outline: 2px solid color-mix(in oklab, var(--pmd-related-hover) 70%, transparent);
+  outline-offset: 2px;
+}
+
+.vl-md-related-description {
+  margin-top: 0.25rem;
+  color: var(--pmd-related-muted);
+}
+.vl-md-related-description a {
+  position: relative;
+  z-index: 1;
+  color: var(--pmd-related-hover);
+}
+
+.vl-md-related--theme-plain .vl-md-related-list {
+  display: block;
+}
+.vl-md-related--theme-plain .vl-md-related-item {
+  border: 0;
+  background: none;
+  padding: 0.375rem 0;
+}
+
+/* Generated index (:::index): name links with their summaries, grouped under
+   table captions when the matches come from several tables. */
+.vl-md-index {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.vl-md-index-title,
+.vl-md-index-group-title {
+  margin: 0 0 0.5rem;
+  color: color-mix(in oklab, var(--tw-prose-body, currentColor) 80%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.vl-md-index-group + .vl-md-index-group {
+  margin-top: 1rem;
+}
+
+.vl-md-index-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vl-md-index-item {
+  margin: 0;
+  padding: 0.125rem 0;
+  color: color-mix(in oklab, var(--tw-prose-body, currentColor) 72%, transparent);
+}
+
+.vl-md-index-link {
+  color: var(--pmd-accent, color-mix(in oklab, rgb(34, 211, 238) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(14, 116, 144)));
+  text-decoration: none;
+}
+.vl-md-index-link:hover {
+  color: var(--pmd-accent-hover, color-mix(in oklab, rgb(103, 232, 249) calc(var(--pmd-scheme-dark, 1) * 100%), rgb(21, 94, 117)));
+  text-decoration: underline;
+}
+.vl-md-index-link code {
+  border-radius: 0.25rem;
+  background: color-mix(in oklab, rgba(255, 255, 255, 0.1) calc(var(--pmd-scheme-dark, 1) * 100%), rgba(0, 0, 0, 0.05));
+  padding: 0.05rem 0.3rem;
+  color: inherit;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.vl-md-index-empty {
+  margin: 0;
+  color: color-mix(in oklab, var(--tw-prose-body, currentColor) 62%, transparent);
+  font-style: italic;
+}

@@ -28,6 +28,8 @@ import { stepsDirective } from './definitions/steps.js'
 import { tabDirective } from './definitions/tab.js'
 import { tabsDirective } from './definitions/tabs.js'
 import { tocDirective } from './definitions/toc.js'
+import { relatedDirective } from './definitions/related.js'
+import { indexDirective } from './definitions/pageIndex.js'
 
 /**
  * Every directive, in registry order (the order of the spec, the editor
@@ -53,6 +55,8 @@ export const directiveDefinitions = [
   tabDirective,
   docsTableDirective,
   entryDirective,
+  relatedDirective,
+  indexDirective,
 ] as const satisfies readonly LayoutDirectiveDefinition[]
 
 const definitionsByName = new Map<string, LayoutDirectiveDefinition>(
