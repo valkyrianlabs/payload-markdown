@@ -173,7 +173,9 @@ With `code.enhanced: false` the title, line marks, `wrap` and the terminal struc
 ### Meta Diagnostics
 
 - An unknown token is ignored and reported once as `unknown-code-meta`. It is information only and never fails a strict check, so meta written for other tools (`copy`, `filename=…`) does no harm.
-- A malformed range (`{a-b}`, `{5-2}`, `{0}`) is ignored and reported as `invalid-code-meta`.
+- A malformed range (`{a-b}`, `{5-2}`, `{0}`) or an unterminated quoted title (`title="a b`) is ignored and reported as `invalid-code-meta`, also information only.
+
+Neither ever fails a strict check: content written before fence meta was read (```` ```jsx {props} ````) keeps validating.
 
 The editor linter and the skills' checker report the same two diagnostics.
 

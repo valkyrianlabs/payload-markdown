@@ -149,6 +149,21 @@ describe(':::exchange', () => {
     expect(needsPair(lintMarkdownDirectives(markdown))).toEqual([1])
   })
 
+  it('reports an #id that had to change or has no letters as invalid-id, in the renderer and the linter', async () => {
+    const markdown = ':::exchange{#Create_Remote}\n\n```text\na\n```\n\n```text\nb\n```\n\n:::\n\n:::exchange{#---}\n\n```text\na\n```\n\n```text\nb\n```\n\n:::'
+    const rendered = await renderMarkdownDocument(markdown)
+    const pick = (list: Array<{ code?: string; line?: number; message: string }>) =>
+      list.filter((entry) => entry.code === 'invalid-id').map(({ line, message }) => `${line}:${message}`)
+    const roots = find(rendered.html, (node) => node.properties.dataDirective === 'exchange')
+
+    expect(pick(rendered.diagnostics)).toEqual([
+      '1:The id "Create_Remote" on "exchange" is used as "create-remote": ids are lowercase letters, digits and "-", starting with a letter.',
+      '13:The id "---" on "exchange" has no letters or digits; a generated id is used.',
+    ])
+    expect(pick(lintMarkdownDirectives(markdown))).toEqual(pick(rendered.diagnostics))
+    expect(roots.map((node) => node.properties.id)).toEqual(['create-remote', undefined])
+  })
+
   it('reports an unknown theme', async () => {
     const { warnings } = await renderMarkdownDocument(':::exchange{theme="loud"}\n\n```text\na\n```\n\n```text\nb\n```\n\n:::')
 

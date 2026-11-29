@@ -405,7 +405,7 @@ Press :kbd[Ctrl+C] to stop a sync. Pushing a single file works :since[2.4]
 
 ## Code Fences
 
-Fence meta follows the language: ```` ```yaml title="orbit.yaml" {3-4} ins={6} del={2} wrap nolines ````. `title` is a caption, `{…}` highlights lines, `ins`/`del` mark added and removed lines, `wrap` soft-wraps, `nolines` hides numbers. A fence needs a language to carry meta (`text` for plain blocks). Unknown tokens are `unknown-code-meta` (info), malformed ranges `invalid-code-meta`.
+Fence meta follows the language: ```` ```yaml title="orbit.yaml" {3-4} ins={6} del={2} wrap nolines ````. `title` is a caption, `{…}` highlights lines, `ins`/`del` mark added and removed lines, `wrap` soft-wraps, `nolines` hides numbers. A fence needs a language to carry meta (`text` for plain blocks). Unknown tokens are `unknown-code-meta`, malformed ranges and unterminated quotes `invalid-code-meta`; both are info and never fail a check.
 
 Use `terminal` for shell sessions: `$ ` starts a command (a trailing `\` continues it), every other line is output. The copy button then copies only the commands.
 

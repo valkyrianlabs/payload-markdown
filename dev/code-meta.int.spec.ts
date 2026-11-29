@@ -66,6 +66,21 @@ describe('fence meta parser', () => {
     })
   })
 
+  it('ignores an unterminated quoted title and reports it as info', () => {
+    expect(parseCodeMeta('title="a b {2}')).toEqual({
+      meta: expect.not.objectContaining({ title: expect.anything() }),
+      reports: [
+        {
+          code: 'invalid-code-meta',
+          message: 'Unterminated quoted value in code fence meta "title="a b {2}"; it is ignored. Close the quote: title="…".',
+          severity: 'info',
+        },
+      ],
+    })
+    expect(parseCodeMeta("title='x").meta.title).toBeUndefined()
+    expect(parseCodeMeta('title="').reports[0]).toMatchObject({ code: 'invalid-code-meta', severity: 'info' })
+  })
+
   it('reports unknown tokens once each, as info, by key for key=value', () => {
     expect(parseCodeMeta('copy copy filename="a.ts" filename="b.ts"').reports).toEqual([
       { code: 'unknown-code-meta', message: expect.stringContaining('"copy"'), severity: 'info' },
@@ -169,10 +184,42 @@ describe('fence meta rendering', () => {
 
     expect(shape(rendered.diagnostics)).toEqual([
       { code: 'unknown-code-meta', line: 1, message: expect.stringContaining('"bogus"'), severity: 'info' },
-      { code: 'invalid-code-meta', line: 1, message: expect.stringContaining('"{x}"'), severity: 'warning' },
-      { code: 'invalid-code-meta', line: 9, message: expect.stringContaining('"{1-0}"'), severity: 'warning' },
+      { code: 'invalid-code-meta', line: 1, message: expect.stringContaining('"{x}"'), severity: 'info' },
+      { code: 'invalid-code-meta', line: 9, message: expect.stringContaining('"{1-0}"'), severity: 'info' },
     ])
     expect(shape(editor)).toEqual(shape(rendered.diagnostics))
+  })
+
+  it('keeps fence meta problems informational, so content from before meta was read stays clean', async () => {
+    const { diagnostics, html } = await renderMarkdownDocument(fence('jsx {props}', '<A {...props} />'))
+
+    expect(diagnostics.map(({ code, severity }) => ({ code, severity }))).toEqual([{ code: 'invalid-code-meta', severity: 'info' }])
+    expect(lintMarkdownDirectives(fence('jsx {props}', 'x')).map(({ severity }) => severity)).toEqual(['info'])
+    expect(html).not.toContain('md-line-highlight')
+  })
+
+  it('reads CRLF sources line by line: terminal output, continuations and line marks', async () => {
+    const crlf = (text: string) => text.replace(/\n/g, '\r\n')
+    const terminal = await renderMarkdownDocument(crlf(fence('bash terminal', '$ orbit push \\\n  --force\nPushed.\nDone.\n$ orbit status')))
+    const terminalLines = lines(terminal.html)
+
+    expect(terminalLines.map((line) => classes(line).find((name) => name.startsWith('md-terminal-')))).toEqual([
+      'md-terminal-command',
+      'md-terminal-continuation',
+      'md-terminal-output',
+      'md-terminal-output',
+      'md-terminal-command',
+    ])
+    expect(terminal.html).not.toContain('\r')
+    expect(terminal.html).not.toContain('md-empty-line')
+    expect(toString(terminalLines[2]).replace(/^\d+/, '')).toBe('Pushed.')
+
+    const marked = await renderMarkdownDocument(crlf(fence('ts {2} ins={3}', 'a\nb\nc')))
+    const [first, second, third] = lines(marked.html)
+
+    expect(classes(first)).not.toContain('md-line-highlight')
+    expect(classes(second)).toContain('md-line-highlight')
+    expect(classes(third)).toContain('md-line-ins')
   })
 
   it('reads meta of fences inside directives and lists', async () => {

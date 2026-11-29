@@ -323,6 +323,9 @@ describe.skipIf(!python)('Python doc checker', () => {
    * messages, and info findings (unknown-code-meta) never fail the check.
    */
   const COMPANION_CODES = new Set<string>(CODE_COMPANION_CODES)
+  // invalid-id keeps the checker's own wording (shared with docs-table and entry): line and code only.
+  const companionKey = ({ code, line, message, severity }: { code?: null | string; line?: number; message: string; severity: string }) =>
+    code === 'invalid-id' ? `${line}:${code}:${severity}` : `${line}:${code}:${severity}:${message}`
 
   it('agrees with the renderer on code fence, usage and exchange vectors', async () => {
     const vectorDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pmd-companions-'))
@@ -347,7 +350,7 @@ describe.skipIf(!python)('Python doc checker', () => {
       const { diagnostics } = await renderMarkdownDocument(markdown)
       const renderer = diagnostics
         .filter((diagnostic) => diagnostic.code && COMPANION_CODES.has(diagnostic.code))
-        .map((diagnostic) => `${diagnostic.line}:${diagnostic.code}:${diagnostic.severity}:${diagnostic.message}`)
+        .map((diagnostic) => companionKey(diagnostic))
         .sort()
 
       for (const script of CHECKER_PATHS) {
@@ -355,7 +358,7 @@ describe.skipIf(!python)('Python doc checker', () => {
         const findings = JSON.parse(result.stdout || '[]') as Array<{ code: null | string; line: number; message: string; severity: string }>
         const checker = findings
           .filter((finding) => finding.code && COMPANION_CODES.has(finding.code))
-          .map((finding) => `${finding.line}:${finding.code}:${finding.severity}:${finding.message}`)
+          .map((finding) => companionKey(finding))
           .sort()
 
         expect({ name, script, stderr: result.stderr }).toEqual({ name, script, stderr: '' })

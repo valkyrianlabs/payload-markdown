@@ -83,7 +83,7 @@ The badge wraps the start of the caption, so the caption's text does not change;
 | `[Title]` or `title` | A label above the panes. It is not a heading: it never enters the table of contents or the heading ids |
 | `theme` | `default`, `muted`, `glass` or `plain` (no frame); themes are configured under `themes.exchange` |
 | `palette` | A palette for the frame and the method badges |
-| `#id` | An anchor for the whole exchange, slugged like generated ids |
+| `#id` | An anchor for the whole exchange, slugged like generated ids (`invalid-id` when the value had to change) |
 
 ## Output
 
@@ -107,3 +107,4 @@ Badges are `span.vl-md-exchange-status--2xx` (…`--5xx`) and `span.vl-md-exchan
 | Code | When |
 | --- | --- |
 | `exchange-needs-pair` | Fewer than two code blocks directly inside; the exchange still renders what it has |
+| `invalid-id` | An `#id` that is not lowercase letters, digits and `-` starting with a letter (it is slugged), or has no letters or digits (it is dropped) |

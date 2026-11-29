@@ -13,8 +13,10 @@
  * - `ins={6}`, `del={2-3}`: inserted / removed line marks
  * - `wrap`: soft-wrap long lines; `nolines`: no line numbers; `terminal`: a terminal session
  *
- * Unknown tokens are ignored (`unknown-code-meta`, info); a malformed range
- * group is ignored as a whole (`invalid-code-meta`). Lines past the end of
+ * Unknown tokens are ignored (`unknown-code-meta`); a malformed range group
+ * or an unterminated quoted value is ignored as a whole (`invalid-code-meta`).
+ * Both are info: meta problems never fail a strict check, because content
+ * written before meta was read (```` ```jsx {props} ````) rendered cleanly. Lines past the end of
  * the block are ignored silently, since the parser does not know its length.
  */
 
@@ -37,8 +39,8 @@ export type CodeMeta = {
 export type CodeMetaReport = {
   code: CodeMetaCode
   message: string
-  /** `info` for unknown tokens (never fails a strict check); malformed ranges are warnings. */
-  severity?: 'info'
+  /** Always `info`: fence meta problems never fail a strict check. */
+  severity: 'info'
 }
 
 export type ParsedCodeMeta = {
@@ -61,6 +63,10 @@ export function getUnknownCodeMetaMessage(token: string): string {
 
 export function getInvalidCodeMetaMessage(token: string): string {
   return `Invalid line range "${token}" in code fence meta; write 1-based lines and ranges such as {3}, {1,3-5} or ins={6}. It is ignored.`
+}
+
+export function getUnterminatedCodeMetaMessage(token: string): string {
+  return `Unterminated quoted value in code fence meta "${token}"; it is ignored. Close the quote: title="…".`
 }
 
 export function tokenizeCodeMeta(meta: string): string[] {
@@ -103,6 +109,12 @@ function unquote(value: string): string {
   return value
 }
 
+function isUnterminatedQuote(value: string): boolean {
+  const quote = value[0]
+
+  return (quote === '"' || quote === "'") && (value.length < 2 || !value.endsWith(quote))
+}
+
 function merge(target: number[], lines: readonly number[]): number[] {
   return [...new Set([...lines, ...target])].sort((left, right) => left - right)
 }
@@ -123,7 +135,10 @@ export function parseCodeMeta(raw: null | string | undefined): ParsedCodeMeta {
   }
   const unknown = (token: string) =>
     report({ code: 'unknown-code-meta', message: getUnknownCodeMetaMessage(token), severity: 'info' })
-  const invalid = (token: string) => report({ code: 'invalid-code-meta', message: getInvalidCodeMetaMessage(token) })
+  const invalid = (token: string) =>
+    report({ code: 'invalid-code-meta', message: getInvalidCodeMetaMessage(token), severity: 'info' })
+  const unterminated = (token: string) =>
+    report({ code: 'invalid-code-meta', message: getUnterminatedCodeMetaMessage(token), severity: 'info' })
 
   for (const token of tokenizeCodeMeta(raw ?? '')) {
     if (token.startsWith('{')) {
@@ -146,6 +161,12 @@ export function parseCodeMeta(raw: null | string | undefined): ParsedCodeMeta {
     const value = token.slice(equals + 1)
 
     if (key === 'title') {
+      // `title="a b` (no closing quote) would otherwise become a title starting with a quote.
+      if (isUnterminatedQuote(value)) {
+        unterminated(token)
+        continue
+      }
+
       const title = unquote(value).trim()
 
       if (title) meta.title = title

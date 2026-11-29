@@ -28,14 +28,18 @@ import { defineDirective } from '../types.js'
 
 export const DEFAULT_RELATED_TITLE = 'Related'
 
-export const RELATED_DIAGNOSTIC_CODES = ['related-no-links', 'related-item-no-link'] as const
+/** Syntax diagnostics (renderer and linter alike). */
+const RELATED_SYNTAX_CODES = ['related-no-links', 'related-item-no-link'] as const
+
+/** Every `related` code; `related-resolve-failed` is a render-time problem of the host's `resolve.page`. */
+export const RELATED_DIAGNOSTIC_CODES = [...RELATED_SYNTAX_CODES, 'related-resolve-failed'] as const
 
 /** How `:::related` reads its content (the spec's `related.rules`). */
 export const RELATED_SPEC_RULES = [
   'Each item of a list directly inside :::related is one card. The first link of the item\'s first paragraph is the card\'s title and target; the rest of the item (its first paragraph without the link, a leading "—", "–", "-" or ":" dropped, and any further blocks) is the description. Reference-style links count as text.',
   'The [Title] (or title="…") is a label, default "Related": it is not a heading and never enters the TOC or heading ids.',
   'An item without a link renders as a plain item (related-item-no-link). A block whose lists have no link at all renders its content as is (related-no-links). Other Markdown in the block renders in place.',
-  'The links stay ordinary Markdown links (they are in the render result\'s links). resolve.page(href) in the render config, given the URL as authored, supplies the title when the link text is empty or the URL itself, and the description when the item has none; without it, or when it returns nothing, the card shows what was authored.',
+  'The links stay ordinary Markdown links (they are in the render result\'s links). resolve.page(href) in the render config, given the URL as authored, supplies the title when the link text is empty or the URL itself, and the description when the item has none; without it, or when it returns nothing, the card shows what was authored. A lookup that throws is related-resolve-failed (a warning at the item\'s line; render time only, so the editor linter and the checker never report it).',
 ]
 
 const RELATED_STORE_KEY = 'related'
@@ -50,6 +54,8 @@ const ITEM_NO_LINK_MESSAGE =
 type RelatedItem = {
   /** The link text (plain) is empty or the URL itself: the resolver may supply a title. */
   needsTitle: boolean
+  /** Source position of the list item (where a failed lookup is reported). */
+  place?: DiagnosticPlace
   /** The link's URL as authored (the value `resolve.page` receives). */
   url: string
 }
@@ -138,7 +144,7 @@ function addProperties(node: { data?: unknown }, properties: Record<string, unkn
 export function getRelatedListReports(
   lists: readonly List[],
   place: DiagnosticPlace | undefined,
-): Array<{ code: (typeof RELATED_DIAGNOSTIC_CODES)[number]; message: string; place?: DiagnosticPlace }> {
+): Array<{ code: (typeof RELATED_SYNTAX_CODES)[number]; message: string; place?: DiagnosticPlace }> {
   const items = lists.flatMap((list) => list.children)
 
   if (!items.some((item) => findRelatedItemLink(item)))
@@ -157,12 +163,22 @@ function getModel(node: ContainerDirective): RelatedModel {
   const lists = getRelatedLists(node.children as Nodes[])
   const idReports: DocsReport[] = []
   const id = readIdOverride(getStringAttribute(node, 'id'), 'related', place, idReports)
-  const items = lists.flatMap((list) => list.children.map(findRelatedItemLink)).filter((link): link is Link => Boolean(link))
+  const items = lists.flatMap((list) =>
+    list.children.flatMap((item) => {
+      const link = findRelatedItemLink(item)
+
+      return link ? [{ link, place: placeOf(item) ?? place }] : []
+    }),
+  )
 
   const model: RelatedModel = {
     diagnostics: [...idReports, ...getRelatedListReports(lists, place)],
     ...(id ? { id } : {}),
-    items: items.map((link) => ({ needsTitle: needsTitle(link), url: link.url })),
+    items: items.map(({ link, place: itemPlace }) => ({
+      needsTitle: needsTitle(link),
+      ...(itemPlace ? { place: itemPlace } : {}),
+      url: link.url,
+    })),
     ...(getStringAttribute(node, 'palette') ? { palette: getStringAttribute(node, 'palette') } : {}),
     ...(getStringAttribute(node, 'theme') ? { theme: getStringAttribute(node, 'theme') } : {}),
     title: getDirectiveLabelOrAttribute(node, 'title') ?? DEFAULT_RELATED_TITLE,
@@ -385,6 +401,7 @@ async function finalizeRelatedHast(node: Element, config: MarkdownRenderConfig, 
           helpers.report({
             code: 'related-resolve-failed',
             message: `resolve.page failed for "${card.item.url}" (${error instanceof Error ? error.message : String(error)}); the card shows what was authored.`,
+            ...(card.item.place ? { place: card.item.place } : {}),
           })
           return
         }

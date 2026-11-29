@@ -432,7 +432,8 @@ export async function highlightCode(
   const fence = resolveFenceLanguage(resolvedOptions.lang, new Set(highlighter.getLoadedLanguages()))
   const normalizedCode = code.replace(/\n+$/, '')
   const totalLines = countLines(normalizedCode)
-  const blockMeta = resolveBlockMeta(meta, normalizedCode.split('\n'))
+  // CRLF sources keep `\r` in the code text: lines are split as Shiki splits them, without it.
+  const blockMeta = resolveBlockMeta(meta, normalizedCode.split(/\r?\n/).map((line) => line.replace(/\r$/, '')))
   // Output lines and prompts are plain text in the theme's foreground colour.
   const foreground = blockMeta?.terminal ? highlighter.getTheme(theme).fg : undefined
   const transformers = buildTransformers(resolvedOptions, totalLines, blockMeta, foreground)

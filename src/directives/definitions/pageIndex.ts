@@ -10,7 +10,8 @@ import type { DirectiveFinalizeHelpers, DirectiveReport } from '../types.js'
 import { parseBindingBoolean } from '../docs/binding.js'
 import { GENERIC_DOCS_KIND, resolveDocsKind } from '../docs/kinds.js'
 import { readIdOverride } from '../docs/model.js'
-import { attributeToComparable, collapseWhitespace } from '../docs/text.js'
+import { collapseWhitespace } from '../docs/text.js'
+import { markdownToPlainText } from '../inline/hast.js'
 import { getDirectiveLabelOrAttribute } from '../labels.js'
 import { applyDirectivePalette } from '../palette.js'
 import { resolveDirectiveTheme } from '../themes.js'
@@ -34,7 +35,8 @@ export const INDEX_DIAGNOSTIC_CODES = ['index-empty', 'index-has-content'] as co
 export const INDEX_SPEC_RULES = [
   ':::index lists the reference entries of the page (docs-table rows and standalone :::entry blocks, in document order; synthetic tree parents are left out) as links to their row ids, the name as code and the summary as plain text. It is closed right after its marker; authored content inside renders after the list (index-has-content).',
   'kind="a, b" keeps entries whose kind is one of the values; a table kind name stands for its row kind (commands = command). since="x" keeps entries whose since field equals x. deprecated keeps entries whose deprecated field is set (not blank, not the kind\'s empty mark, not false). Filters combine.',
-  'sort="source" (default) keeps document order; sort="name" sorts by name. When the matches come from more than one table, they are grouped under each table\'s caption (standalone entries form one group without a caption), sorted within each group.',
+  'sort="source" (default) keeps document order; sort="name" sorts by name. When the matches come from more than one table, they are grouped under each table\'s caption (standalone entries form one group without a caption); groups always stay in the order they first appear in the document, and sort="name" sorts the items within each group.',
+  'A summary is shown as plain text: inline Markdown and inline directives (:since[…], :kbd[…], :ref[…], …) are reduced to their text, as everywhere text is derived.',
   'No match renders a "No entries." line and reports index-empty (info). Page scope only: entries of other pages are not listed.',
 ]
 
@@ -131,23 +133,35 @@ function matchesKind(entry: DocEntry, kinds: readonly string[], config: Markdown
   return kinds.some((kind) => kind === entry.kind || resolveDocsKind(kind, config.docs)?.entry === entry.kind)
 }
 
-export function selectIndexEntries(
+/** The entries an index lists, in document order (sorting is per group, see `indexBody`). */
+function filterIndexEntries(
   entries: readonly DocEntry[],
-  model: Pick<IndexModel, 'deprecated' | 'kinds' | 'since' | 'sort'>,
-  config: MarkdownRenderConfig = {},
+  model: Pick<IndexModel, 'deprecated' | 'kinds' | 'since'>,
+  config: MarkdownRenderConfig,
 ): DocEntry[] {
-  const selected = entries.filter(
+  return entries.filter(
     (entry) =>
       !entry.synthetic &&
       (!model.kinds || matchesKind(entry, model.kinds, config)) &&
       (!model.since || fieldText(entry, 'since') === model.since) &&
       (!model.deprecated || isDeprecated(entry, config)),
   )
-
-  return model.sort === 'name' ? sortByName(selected) : selected
 }
 
-function sortByName(entries: DocEntry[]): DocEntry[] {
+/** The entries an index lists, as one sorted list (ignoring groups). */
+export function selectIndexEntries(
+  entries: readonly DocEntry[],
+  model: Pick<IndexModel, 'deprecated' | 'kinds' | 'since' | 'sort'>,
+  config: MarkdownRenderConfig = {},
+): DocEntry[] {
+  return sortEntries(filterIndexEntries(entries, model, config), model.sort)
+}
+
+function sortEntries(entries: readonly DocEntry[], sort: IndexSort): DocEntry[] {
+  return sort === 'name' ? sortByName(entries) : [...entries]
+}
+
+function sortByName(entries: readonly DocEntry[]): DocEntry[] {
   return [...entries].sort((left, right) => left.name.localeCompare(right.name, 'en', { numeric: true, sensitivity: 'base' }))
 }
 
@@ -181,7 +195,8 @@ function text(value: string): ElementContent {
 }
 
 function indexItem(entry: DocEntry): Element {
-  const summary = entry.summary ? attributeToComparable(entry.summary) : ''
+  // Plain text as the inline roles derive it (`:since[2.4]` reads "2.4", not its source).
+  const summary = entry.summary ? markdownToPlainText(entry.summary) : ''
 
   return element('li', { className: ['vl-md-index-item'], dataKind: entry.kind }, [
     element('a', { className: ['vl-md-index-link'], href: `#${entry.id}` }, [element('code', {}, [text(entry.name)])]),
@@ -193,16 +208,17 @@ function indexList(entries: readonly DocEntry[]): Element {
   return element('ul', { className: ['vl-md-index-list'], role: 'list' }, entries.map(indexItem))
 }
 
-function indexBody(entries: readonly DocEntry[]): Element[] {
+/** Groups in document order (from entries in document order); `sort` orders the items of each group. */
+function indexBody(entries: readonly DocEntry[], sort: IndexSort): Element[] {
   if (entries.length === 0) return [element('p', { className: ['vl-md-index-empty'] }, [text(INDEX_EMPTY_TEXT)])]
 
   const groups = groupBySource(entries)
-  if (groups.length === 1) return [indexList(entries)]
+  if (groups.length === 1) return [indexList(sortEntries(entries, sort))]
 
   return groups.map((group) =>
     element('div', { className: ['vl-md-index-group'] }, [
       ...(group.caption ? [element('p', { className: ['vl-md-index-group-title'] }, [text(group.caption)])] : []),
-      indexList(group.entries),
+      indexList(sortEntries(group.entries, sort)),
     ]),
   )
 }
@@ -212,7 +228,7 @@ function finalizeIndexHast(node: Element, config: MarkdownRenderConfig, helpers:
   const model = typeof index === 'string' ? (helpers.store.get(INDEX_STORE_KEY) as IndexModel[] | undefined)?.[Number(index)] : undefined
   if (!model) return
 
-  const entries = selectIndexEntries(helpers.entries, model, config)
+  const entries = filterIndexEntries(helpers.entries, model, config)
   const theme = resolveDirectiveTheme('index', model.theme, config.themes)
   const [id] = model.id ? helpers.reserveIds([model.id]) : []
 
@@ -232,7 +248,7 @@ function finalizeIndexHast(node: Element, config: MarkdownRenderConfig, helpers:
   // Authored content is never dropped: it follows the index (index-has-content).
   node.children = [
     ...(model.title ? [element('p', { className: ['vl-md-index-title'] }, [text(model.title)])] : []),
-    ...indexBody(entries),
+    ...indexBody(entries, model.sort),
     ...node.children,
   ]
 }

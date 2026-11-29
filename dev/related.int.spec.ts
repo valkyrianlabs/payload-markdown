@@ -209,7 +209,7 @@ describe('related: resolve.page', () => {
   })
 
   it('reports a failing resolver and renders what was authored', async () => {
-    const { diagnostics, tree } = await render(':::related\n- [Remotes](/guide/remotes)\n:::', {
+    const { diagnostics, tree } = await render('Intro.\n\n:::related\n- [Remotes](/guide/remotes)\n:::', {
       resolve: {
         page: () => {
           throw new Error('offline')
@@ -219,7 +219,8 @@ describe('related: resolve.page', () => {
 
     expect(cards(tree)).toEqual([{ description: '', href: '/guide/remotes', plain: false, title: 'Remotes' }])
     expect(diagnostics).toEqual([
-      expect.objectContaining({ code: 'related-resolve-failed', message: expect.stringContaining('offline'), severity: 'warning' }),
+      // At the item whose lookup failed.
+      expect.objectContaining({ code: 'related-resolve-failed', column: 1, line: 4, message: expect.stringContaining('offline'), severity: 'warning' }),
     ])
   })
 

@@ -69,7 +69,7 @@ The index covers the current page only; listing the entries of a whole docs set 
 </nav>
 ```
 
-When the matches come from more than one table, they are grouped under each table's caption (`vl-md-index-group`, with the caption in `vl-md-index-group-title`); standalone entries form one group without a caption. With `sort="name"` each group is sorted on its own. An index that matches nothing renders a muted `No entries.` line.
+When the matches come from more than one table, they are grouped under each table's caption (`vl-md-index-group`, with the caption in `vl-md-index-group-title`); standalone entries form one group without a caption. Groups stay in the order they first appear on the page; with `sort="name"` the items of each group are sorted on their own. Summaries show as plain text: inline Markdown and roles such as `:since[2.4]` or `:kbd[Ctrl+C]` read as their text. An index that matches nothing renders a muted `No entries.` line.
 
 ## Themes
 

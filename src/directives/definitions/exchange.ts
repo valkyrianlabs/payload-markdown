@@ -1,14 +1,16 @@
 import type { Element, ElementContent } from 'hast'
 import type { ContainerDirective } from 'mdast-util-directive'
 
-import type { DirectiveLintReport } from '../types.js'
+import type { DocsReport } from '../docs/model.js'
+import type { DirectiveLintReport, DirectiveReport } from '../types.js'
 
 import { DIRECTIVE_BODY_CLASS } from '../../styles/directiveSurface.js'
-import { sanitizeIdOverride } from '../docs/model.js'
+import { readIdOverride, sanitizeIdOverride } from '../docs/model.js'
 import { getDirectiveLabelOrAttribute } from '../labels.js'
 import { applyDirectivePalette, getPaletteRenderProperties } from '../palette.js'
 import { resolveDirectiveTheme } from '../themes.js'
 import { defineDirective } from '../types.js'
+import { getBlockIdLintReports } from './related.js'
 import { USAGE_FENCE_LANG } from './usage.js'
 
 export const EXCHANGE_NEEDS_PAIR_CODE = 'exchange-needs-pair'
@@ -249,9 +251,10 @@ export const exchangeDirective = defineDirective({
         } satisfies DirectiveLintReport,
       ]
     },
-    open({ frame }) {
+    open({ attributes, frame }) {
       frame.state = { codeBlocks: 0 } satisfies ExchangeLintState
-      return []
+
+      return getBlockIdLintReports('exchange', attributes, { column: frame.column ?? 1, line: frame.line })
     },
   },
   public: true,
@@ -264,6 +267,15 @@ export const exchangeDirective = defineDirective({
     theme: 'exchange',
   },
   validateMdast(node) {
-    return countPaneFences(node) >= 2 ? [] : [{ code: EXCHANGE_NEEDS_PAIR_CODE, message: EXCHANGE_NEEDS_PAIR_MESSAGE }]
+    const id = node.attributes?.id
+    // `#id` is checked like related and index do (`invalid-id`); applyHast uses the same slug.
+    const idReports: DocsReport[] = []
+
+    readIdOverride(typeof id === 'string' ? id : undefined, 'exchange', node.data?.vlPlace, idReports)
+
+    return [
+      ...idReports.map((report): DirectiveReport => ({ code: report.code, message: report.message, place: report.place })),
+      ...(countPaneFences(node) >= 2 ? [] : [{ code: EXCHANGE_NEEDS_PAIR_CODE, message: EXCHANGE_NEEDS_PAIR_MESSAGE }]),
+    ]
   },
 })

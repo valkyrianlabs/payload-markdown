@@ -116,6 +116,27 @@ describe('index: selection', () => {
     expect((await renderIndex(':::index{deprecated="false" kind="field"}\n:::')).items).toHaveLength(1)
   })
 
+  it('keeps groups in document order with sort="name", sorting only within each group', async () => {
+    const markdown = [
+      ':::index{sort="name"}',
+      ':::',
+      '',
+      '::docs-table[Zeta]{kind="options"}',
+      '| Option | Summary |',
+      '| --- | --- |',
+      '| `--zz` | Z. |',
+      '| `--bb` | B. |',
+      '',
+      '::docs-table[Alpha]{kind="options"}',
+      '| Option | Summary |',
+      '| --- | --- |',
+      '| `--aa` | A. |',
+    ].join('\n')
+    const tree = fromHtml((await renderMarkdownDocument(markdown)).html, { fragment: true })
+
+    expect(byClass(tree, 'vl-md-index-group').map((group) => toString(group))).toEqual(['Zeta--bb — B.--zz — Z.', 'Alpha--aa — A.'])
+  })
+
   it('sorts by name (within each group when the matches come from several tables)', async () => {
     expect((await renderIndex(':::index{kind="command" sort="name"}\n:::')).groups).toEqual([
       { caption: 'Commands', items: ['orbit pull — Fetch without merging.', 'orbit sync — Sync now.'] },
@@ -145,6 +166,36 @@ describe('index: selection', () => {
 
     expect(selectIndexEntries(entries, { deprecated: false, since: '1.28', sort: 'source' }).map((e) => e.name)).toEqual(['--a'])
     expect(selectIndexEntries(entries, { deprecated: true, sort: 'source' }).map((e) => e.name)).toEqual(['--b'])
+  })
+})
+
+describe('index: inline roles in rows', () => {
+  const ROLES = [
+    ':::index[New in 2.4]{since="2.4" sort="name"}',
+    ':::',
+    '',
+    ':::index[Deprecated]{deprecated}',
+    ':::',
+    '',
+    '::docs-table[orbit push]{kind="options"}',
+    '| Option | Summary |',
+    '| --- | --- |',
+    '| `--parts` | Parallel uploads. :since[2.4] |',
+    '| `--format` | Output format; press :kbd[Ctrl+C] to stop. :since[2.4] |',
+    '| `--legacy` | The old path; see :ref[--format]. :deprecated[3.0] |',
+    '| `--quiet` | Less output. |',
+  ].join('\n')
+
+  it('filters on :since[…] and :deprecated[…] roles and shows their summaries as plain text', async () => {
+    const { diagnostics, html } = await renderMarkdownDocument(ROLES)
+    const indexes = [...html.matchAll(/<nav[^>]*data-directive="index"[\s\S]*?<\/nav>/g)].map((match) => toString(fromHtml(match[0], { fragment: true })))
+
+    expect(diagnostics).toEqual([])
+    expect(indexes).toEqual([
+      'New in 2.4--format — Output format; press Ctrl+C to stop. 2.4--parts — Parallel uploads. 2.4',
+      'Deprecated--legacy — The old path; see --format. 3.0',
+    ])
+    expect(html).not.toMatch(/vl-md-index-summary">[^<]*:(?:kbd|since|ref|deprecated)\[/)
   })
 })
 

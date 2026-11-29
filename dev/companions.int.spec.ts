@@ -90,6 +90,10 @@ describe('reference companions on one page', () => {
     expect(indexes[0]).not.toContain(`href="#${byName['--parts'].id}"`)
     expect(indexes[1]).toContain(`href="#${byName['--legacy'].id}"`)
     expect(indexes[1]).not.toContain(`href="#${byName['--format'].id}"`)
+    // Summaries are plain text: a role reads as its label, never as its source.
+    expect(indexes[0]).toContain('<span class="vl-md-index-summary">Output format. 2.4</span>')
+    expect(indexes[1]).toContain('<span class="vl-md-index-summary">The old upload path. 3.0</span>')
+    expect(indexes.join('')).not.toContain(':since[')
   })
 
   it('links the synopsis options and the refs to their rows, and keeps the fact invisible', async () => {

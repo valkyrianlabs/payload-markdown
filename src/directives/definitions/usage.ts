@@ -11,7 +11,7 @@ import type { UsagePiece, UsageReport, UsageSynopsis } from '../usageSynopsis.js
 import { getUnknownAttributeWarnings } from '../attributeDiagnostics.js'
 import { parseDirectiveAttributesDetailed, readDirectiveLabel } from '../attributes.js'
 import { DOCS_TABLE_STORE_KEY } from '../docs/mdast.js'
-import { attributeToComparable } from '../docs/text.js'
+import { markdownToPlainText } from '../inline/hast.js'
 import { defineDirective } from '../types.js'
 import { getUsageReports, parseUsageSynopsis, splitUsageFence } from '../usageSynopsis.js'
 
@@ -262,7 +262,8 @@ export const usageDirective = defineDirective({
       const entry = findUsageEntry(flag, entries, line, extents)
       if (!entry) continue
 
-      const summary = entry.summary ? attributeToComparable(entry.summary) : ''
+      // Plain text of the summary as inline roles read it (`:kbd[Ctrl+C]` is "Ctrl+C").
+      const summary = entry.summary ? markdownToPlainText(entry.summary) : ''
 
       option.children = [
         {

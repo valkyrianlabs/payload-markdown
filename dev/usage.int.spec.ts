@@ -213,6 +213,18 @@ describe('::usage links options to the nearest docs-table row', () => {
     expect(toString(find(html, hasClass('vl-md-usage-option')).at(-1)!)).toBe('--other')
   })
 
+  it('uses the plain text of a summary with inline roles and Markdown as the title', async () => {
+    const markdown = [
+      '::usage[orbit watch [--format <f>]]',
+      table('orbit watch', '| `--format` | Output *format*; press :kbd[Ctrl+C] to stop. :since[2.4] |'),
+    ].join('\n\n')
+    const { html } = await renderMarkdownDocument(markdown)
+    const [link] = find(html, hasClass('vl-md-usage-link'))
+
+    expect(link.properties.title).toBe('Output format; press Ctrl+C to stop. 2.4')
+    expect(String(link.properties.title)).not.toMatch(/[:*[\]]/)
+  })
+
   it('picks the table nearest by source line, ties going to the table that follows', async () => {
     const before = table('before', '| `--mode` | Before. |')
     const after = table('after', '| `--mode` | After. |')

@@ -69,7 +69,7 @@ await renderMarkdown(markdown, {
 - the title replaces a link text that is empty or the URL itself (`[](/guide/remotes)`, `<https://example.com/orbit>`);
 - the description is shown when the item has none.
 
-Without a resolver, or when it returns nothing, the card shows what was written. A resolver that throws is reported as `related-resolve-failed` and the card stays as written.
+Without a resolver, or when it returns nothing, the card shows what was written. A resolver that throws is reported as `related-resolve-failed` (a warning, at the item's line) and the card stays as written.
 
 ## Output
 

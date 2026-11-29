@@ -40,7 +40,8 @@ tables:
 - code fences: the meta after the language (``title="…"``, ``{3-4}``,
   ``ins={…}``, ``del={…}``, ``wrap``, ``nolines``, ``terminal``); unknown
   tokens are ``unknown-code-meta`` (info: printed, never a failure) and
-  malformed ranges ``invalid-code-meta``, each message once per file;
+  malformed ranges or an unterminated quoted title ``invalid-code-meta``
+  (both info: fence meta never fails the check), each message once per file;
 - ``::usage[…]`` and ```` ```usage ```` fences: ``usage-empty`` and
   ``usage-unbalanced`` (a ``[``, ``]`` or ``<`` that does not balance);
 - ``:::exchange`` holding fewer than two code fences directly inside it
@@ -293,6 +294,10 @@ def invalid_code_meta_message(token: str) -> str:
     )
 
 
+def unterminated_code_meta_message(token: str) -> str:
+    return f'Unterminated quoted value in code fence meta "{token}"; it is ignored. Close the quote: title="…".'
+
+
 def code_meta_range_ok(value: str) -> bool:
     match = re.fullmatch(r"\{([^}]*)\}", value)
     if not match:
@@ -317,7 +322,7 @@ def code_meta_reports(meta: str) -> list[tuple[str, str, str]]:
     for token in CODE_META_TOKEN_RE.findall(meta):
         if token.startswith("{"):
             if not code_meta_range_ok(token):
-                reports.append(("invalid-code-meta", invalid_code_meta_message(token), "warning"))
+                reports.append(("invalid-code-meta", invalid_code_meta_message(token), "info"))
             continue
         key, equals, value = token.partition("=")
         if not equals:
@@ -325,10 +330,12 @@ def code_meta_reports(meta: str) -> list[tuple[str, str, str]]:
                 reports.append(("unknown-code-meta", unknown_code_meta_message(token), "info"))
             continue
         if key == "title":
+            if value[:1] in {'"', "'"} and (len(value) < 2 or not value.endswith(value[0])):
+                reports.append(("invalid-code-meta", unterminated_code_meta_message(token), "info"))
             continue
         if key in {"ins", "del"}:
             if not code_meta_range_ok(value):
-                reports.append(("invalid-code-meta", invalid_code_meta_message(token), "warning"))
+                reports.append(("invalid-code-meta", invalid_code_meta_message(token), "info"))
             continue
         reports.append(("unknown-code-meta", unknown_code_meta_message(key or token), "info"))
     return reports
@@ -1274,7 +1281,7 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
 
         frame_state: dict = {"name": name, "line": line_no, "tables": 0, "attr_end": attr_end}
 
-        if name in {"related", "index"} and is_container:
+        if name in {"related", "index", "exchange"} and is_container:
             check_id(attrs, name, line_no)
 
         if name == "docs-table":
