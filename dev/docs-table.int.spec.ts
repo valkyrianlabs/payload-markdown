@@ -806,13 +806,15 @@ describe('docs-table: performance', () => {
   async function time(markdown: string) {
     const samples: number[] = []
 
-    for (let run = 0; run < 3; ++run) {
+    for (let run = 0; run < 5; ++run) {
       const start = performance.now()
       await renderMarkdownDocument(markdown)
       samples.push(performance.now() - start)
     }
 
-    return samples.sort((left, right) => left - right)[1]
+    // The fastest run: load on a shared CI runner only ever adds time, so the minimum is the
+    // sample closest to the real cost and keeps the ratios below from tripping on a busy machine.
+    return Math.min(...samples)
   }
 
   it('renders a 300-row tree with detail bodies in time comparable to plain tables', async () => {
