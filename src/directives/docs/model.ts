@@ -3,6 +3,7 @@ import type { MarkdownDocsConfig } from '../../types/core.js'
 import type { ResolvedDocsKind } from './kinds.js'
 
 import {
+  isUnboundFact,
   isValidFrom,
   parseBindingBoolean,
   parseKeepItem,
@@ -132,6 +133,8 @@ export type DocsModelEntry = {
   segment: string
   summary?: DocsField
   synthetic: boolean
+  /** The explicit fact is the unbound marker (`-`): no explicit id, no implicit one. */
+  unbound?: true
 }
 
 export type DocsColumn = {
@@ -757,11 +760,12 @@ export function buildDocsTableModel(source: DocsTableSource, docs?: MarkdownDocs
     const fact = factOf.get(index)
 
     if (fact) {
-      const resolved = resolveFactReference(fact.text, bindings.from, tree)
-
       node.factRaw = fact.raw
 
-      if (resolved.ok) node.fact = resolved.id
+      const resolved = isUnboundFact(fact.text) ? undefined : resolveFactReference(fact.text, bindings.from, tree)
+
+      if (!resolved) node.unbound = true
+      else if (resolved.ok) node.fact = resolved.id
       else
         diagnostics.push(
           invalidBinding(`fact ${quote(fact.text)} of ${quote(node.name)} ${resolved.error}.`, node.entry?.place ?? node.place),
@@ -949,7 +953,7 @@ export function buildStandaloneEntryModel(
       place: entry.place,
     })
 
-  if (factValue !== undefined) {
+  if (factValue !== undefined && !isUnboundFact(factValue)) {
     const resolved = resolveFactReference(collapseWhitespace(factValue), undefined, undefined)
 
     if (resolved.ok) fact = resolved.id

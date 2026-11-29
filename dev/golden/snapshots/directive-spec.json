@@ -1263,7 +1263,11 @@
         "key is the row's path with \"<…>\" positionals removed from each segment and whitespace collapsed, joined with the tree separator (or a space).",
         "Bindings are optional at every level: a table without from is not bound, a bound table may hold rows without a fact, and a bound row may have blank cells.",
         "Rows of one table without an explicit fact that share a key (for example \"set <a>\" and \"set <b>\") are duplicate-key; an explicit fact on one of them resolves it."
-      ]
+      ],
+      "unbound": {
+        "marker": "-",
+        "rule": "A fact cell or fact attribute whose value is exactly \"-\" marks a row the author adds on purpose: it has no explicit id and no implicit id, is never duplicate-key and never invalid-binding, and pmdocs facts neither reports it as unknown-fact nor counts it for complete."
+      }
     },
     "defaultKind": "generic",
     "diagnostics": [

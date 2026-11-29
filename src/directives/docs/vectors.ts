@@ -35,8 +35,8 @@ type VectorCell = { blank: boolean; empty: boolean; raw: string; value: string }
 type VectorRow = {
   cells: Record<string, VectorCell>
   depth: number
-  /** Explicit binding: the authored value and the resolved id (absent when invalid). */
-  fact?: { id?: string; raw: string }
+  /** Explicit binding: the authored value and the resolved id (absent when invalid); `unbound` for the `-` marker. */
+  fact?: { id?: string; raw: string; unbound?: true }
   /** The id implicit binding gives (`from` + joiner + key), for a row without an explicit fact in a table with `from`. */
   implicit?: string
   key: string
@@ -177,7 +177,9 @@ function describeTable(model: DocsTableModel, headers: Array<{ field: string; te
       return {
         cells,
         depth: entry.depth,
-        ...(entry.factRaw !== undefined ? { fact: { ...(entry.fact ? { id: entry.fact } : {}), raw: entry.factRaw } } : {}),
+        ...(entry.factRaw !== undefined
+          ? { fact: { ...(entry.fact ? { id: entry.fact } : {}), raw: entry.factRaw, ...(entry.unbound ? { unbound: true as const } : {}) } }
+          : {}),
         ...(model.from && entry.factRaw === undefined && !entry.synthetic
           ? { implicit: joinFactId(model.from, entry.key, model.tree) }
           : {}),

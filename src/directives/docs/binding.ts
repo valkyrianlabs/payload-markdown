@@ -63,6 +63,16 @@ export function parseBindingBoolean(value: string): boolean | undefined {
   return undefined
 }
 
+/**
+ * An explicit `fact` that says "do not bind this row": the row is the
+ * author's own, so it has no explicit id and no implicit one.
+ */
+export const UNBOUND_FACT = '-'
+
+export function isUnboundFact(value: string): boolean {
+  return value.trim() === UNBOUND_FACT
+}
+
 export type FactReference =
   | { error: string; ok: false }
   | { id: string; ok: true; relative: boolean }
@@ -95,6 +105,8 @@ export type DocsBindingSpec = {
   factColumn: string
   id: { full: string; relative: string }
   implicit: string[]
+  /** The explicit "not bound" marker. */
+  unbound: { marker: string; rule: string }
 }
 
 /** The binding grammar and comparison rules, as published in the directive spec. */
@@ -127,4 +139,8 @@ export const BINDING_SPEC: DocsBindingSpec = {
     'Bindings are optional at every level: a table without from is not bound, a bound table may hold rows without a fact, and a bound row may have blank cells.',
     'Rows of one table without an explicit fact that share a key (for example "set <a>" and "set <b>") are duplicate-key; an explicit fact on one of them resolves it.',
   ],
+  unbound: {
+    marker: UNBOUND_FACT,
+    rule: 'A fact cell or fact attribute whose value is exactly "-" marks a row the author adds on purpose: it has no explicit id and no implicit id, is never duplicate-key and never invalid-binding, and pmdocs facts neither reports it as unknown-fact nor counts it for complete.',
+  },
 }

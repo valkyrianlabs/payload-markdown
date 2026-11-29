@@ -1020,6 +1020,9 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
 
     def check_fact(value: str, valid_from: str | None, inside_table: bool, line_no: int, what: str) -> None:
         trimmed = value.strip()
+        if trimmed == "-":
+            # The unbound marker: a row the author adds on purpose (never bound, never reported).
+            return
         if not trimmed:
             report(line_no, f"invalid binding: fact of {what} is empty", "invalid-binding")
         elif ":" in trimmed:

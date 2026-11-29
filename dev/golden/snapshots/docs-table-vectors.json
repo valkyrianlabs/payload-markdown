@@ -6911,6 +6911,216 @@
           ]
         }
       ]
+    },
+    {
+      "name": "unbound-marker",
+      "description": "A fact of \"-\" (a fact cell or the fact attribute) marks a row the author adds on purpose: no explicit id, no implicit id, never duplicate-key or invalid-binding.",
+      "diagnostics": [
+        {
+          "code": "entry-unmatched",
+          "line": 9,
+          "message": "Entry \"Notes\" matches no row of the table in \"docs-table\"; it is added as a new row. Check the name if it was meant to join a row."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-remote-add-name",
+          "fields": {},
+          "key": "add",
+          "kind": "command",
+          "line": 5,
+          "name": "add <name>",
+          "path": [
+            "add <name>"
+          ],
+          "summary": "Add a remote.",
+          "values": {},
+          "table": {
+            "caption": "orbit remote",
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-remote-add-url",
+          "fields": {},
+          "key": "add",
+          "kind": "command",
+          "line": 6,
+          "name": "add <url>",
+          "path": [
+            "add <url>"
+          ],
+          "summary": "The same, from a URL.",
+          "values": {},
+          "table": {
+            "caption": "orbit remote",
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-remote-coming-soon",
+          "fields": {},
+          "key": "Coming soon",
+          "kind": "command",
+          "line": 7,
+          "name": "Coming soon",
+          "path": [
+            "Coming soon"
+          ],
+          "summary": "Planned commands.",
+          "values": {},
+          "table": {
+            "caption": "orbit remote",
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-remote-notes",
+          "fields": {},
+          "key": "Notes",
+          "kind": "command",
+          "line": 9,
+          "name": "Notes",
+          "path": [
+            "Notes"
+          ],
+          "summary": "Not a command.",
+          "values": {},
+          "table": {
+            "caption": "orbit remote",
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-home",
+          "fields": {},
+          "key": "ORBIT_HOME",
+          "kind": "env",
+          "line": 15,
+          "name": "ORBIT_HOME",
+          "path": [
+            "ORBIT_HOME"
+          ],
+          "summary": "Data directory.",
+          "values": {}
+        }
+      ],
+      "markdown": ":::docs-table[orbit remote]{kind=\"commands\" from=\"cli:remote\" complete}\n\n| Command | Summary | fact |\n| --- | --- | --- |\n| `add <name>` | Add a remote. | |\n| `add <url>` | The same, from a URL. | - |\n| Coming soon | Planned commands. | `-` |\n\n:::entry[Notes]{fact=\"-\"}\nNot a command.\n:::\n\n:::\n\n:::entry[ORBIT_HOME]{kind=\"env\" fact=\"-\"}\nData directory.\n:::\n",
+      "tables": [
+        {
+          "caption": "orbit remote",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": true,
+          "form": "container",
+          "from": "cli:remote",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Command"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            },
+            {
+              "field": "fact",
+              "text": "fact"
+            }
+          ],
+          "keep": [],
+          "kind": "commands",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "implicit": "cli:remote add",
+              "key": "add",
+              "line": 5,
+              "name": "add <name>",
+              "path": [
+                "add <name>"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Add a remote."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "fact": {
+                "raw": "-",
+                "unbound": true
+              },
+              "key": "add",
+              "line": 6,
+              "name": "add <url>",
+              "path": [
+                "add <url>"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "The same, from a URL."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "fact": {
+                "raw": "`-`",
+                "unbound": true
+              },
+              "key": "Coming soon",
+              "line": 7,
+              "name": "Coming soon",
+              "path": [
+                "Coming soon"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Planned commands."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "fact": {
+                "raw": "-",
+                "unbound": true
+              },
+              "key": "Notes",
+              "line": 9,
+              "name": "Notes",
+              "path": [
+                "Notes"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Not a command."
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

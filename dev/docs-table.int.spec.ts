@@ -1094,3 +1094,29 @@ describe('docs-table: robustness', () => {
     expect(lookups).toBeLessThan(2000 * 3)
   })
 })
+
+describe('the unbound marker (fact = "-")', () => {
+  const markdown = DOCS_TABLE_VECTOR_INPUTS.find((input) => input.name === 'unbound-marker')!.markdown
+
+  it('gives a row no explicit id, no implicit id and no diagnostic', async () => {
+    const rendered = await renderMarkdownDocument(markdown)
+    const vector = (await buildDocsTableVectors()).vectors.find((entry) => entry.name === 'unbound-marker')!
+    const rows = vector.tables[0].rows
+
+    // The only diagnostic is the existing hint for an entry that joins no row.
+    expect(rendered.diagnostics.map((diagnostic) => diagnostic.code)).toEqual(['entry-unmatched'])
+    expect(lintMarkdownDirectives(markdown).map((diagnostic) => diagnostic.code)).toEqual(['entry-unmatched'])
+    expect(rendered.entries.map((entry) => entry.fact)).toEqual([undefined, undefined, undefined, undefined, undefined])
+    expect(rendered.html).not.toContain('>-<')
+    expect(rows.map((row) => [row.name, row.implicit, row.fact])).toEqual([
+      ['add <name>', 'cli:remote add', undefined],
+      ['add <url>', undefined, { raw: '-', unbound: true }],
+      ['Coming soon', undefined, { raw: '`-`', unbound: true }],
+      ['Notes', undefined, { raw: '-', unbound: true }],
+    ])
+  })
+
+  it('is published in the spec', () => {
+    expect(getDirectiveSpec().docsTable.bindings.unbound.marker).toBe('-')
+  })
+})
