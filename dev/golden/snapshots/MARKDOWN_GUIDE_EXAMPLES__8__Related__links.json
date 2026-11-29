@@ -1,0 +1,32 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 121,
+        "kind": "widget",
+        "label": "endrelated",
+        "line": 4,
+        "to": 121
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/guide/remotes"
+        },
+        {
+          "kind": "link",
+          "url": "/reference/configuration#sync"
+        }
+      ],
+      "text": "Remotes How replicas find each other.\n\nSync settings",
+      "warnings": []
+    }
+  },
+  "source": "MARKDOWN_GUIDE_EXAMPLES[8] Related links"
+}

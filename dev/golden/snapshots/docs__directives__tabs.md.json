@@ -115,6 +115,31 @@
         },
         {
           "depth": 0,
+          "id": "tabs-attributes-sync",
+          "fields": {
+            "type": "`string`",
+            "default": ""
+          },
+          "key": "sync",
+          "kind": "option",
+          "line": 46,
+          "name": "sync",
+          "path": [
+            "sync"
+          ],
+          "summary": "Key shared by tab sets that switch together (see [Synced Tabs](#synced-tabs)).",
+          "values": {
+            "type": "string",
+            "default": ""
+          },
+          "table": {
+            "caption": "tabs attributes",
+            "id": "tabs-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
           "id": "tab-attributes-label",
           "fields": {
             "type": "`text`",
@@ -122,7 +147,7 @@
           },
           "key": "[Label]",
           "kind": "option",
-          "line": 54,
+          "line": 55,
           "name": "[Label]",
           "path": [
             "[Label]"
@@ -147,7 +172,7 @@
           },
           "key": "label",
           "kind": "option",
-          "line": 55,
+          "line": 56,
           "name": "label",
           "path": [
             "label"
@@ -172,7 +197,7 @@
           },
           "key": "value",
           "kind": "option",
-          "line": 56,
+          "line": 57,
           "name": "value",
           "path": [
             "value"
@@ -197,7 +222,7 @@
           },
           "key": "theme",
           "kind": "option",
-          "line": 57,
+          "line": 58,
           "name": "theme",
           "path": [
             "theme"
@@ -222,7 +247,7 @@
           },
           "key": "disabled",
           "kind": "option",
-          "line": 58,
+          "line": 59,
           "name": "disabled",
           "path": [
             "disabled"
@@ -277,6 +302,11 @@
           "text": "Interactivity And Accessibility"
         },
         {
+          "id": "synced-tabs",
+          "depth": 2,
+          "text": "Synced Tabs"
+        },
+        {
           "id": "themes",
           "depth": 2,
           "text": "Themes"
@@ -286,9 +316,13 @@
         {
           "kind": "link",
           "url": "/configuration/palettes"
+        },
+        {
+          "kind": "link",
+          "url": "#synced-tabs"
         }
       ],
-      "text": "title: Tabs\nnavTitle: Tabs\ndescription: Use tabs for package-manager examples, comparisons, and compact server-rendered content groups.\norder: 260\nstatus: published\ntags:\n\ndirectives\n\ntabs\n\nTabs\n\nUse :::tabs with child :::tab directives for package-manager examples, feature comparisons, and compact docs sections.\n\n:::tabs{\n  default=\"pnpm\"\n  theme=\"glass\"\n}\n\n:::tab[pnpm]{value=\"pnpm\"}\n```bash\npnpm add payload-markdown\n```\n:::\n\n:::tab[npm]{value=\"npm\"}\n```bash\nnpm install payload-markdown\n```\n:::\n\n:::\n\n:::tabs\n\ntabs attributes\n\nAttribute\tType\tDefault\tSummary\n\ndefault\tstring\tfirst tab\tSelected tab value on first render.\n\ntheme\tstring\tdefault\tTabs container theme.\n\npalette\tpalette\t\tColour palette for the surface, border and links (see Palettes).\n\ntabTheme\tstring\t\tDefault child tab panel theme.\n\nWhen default is missing or does not match a child tab value, the first tab is selected.\n\n:::tab\n\ntab attributes\n\nAttribute\tType\tDefault\tSummary\n\n[Label]\ttext\t\tVisible tab label, preferred for new Markdown.\n\nlabel\ttext\t\tVisible tab label retained for existing Markdown.\n\nvalue\tstring\tfrom the label\tStable tab identity.\n\ntheme\tstring\t\tTab panel theme.\n\ndisabled\tflag\t\tOptional disabled trigger state.\n\nIf value is missing, the renderer derives one from [Label] or label. If both are missing, it generates a safe fallback.\n\nNested Markdown\n\nTab panels support normal Markdown, code fences, and nested directives:\n\n:::tabs{default=\"install\"}\n\n:::tab[Install]{value=\"install\"}\n```bash\npnpm add payload-markdown\n```\n:::\n\n:::tab[Notes]{value=\"notes\"}\n:::callout[Portable content]{variant=\"tip\"}\nTabs still store as plain Markdown directives.\n:::\n:::\n\n:::\n\nDuplicate Values\n\nDuplicate tab values are slugged and made unique in rendered output, but diagnostics warn when duplicates are found. Use stable explicit values when tabs appear in long-lived docs:\n\n:::tab[pnpm]{value=\"pnpm\"}\n\nDisabled Tabs\n\nUse disabled when a tab should render but not be selectable:\n\n:::tab[Coming soon]{value=\"soon\" disabled}\nContent can stay in source while the trigger is disabled.\n:::\n\ndisabled=\"false\" keeps the tab enabled.\n\nInteractivity And Accessibility\n\nTabs render accessible server HTML with role=\"tablist\", role=\"tab\", and role=\"tabpanel\".\n\nThe renderer progressively enhances tabs on the client:\n\nclicking a trigger switches panels\n\narrow keys move between triggers\n\nHome and End jump to the first and last triggers\n\nEnter and Space activate a focused trigger\n\nThere is no URL hash or cross-page tab sync.\n\nThemes\n\nBuilt-in tabs container themes:\n\ndefault\n\nmuted\n\nglass\n\nunderline\n\npills\n\nBuilt-in tab panel themes:\n\ndefault\n\nmuted\n\nglass",
+      "text": "title: Tabs\nnavTitle: Tabs\ndescription: Use tabs for package-manager examples, comparisons, and compact server-rendered content groups.\norder: 260\nstatus: published\ntags:\n\ndirectives\n\ntabs\n\nTabs\n\nUse :::tabs with child :::tab directives for package-manager examples, feature comparisons, and compact docs sections.\n\n:::tabs{\n  default=\"pnpm\"\n  theme=\"glass\"\n}\n\n:::tab[pnpm]{value=\"pnpm\"}\n```bash\npnpm add payload-markdown\n```\n:::\n\n:::tab[npm]{value=\"npm\"}\n```bash\nnpm install payload-markdown\n```\n:::\n\n:::\n\n:::tabs\n\ntabs attributes\n\nAttribute\tType\tDefault\tSummary\n\ndefault\tstring\tfirst tab\tSelected tab value on first render.\n\ntheme\tstring\tdefault\tTabs container theme.\n\npalette\tpalette\t\tColour palette for the surface, border and links (see Palettes).\n\ntabTheme\tstring\t\tDefault child tab panel theme.\n\nsync\tstring\t\tKey shared by tab sets that switch together (see Synced Tabs).\n\nWhen default is missing or does not match a child tab value, the first tab is selected.\n\n:::tab\n\ntab attributes\n\nAttribute\tType\tDefault\tSummary\n\n[Label]\ttext\t\tVisible tab label, preferred for new Markdown.\n\nlabel\ttext\t\tVisible tab label retained for existing Markdown.\n\nvalue\tstring\tfrom the label\tStable tab identity.\n\ntheme\tstring\t\tTab panel theme.\n\ndisabled\tflag\t\tOptional disabled trigger state.\n\nIf value is missing, the renderer derives one from [Label] or label. If both are missing, it generates a safe fallback.\n\nNested Markdown\n\nTab panels support normal Markdown, code fences, and nested directives:\n\n:::tabs{default=\"install\"}\n\n:::tab[Install]{value=\"install\"}\n```bash\npnpm add payload-markdown\n```\n:::\n\n:::tab[Notes]{value=\"notes\"}\n:::callout[Portable content]{variant=\"tip\"}\nTabs still store as plain Markdown directives.\n:::\n:::\n\n:::\n\nDuplicate Values\n\nDuplicate tab values are slugged and made unique in rendered output, but diagnostics warn when duplicates are found. Use stable explicit values when tabs appear in long-lived docs:\n\n:::tab[pnpm]{value=\"pnpm\"}\n\nDisabled Tabs\n\nUse disabled when a tab should render but not be selectable:\n\n:::tab[Coming soon]{value=\"soon\" disabled}\nContent can stay in source while the trigger is disabled.\n:::\n\ndisabled=\"false\" keeps the tab enabled.\n\nInteractivity And Accessibility\n\nTabs render accessible server HTML with role=\"tablist\", role=\"tab\", and role=\"tabpanel\".\n\nThe renderer progressively enhances tabs on the client:\n\nclicking a trigger switches panels\n\narrow keys move between triggers\n\nHome and End jump to the first and last triggers\n\nEnter and Space activate a focused trigger\n\nThere is no URL hash for tabs. Tab sets that share a sync key switch together and remember the reader's choice (below).\n\nSynced Tabs\n\nGive tab sets that offer the same choice the same sync key. Picking a tab in one switches every other set on the page with that key, and the choice is remembered for the next visit:\n\n:::tabs{sync=\"os\"}\n\n:::tab[Linux]{value=\"linux\"}\n```bash\nsudo apt install orbit\n```\n:::\n\n:::tab[macOS]{value=\"macos\"}\n```bash\nbrew install orbit\n```\n:::\n\n:::\n\nLater on the same page:\n\n:::tabs{sync=\"os\"}\n\n:::tab[Linux]{value=\"linux\"}\nConfig lives in `/etc/orbit/orbit.toml`.\n:::\n\n:::tab[macOS]{value=\"macos\"}\nConfig lives in `~/Library/Application Support/orbit/orbit.toml`.\n:::\n\n:::\n\nSets match by tab value, so use the same values in every set with the key. A set without a tab of that value, or whose tab of that value is disabled, keeps its current tab.\n\nEvery renderer on the page takes part, so separate Markdown blocks with the same key switch together too.\n\nThe choice is stored in the browser's localStorage under payload-markdown:tabs-sync:<key> and applied when the page loads. When storage is unavailable the sets still switch together; the choice is just not kept.\n\nSwitching sets above the one the reader clicked keeps the clicked tab where it was on screen, so the page does not jump.\n\nWithout JavaScript each set shows its own default, as an unsynced set does.\n\nAn empty or bare sync (sync=\"\", {sync}) is reported as invalid-tabs-sync and ignored.\n\nThemes\n\nBuilt-in tabs container themes:\n\ndefault\n\nmuted\n\nglass\n\nunderline\n\npills\n\nBuilt-in tab panel themes:\n\ndefault\n\nmuted\n\nglass",
       "warnings": [
         "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
       ]

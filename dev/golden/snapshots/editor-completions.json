@@ -443,6 +443,11 @@
         "type": "property",
         "detail": ":::tabs attribute",
         "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::tabs attribute",
+        "label": "sync"
       }
     ],
     "tab": [
@@ -630,6 +635,70 @@
         "detail": ":::entry attribute",
         "label": "shipped"
       }
+    ],
+    "related": [
+      {
+        "type": "property",
+        "detail": ":::related attribute",
+        "label": "title"
+      },
+      {
+        "type": "property",
+        "detail": ":::related attribute",
+        "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::related attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": ":::related attribute",
+        "label": "id"
+      }
+    ],
+    "index": [
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "kind"
+      },
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "since"
+      },
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "deprecated"
+      },
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "sort"
+      },
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "title"
+      },
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "id"
+      }
     ]
   },
   "directives": [
@@ -772,6 +841,24 @@
       "detail": "Reference entry",
       "info": "One documented thing (a command, option, config key, endpoint, …): a row inside :::docs-table (nested entries are child rows), or a reference block of its own. Attributes other than kind, fact, id, open, theme and palette are fields.",
       "label": ":::entry"
+    },
+    {
+      "type": "keyword",
+      "detail": "Related links as cards",
+      "info": "A list of links rendered as compact cards: each list item is one card, its first link the title and target, the rest of the item the description. The [Title] is a label (default \"Related\"), not a heading.",
+      "label": ":::related"
+    },
+    {
+      "type": "keyword",
+      "detail": "Index of reference entries",
+      "info": "Generated index of the reference entries on this page (docs-table rows and :::entry blocks), filtered by kind, since and deprecated: links to the entries with their summaries. Closed immediately, like :::toc.",
+      "label": ":::index"
+    },
+    {
+      "type": "keyword",
+      "detail": "Everything deprecated on this page",
+      "info": "Generated index of the reference entries on this page (docs-table rows and :::entry blocks), filtered by kind, since and deprecated: links to the entries with their summaries. Closed immediately, like :::toc.",
+      "label": ":::index (deprecated)"
     }
   ],
   "leafDirectiveNames": [
@@ -3191,6 +3278,10 @@
             "label": "glass"
           }
         ]
+      },
+      "sync": {
+        "configured": [],
+        "default": []
       }
     },
     "tab": {
@@ -4072,6 +4163,226 @@
         "default": []
       },
       "shipped": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "related": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "related theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "related theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "related theme",
+            "label": "plain"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "related theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "related theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "related theme",
+            "label": "plain"
+          }
+        ]
+      },
+      "title": {
+        "configured": [],
+        "default": []
+      },
+      "id": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "index": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "index theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "index theme",
+            "label": "panel"
+          },
+          {
+            "type": "constant",
+            "detail": "index theme",
+            "label": "muted"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "index theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "index theme",
+            "label": "panel"
+          },
+          {
+            "type": "constant",
+            "detail": "index theme",
+            "label": "muted"
+          }
+        ]
+      },
+      "kind": {
+        "configured": [],
+        "default": []
+      },
+      "since": {
+        "configured": [],
+        "default": []
+      },
+      "deprecated": {
+        "configured": [],
+        "default": []
+      },
+      "sort": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::index sort",
+            "label": "source"
+          },
+          {
+            "type": "constant",
+            "detail": ":::index sort",
+            "label": "name"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::index sort",
+            "label": "source"
+          },
+          {
+            "type": "constant",
+            "detail": ":::index sort",
+            "label": "name"
+          }
+        ]
+      },
+      "title": {
+        "configured": [],
+        "default": []
+      },
+      "id": {
         "configured": [],
         "default": []
       }

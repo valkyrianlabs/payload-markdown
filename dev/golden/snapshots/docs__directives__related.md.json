@@ -1,0 +1,217 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 1041,
+        "kind": "widget",
+        "label": "endrelated",
+        "line": 31,
+        "to": 1041
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 17,
+          "column": 1
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "related-attributes-label",
+          "fields": {
+            "type": "`text`",
+            "default": "`Related`"
+          },
+          "key": "[Label]",
+          "kind": "option",
+          "line": 47,
+          "name": "[Label]",
+          "path": [
+            "[Label]"
+          ],
+          "summary": "Label shown above the cards and the block's accessible name.",
+          "values": {
+            "type": "text",
+            "default": "Related"
+          },
+          "table": {
+            "caption": "related attributes",
+            "id": "related-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "related-attributes-title",
+          "fields": {
+            "type": "`text`",
+            "default": "`Related`"
+          },
+          "key": "title",
+          "kind": "option",
+          "line": 48,
+          "name": "title",
+          "path": [
+            "title"
+          ],
+          "summary": "The same label, as an attribute.",
+          "values": {
+            "type": "text",
+            "default": "Related"
+          },
+          "table": {
+            "caption": "related attributes",
+            "id": "related-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "related-attributes-theme",
+          "fields": {
+            "type": "`string`",
+            "default": "`default`"
+          },
+          "key": "theme",
+          "kind": "option",
+          "line": 49,
+          "name": "theme",
+          "path": [
+            "theme"
+          ],
+          "summary": "Theme from the `related` group.",
+          "values": {
+            "type": "string",
+            "default": "default"
+          },
+          "table": {
+            "caption": "related attributes",
+            "id": "related-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "related-attributes-palette",
+          "fields": {
+            "type": "`palette`",
+            "default": ""
+          },
+          "key": "palette",
+          "kind": "option",
+          "line": 50,
+          "name": "palette",
+          "path": [
+            "palette"
+          ],
+          "summary": "Colour palette for the cards (see [Palettes](/configuration/palettes)).",
+          "values": {
+            "type": "palette",
+            "default": ""
+          },
+          "table": {
+            "caption": "related attributes",
+            "id": "related-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "related-attributes-id",
+          "fields": {
+            "type": "`id`",
+            "default": ""
+          },
+          "key": "#id",
+          "kind": "option",
+          "line": 51,
+          "name": "#id",
+          "path": [
+            "#id"
+          ],
+          "summary": "Element id of the block, slugged like generated ids.",
+          "values": {
+            "type": "id",
+            "default": ""
+          },
+          "table": {
+            "caption": "related attributes",
+            "id": "related-attributes",
+            "kind": "options"
+          }
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "related-links",
+          "depth": 1,
+          "text": "Related Links"
+        },
+        {
+          "id": "writing-items",
+          "depth": 2,
+          "text": "Writing Items"
+        },
+        {
+          "id": "attributes",
+          "depth": 2,
+          "text": "Attributes"
+        },
+        {
+          "id": "titles-and-descriptions-from-the-host",
+          "depth": 2,
+          "text": "Titles and Descriptions From the Host"
+        },
+        {
+          "id": "output",
+          "depth": 2,
+          "text": "Output"
+        },
+        {
+          "id": "themes",
+          "depth": 2,
+          "text": "Themes"
+        },
+        {
+          "id": "diagnostics",
+          "depth": 2,
+          "text": "Diagnostics"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/directives"
+        },
+        {
+          "kind": "link",
+          "url": "/directives/tabs"
+        },
+        {
+          "kind": "link",
+          "url": "/directives/reference-tables"
+        },
+        {
+          "kind": "link",
+          "url": "/configuration/palettes"
+        },
+        {
+          "kind": "link",
+          "url": "/reference/api#resolve-page"
+        }
+      ],
+      "text": "title: Related Links\nnavTitle: Related\ndescription: Render a Markdown list of links as uniform compact cards with :::related, with titles and descriptions the host can fill in.\norder: 266\nstatus: published\ntags:\n\ndirectives\n\nrelated\n\nlinks\n\nRelated Links\n\n:::related turns an ordinary Markdown list of links into uniform compact cards: one card per list item, the item's link as the card's title and target, the rest of the item as its description. The source stays a plain list, so it reads as one on GitHub and in plain text.\n\n:::related\n- [Remotes](/guide/remotes) How replicas find each other.\n- [Sync settings](/reference/configuration#sync)\n- [Conflict handling](/guide/conflicts) What happens when two replicas change the same file.\n:::\n\nRenders as:\n\nDirectives Every directive, with its attributes and themes.\n\nTabs Tab sets, including synced tabs.\n\nReference Tables Options, config keys and commands with anchors.\n\nWriting Items\n\nEach item of a list directly inside the block is one card. The first link of the item's first paragraph is the title and the target; the item may start with it or wrap it in emphasis (**[Remotes](/guide/remotes)**).\n\nEverything else in the item is the description: the rest of the first paragraph (a leading —, –, - or : after the link is dropped) and any further paragraphs or nested lists. Inline Markdown, code and other links work there.\n\nAny other Markdown in the block (an intro paragraph, say) renders in place.\n\nReference-style links ([Remotes][remotes]) are text here; use inline links or autolinks (<https://example.com>).\n\nThe links stay ordinary Markdown links: they are in the render result's links, and link rewriting and link checks (pmdocs) treat them like any other link.\n\nAttributes\n\nrelated attributes\n\nAttribute\tType\tDefault\tSummary\n\n[Label]\ttext\tRelated\tLabel shown above the cards and the block's accessible name.\n\ntitle\ttext\tRelated\tThe same label, as an attribute.\n\ntheme\tstring\tdefault\tTheme from the related group.\n\npalette\tpalette\t\tColour palette for the cards (see Palettes).\n\n#id\tid\t\tElement id of the block, slugged like generated ids.\n\nThe label is not a heading: it does not enter the table of contents or take a heading id, so a page can have several related blocks without disturbing its outline. Use a real heading above the block when the section should be in the TOC.\n\nTitles and Descriptions From the Host\n\nA host that knows its pages can complete the cards through resolve.page in the render config (see resolve.page):\n\nawait renderMarkdown(markdown, {\n  resolve: {\n    page: async (href) => lookUpPage(href), // { title?, description? } or null\n  },\n})\n\npage is called with the link's URL as authored, once per URL and render, only for cards that need it:\n\nthe title replaces a link text that is empty or the URL itself ([](/guide/remotes), <https://example.com/orbit>);\n\nthe description is shown when the item has none.\n\nWithout a resolver, or when it returns nothing, the card shows what was written. A resolver that throws is reported as related-resolve-failed and the card stays as written.\n\nOutput\n\n<nav data-directive=\"related\" data-theme=\"default\" aria-label=\"Related\" class=\"vl-md-related …\">\n  <p class=\"vl-md-related-title\">Related</p>\n  <ul class=\"not-prose vl-md-related-list\" role=\"list\">\n    <li class=\"vl-md-related-item\">\n      <a href=\"/guide/remotes\" class=\"vl-md-related-link\">Remotes</a>\n      <div class=\"vl-md-related-description\"><p class=\"vl-md-related-summary\">How replicas find each other.</p></div>\n    </li>\n  </ul>\n</nav>\n\nThe whole card is the link's target; links in the description stay separately clickable. Without the stylesheet the block is a labelled list of links. Items without a link carry vl-md-related-item--plain.\n\nThemes\n\nBuilt-in related themes:\n\ndefault: cards on the page surface\n\nmuted: cards on the muted surface\n\nplain: no card surface, a compact list\n\nThe cards follow --pmd-border, --pmd-surface (--pmd-surface-muted for muted) and --pmd-accent.\n\nDiagnostics\n\nrelated-no-links (warning): no list inside the block has an item with a link; the content renders as is.\n\nrelated-item-no-link (warning): a list item without a link; it renders as a plain item.\n\ninvalid-id (warning): an #id that had to be changed or has no letters or digits.\n\nThe editor linter reports the same codes on the same lines. The skills' checker reports related-no-links and invalid-id; related-item-no-link needs the renderer.",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/directives/related.md"
+}

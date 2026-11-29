@@ -1,0 +1,300 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 857,
+        "kind": "widget",
+        "label": "endindex",
+        "line": 31,
+        "to": 857
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 17,
+          "column": 1
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "index-attributes-kind",
+          "fields": {
+            "type": "`string`",
+            "default": "every kind"
+          },
+          "key": "kind",
+          "kind": "option",
+          "line": 38,
+          "name": "kind",
+          "path": [
+            "kind"
+          ],
+          "summary": "Entry kinds to list, comma-separated (`command`, `option`, `field`, …).",
+          "values": {
+            "type": "string",
+            "default": "every kind"
+          },
+          "table": {
+            "caption": "index attributes",
+            "id": "index-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "index-attributes-since",
+          "fields": {
+            "type": "`string`",
+            "default": ""
+          },
+          "key": "since",
+          "kind": "option",
+          "line": 39,
+          "name": "since",
+          "path": [
+            "since"
+          ],
+          "summary": "Lists entries whose `since` field equals the value.",
+          "values": {
+            "type": "string",
+            "default": ""
+          },
+          "table": {
+            "caption": "index attributes",
+            "id": "index-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "index-attributes-deprecated",
+          "fields": {
+            "type": "`flag`",
+            "default": ""
+          },
+          "key": "deprecated",
+          "kind": "option",
+          "line": 40,
+          "name": "deprecated",
+          "path": [
+            "deprecated"
+          ],
+          "summary": "Lists entries that have a `deprecated` field.",
+          "values": {
+            "type": "flag",
+            "default": ""
+          },
+          "table": {
+            "caption": "index attributes",
+            "id": "index-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "index-attributes-sort",
+          "fields": {
+            "type": "`source\\|name`",
+            "default": "`source`"
+          },
+          "key": "sort",
+          "kind": "option",
+          "line": 41,
+          "name": "sort",
+          "path": [
+            "sort"
+          ],
+          "summary": "Document order, or by name.",
+          "values": {
+            "type": "source|name",
+            "default": "source"
+          },
+          "table": {
+            "caption": "index attributes",
+            "id": "index-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "index-attributes-label",
+          "fields": {
+            "type": "`text`",
+            "default": ""
+          },
+          "key": "[Label]",
+          "kind": "option",
+          "line": 42,
+          "name": "[Label]",
+          "path": [
+            "[Label]"
+          ],
+          "summary": "Label above the list; without one the block has no visible title.",
+          "values": {
+            "type": "text",
+            "default": ""
+          },
+          "table": {
+            "caption": "index attributes",
+            "id": "index-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "index-attributes-title",
+          "fields": {
+            "type": "`text`",
+            "default": ""
+          },
+          "key": "title",
+          "kind": "option",
+          "line": 43,
+          "name": "title",
+          "path": [
+            "title"
+          ],
+          "summary": "The same label, as an attribute.",
+          "values": {
+            "type": "text",
+            "default": ""
+          },
+          "table": {
+            "caption": "index attributes",
+            "id": "index-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "index-attributes-theme",
+          "fields": {
+            "type": "`string`",
+            "default": "`default`"
+          },
+          "key": "theme",
+          "kind": "option",
+          "line": 44,
+          "name": "theme",
+          "path": [
+            "theme"
+          ],
+          "summary": "Theme from the `index` group.",
+          "values": {
+            "type": "string",
+            "default": "default"
+          },
+          "table": {
+            "caption": "index attributes",
+            "id": "index-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "index-attributes-palette",
+          "fields": {
+            "type": "`palette`",
+            "default": ""
+          },
+          "key": "palette",
+          "kind": "option",
+          "line": 45,
+          "name": "palette",
+          "path": [
+            "palette"
+          ],
+          "summary": "Colour palette for the links (see [Palettes](/configuration/palettes)).",
+          "values": {
+            "type": "palette",
+            "default": ""
+          },
+          "table": {
+            "caption": "index attributes",
+            "id": "index-attributes",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "index-attributes-id",
+          "fields": {
+            "type": "`id`",
+            "default": ""
+          },
+          "key": "#id",
+          "kind": "option",
+          "line": 46,
+          "name": "#id",
+          "path": [
+            "#id"
+          ],
+          "summary": "Element id of the block.",
+          "values": {
+            "type": "id",
+            "default": ""
+          },
+          "table": {
+            "caption": "index attributes",
+            "id": "index-attributes",
+            "kind": "options"
+          }
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "entry-index",
+          "depth": 1,
+          "text": "Entry Index"
+        },
+        {
+          "id": "attributes",
+          "depth": 2,
+          "text": "Attributes"
+        },
+        {
+          "id": "selecting-entries",
+          "depth": 2,
+          "text": "Selecting Entries"
+        },
+        {
+          "id": "output",
+          "depth": 2,
+          "text": "Output"
+        },
+        {
+          "id": "themes",
+          "depth": 2,
+          "text": "Themes"
+        },
+        {
+          "id": "diagnostics",
+          "depth": 2,
+          "text": "Diagnostics"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/directives/reference-tables"
+        },
+        {
+          "kind": "link",
+          "url": "/configuration/palettes"
+        }
+      ],
+      "text": "title: Entry Index\nnavTitle: Index\ndescription: Generate an index of the reference entries on a page with :::index, filtered by kind, version or deprecation.\norder: 267\nstatus: published\ntags:\n\ndirectives\n\nindex\n\nreference\n\nEntry Index\n\n:::index lists the reference entries of the page, the rows of every docs-table and every standalone :::entry, as a generated index: all commands, all configuration keys, everything deprecated, everything added in a release. Each item links to its entry's row and shows the summary beside the name.\n\n:::index{kind=\"command\"}\n:::\n\n:::index[Deprecated]{deprecated}\n:::\n\n:::index[New in 1.28]{since=\"1.28\" sort=\"name\"}\n:::\n\nLike :::toc, the block is closed right after its marker. The index of this page's attribute options:\n\nAttributes\n\nindex attributes\n\nAttribute\tType\tDefault\tSummary\n\nkind\tstring\tevery kind\tEntry kinds to list, comma-separated (command, option, field, …).\n\nsince\tstring\t\tLists entries whose since field equals the value.\n\ndeprecated\tflag\t\tLists entries that have a deprecated field.\n\nsort\tsource|name\tsource\tDocument order, or by name.\n\n[Label]\ttext\t\tLabel above the list; without one the block has no visible title.\n\ntitle\ttext\t\tThe same label, as an attribute.\n\ntheme\tstring\tdefault\tTheme from the index group.\n\npalette\tpalette\t\tColour palette for the links (see Palettes).\n\n#id\tid\t\tElement id of the block.\n\nSelecting Entries\n\nkind matches an entry's kind, as entries[].kind and the row's data-kind show it: command and option rows of a commands table, field rows of a fields table, an :::entry{kind=\"command\"}. A table kind name stands for its row kind, so kind=\"fields\" is kind=\"field\".\n\nsince=\"1.28\" keeps entries whose since field (a column, an attribute, or a :since[…] role in the entry) is exactly that value.\n\ndeprecated keeps entries whose deprecated field says something: a blank cell, the kind's empty mark (—) or false does not count.\n\nFilters combine: :::index{kind=\"option\" deprecated} lists deprecated options.\n\nSynthetic tree parents (rows a tree table creates for a name it implies) are left out.\n\nThe index is built after every table and entry on the page, so it may come before them, and its links use the final row ids, including #id overrides and -1 suffixes.\n\nThe index covers the current page only; listing the entries of a whole docs set needs the host and is planned for pmdocs.\n\nOutput\n\n<nav data-directive=\"index\" data-theme=\"default\" aria-label=\"Index\" class=\"not-prose vl-md-index …\">\n  <ul class=\"vl-md-index-list\" role=\"list\">\n    <li class=\"vl-md-index-item\" data-kind=\"command\">\n      <a class=\"vl-md-index-link\" href=\"#orbit-commands-sync\"><code>sync</code></a> — <span class=\"vl-md-index-summary\">Sync now.</span>\n    </li>\n  </ul>\n</nav>\n\nWhen the matches come from more than one table, they are grouped under each table's caption (vl-md-index-group, with the caption in vl-md-index-group-title); standalone entries form one group without a caption. With sort=\"name\" each group is sorted on its own. An index that matches nothing renders a muted No entries. line.\n\nThemes\n\nBuilt-in index themes:\n\ndefault\n\npanel\n\nmuted\n\nDiagnostics\n\nindex-has-content (warning): authored content inside the block; it renders after the list. Close :::index with ::: on the next line.\n\nindex-empty (info): nothing on the page matches. Info never fails a strict check.\n\nAn unsupported sort falls back to source with a warning; invalid-id as on other blocks.\n\nThe editor linter and the skills' checker report index-has-content on the same line as the renderer. index-empty depends on every entry of the page and is reported by the renderer only.",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/directives/index-directive.md"
+}
