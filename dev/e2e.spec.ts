@@ -791,7 +791,12 @@ test.describe('code blocks, synopses and exchanges', () => {
       Object.defineProperty(window, '__copied', { value: copied })
       Object.defineProperty(navigator, 'clipboard', {
         configurable: true,
-        value: { writeText: async (text: string) => void copied.push(text) },
+        value: {
+          writeText: (text: string) => {
+            copied.push(text)
+            return Promise.resolve()
+          },
+        },
       })
     })
     await page.goto('/code-blocks?theme=dark')

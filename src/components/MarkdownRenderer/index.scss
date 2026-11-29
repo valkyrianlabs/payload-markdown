@@ -613,12 +613,18 @@ pre.shiki .md-terminal-output-text {
 
 .vl-md-exchange-responses {
   display: grid;
+  // Without an explicit track, a long code line would size the column and widen the page.
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   align-content: start;
 }
 
-.vl-md-exchange-pane > :is(pre, figure) {
-  margin: 0 !important;
+.vl-md-exchange-pane {
+  min-width: 0;
+
+  > :is(pre, figure) {
+    margin: 0 !important;
+  }
 }
 
 @container (min-width: 44rem) {
