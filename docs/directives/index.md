@@ -31,6 +31,8 @@ Directives are Markdown primitives powered by the plugin directive registry. The
 - `:::tab`
 - `:::docs-table` (and `::docs-table` above a pipe table)
 - `:::entry`
+- `:::index`
+- `:::related`
 - `:::section`
 - `:::2col`
 - `:::3col`
@@ -156,6 +158,14 @@ Accessible tabbed content with server-rendered panels.
 
 :::card[Reference Tables]{href="/directives/reference-tables"}
 Options, config keys, commands and other reference material with anchors, typed values and details.
+:::
+
+:::card[Entry Index]{href="/directives/index-directive"}
+Generated indexes of a page's commands, config keys and deprecated entries.
+:::
+
+:::card[Related Links]{href="/directives/related"}
+Lists of links rendered as compact cards.
 :::
 
 :::card[Layout]{href="/directives/layout"}

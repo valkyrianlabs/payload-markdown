@@ -130,6 +130,48 @@ export const MARKDOWN_GUIDE_EXAMPLES: Array<{ markdown: string; title: string }>
     ].join('\n'),
     title: 'Reference entries (first paragraph is the summary, the rest the detail; nested entries are child rows)',
   },
+  {
+    markdown: [
+      ':::tabs{sync="os"}',
+      '',
+      ':::tab[Linux]{value="linux"}',
+      '```bash',
+      'sudo apt install orbit',
+      '```',
+      ':::',
+      '',
+      ':::tab[macOS]{value="macos"}',
+      '```bash',
+      'brew install orbit',
+      '```',
+      ':::',
+      '',
+      ':::',
+    ].join('\n'),
+    title: 'Synced tabs (sets with the same sync key and tab values switch together; the choice is remembered)',
+  },
+  {
+    markdown: [
+      ':::related',
+      '- [Remotes](/guide/remotes) How replicas find each other.',
+      '- [Sync settings](/reference/configuration#sync)',
+      ':::',
+    ].join('\n'),
+    title: 'Related links (one card per list item: the first link is the title, the rest the description; the label is not a heading)',
+  },
+  {
+    markdown: [
+      ':::index[Options]{kind="option"}',
+      ':::',
+      '',
+      '::docs-table[orbit pull]{kind="options"}',
+      '| Option | Type | Summary |',
+      '| --- | --- | --- |',
+      '| `--rebase` | `flag` | Rebase local changes. |',
+      '| `--depth` | `integer` | Fetch only the latest commits. |',
+    ].join('\n'),
+    title: 'Entry index (links to the reference entries of the page; filter with kind, since="…", deprecated; close it on the next line)',
+  },
 ]
 
 const WORKFLOW = `## Workflow

@@ -238,7 +238,7 @@ export function sanitizeIdOverride(value: string | undefined): { changed: boolea
 }
 
 /** The id override of a table or entry, reporting `invalid-id` when it had to change. */
-function readIdOverride(
+export function readIdOverride(
   value: string | undefined,
   directive: string,
   place: DiagnosticPlace | undefined,

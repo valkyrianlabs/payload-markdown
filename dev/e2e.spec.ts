@@ -780,3 +780,98 @@ test.describe('reference tables', () => {
     expect(overflow).toBe(0)
   })
 })
+
+// Synced tabs, related links and the entry index on /reference-blocks: two
+// renderers share the `os` sync key; one set on the page is unsynced.
+test.describe('synced tabs, related links and the entry index', () => {
+  const first = (page: Page) => page.getByTestId('blocks-first').locator('[data-directive="tabs"][data-tabs-sync="os"]')
+  const second = (page: Page) => page.getByTestId('blocks-second').locator('[data-directive="tabs"][data-tabs-sync="os"]')
+  const unsynced = (page: Page) => page.getByTestId('blocks-first').locator('[data-directive="tabs"]:not([data-tabs-sync])')
+  const panel = (tabs: Locator, value: string) => tabs.locator(`[data-tab-panel][data-tab-value="${value}"]`)
+  const trigger = (tabs: Locator, value: string) => tabs.locator(`[data-tab-trigger][data-tab-value="${value}"]`)
+  const open = async (page: Page) => {
+    await page.goto('/reference-blocks?theme=light')
+    await page.evaluate(() => window.localStorage.clear())
+    await page.reload()
+    await expect(panel(first(page), 'linux')).toBeVisible()
+  }
+
+  test('switches every set with the key, across renderers, and leaves unsynced sets alone', async ({ page }) => {
+    await open(page)
+
+    await trigger(first(page), 'macos').click()
+    await expect(panel(first(page), 'macos')).toBeVisible()
+    await expect(panel(second(page), 'macos')).toBeVisible()
+    await expect(panel(second(page), 'linux')).toBeHidden()
+    await expect(trigger(second(page), 'macos')).toHaveAttribute('aria-selected', 'true')
+    await expect(panel(unsynced(page), 'linux')).toBeVisible()
+
+    // The keyboard activates as well (Enter on a focused trigger).
+    await trigger(second(page), 'linux').focus()
+    await page.keyboard.press('Enter')
+    await expect(panel(first(page), 'linux')).toBeVisible()
+  })
+
+  test('never activates a disabled tab', async ({ page }) => {
+    await open(page)
+
+    await trigger(second(page), 'windows').click()
+    await expect(panel(second(page), 'windows')).toBeVisible()
+    await expect(panel(first(page), 'linux')).toBeVisible()
+    await expect(trigger(first(page), 'windows')).toHaveAttribute('aria-selected', 'false')
+  })
+
+  test('remembers the choice across a reload', async ({ page }) => {
+    await open(page)
+
+    await trigger(second(page), 'macos').click()
+    expect(await page.evaluate(() => window.localStorage.getItem('payload-markdown:tabs-sync:os'))).toBe('macos')
+
+    await page.reload()
+    await expect(panel(first(page), 'macos')).toBeVisible()
+    await expect(panel(second(page), 'macos')).toBeVisible()
+    await expect(panel(unsynced(page), 'linux')).toBeVisible()
+  })
+
+  test('keeps the clicked trigger where it was when a set above changes height', async ({ page }) => {
+    await page.setViewportSize({ height: 800, width: 1280 })
+    await open(page)
+
+    const target = trigger(second(page), 'macos')
+
+    await target.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    const before = (await target.boundingBox())!.y
+
+    await target.click()
+    await expect(panel(first(page), 'macos')).toBeVisible()
+    const after = (await target.boundingBox())!.y
+
+    expect(Math.abs(after - before)).toBeLessThanOrEqual(1)
+  })
+
+  test('shows the authored defaults without JavaScript', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false })
+    const page = await context.newPage()
+
+    try {
+      await page.goto('/reference-blocks?theme=light')
+      await expect(panel(first(page), 'linux')).toBeVisible()
+      await expect(panel(second(page), 'linux')).toBeVisible()
+      await expect(page.locator('[data-directive="related"] .vl-md-related-link').first()).toBeVisible()
+      await expect(page.locator('[data-directive="index"] .vl-md-index-link')).toHaveCount(2)
+    } finally {
+      await context.close()
+    }
+  })
+
+  test('renders related cards whose whole surface follows the link', async ({ page }) => {
+    await open(page)
+
+    const card = page.locator('[data-directive="related"] .vl-md-related-item').first()
+    const box = (await card.boundingBox())!
+
+    // A click in the card's lower right corner, away from the title, follows the link.
+    await page.mouse.click(box.x + box.width - 8, box.y + box.height - 6)
+    await expect(page).toHaveURL(/\/guide\/remotes$/)
+  })
+})

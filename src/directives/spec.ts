@@ -3,7 +3,10 @@ import type { DocsBindingSpec } from './docs/binding.js'
 import type { DirectiveThemeGroupName } from './themes.js'
 import type { LayoutDirectiveDefinition } from './types.js'
 
+import { INDEX_DIAGNOSTIC_CODES, INDEX_SORTS, INDEX_SPEC_RULES } from './definitions/pageIndex.js'
+import { RELATED_DIAGNOSTIC_CODES, RELATED_SPEC_RULES } from './definitions/related.js'
 import { slugTabValue } from './definitions/tab.js'
+import { INVALID_TABS_SYNC_CODE, TABS_SYNC_SPEC_RULES } from './definitions/tabs.js'
 import { BINDING_SPEC } from './docs/binding.js'
 import { describeDocsKinds, DOCS_FIELD_RENDERS, GENERIC_DOCS_KIND } from './docs/kinds.js'
 import { DOCS_DIAGNOSTIC_CODES, ENTRY_RESERVED_ATTRIBUTES } from './docs/model.js'
@@ -124,13 +127,22 @@ export type DirectiveSpec = {
   directives: DirectiveSpecDirective[]
   docsTable: DirectiveSpecDocsTable
   headings: { examples: Array<[string, string]>; slug: string[] }
+  /** Page-scope `:::index`: how entries are selected, sorted, grouped and rendered. */
+  index: { diagnostics: string[]; rules: string[]; sorts: string[] }
   /** How to read this file across versions (readers must ignore what they do not know). */
   notes: string[]
   package: string
   /** Short directive names (`directives.presets`); empty in the published file. */
   presets: Record<string, { attributes: Record<string, string>; use: string }>
+  /** `:::related`: how a list of links becomes cards, and the `resolve.page` lookup. */
+  related: { diagnostics: string[]; rules: string[] }
   specVersion: number
-  tabs: { examples: Array<{ index: number; raw: string; value: string }>; value: string[] }
+  tabs: {
+    examples: Array<{ index: number; raw: string; value: string }>
+    /** `sync="key"`: tab sets that switch together. */
+    sync: { diagnostics: string[]; rules: string[] }
+    value: string[]
+  }
   themes: Record<string, { builtIn: string[]; fallback: string }>
 }
 
@@ -357,12 +369,15 @@ export function getDirectiveSpec(options: DirectiveSpecOptions = {}): DirectiveS
       ],
       examples: HEADING_EXAMPLES.map((text) => [text, slugifyHeading(text)]),
     },
+    index: { diagnostics: [...INDEX_DIAGNOSTIC_CODES], rules: INDEX_SPEC_RULES, sorts: [...INDEX_SORTS] },
     notes: SPEC_NOTES,
     package: '@valkyrianlabs/payload-markdown',
     presets: describePresets(options.directives),
+    related: { diagnostics: [...RELATED_DIAGNOSTIC_CODES], rules: RELATED_SPEC_RULES },
     specVersion: DIRECTIVE_SPEC_VERSION,
     tabs: {
       examples: TAB_EXAMPLES.map(([raw, index]) => ({ index, raw, value: slugTabValue(raw, index) })),
+      sync: { diagnostics: [INVALID_TABS_SYNC_CODE], rules: TABS_SYNC_SPEC_RULES },
       value: [
         'A tab value comes from the value attribute, else the [label], else the label attribute, else tab-N (N is the 1-based tab position).',
         'It is slugged: split camelCase with "-", lowercase, replace runs of characters other than a-z and 0-9 with "-", trim "-". An empty slug becomes tab-N.',

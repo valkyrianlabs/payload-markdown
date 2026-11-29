@@ -285,6 +285,7 @@ type MarkdownRenderConfig = {
   directives?: { presets?: Record<string, MarkdownDirectivePreset> }
   docs?: MarkdownDocsConfig
   icons?: PayloadMarkdownIconsConfig
+  resolve?: MarkdownResolveConfig // host lookups, server only (below)
   themes?: MarkdownDirectiveThemes
 } & MarkdownConfig
 
@@ -316,6 +317,20 @@ type MarkdownDocsKindField = {
 ```
 
 `docs` and `directives` layer like `themes`: plugin, collection, then render config.
+
+### `resolve.page`
+
+```ts
+type MarkdownResolveConfig = {
+  page?: (href: string) => MarkdownResolvedPage | null | undefined | Promise<MarkdownResolvedPage | null | undefined>
+}
+
+type MarkdownResolvedPage = { description?: string; title?: string }
+```
+
+`resolve` holds lookups the renderer cannot answer from the page itself; every function is optional, may be async, and returns `null` or `undefined` when the host does not know the target. `page` is called by [`:::related`](/directives/related) with a card's URL as authored (the same value as in `links`), once per URL and render, only for cards that need it: its `title` replaces a link text that is empty or the URL itself, and its `description` is shown when the item has none. Without `page`, or when it returns nothing, a card shows what was authored. A lookup that throws is reported as `related-resolve-failed` (a warning) and leaves the card as authored.
+
+Pass `resolve` to `renderMarkdown()` or as a `MarkdownRenderer` prop. The functions stay on the server: `MarkdownRenderer` is a server component and hands its client component only an element id, so do not pass `resolve` from a client component. Plugin options do not take `resolve`; each layer of render config that sets a function replaces that function only.
 
 ## `ConfigOptions`
 
@@ -380,11 +395,13 @@ Static directives:
 - `card`
 - `tabs`
 - `tab`
+- `related`
 
 Reference directives:
 
 - `docs-table` (also `::docs-table` directly above a pipe table)
 - `entry`
+- `index`
 
 Close markers:
 
@@ -405,6 +422,8 @@ type MarkdownDirectiveThemes = {
   details?: MarkdownDirectiveThemeGroup
   docsTable?: MarkdownDirectiveThemeGroup
   entry?: MarkdownDirectiveThemeGroup
+  index?: MarkdownDirectiveThemeGroup
+  related?: MarkdownDirectiveThemeGroup
   section?: MarkdownDirectiveThemeGroup
   steps?: MarkdownDirectiveThemeGroup
   tab?: MarkdownDirectiveThemeGroup
@@ -490,6 +509,18 @@ Entry:
 - `muted`
 - `glass`
 - `plain`
+
+Related:
+
+- `default`
+- `muted`
+- `plain`
+
+Index:
+
+- `default`
+- `panel`
+- `muted`
 
 TOC:
 

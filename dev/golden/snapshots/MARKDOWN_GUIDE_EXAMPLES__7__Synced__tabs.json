@@ -1,0 +1,37 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 87,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 7,
+        "to": 87
+      },
+      {
+        "from": 152,
+        "kind": "widget",
+        "label": "endtab",
+        "line": 13,
+        "to": 152
+      },
+      {
+        "from": 157,
+        "kind": "widget",
+        "label": "endtabs",
+        "line": 15,
+        "to": 157
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "errors": [],
+      "headings": [],
+      "links": [],
+      "text": "Linux\n\nsudo apt install orbit\n\nmacOS\n\nbrew install orbit",
+      "warnings": []
+    }
+  },
+  "source": "MARKDOWN_GUIDE_EXAMPLES[7] Synced tabs"
+}

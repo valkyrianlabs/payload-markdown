@@ -805,6 +805,10 @@
           "format": "palette"
         },
         {
+          "name": "sync",
+          "type": "string"
+        },
+        {
           "name": "tabTheme",
           "type": "string",
           "themeGroup": "tab"
@@ -1059,6 +1063,96 @@
       "kind": "container",
       "open": ":::entry",
       "openAttributes": true,
+      "supportsAttributes": true
+    },
+    {
+      "name": "related",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "palette",
+          "type": "string",
+          "format": "palette"
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "themeGroup": "related"
+        },
+        {
+          "name": "title",
+          "default": "Related",
+          "type": "string"
+        }
+      ],
+      "closeLabel": "endrelated",
+      "closeMarkers": [
+        ":::"
+      ],
+      "description": "A list of links rendered as compact cards: each list item is one card, its first link the title and target, the rest of the item the description. The [Title] is a label (default \"Related\"), not a heading.",
+      "kind": "container",
+      "labelAttribute": "title",
+      "open": ":::related",
+      "supportsAttributes": true
+    },
+    {
+      "name": "index",
+      "attributes": [
+        {
+          "name": "deprecated",
+          "type": "boolean",
+          "values": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "kind",
+          "type": "string"
+        },
+        {
+          "name": "palette",
+          "type": "string",
+          "format": "palette"
+        },
+        {
+          "name": "since",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "default": "source",
+          "type": "enum",
+          "values": [
+            "source",
+            "name"
+          ]
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "themeGroup": "index"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        }
+      ],
+      "closeLabel": "endindex",
+      "closeMarkers": [
+        ":::"
+      ],
+      "description": "Generated index of the reference entries on this page (docs-table rows and :::entry blocks), filtered by kind, since and deprecated: links to the entries with their summaries. Closed immediately, like :::toc.",
+      "kind": "container",
+      "labelAttribute": "title",
+      "open": ":::index",
       "supportsAttributes": true
     }
   ],
@@ -2619,12 +2713,40 @@
       ]
     ]
   },
+  "index": {
+    "diagnostics": [
+      "index-empty",
+      "index-has-content"
+    ],
+    "rules": [
+      ":::index lists the reference entries of the page (docs-table rows and standalone :::entry blocks, in document order; synthetic tree parents are left out) as links to their row ids, the name as code and the summary as plain text. It is closed right after its marker; authored content inside renders after the list (index-has-content).",
+      "kind=\"a, b\" keeps entries whose kind is one of the values; a table kind name stands for its row kind (commands = command). since=\"x\" keeps entries whose since field equals x. deprecated keeps entries whose deprecated field is set (not blank, not the kind's empty mark, not false). Filters combine.",
+      "sort=\"source\" (default) keeps document order; sort=\"name\" sorts by name. When the matches come from more than one table, they are grouped under each table's caption (standalone entries form one group without a caption), sorted within each group.",
+      "No match renders a \"No entries.\" line and reports index-empty (info). Page scope only: entries of other pages are not listed."
+    ],
+    "sorts": [
+      "source",
+      "name"
+    ]
+  },
   "notes": [
     "specVersion changes only on incompatible shape changes; new keys, directives, attributes and values are added without a bump.",
     "Readers must ignore keys they do not know, attribute format values they do not know (treat the attribute as a string), and the optional forms, leaf and openAttributes fields of a directive when they do not support them."
   ],
   "package": "@valkyrianlabs/payload-markdown",
   "presets": {},
+  "related": {
+    "diagnostics": [
+      "related-no-links",
+      "related-item-no-link"
+    ],
+    "rules": [
+      "Each item of a list directly inside :::related is one card. The first link of the item's first paragraph is the card's title and target; the rest of the item (its first paragraph without the link, a leading \"—\", \"–\", \"-\" or \":\" dropped, and any further blocks) is the description. Reference-style links count as text.",
+      "The [Title] (or title=\"…\") is a label, default \"Related\": it is not a heading and never enters the TOC or heading ids.",
+      "An item without a link renders as a plain item (related-item-no-link). A block whose lists have no link at all renders its content as is (related-no-links). Other Markdown in the block renders in place.",
+      "The links stay ordinary Markdown links (they are in the render result's links). resolve.page(href) in the render config, given the URL as authored, supplies the title when the link text is empty or the URL itself, and the description when the item has none; without it, or when it returns nothing, the card shows what was authored."
+    ]
+  },
   "specVersion": 1,
   "tabs": {
     "examples": [
@@ -2649,6 +2771,15 @@
         "value": "tab-4"
       }
     ],
+    "sync": {
+      "diagnostics": [
+        "invalid-tabs-sync"
+      ],
+      "rules": [
+        "sync=\"key\" marks a tabs block with data-tabs-sync=\"key\" (trimmed, as written). With the client component, activating a tab switches every other tabs block on the page with the same key to the tab with the same value, when it has one that is not disabled, and stores the value in localStorage under \"payload-markdown:tabs-sync:<key>\"; stored values are applied on load. Without scripting each block shows its default.",
+        "An empty or bare sync is invalid-tabs-sync and ignored."
+      ]
+    },
     "value": [
       "A tab value comes from the value attribute, else the [label], else the label attribute, else tab-N (N is the 1-based tab position).",
       "It is slugged: split camelCase with \"-\", lowercase, replace runs of characters other than a-z and 0-9 with \"-\", trim \"-\". An empty slug becomes tab-N.",
@@ -2724,6 +2855,22 @@
         "default",
         "muted",
         "glass",
+        "plain"
+      ],
+      "fallback": "default"
+    },
+    "index": {
+      "builtIn": [
+        "default",
+        "panel",
+        "muted"
+      ],
+      "fallback": "default"
+    },
+    "related": {
+      "builtIn": [
+        "default",
+        "muted",
         "plain"
       ],
       "fallback": "default"

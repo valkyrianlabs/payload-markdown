@@ -329,6 +329,23 @@ export function mergeMarkdownConfigs(
   return merged
 }
 
+/**
+ * Host lookups (`resolve`), function by function: a later layer that sets
+ * `page` keeps an earlier layer's `ref`. They are passed by reference and
+ * stay on the server (the renderer hands its client component only an id).
+ */
+function mergeResolveConfigs(
+  ...configs: Array<MarkdownRenderConfig | undefined>
+): MarkdownRenderConfig['resolve'] | undefined {
+  let merged: MarkdownRenderConfig['resolve'] | undefined
+
+  for (const config of configs)
+    for (const [name, lookup] of Object.entries(config?.resolve ?? {}))
+      if (typeof lookup === 'function') merged = { ...(merged ?? {}), [name]: lookup }
+
+  return merged
+}
+
 export function mergeMarkdownRenderConfigs(
   ...configs: Array<MarkdownRenderConfig | undefined>
 ): MarkdownRenderConfig | undefined {
@@ -339,11 +356,12 @@ export function mergeMarkdownRenderConfigs(
   const palettes = mergeMarkdownPalettes(...configs.map((config) => config?.palettes))
   const docs = mergeMarkdownDocsConfigs(...configs.map((config) => config?.docs))
   const directives = mergeMarkdownDirectivesConfigs(...configs.map((config) => config?.directives))
+  const resolve = mergeResolveConfigs(...configs)
 
   for (const config of configs)
     if (config?.icons !== undefined) icons = config.icons
 
-  if (!merged && !code && !icons && !themes && !palettes && !docs && !directives) return undefined
+  if (!merged && !code && !icons && !themes && !palettes && !docs && !directives && !resolve) return undefined
 
   return {
     ...(merged ?? {}),
@@ -352,6 +370,7 @@ export function mergeMarkdownRenderConfigs(
     ...(docs ? { docs } : {}),
     ...(icons ? { icons } : {}),
     ...(palettes ? { palettes } : {}),
+    ...(resolve ? { resolve } : {}),
     ...(themes ? { themes } : {}),
   }
 }

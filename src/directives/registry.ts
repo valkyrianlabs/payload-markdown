@@ -23,6 +23,8 @@ import { columnDirectives } from './definitions/columns.js'
 import { detailsDirective } from './definitions/details.js'
 import { docsTableDirective } from './definitions/docsTable.js'
 import { entryDirective } from './definitions/entry.js'
+import { indexDirective } from './definitions/pageIndex.js'
+import { relatedDirective } from './definitions/related.js'
 import { sectionDirective } from './definitions/section.js'
 import { stepsDirective } from './definitions/steps.js'
 import { tabDirective } from './definitions/tab.js'
@@ -53,6 +55,8 @@ export const directiveDefinitions = [
   tabDirective,
   docsTableDirective,
   entryDirective,
+  relatedDirective,
+  indexDirective,
 ] as const satisfies readonly LayoutDirectiveDefinition[]
 
 const definitionsByName = new Map<string, LayoutDirectiveDefinition>(

@@ -45,6 +45,8 @@ Install, configure, ship.
 - `:::cell`
 - `:::docs-table` (and `::docs-table` above a pipe table)
 - `:::entry`
+- `:::index`
+- `:::related`
 
 ## Colour Palettes
 
@@ -277,6 +279,7 @@ Use tabs for equivalent alternatives. Avoid tabs when the content is sequential.
 - `default`: selected tab value on first render
 - `theme`: tabs container theme
 - `tabTheme`: default panel theme
+- `sync`: a key shared by tab sets that offer the same choice (`sync="os"`); picking a tab in one switches every set on the page with that key to the tab with the same `value`, and the reader's choice is remembered. Use the same tab values in every set with the key. An empty `sync` is `invalid-tabs-sync`.
 
 `:::tab` attributes:
 
@@ -344,6 +347,38 @@ Files that exist only here are deleted on the next sync.
 - `:::entry` on its own is a single reference block (one endpoint, one function).
 - Source bindings are optional: `from="cli:push"` on the table, a `fact` column, or `fact="…"` on an entry name the source fact a row documents, for `pmdocs facts check`. Bind only what the source knows; unbound rows and blank cells are fine, and the values stay written in the Markdown. When the docs are right and the source is wrong, fix the source.
 - With collapsed rows, the page needs the package stylesheet and the client component (as for tabs); `details="open"` with the default `expand` is fully static.
+
+## Entry Index
+
+`:::index` lists the page's reference entries (docs-table rows and standalone `:::entry` blocks) as links with their summaries. Close it on the next line, like `:::toc`:
+
+```md
+:::index{kind="command"}
+:::
+
+:::index[Deprecated]{deprecated}
+:::
+```
+
+- `kind`: entry kinds, comma-separated (`command`, `option`, `field`, …; a table kind such as `fields` stands for its rows); omitted lists every entry.
+- `since="1.28"`: entries whose `since` field is that value; `deprecated`: entries with a `deprecated` field; `sort="name"` (default `source`).
+- `[Label]` or `title`: an optional label (not a heading); `theme`, `palette`, `#id`.
+- Matches from several tables are grouped under each table's caption. Nothing matched renders "No entries." (`index-empty`, info). Page scope only.
+
+## Related Links
+
+`:::related` renders a plain Markdown list of links as compact cards. One item per link; the first link is the card's title and target, the rest of the item its description:
+
+```md
+:::related
+- [Remotes](/guide/remotes) How replicas find each other.
+- [Sync settings](/reference/configuration#sync)
+:::
+```
+
+- The `[Label]` (default "Related") is a label, not a heading. Use it instead of a "Related" or "See also" heading followed by a list.
+- Keep the links ordinary inline links (not reference-style). Items without a link are `related-item-no-link`; a block with no linked item is `related-no-links`.
+- The host may fill in a missing title (empty link text or the bare URL) and a missing description through `resolve.page`.
 
 ## Layout
 

@@ -27,10 +27,14 @@ tables:
 - reference tables: the one-line ``::docs-table`` form needs a pipe table
   next, ``kind`` must name a known kind, binding attributes and ``fact``
   cells must be well formed, ``#id`` overrides are slugged, a container
-  ``docs-table`` holds one pipe table, and child entries need a table.
+  ``docs-table`` holds one pipe table, and child entries need a table;
+- ``tabs sync`` needs a key; ``related`` needs a list item that starts
+  with a link; ``index`` is closed right after its marker.
 
 Row-level checks of reference tables (duplicates, joins, columns, keys) need
 the table model: validate with the renderer (``markdownValidate``) for those.
+So do ``related-item-no-link`` (it needs the inline parse of each item) and
+``index-empty`` (it needs every entry of the page).
 
 Findings carry the renderer's stable diagnostic code where one exists
 (``--json`` prints them); ``dist/docs-table-vectors.json`` is the parity
@@ -172,6 +176,7 @@ ATTR_RE = re.compile(r"([A-Za-z][A-Za-z0-9_-]*)=(?:\"([^\"]*)\"|'([^']*)'|([^\s}
 SHORTHAND_TOKEN_RE = re.compile(
     r"""^(?:[A-Za-z_][\w-]*=(?:"[^"]*"|'[^']*'|\S+)|#[\w-]+|\.[\w-]+)$"""
 )
+RELATED_LINK_LINE_RE = re.compile(r"^ ?(?:[-*+]|\d{1,9}[.)])\s+.*(?:\[|<[A-Za-z][A-Za-z0-9+.-]*:|https?://|www\.)")
 TOKEN_RE = re.compile(r"""[^\s"']+(?:"[^"]*"|'[^']*')?[^\s"']*|"[^"]*"|'[^']*'""")
 
 
@@ -316,19 +321,18 @@ def check_attributes(
             warnings.append(f"{where}: unsupported {attr} value for {name}: {value}")
 
 
-def close_frames(stack: list[dict], marker: str, spec: Spec) -> bool:
+def close_frames(stack: list[dict], marker: str, spec: Spec) -> list[dict]:
+    """Pops the frames the marker closes (innermost last); empty when it closes nothing."""
     closes = spec.close_markers.get(marker)
     if closes == "innermost":
-        if not stack:
-            return False
-        stack.pop()
-        return True
+        return [stack.pop()] if stack else []
     wanted = spec.grids if closes == "grid" else {"section"}
     for index in range(len(stack) - 1, -1, -1):
         if stack[index]["name"] in wanted:
+            closed = stack[index:]
             del stack[index:]
-            return True
-    return False
+            return closed
+    return []
 
 
 class Finding:
@@ -401,6 +405,13 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
 
     def report(line_no: int | None, message: str, code: str | None = None) -> None:
         findings.append(Finding(path, line_no + offset if line_no else None, message, code))
+
+    def finish_frame(frame: dict) -> None:
+        """Checks of a container that closes (explicitly, by a parent closing, or at the end)."""
+        if frame["name"] == "related" and not frame.get("links"):
+            report(frame["line"], 'related has no list of links; its content is rendered as is (write "- [Title](/path) Description.")', "related-no-links")
+        if frame["name"] == "index" and frame.get("content"):
+            report(frame["line"], "index contains authored content; it is rendered after the generated index (close :::index on the next line)", "index-has-content")
 
     def nearest(name: str) -> dict | None:
         for frame in reversed(stack):
@@ -486,6 +497,11 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
             continue
 
         blank = not line.strip()
+
+        # Anything but the closer inside an index (after its attribute block) is authored content.
+        top = stack[-1] if stack else None
+        if top and top["name"] == "index" and not blank and index > top["attr_end"] and (in_fence or not CLOSER_RE.match(line)):
+            top["content"] = True
 
         if in_fence:
             in_table = False
@@ -582,13 +598,19 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
             continue
 
         if LIST_ITEM_RE.match(line) or QUOTE_RE.match(line):
+            # A top-level list item of a related block that starts with (or holds) a link.
+            if stack and stack[-1]["name"] == "related" and RELATED_LINK_LINE_RE.match(line):
+                stack[-1]["links"] = True
             continue
 
         closer = CLOSER_RE.match(line)
         if closer:
             marker = closer.group("marker")
-            if not close_frames(stack, marker, spec):
+            closed = close_frames(stack, marker, spec)
+            if not closed:
                 report(line_no, f"closing marker {marker} has no open directive to close", "stray-directive-close")
+            for frame in reversed(closed):
+                finish_frame(frame)
             continue
 
         match = DIRECTIVE_RE.match(line)
@@ -661,10 +683,15 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
                         report(line_no, f"static badge should include {required}")
         if name == "tab" and "value" not in attrs:
             report(line_no, "tab directive should include a stable value")
+        if name == "tabs" and "sync" in attrs and attrs["sync"].strip() in {"", "true"}:
+            report(line_no, 'tabs sync needs a non-empty key, for example sync="os"; the attribute is ignored', "invalid-tabs-sync")
         if name == "card" and attrs.get("linkScope") == "full":
             report(line_no, 'use card linkScope="title" when the body may contain links')
 
-        frame_state: dict = {"name": name, "line": line_no, "tables": 0}
+        frame_state: dict = {"name": name, "line": line_no, "tables": 0, "attr_end": attr_end}
+
+        if name in {"related", "index"} and is_container:
+            check_id(attrs, name, line_no)
 
         if name == "docs-table":
             kind = attrs.get("kind")
@@ -701,9 +728,13 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
                 sections = [i for i, frame_name in enumerate(names) if frame_name == "section"]
                 grids = [i for i, frame_name in enumerate(names) if frame_name in spec.grids]
                 if sections and grids and grids[-1] > sections[-1]:
+                    for frame in reversed(stack[grids[-1] :]):
+                        finish_frame(frame)
                     del stack[grids[-1] :]
             stack.append(frame_state)
 
+    for frame in reversed(stack):
+        finish_frame(frame)
     for frame in stack:
         report(frame["line"], f"unclosed directive :::{frame['name']} (closed automatically at the end)", "unclosed-directive")
 

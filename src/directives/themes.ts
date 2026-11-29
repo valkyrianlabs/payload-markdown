@@ -182,6 +182,20 @@ export const DEFAULT_ENTRY_THEMES: MarkdownDirectiveTheme[] = [
   { name: 'plain', classes: 'my-4' },
 ]
 
+/** `:::related` blocks: the wrapper's spacing; the cards' surface comes from the stylesheet (`plain` drops it). */
+export const DEFAULT_RELATED_THEMES: MarkdownDirectiveTheme[] = [
+  { name: 'default', classes: 'my-6' },
+  { name: 'muted', classes: 'my-6' },
+  { name: 'plain', classes: 'my-6' },
+]
+
+/** `:::index` blocks (a generated list of links to reference entries). */
+export const DEFAULT_INDEX_THEMES: MarkdownDirectiveTheme[] = [
+  { name: 'default', classes: 'my-6' },
+  { name: 'panel', classes: `my-6 rounded-xl ${DIRECTIVE_SURFACE_PANEL_CLASS} px-4 py-3` },
+  { name: 'muted', classes: `my-6 rounded-xl ${DIRECTIVE_SURFACE_MUTED_PANEL_CLASS} px-4 py-3` },
+]
+
 export const DEFAULT_DIRECTIVE_THEMES: Record<DirectiveThemeGroupName, MarkdownDirectiveTheme[]> = {
   callout: DEFAULT_CALLOUT_THEMES,
   card: DEFAULT_CARD_THEMES,
@@ -191,6 +205,8 @@ export const DEFAULT_DIRECTIVE_THEMES: Record<DirectiveThemeGroupName, MarkdownD
   details: DEFAULT_DETAILS_THEMES,
   docsTable: DEFAULT_DOCS_TABLE_THEMES,
   entry: DEFAULT_ENTRY_THEMES,
+  index: DEFAULT_INDEX_THEMES,
+  related: DEFAULT_RELATED_THEMES,
   section: DEFAULT_SECTION_THEMES,
   steps: DEFAULT_STEPS_THEMES,
   tab: DEFAULT_TAB_THEMES,
