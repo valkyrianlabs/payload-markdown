@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 
 import { setupDocsTables } from './docsTables.client.js'
+import { restoreSyncedTabs, syncTabs } from './tabsSync.client.js'
 
 export type MarkdownRendererClientProps = {
   containerId: string
@@ -143,6 +144,7 @@ export function MarkdownRendererClient({ containerId }: MarkdownRendererClientPr
       if (!tabs || !value) return
 
       setActiveTab(tabs, value)
+      syncTabs(tabs, value, trigger, setActiveTab)
       trigger.focus()
     }
 
@@ -189,11 +191,15 @@ export function MarkdownRendererClient({ containerId }: MarkdownRendererClientPr
 
       event.preventDefault()
       setActiveTab(tabs, value)
+      syncTabs(tabs, value, trigger, setActiveTab)
     }
 
     root.addEventListener('click', handleClick)
     root.addEventListener('click', handleTabsClick)
     root.addEventListener('keydown', handleTabsKeydown)
+
+    // Synced tab sets (`sync="…"`): the reader's stored choice.
+    restoreSyncedTabs(root, setActiveTab)
 
     // Reference tables: disclosure, expand/collapse all, filter, deep links.
     const cleanupDocsTables = setupDocsTables(root, timeoutIds)

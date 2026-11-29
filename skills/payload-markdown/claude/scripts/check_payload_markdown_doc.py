@@ -661,6 +661,8 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
                         report(line_no, f"static badge should include {required}")
         if name == "tab" and "value" not in attrs:
             report(line_no, "tab directive should include a stable value")
+        if name == "tabs" and "sync" in attrs and attrs["sync"].strip() in {"", "true"}:
+            report(line_no, 'tabs sync needs a non-empty key, for example sync="os"; the attribute is ignored', "invalid-tabs-sync")
         if name == "card" and attrs.get("linkScope") == "full":
             report(line_no, 'use card linkScope="title" when the body may contain links')
 

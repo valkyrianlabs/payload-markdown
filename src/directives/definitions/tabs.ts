@@ -195,6 +195,33 @@ function getTabsDefaultCandidates(node: ContainerDirective) {
   }))
 }
 
+/**
+ * The `sync` key of a tabs block: tab sets with the same key switch together
+ * on the client. A bare `sync` reaches the compiled tree as "true", so that
+ * value is no key either (the editor linter reads it the same way).
+ */
+export function getTabsSyncKey(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined
+
+  const key = value.trim()
+
+  return key && key !== 'true' ? key : undefined
+}
+
+export const INVALID_TABS_SYNC_CODE = 'invalid-tabs-sync'
+
+const INVALID_TABS_SYNC_MESSAGE = 'Tabs sync needs a non-empty key, for example sync="os"; the attribute is ignored.'
+
+/** `invalid-tabs-sync` for a `sync` without a key (mdast and lint-token attributes alike). */
+function getInvalidTabsSync(attributes: Record<string, unknown> | null | undefined) {
+  const value = attributes?.sync
+  if (value === undefined || value === null) return []
+
+  return getTabsSyncKey(value === true ? 'true' : value)
+    ? []
+    : [{ code: INVALID_TABS_SYNC_CODE, message: INVALID_TABS_SYNC_MESSAGE }]
+}
+
 function getDirectTabDirectives(node: ContainerDirective): ContainerDirective[] {
   return node.children.filter(
     (child): child is ContainerDirective => isContainerDirective(child) && child.name === 'tab',
@@ -203,7 +230,7 @@ function getDirectTabDirectives(node: ContainerDirective): ContainerDirective[] 
 
 export const tabsDirective = defineDirective({
   name: 'tabs',
-  allowedAttributes: ['default', 'palette', 'tabTheme', 'theme'],
+  allowedAttributes: ['default', 'palette', 'tabTheme', 'theme', 'sync'],
   applyHast(node, config, { mergeClassNames, reserveIds }) {
     const tabs = collectTabs(node, reserveIds)
     const activeTab = findActiveTab(tabs, getRequestedDefault(node))
@@ -269,6 +296,8 @@ export const tabsDirective = defineDirective({
       dataTabTheme:
         typeof node.attributes?.tabTheme === 'string' ? node.attributes.tabTheme : undefined,
       dataTheme: typeof node.attributes?.theme === 'string' ? node.attributes.theme : 'default',
+      // Left out without a key, so a tabs block without sync is unchanged.
+      dataTabsSync: getTabsSyncKey(node.attributes?.sync),
     }
   },
   kind: 'tabs',
@@ -297,12 +326,12 @@ export const tabsDirective = defineDirective({
       }
 
       frame.state = state
-      return []
+      return getInvalidTabsSync(attributes)
     },
   },
   public: true,
   sanitize: {
-    section: ['dataDefault', 'dataDirective', 'dataIconPalette', 'dataPalette', 'dataTabTheme', 'dataTheme'],
+    section: ['dataDefault', 'dataDirective', 'dataIconPalette', 'dataPalette', 'dataTabTheme', 'dataTheme', 'dataTabsSync'],
   },
   supportsAttributes: true,
   tagName: 'section',
@@ -317,7 +346,7 @@ export const tabsDirective = defineDirective({
     })
   },
   validateMdast(node) {
-    const warnings: string[] = []
+    const warnings: Array<{ code: string; message: string } | string> = [...getInvalidTabsSync(node.attributes)]
     const tabs = getDirectTabDirectives(node)
     const values = new Map<string, number>()
 
