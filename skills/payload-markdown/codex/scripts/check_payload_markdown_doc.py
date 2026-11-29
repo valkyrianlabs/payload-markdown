@@ -420,6 +420,8 @@ def is_table_start(lines: list[tuple[int, str, bool]], index: int) -> bool:
 # inline.recognition, applied to raw source lines.
 ASCII_PUNCTUATION = set("!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~")
 INLINE_BOUNDARY_RE = re.compile(r"[A-Za-z0-9_:]")
+# List and blockquote prefixes before a line's content: a marker there is still a marker line.
+CONTAINER_PREFIX_RE = re.compile(r"^(?:\s*(?:>|[-+*]|\d{1,9}[.)])(?=\s|$))*\s*")
 HTML_TAG_RE = re.compile(
     r"<(?:[A-Za-z][A-Za-z0-9-]*(?:\s+[A-Za-z_:][\w.:-]*(?:\s*=\s*(?:[^\s\"'=<>`]+|'[^']*'|\"[^\"]*\"))?)*\s*/?"
     r"|/[A-Za-z][A-Za-z0-9-]*\s*|!--.*?--|\?.*?\?|![A-Za-z][^>]*|!\[CDATA\[.*?\]\])>"
@@ -710,7 +712,7 @@ def check_inline_directives(lines: list[tuple[int, str, bool]], spec: Spec, repo
             continue
 
         stripped = line.lstrip()
-        if stripped.startswith("::"):
+        if CONTAINER_PREFIX_RE.sub("", line, count=1).startswith("::"):
             # A directive marker line; a multi-line {…} block continues it.
             skip_attr_lines = "{" in line and "}" not in line
             in_table = False

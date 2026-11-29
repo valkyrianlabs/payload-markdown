@@ -16,6 +16,11 @@ import { DOCS_TABLE_VECTOR_INPUTS } from '../src/directives/docs/vectorInputs'
  *   happens on the server filesystem;
  * - code fence language / Shiki configuration diagnostics.
  *
+ * Inline directives: the linter runs the renderer's scanner, so codes,
+ * messages and lines match; `:ref` targets are matched against the page's
+ * entries before ids are made unique, so a `#id` that exists only as a
+ * collision suffix (`#flags-a-1`) is the one gap.
+ *
  * Message mapping: the renderer's "Auto-closing unclosed layout block: X" is
  * the editor's "Unclosed directive "X"." at the opening marker.
  */
@@ -79,6 +84,10 @@ export const PARITY_VECTORS: Record<string, string> = {
   docsTableUnknownKindAndColumn: '::docs-table{kind="nope" columns="name,missing"}\n| A | B |\n| - | - |\n| a | b |',
   docsTableUnknownTheme: ':::docs-table{theme="loud"}\n\n:::entry[a]{theme="louder"}\nx\n:::\n\n:::',
   entryStandaloneWithChildren: ':::entry[parent]{fact="relative"}\nBody.\n\n:::entry[child]\nc\n:::\n\n:::',
+  // Inline directives (`:name[label]{…}`; more in dev/inline-roles.int.spec.ts).
+  inlineBindings: 'Port :fact[1] and :fact[2]{id="relative" fild="x"} and :fact[]{id="config:x"}.',
+  inlineMalformed: 'A :kbd[*x]* b, an :kbd[] and :since[1.0]{bogus}.\n\n| A |\n| - |\n| :kbd[x |',
+  inlineRefs: ':ref[--mode] :ref[#nowhere]\n\n::docs-table[a]\n| Flag | Summary |\n| - | - |\n| `--mode` | A. |\n\n::docs-table[b]\n| Flag | Summary |\n| - | - |\n| `--mode` | B. |',
 }
 
 /** Reference-table diagnostics (stable codes, Appendix A.5) must match in code and line. */

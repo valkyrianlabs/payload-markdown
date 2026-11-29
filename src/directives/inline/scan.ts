@@ -317,11 +317,26 @@ function pointAt(index: SourceIndex, offset: number) {
   return { column, line, offset }
 }
 
+/**
+ * An autolink (`<https://…>`) or a GFM literal one (`https://…`, `www.…`):
+ * its text is the URL, never prose. Written links start with `[`.
+ */
+function isAutolink(node: { position?: { start: { offset?: number } }; type: string }, context: ScanContext): boolean {
+  if (node.type !== 'link') return false
+
+  const start = node.position?.start.offset
+
+  return typeof start !== 'number' || context.source[start] !== '['
+}
+
+/** List and blockquote prefixes before a line's content (`> `, `- `, `1. `). */
+const CONTAINER_PREFIX = /^(?:\s*(?:[>\-+*]|\d{1,9}[.)])(?=\s|$))*\s*/
+
 /** A source line that is a block directive marker: never scanned (its `[label]` is not prose). */
 function isDirectiveLine(context: ScanContext, line: number): boolean {
   if (context.options.skipLines?.has(line)) return true
 
-  return (context.index.lines[line] ?? '').trimStart().startsWith('::')
+  return (context.index.lines[line] ?? '').replace(CONTAINER_PREFIX, '').startsWith('::')
 }
 
 function isText(node: { type: string } | undefined): node is Text {
@@ -758,7 +773,7 @@ function scanParent(parent: Parent, context: ScanContext) {
       continue
     }
 
-    if (hasChildren(node) && !OPAQUE_TYPES.has(node.type)) scanParent(node, context)
+    if (hasChildren(node) && !OPAQUE_TYPES.has(node.type) && !isAutolink(node, context)) scanParent(node, context)
     child += 1
   }
 }
