@@ -1330,8 +1330,13 @@ pre.shiki .md-terminal-output-text {
    an important declaration in a layer beats any unlayered one: so these rules
    live in that same layer, where their specificity wins, and every declaration
    is important (a normal one in a layer would lose to the unlayered styles).
-   (Without Tailwind, the layer is simply created.) */
-@layer base {
+   (Without Tailwind, the layer is simply created.)
+   The layer name is written with a CSS escape (`bas\65 ` is the identifier
+   `base`): Tailwind 3's PostCSS plugin reads a literal `@layer base` as its own
+   directive and fails the build when the file has no `@tailwind base`, which a
+   package stylesheet never has. Browsers and Tailwind 4 read the escape as the
+   same layer. Keep it escaped (dev/styles.int.spec.ts checks). */
+@layer #{"bas\\65"} {
   @media (scripting: none) {
     .vl-md-docs-table tr[hidden] {
       display: table-row !important;
@@ -1463,7 +1468,8 @@ pre.shiki .md-terminal-output-text {
     content: none;
   }
 }
-@layer base {
+/* The same escaped `base` layer as above. */
+@layer #{"bas\\65"} {
   @media (scripting: none) {
     @container (max-width: 36rem) {
       .vl-md-docs-table[data-stack="auto"] .vl-md-docs-table-grid tr[hidden] {
