@@ -2619,6 +2619,107 @@
       ]
     ]
   },
+  "inline": {
+    "diagnostics": {
+      "codes": [
+        "malformed-inline-directive",
+        "unknown-inline-attribute",
+        "empty-inline-label",
+        "invalid-binding",
+        "blank-fact",
+        "unresolved-ref",
+        "ambiguous-ref"
+      ],
+      "info": [
+        "blank-fact",
+        "ambiguous-ref"
+      ]
+    },
+    "fact": {
+      "id": "^[A-Za-z0-9][A-Za-z0-9_.-]*:\\S(.*\\S)?$",
+      "defaultField": "value",
+      "field": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "rules": [
+        "id is required and must be a full fact id (<source>:<id>, the pattern in id); field is optional, a field name matching field, and defaults to value. Violations are invalid-binding (warning).",
+        "The label is the value as written. Its comparable value is its plain text with code marks, emphasis markers and escapes removed, references decoded and whitespace collapsed, exactly as for a docs-table cell; a :fact inside a cell makes the cell compare as its label.",
+        "An empty label is blank-fact (info): pmdocs facts fill writes the value.",
+        "The renderer validates the syntax only and never reads facts; pmdocs facts check compares the value with the source."
+      ]
+    },
+    "form": ":name[label]{attributes}",
+    "output": [
+      "kbd: <kbd class=\"vl-md-kbd\"> with one <kbd> per key and a literal \"+\" between keys.",
+      "since: <span class=\"vl-md-version vl-md-since\" data-since=\"<version>\">Since <version></span>. deprecated: <span class=\"vl-md-version vl-md-deprecated\" data-deprecated=\"<version>\">Deprecated in <version></span>, or \"Deprecated\" when the label is empty.",
+      "since, deprecated inside an entry (a docs-table row with its cells and detail, an :::entry body, a standalone :::entry) that does not state the field (absent or blank): the first one sets entries[].fields[since|deprecated] (the label as written) and values (its plain text); a bare :deprecated[] gives \"true\" for both.",
+      "ref: see ref. fact: the label exactly as written, with no element and no trace of the binding.",
+      "Plain text: wherever text is derived from Markdown (heading text and ids, the TOC, entry names, comparable cell values, the render result's text), an inline directive contributes its label's plain text. Fields as authored (raw cells) keep the directive as written."
+    ],
+    "recognition": [
+      "Form: \":\" + a role name + \"[\" + label + \"]\", optionally followed directly by \"{\" + attributes + \"}\". Only the role names in roles are recognised; any other \":word[\" is prose and is never reported.",
+      "Where: prose only (paragraphs, headings, table cells, list items, blockquotes, footnote definitions, emphasis and link text). Never in fenced or indented code blocks, code spans, raw HTML (HTML blocks, tags, comments), autolinks (<url> and bare http://, https:// and www. URLs), link destinations and titles, image alt text, link reference definitions, or directive marker lines.",
+      "A directive marker line is a source line whose content, after whitespace and any list or blockquote prefixes (>, -, +, *, 1., 1)), starts with \"::\" (block directive markers with their [labels] and attributes), and each further line of a block marker's multi-line {…} block.",
+      "Boundary: the source character before \":\" is not a letter, digit, \"_\" or \":\"; the start of a line (after any list or blockquote prefix, which ends in a space or \">\") is a boundary. a:kbd[x], 10:30[1], C::ns[x] and key:value[0] are prose.",
+      "Literal: \":\", the name and \"[\" are written as such in the source. A \":\" preceded by an odd number of backslashes is escaped (\\:kbd[x] is prose); a character reference (&#58;, &colon;, &#91;) is prose; \"\\[\" after the name is prose.",
+      "Label: from \"[\" to the matching \"]\". Unescaped \"[\" and \"]\" balance; brackets in code spans and raw HTML, and escaped brackets (\\[, \\]), do not count. The label may hold inline Markdown and soft line breaks, but it never leaves its paragraph, heading or table cell (in a pipe table each cell, split at unescaped \"|\", is separate) and never runs onto a directive marker line. A label that does not close is malformed-inline-directive; the text stays as written.",
+      "The closing \"]\" must not be inside other inline markup of the label (emphasis, strikethrough, link text): the renderer reports malformed-inline-directive for that. A label whose \"[…]\" Markdown reads as link text (\":ref[x](url)\", or \"[x]\" naming a link reference definition) is a link, not a directive.",
+      "Attributes: \"{\" directly after \"]\" opens a block read from the raw source with the block directives' attribute grammar (key=\"value\", key='value', key=value, bare keys, #id, .class; a backslash escapes inside quotes; braces nest outside quotes; quoted values decode backslash escapes and character references). It must close on the same line and inside the same paragraph or cell, else malformed-inline-directive. It may cover other inline Markdown (a code span or <placeholder> in a quoted value), and nothing inside it is scanned.",
+      "Any other text after \"]\" is ordinary text: \":kbd[x] {y}\" (with a space) has no attributes.",
+      "Empty labels: kbd, since and ref need one (empty-inline-label; the text stays as written); deprecated may be empty; an empty fact is blank-fact (info). Attributes a role does not declare are unknown-inline-attribute (warning); the directive still renders.",
+      "Roles nest inside labels (:ref[:kbd[x]]) and are scanned left to right, outer before inner.",
+      "Line-based implementations scan each line with these rules. A label that does not close on its line may continue on the next line of its paragraph: when the paragraph ends there (a blank line or the end of the document) or the label is in a table cell, it is malformed-inline-directive; otherwise a line-based checker skips it."
+    ],
+    "ref": [
+      "The target is the to attribute (read as inline Markdown: code marks and escapes removed) when it is given, else the label's plain text.",
+      "A target that starts with \"#\" names an id: an entry id (a docs-table row or an :::entry) or a heading id of the page, compared exactly.",
+      "Any other target is compared with every entry of the page except synthetic tree parents. Normalisation (target and entries): \"<…>\" positionals removed, whitespace collapsed, then split into space-separated tokens; comparison is case-sensitive.",
+      "An entry matches with score -1 when the target equals its explicit fact id; with score 0 when the normalised target equals its key; otherwise when the target's tokens equal the last tokens of the entry's sequence (the table caption's tokens, then the tokens of the path joined by spaces) and cover at least the entry's own name (the last path segment). The score is then the number of sequence tokens before the matched ones.",
+      "The lowest score wins. Several entries with the lowest score are ambiguous-ref (info): the first in document order is used.",
+      "With no match on the page the host is asked (resolve.ref(target), sync or async); a result with a safe href is used (its title too). Otherwise unresolved-ref (warning), and the label renders as plain inline content.",
+      "A resolved reference renders <a class=\"vl-md-ref\" href=\"#id\" title=\"…\">label</a>: an entry's title is its summary as plain text; a heading has no title. A label that is plain text and names the target itself (no to) is wrapped in <code>; any other label renders as written. Inside a link the reference renders its label without an anchor."
+    ],
+    "roles": [
+      {
+        "name": "kbd",
+        "attributes": [],
+        "description": "Key caps: one key per +-separated part of the label.",
+        "emptyLabel": "required",
+        "label": "The keys, separated by \"+\" (whitespace around a key is ignored). A \"+\" at the start of the label or right after a separator is the plus key itself: Ctrl++ is Ctrl and +."
+      },
+      {
+        "name": "since",
+        "attributes": [],
+        "description": "Version badge: \"Since <version>\". Inside an entry it also sets the entry's since field.",
+        "emptyLabel": "required",
+        "label": "The version, as plain text."
+      },
+      {
+        "name": "deprecated",
+        "attributes": [],
+        "description": "Deprecation badge: \"Deprecated in <version>\", or \"Deprecated\" with an empty label. Inside an entry it also sets the entry's deprecated field.",
+        "emptyLabel": "optional",
+        "label": "The version it was deprecated in, or empty."
+      },
+      {
+        "name": "ref",
+        "attributes": [
+          "to"
+        ],
+        "description": "A link to a reference entry (docs-table row or :::entry) or heading, with the entry's summary as its title.",
+        "emptyLabel": "required",
+        "label": "The link text; also the target when to is not given."
+      },
+      {
+        "name": "fact",
+        "attributes": [
+          "id",
+          "field"
+        ],
+        "description": "A value bound to a fact: the label renders exactly as written (no element, no id in the HTML); pmdocs facts check compares it with the source.",
+        "emptyLabel": "blank",
+        "label": "The value as written (inline Markdown). Empty is a blank to be filled by pmdocs facts fill."
+      }
+    ]
+  },
   "notes": [
     "specVersion changes only on incompatible shape changes; new keys, directives, attributes and values are added without a bump.",
     "Readers must ignore keys they do not know, attribute format values they do not know (treat the attribute as a string), and the optional forms, leaf and openAttributes fields of a directive when they do not support them."

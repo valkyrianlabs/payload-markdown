@@ -774,6 +774,38 @@
       "label": ":::entry"
     }
   ],
+  "inlineRoles": [
+    {
+      "type": "keyword",
+      "detail": "Keyboard keys",
+      "info": "Key caps: one key per +-separated part of the label.",
+      "label": ":kbd"
+    },
+    {
+      "type": "keyword",
+      "detail": "Version it was added in",
+      "info": "Version badge: \"Since <version>\". Inside an entry it also sets the entry's since field.",
+      "label": ":since"
+    },
+    {
+      "type": "keyword",
+      "detail": "Deprecation badge",
+      "info": "Deprecation badge: \"Deprecated in <version>\", or \"Deprecated\" with an empty label. Inside an entry it also sets the entry's deprecated field.",
+      "label": ":deprecated"
+    },
+    {
+      "type": "keyword",
+      "detail": "Link to a reference entry",
+      "info": "A link to a reference entry (docs-table row or :::entry) or heading, with the entry's summary as its title.",
+      "label": ":ref"
+    },
+    {
+      "type": "keyword",
+      "detail": "Value bound to a fact",
+      "info": "A value bound to a fact: the label renders exactly as written (no element, no id in the HTML); pmdocs facts check compares it with the source.",
+      "label": ":fact"
+    }
+  ],
   "leafDirectiveNames": [
     "button",
     "badge",
