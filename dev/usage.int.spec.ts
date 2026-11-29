@@ -67,7 +67,7 @@ describe('usage synopsis grammar', () => {
   })
 
   it('reads option values: a placeholder, a word or an a|b chain after one space', () => {
-    const { pieces } = parseUsageSynopsis('x [--mode mirror|two-way] [--interval <d>] -f json') as { pieces: never[] }
+    const { pieces } = parseUsageSynopsis('x [--mode mirror|two-way] [--interval <d>] -f json') as { pieces: unknown[] }
     const flat = JSON.stringify(pieces)
 
     expect(flat).toContain('{"kind":"value","text":"mirror|two-way"}')
@@ -174,7 +174,7 @@ describe('::usage rendering', () => {
       { code: 'usage-empty', line: 5, message: expect.stringContaining('no synopsis') },
       { code: 'usage-unbalanced', line: 9, message: expect.stringContaining('unbalanced') },
     ])
-    expect(shape(editor).sort((a, b) => a.line - b.line)).toEqual(
+    expect(shape(editor).sort((a, b) => (a.line ?? 0) - (b.line ?? 0))).toEqual(
       shape(rendered.diagnostics).sort((a, b) => (a.line ?? 0) - (b.line ?? 0)),
     )
     expect(rendered.warnings).toContain('Unknown attribute "x" on "usage".')

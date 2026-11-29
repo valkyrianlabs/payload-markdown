@@ -487,7 +487,7 @@ test('card grids collapse on container width, keeping the requested maximum', as
 test('demo pages do not scroll sideways on a phone', async ({ page }) => {
   await page.setViewportSize({ height: 844, width: 390 })
 
-  for (const demo of ['kitchen-sink', 'typography', 'cards', 'tabs', 'buttons-badges', 'reference-tables']) {
+  for (const demo of ['kitchen-sink', 'typography', 'cards', 'tabs', 'buttons-badges', 'reference-tables', 'code-blocks']) {
     for (const theme of ['light', 'dark']) {
       await page.goto(`/posts/demo-${demo}?theme=${theme}`)
       await expect(page.locator('[id^="payload-markdown-"]')).toBeVisible()
@@ -778,5 +778,88 @@ test.describe('reference tables', () => {
     const overflow = await narrow.evaluate((element) => element.scrollWidth - element.clientWidth)
 
     expect(overflow).toBe(0)
+  })
+})
+
+// Fence meta, ::usage and :::exchange on /code-blocks (dev/demos/code-blocks.md).
+test.describe('code blocks, synopses and exchanges', () => {
+  const ready = async (page: Page) => {
+    // Capture what the copy button writes (headless clipboards need permissions).
+    await page.addInitScript(() => {
+      const copied: string[] = []
+
+      Object.defineProperty(window, '__copied', { value: copied })
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: { writeText: async (text: string) => void copied.push(text) },
+      })
+    })
+    await page.goto('/code-blocks?theme=dark')
+    await expect(page.locator('[data-md-copy-button]').first()).toBeAttached()
+  }
+  const copy = async (page: Page, block: Locator) => {
+    await block.hover()
+    await block.locator('[data-md-copy-button]').click()
+
+    return page.evaluate(() => (window as unknown as { __copied: string[] }).__copied.at(-1))
+  }
+  const showcase = (page: Page) => page.getByTestId('code-showcase')
+
+  test('copies only the commands of a terminal block, without prompts', async ({ page }) => {
+    await ready(page)
+
+    const [session, outputOnly] = [0, 1].map((index) => showcase(page).locator('pre[data-terminal]').nth(index))
+
+    expect(await copy(page, session)).toBe(
+      'orbit remote add origin https://example.com/orbit.git \\\n    --mode mirror\norbit sync',
+    )
+    // A terminal block without command lines copies everything.
+    expect(await copy(page, outputOnly)).toBe('Nothing but output here.')
+    // The prompt cannot be selected.
+    expect(await session.locator('.md-terminal-prompt').first().evaluate((element) => getComputedStyle(element).userSelect)).toBe('none')
+  })
+
+  test('copies a titled block without its caption, line numbers or gutter marks', async ({ page }) => {
+    await ready(page)
+
+    const figure = showcase(page).locator('figure[data-code-figure]').first()
+
+    await expect(figure.locator('figcaption')).toHaveText('orbit.yaml')
+    expect(await copy(page, figure.locator('pre'))).toBe(
+      'remote:\n  name: origin\n  url: https://example.com/orbit.git\n  mode: mirror\n  interval: 5m\n  interval: 15m',
+    )
+    const mark = await figure
+      .locator('.md-line-ins .md-line-number')
+      .evaluate((element) => getComputedStyle(element, '::after').content)
+
+    expect(mark).toBe('"+"')
+  })
+
+  test('links usage options to their reference rows', async ({ page }) => {
+    await ready(page)
+
+    const link = showcase(page).locator('.vl-md-usage a.vl-md-usage-link', { hasText: '--interval' })
+
+    await expect(link).toHaveAttribute('title', 'Time between syncs.')
+    await link.click()
+    await expect(page).toHaveURL(/#orbit-remote-add-interval$/)
+    await expect(showcase(page).locator('.vl-md-usage a.vl-md-usage-link')).toHaveCount(3)
+  })
+
+  test('puts exchange panes side by side when wide and stacks them when narrow', async ({ page }) => {
+    await page.setViewportSize({ height: 900, width: 1280 })
+    await ready(page)
+
+    const box = (locator: Locator) => locator.evaluate((element) => element.getBoundingClientRect().toJSON() as DOMRect)
+    const wide = showcase(page).locator('[data-directive="exchange"]')
+    const narrow = page.getByTestId('code-narrow').locator('[data-directive="exchange"]')
+    const [request, responses] = [wide.locator('.vl-md-exchange-pane--request'), wide.locator('.vl-md-exchange-responses')]
+
+    expect((await box(responses)).left).toBeGreaterThan((await box(request)).right - 1)
+    expect((await box(narrow.locator('.vl-md-exchange-responses'))).top).toBeGreaterThan(
+      (await box(narrow.locator('.vl-md-exchange-pane--request'))).bottom - 1,
+    )
+    await expect(wide.locator('.vl-md-exchange-status--2xx')).toHaveText('201')
+    await expect(wide.locator('.vl-md-exchange-method--post')).toHaveText('POST')
   })
 })
