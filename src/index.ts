@@ -342,6 +342,9 @@ export type {
   MarkdownPalette,
   MarkdownPaletteColors,
   MarkdownPalettes,
+  MarkdownResolveConfig,
+  MarkdownResolvedPage,
+  MarkdownResolvedRef,
   PayloadMarkdownIconPack,
   PayloadMarkdownIconsConfig,
 } from './types/core.js'

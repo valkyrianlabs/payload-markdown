@@ -444,6 +444,30 @@ describe('inline directives: :ref', () => {
     )
     expect(seen).toEqual(['remote add', 'async', 'unsafe', 'nothing'])
     expect(diagnostics.map((diagnostic) => diagnostic.code)).toEqual(['unresolved-ref', 'unresolved-ref'])
+    expect(diagnostics[0].message).toContain('"javascript:alert(1)"')
+  })
+
+  it('reports a resolver that throws or rejects and renders the label as text', async () => {
+    const seen: string[] = []
+    const config = {
+      resolve: {
+        ref: (target: string) => {
+          seen.push(target)
+          if (target === 'sync') throw new Error('boom')
+
+          return Promise.reject(new Error('offline'))
+        },
+      },
+    }
+    const { diagnostics, html } = await render(':ref[sync] :ref[sync] :ref[async]', config)
+
+    expect(html).toBe('<p>sync sync async</p>')
+    expect(seen).toEqual(['sync', 'async'])
+    expect(diagnostics.map(({ code, message, severity }) => ({ code, message, severity }))).toEqual([
+      { code: 'ref-resolve-failed', message: expect.stringContaining('(boom)'), severity: 'warning' },
+      { code: 'ref-resolve-failed', message: expect.stringContaining('(boom)'), severity: 'warning' },
+      { code: 'ref-resolve-failed', message: expect.stringContaining('(offline)'), severity: 'warning' },
+    ])
   })
 
   it('keeps resolve through config merging', () => {

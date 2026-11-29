@@ -12,7 +12,14 @@ import type { InlineDirectiveRecord } from './scan.js'
 
 import { phrasingToComparable } from '../docs/text.js'
 import { getSafeHref } from '../urls.js'
-import { getAmbiguousRefMessage, getRefTarget, getUnresolvedRefMessage, matchRef } from './refs.js'
+import {
+  getAmbiguousRefMessage,
+  getRefResolveFailedMessage,
+  getRefTarget,
+  getUnresolvedRefMessage,
+  getUnsafeRefMessage,
+  matchRef,
+} from './refs.js'
 import { getInlineRecordIndex, transformInlineDirectives } from './scan.js'
 
 /**
@@ -254,7 +261,24 @@ export async function resolveInlineRefs(
   const state = store.get(STATE_KEY) as InlineHastState | undefined
   if (!state?.touched) return
 
-  const hostResults = new Map<string, Promise<unknown>>()
+  // One question per target and render; a resolver that throws or rejects is reported, never fatal.
+  const hostResults = new Map<string, Promise<{ error: string } | { value: unknown }>>()
+  const ask = (resolver: NonNullable<NonNullable<MarkdownRenderConfig['resolve']>['ref']>, target: string) => {
+    let result = hostResults.get(target)
+
+    if (!result) {
+      result = (async () => {
+        try {
+          return { value: await resolver(target) }
+        } catch (error) {
+          return { error: error instanceof Error ? error.message : String(error) }
+        }
+      })()
+      hostResults.set(target, result)
+    }
+
+    return result
+  }
 
   for (const pending of state.refs) {
     const { record } = pending
@@ -280,23 +304,31 @@ export async function resolveInlineRefs(
     }
 
     const resolver = context.config.resolve?.ref
-    let resolved: unknown
+    const answer = resolver ? await ask(resolver, target) : { value: undefined }
 
-    if (resolver) {
-      if (!hostResults.has(target)) hostResults.set(target, Promise.resolve(resolver(target)))
-      resolved = await hostResults.get(target)
+    if ('error' in answer) {
+      context.report({ code: 'ref-resolve-failed', message: getRefResolveFailedMessage(target, answer.error), place: record.place })
+      state.unwrap.add(pending.node)
+      continue
     }
 
-    const href = getSafeHref((resolved as { href?: unknown } | null | undefined)?.href)
+    const authored = (answer.value as { href?: unknown } | null | undefined)?.href
+    const href = getSafeHref(authored)
 
     if (href) {
-      const title = (resolved as { title?: unknown }).title
+      const title = (answer.value as { title?: unknown }).title
 
       linkTo(pending, href, typeof title === 'string' && title.trim() ? title.trim() : undefined, state.unwrap)
       continue
     }
 
-    context.report({ code: 'unresolved-ref', message: getUnresolvedRefMessage(target), place: record.place })
+    const unsafe = typeof authored === 'string' && authored.trim() ? authored.trim() : undefined
+
+    context.report({
+      code: 'unresolved-ref',
+      message: unsafe ? getUnsafeRefMessage(target, unsafe) : getUnresolvedRefMessage(target),
+      place: record.place,
+    })
     state.unwrap.add(pending.node)
   }
 

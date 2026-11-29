@@ -87,6 +87,7 @@ export const INLINE_DIAGNOSTIC_CODES = [
   'blank-fact',
   'unresolved-ref',
   'ambiguous-ref',
+  'ref-resolve-failed',
 ] as const
 
 export type InlineDiagnosticCode = (typeof INLINE_DIAGNOSTIC_CODES)[number]

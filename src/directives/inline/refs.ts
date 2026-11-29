@@ -108,6 +108,14 @@ export function getUnresolvedRefMessage(target: string): string {
   return `Reference ${quote(target)} matches no entry or heading on this page; it is rendered as text.`
 }
 
+export function getRefResolveFailedMessage(target: string, error: string): string {
+  return `Reference ${quote(target)}: the host's resolve.ref failed (${error.length > 120 ? `${error.slice(0, 120)}…` : error}); it is rendered as text.`
+}
+
+export function getUnsafeRefMessage(target: string, href: string): string {
+  return `Reference ${quote(target)}: the host resolved it to ${quote(href)}, which is not a safe link (relative, or http, https, mailto, …); it is rendered as text.`
+}
+
 export function getAmbiguousRefMessage(target: string, candidates: readonly RefEntry[]): string {
   const names = candidates.map((entry) => quote(describeEntry(entry)))
 
@@ -121,6 +129,7 @@ export const REF_SPEC_RULES = [
   'Any other target is compared with every entry of the page except synthetic tree parents. Normalisation (target and entries): "<…>" positionals removed, whitespace collapsed, then split into space-separated tokens; comparison is case-sensitive.',
   'An entry matches with score -1 when the target equals its explicit fact id; with score 0 when the normalised target equals its key; otherwise when the target\'s tokens equal the last tokens of the entry\'s sequence (the table caption\'s tokens, then the tokens of the path joined by spaces) and cover at least the entry\'s own name (the last path segment). The score is then the number of sequence tokens before the matched ones.',
   'The lowest score wins. Several entries with the lowest score are ambiguous-ref (info): the first in document order is used.',
-  'With no match on the page the host is asked (resolve.ref(target), sync or async); a result with a safe href is used (its title too). Otherwise unresolved-ref (warning), and the label renders as plain inline content.',
+  'With no match on the page the host is asked (resolve.ref(target), sync or async), once per target and render; a result with a safe href (relative, or an allowed protocol) is used, its title too. A resolver that throws or rejects is ref-resolve-failed (warning). Otherwise unresolved-ref (warning; the message says when the host\'s href was rejected as unsafe). In both cases the label renders as plain inline content.',
+  'Without a resolve.ref in the render config (the MCP markdownValidate and markdownWrite tools use the site\'s), every off-page reference is unresolved-ref. The editor linter never asks a host; it takes externalRefs: true to leave such references out.',
   'A resolved reference renders <a class="vl-md-ref" href="#id" title="…">label</a>: an entry\'s title is its summary as plain text; a heading has no title. A label that is plain text and names the target itself (no to) is wrapped in <code>; any other label renders as written. Inside a link the reference renders its label without an anchor.',
 ]

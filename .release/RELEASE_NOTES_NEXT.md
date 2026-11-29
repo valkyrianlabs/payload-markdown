@@ -13,7 +13,14 @@ is still required; the body may then be empty.
 -->
 # Reference companions: inline roles, synopses, fence meta, exchanges and indexes
 
-The rest of the reference-documentation feature set that started with `docs-table` in 1.9.1. Everything is additive: existing content renders as before. The one visible change to existing input is a code fence that already carried `title="…"` or `{n}` meta, which now shows the title and the highlighted lines instead of ignoring them.
+The rest of the reference-documentation feature set that started with `docs-table` in 1.9.1. The syntax is additive: content that uses none of it renders byte for byte as before.
+
+Content that already contained what is now syntax changes:
+
+- **Code-fence info strings.** A fence that carried `title="…"`, `{2,4-6}`, `ins={…}`, `del={…}`, `wrap`, `nolines` or `terminal` after its language now acts on it. Other words after the language (```` ```js filename.js ````) are ignored as before and reported as an info hint, which never fails a strict check or an MCP write.
+- **A fence with the language `usage`** renders as a command synopsis instead of plain code.
+- **`:kbd[`, `:since[`, `:deprecated[`, `:ref[` and `:fact[`** at the start of a word in prose are now inline roles. Write `\:kbd[` for the literal text.
+- **`::usage`, `:::exchange`, `:::related` and `:::index`** used to be reported as unknown directives and rendered as text; they now render.
 
 ##### Inline roles: `:name[label]{attributes}`
 
@@ -25,7 +32,7 @@ see :ref[orbit push --format] for machine-readable output.
 ```
 
 - `:kbd[Ctrl+C]` renders key caps; `:since[1.24]` and `:deprecated[1.30]` render version badges and, inside a reference entry, fill that entry's `since` / `deprecated` field when it does not state one.
-- `:ref[…]` links to a reference entry on the page by name, path or `#id`, with the entry's summary as the link title. A target that is not on the page is asked of the new `resolve.ref` host function; with no answer it is reported as `unresolved-ref`.
+- `:ref[…]` links to a reference entry on the page by name, path or `#id`, with the entry's summary as the link title. A target that is not on the page is asked of the new `resolve.ref` host function; with no answer it is reported as `unresolved-ref`, and a resolver that throws as `ref-resolve-failed`.
 - `:fact[36972]{id="config:device.port"}` shows the value exactly as written and binds it to a source fact for `pmdocs facts check`. The renderer only validates the syntax; nothing is fetched at render time and the id never reaches the HTML.
 
 ##### `::usage`: synopses that wrap

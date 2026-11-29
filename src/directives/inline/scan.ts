@@ -74,7 +74,7 @@ export type InlineScanResult = {
 /** Data on a `textDirective` the scanner made: the index of its record. */
 export type InlineDirectiveData = { vlInline: number }
 
-type TextMap = {
+type MapData = {
   /** Source offset after the construct each value character came from. */
   ends: number[]
   /** The value character is the same character in the source (not an escape, a reference or a line break). */
@@ -83,9 +83,28 @@ type TextMap = {
   starts: number[]
 }
 
+/**
+ * A text node's source map: a view (`shift`) into the map of the node it
+ * was cut from, so cutting a long node into pieces never copies the arrays.
+ */
+type TextMap = { data: MapData; shift: number }
+
+function startOf(map: TextMap, v: number): number {
+  return map.data.starts[map.shift + v]
+}
+
+function endOf(map: TextMap, v: number): number {
+  return map.data.ends[map.shift + v]
+}
+
+function isLiteral(map: TextMap, v: number): boolean {
+  return map.data.literal[map.shift + v]
+}
+
 /** CommonMark's ASCII punctuation: the characters a backslash escapes. */
 const ASCII_PUNCTUATION = new Set('!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~')
 const CHARACTER_REFERENCE = /^&(?:#\d{1,7}|#x[\dA-F]{1,6}|[A-Z][\dA-Z]{0,31});/i
+/** ASCII only: `é:kbd[x]` is a role. */
 const BOUNDARY_BEFORE = /[\w:]/
 const FIELD_NAME = /^[A-Z0-9][\w.-]*$/i
 
@@ -124,7 +143,7 @@ function walkSegment(
   source: string,
   sFrom: number,
   sTo: number,
-  map: TextMap,
+  map: MapData,
 ): number {
   let v = vFrom
   let s = sFrom
@@ -199,7 +218,7 @@ function mapPositionedText(node: Text, source: string, index: SourceIndex): Text
   if (typeof start?.offset !== 'number' || typeof end?.offset !== 'number') return undefined
 
   const value = node.value
-  const map: TextMap = {
+  const map: MapData = {
     ends: new Array<number>(value.length),
     literal: new Array<boolean>(value.length),
     starts: new Array<number>(value.length),
@@ -212,7 +231,7 @@ function mapPositionedText(node: Text, source: string, index: SourceIndex): Text
       map.literal[v] = value[v] !== '\n' && value[v] !== '\r'
     }
 
-    return map
+    return { data: map, shift: 0 }
   }
 
   const lines = splitValueLines(value)
@@ -254,14 +273,19 @@ function mapPositionedText(node: Text, source: string, index: SourceIndex): Text
     }
   }
 
-  return map
+  return { data: map, shift: 0 }
 }
 
-function sliceMap(map: TextMap, from: number, to: number): TextMap {
-  return { ends: map.ends.slice(from, to), literal: map.literal.slice(from, to), starts: map.starts.slice(from, to) }
+function sliceMap(map: TextMap, from: number): TextMap {
+  return { data: map.data, shift: map.shift + from }
 }
+
+/** Where a label's `[` closes: computed once per parent (see `getBrackets`). */
+type BracketResult = { close?: number; kind: 'crosses' | 'end' | 'skip' | 'unclosed' }
 
 type ScanContext = {
+  /** Per parent: the result of each literal `[` of its text, by source offset. */
+  brackets: WeakMap<Parent, Map<number, BracketResult>>
   index: SourceIndex
   maps: Map<Text, null | TextMap>
   options: InlineScanOptions
@@ -283,7 +307,7 @@ function getTextMap(node: Text, context: ScanContext): TextMap | undefined {
       ? getTextMap(origin.node, context)
       : undefined
 
-    map = base ? sliceMap(base, origin!.offset, origin!.offset + node.value.length) : undefined
+    map = base ? sliceMap(base, origin!.offset) : undefined
   }
 
   context.maps.set(node, map ?? null)
@@ -353,77 +377,105 @@ const OPAQUE_TYPES = new Set(['code', 'html', 'inlineCode', 'leafDirective', 'te
 /** Inline nodes a label may contain without its brackets counting (they are not text in the source). */
 const ATOMIC_INLINE_TYPES = new Set(['break', 'footnoteReference', 'html', 'image', 'imageReference', 'inlineCode', 'textDirective'])
 
-type LabelEnd =
-  | { child: number; index: number; kind: 'end' }
-  | { kind: 'crosses' | 'skip' | 'unclosed' }
-
 /**
- * Brackets of the descendants of an inline node (emphasis, link, …), in
- * source order: they count toward the label's balance, but the label cannot
- * end inside them.
+ * Matches the literal brackets of a parent's text once, in source order (a
+ * stack, so every candidate is answered in constant time): `end` with the
+ * `]` that closes a `[`, `crosses` when that `]` is inside other inline
+ * markup (emphasis, link text), `unclosed` when none does before the parent
+ * ends or a line break runs onto a directive marker line, `skip` when text
+ * that cannot be mapped to the source comes first. Code spans, raw HTML,
+ * images, autolinks and inline directives do not count.
  */
-function countNestedBrackets(node: Nodes, depth: number, context: ScanContext): 'crosses' | 'skip' | number {
-  if (ATOMIC_INLINE_TYPES.has(node.type)) return depth
+function getBrackets(parent: Parent, context: ScanContext): Map<number, BracketResult> {
+  const cached = context.brackets.get(parent)
+  if (cached) return cached
 
-  if (isText(node)) {
-    const map = getTextMap(node, context)
-    if (!map) return 'skip'
-
-    for (let v = 0; v < node.value.length; ++v) {
-      if (!map.literal[v]) continue
-      if (node.value[v] === '[') depth += 1
-      else if (node.value[v] === ']' && --depth === 0) return 'crosses'
-    }
-
-    return depth
+  const table = new Map<number, BracketResult>()
+  const open: number[] = []
+  const settle = (kind: 'skip' | 'unclosed') => {
+    for (const offset of open) table.set(offset, { kind })
+    open.length = 0
   }
 
-  if (!hasChildren(node)) return depth
-
-  for (const child of node.children) {
-    const next = countNestedBrackets(child, depth, context)
-    if (typeof next !== 'number') return next
-    depth = next
-  }
-
-  return depth
-}
-
-/**
- * Finds the `]` that closes the label opened at `children[child]` value
- * index `from`: unescaped brackets of the parent's text, and of the text
- * inside its inline children, balance in source order; code spans and raw
- * HTML do not count. The closing bracket must be in a direct text child.
- */
-function findLabelEnd(parent: Parent, child: number, from: number, context: ScanContext): LabelEnd {
-  let depth = 1
-
-  for (let position = child; position < parent.children.length; ++position) {
-    const node = parent.children[position]
-
+  const visit = (node: Nodes, nested: boolean) => {
     if (isText(node)) {
       const map = getTextMap(node, context)
-      if (!map) return { kind: 'skip' }
 
-      for (let v = position === child ? from : 0; v < node.value.length; ++v) {
+      if (!map) {
+        settle('skip')
+        return
+      }
+
+      for (let v = 0; v < node.value.length; ++v) {
         const char = node.value[v]
 
         // A label never runs into a block directive marker line (the linter's tree still has them).
-        if (char === '\n' && isDirectiveLine(context, lineOf(context.index, map.starts[v]) + 1)) return { kind: 'unclosed' }
-        if (!map.literal[v]) continue
-        if (char === '[') depth += 1
-        else if (char === ']' && --depth === 0) return { child: position, index: v, kind: 'end' }
+        if (char === '\n' && !nested && isDirectiveLine(context, lineOf(context.index, startOf(map, v)) + 1)) settle('unclosed')
+        if (!isLiteral(map, v)) continue
+
+        if (char === '[') open.push(startOf(map, v))
+        else if (char === ']' && open.length > 0)
+          table.set(open.pop()!, nested ? { kind: 'crosses' } : { close: startOf(map, v), kind: 'end' })
       }
 
-      continue
+      return
     }
 
-    const next = countNestedBrackets(node, depth, context)
-    if (typeof next !== 'number') return { kind: next }
-    depth = next
+    if (ATOMIC_INLINE_TYPES.has(node.type) || isAutolink(node, context) || !hasChildren(node)) return
+
+    for (const child of node.children) visit(child, true)
   }
 
-  return { kind: 'unclosed' }
+  for (const child of parent.children) visit(child, false)
+  settle('unclosed')
+  context.brackets.set(parent, table)
+
+  return table
+}
+
+/** First value index of a mapped text node whose source start is `offset` (starts never decrease). */
+function indexAt(map: TextMap, length: number, offset: number): number {
+  let low = 0
+  let high = length
+
+  while (low < high) {
+    const middle = (low + high) >> 1
+
+    if (startOf(map, middle) < offset) low = middle + 1
+    else high = middle
+  }
+
+  return low
+}
+
+/**
+ * The child and value index of the literal `char` at source `offset`,
+ * looking from `children[from]` on; `crosses` when another inline node
+ * covers it (or it is not literal text).
+ */
+function locate(parent: Parent, from: number, offset: number, char: string, context: ScanContext): 'crosses' | { child: number; index: number } {
+  for (let position = from; position < parent.children.length; ++position) {
+    const node = parent.children[position]
+
+    if (isText(node)) {
+      const length = node.value.length
+      if (length === 0) continue
+
+      const map = getTextMap(node, context)
+      if (!map) return 'crosses'
+      if (startOf(map, length - 1) < offset) continue
+
+      for (let v = indexAt(map, length, offset); v < length && startOf(map, v) === offset; ++v)
+        if (isLiteral(map, v) && node.value[v] === char) return { child: position, index: v }
+
+      return 'crosses'
+    }
+
+    const end = (node as { position?: { end: { offset?: number } } }).position?.end.offset
+    if (typeof end !== 'number' || end > offset) return 'crosses'
+  }
+
+  return 'crosses'
 }
 
 /**
@@ -483,35 +535,15 @@ function findAttributeEnd(parent: Parent, child: number, open: number, context: 
   const lineEnd = index.lineStarts[line] + (index.lines[line]?.length ?? 0)
   const close = findAttributeBlockEnd(source, open, Math.min(lineEnd, typeof parentEnd === 'number' ? parentEnd : lineEnd))
 
-  if (close < 0) return 'unclosed'
-
-  for (let position = child; position < parent.children.length; ++position) {
-    const node = parent.children[position]
-
-    if (isText(node)) {
-      const map = getTextMap(node, context)
-      if (!map) return 'crosses'
-
-      for (let v = 0; v < node.value.length; ++v)
-        if (map.starts[v] === close && map.literal[v] && node.value[v] === '}') return { child: position, index: v }
-
-      if ((map.starts[node.value.length - 1] ?? -1) > close) return 'crosses'
-      continue
-    }
-
-    const end = (node as { position?: { end: { offset?: number } } }).position?.end.offset
-    if (typeof end !== 'number' || end > close) return 'crosses'
-  }
-
-  return 'crosses'
+  return close < 0 ? 'unclosed' : locate(parent, child, close, '}', context)
 }
 
 function makeText(value: string, map: TextMap, context: ScanContext): Text {
   const node: Text = {
     type: 'text',
     position: {
-      end: pointAt(context.index, map.ends[map.ends.length - 1]),
-      start: pointAt(context.index, map.starts[0]),
+      end: pointAt(context.index, endOf(map, value.length - 1)),
+      start: pointAt(context.index, startOf(map, 0)),
     },
     value,
   }
@@ -525,7 +557,7 @@ function makeText(value: string, map: TextMap, context: ScanContext): Text {
 function textPiece(node: Text, map: TextMap, from: number, to: number, context: ScanContext): Text | undefined {
   if (from >= to) return undefined
 
-  return makeText(node.value.slice(from, to), sliceMap(map, from, to), context)
+  return makeText(node.value.slice(from, to), sliceMap(map, from), context)
 }
 
 function quote(value: string): string {
@@ -611,10 +643,10 @@ function report(
 
 /** The candidate at `node.value[at]` (`:name[`) is written literally, after a boundary, on a prose line. */
 function isCandidate(map: TextMap, at: number, length: number, context: ScanContext): boolean {
-  const start = map.starts[at]
+  const start = startOf(map, at)
 
   for (let offset = 0; offset < length; ++offset)
-    if (!map.literal[at + offset] || map.starts[at + offset] !== start + offset) return false
+    if (!isLiteral(map, at + offset) || startOf(map, at + offset) !== start + offset) return false
 
   if (start > 0 && BOUNDARY_BEFORE.test(context.source[start - 1])) return false
 
@@ -631,13 +663,15 @@ function readCandidate(parent: Parent, child: number, at: number, name: InlineRo
   const map = getTextMap(node, context)!
   const role = getInlineRole(name)!
   const open = at + name.length + 2
-  const colon = map.starts[at]
-  const labelEnd = findLabelEnd(parent, child, open, context)
+  const colon = startOf(map, at)
+  const bracket = getBrackets(parent, context).get(colon + name.length + 1) ?? { kind: 'unclosed' }
 
-  if (labelEnd.kind === 'skip') return undefined
+  if (bracket.kind === 'skip') return undefined
 
-  if (labelEnd.kind !== 'end') {
-    report(context, 'malformed-inline-directive', getMalformedInlineMessage(labelEnd.kind, name), colon, colon + name.length + 2)
+  const labelEnd = bracket.kind === 'end' ? locate(parent, child, bracket.close!, ']', context) : bracket.kind
+
+  if (typeof labelEnd !== 'object') {
+    report(context, 'malformed-inline-directive', getMalformedInlineMessage(labelEnd, name), colon, colon + name.length + 2)
     return undefined
   }
 
@@ -646,8 +680,8 @@ function readCandidate(parent: Parent, child: number, at: number, name: InlineRo
   let after = { child: labelEnd.child, index: labelEnd.index + 1 }
   let rawAttributes = ''
 
-  if (closeNode.value[after.index] === '{' && closeMap.literal[after.index]) {
-    const braceOpen = closeMap.starts[after.index]
+  if (closeNode.value[after.index] === '{' && isLiteral(closeMap, after.index)) {
+    const braceOpen = startOf(closeMap, after.index)
     const attributeEnd = findAttributeEnd(parent, labelEnd.child, braceOpen, context)
 
     if (typeof attributeEnd !== 'object') {
@@ -657,7 +691,7 @@ function readCandidate(parent: Parent, child: number, at: number, name: InlineRo
     }
 
     const endNode = parent.children[attributeEnd.child] as Text
-    const endOffset = getTextMap(endNode, context)!.starts[attributeEnd.index]
+    const endOffset = startOf(getTextMap(endNode, context)!, attributeEnd.index)
 
     rawAttributes = context.source.slice(braceOpen, endOffset + 1)
     after = { child: attributeEnd.child, index: attributeEnd.index + 1 }
@@ -665,7 +699,7 @@ function readCandidate(parent: Parent, child: number, at: number, name: InlineRo
 
   const afterNode = parent.children[after.child] as Text
   const afterMap = getTextMap(afterNode, context)!
-  const end = after.index < afterNode.value.length ? afterMap.starts[after.index] : afterMap.ends[after.index - 1]
+  const end = after.index < afterNode.value.length ? startOf(afterMap, after.index) : endOf(afterMap, after.index - 1)
   const raw = context.source.slice(colon, end)
 
   // The label: the rest of the opening text node, the nodes between, the start of the closing one.
@@ -692,7 +726,7 @@ function readCandidate(parent: Parent, child: number, at: number, name: InlineRo
     attributes,
     end,
     hasMarkup: label.some((piece) => piece.type !== 'text'),
-    labelRaw: context.source.slice(colon + name.length + 2, closeMap.starts[labelEnd.index]),
+    labelRaw: context.source.slice(colon + name.length + 2, startOf(closeMap, labelEnd.index)),
     labelText,
     offset: colon,
     place: placeOf(context.index, colon),
@@ -724,7 +758,8 @@ function readCandidate(parent: Parent, child: number, at: number, name: InlineRo
 
   parent.children.splice(child, after.child - child + 1, ...(replacement as Parent['children']))
 
-  // Roles nested in the label are directives too (`:ref[:kbd[x]]`).
+  // Roles nested in the label are directives too (`:ref[:kbd[x]]`); its brackets were matched with the parent's.
+  context.brackets.set(directive, getBrackets(parent, context))
   scanParent(directive, context)
 
   // The label's plain text with nested roles reduced to their labels.
@@ -787,6 +822,7 @@ export function transformInlineDirectives(tree: Parent, source: string, options:
   if (!mayContainInlineDirective(source)) return { records: [], reports: [] }
 
   const context: ScanContext = {
+    brackets: new WeakMap(),
     index: createSourceIndex(source),
     maps: new Map(),
     options,

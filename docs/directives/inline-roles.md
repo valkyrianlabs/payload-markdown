@@ -138,5 +138,6 @@ Wherever plain text is derived from Markdown, a role contributes its label: head
 | `blank-fact` | info | `:fact[]{id="…"}`: a value still to be filled |
 | `unresolved-ref` | warning | A `:ref` that matches nothing on the page or in the host |
 | `ambiguous-ref` | info | A `:ref` that matches several entries equally well |
+| `ref-resolve-failed` | warning | The host's `resolve.ref` threw or rejected; the label renders as plain text |
 
-The editor linter reports the same codes. It matches references against the page's entries too; pass `externalRefs: true` to `lintMarkdownDirectives` when the host resolves references to other pages. The skills' checker reports what one line shows (labels, attributes, `:fact` syntax).
+The editor linter reports the same codes, except `ref-resolve-failed`, which happens at render time only. It matches references against the page's entries too; pass `externalRefs: true` to `lintMarkdownDirectives` when the host resolves references to other pages. The skills' checker reports what one line shows (labels, attributes, `:fact` syntax).
