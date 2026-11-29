@@ -31,10 +31,15 @@ Directives are Markdown primitives powered by the plugin directive registry. The
 - `:::tab`
 - `:::docs-table` (and `::docs-table` above a pipe table)
 - `:::entry`
+- `:::index`
+- `:::related`
+- `::usage` (and the ```` ```usage ```` fence)
+- `:::exchange`
 - `:::section`
 - `:::2col`
 - `:::3col`
 - `:::cell`
+- Inline roles: `:kbd`, `:since`, `:deprecated`, `:ref`, `:fact`
 
 ## Basic Syntax
 
@@ -156,6 +161,26 @@ Accessible tabbed content with server-rendered panels.
 
 :::card[Reference Tables]{href="/directives/reference-tables"}
 Options, config keys, commands and other reference material with anchors, typed values and details.
+:::
+
+:::card[Entry Index]{href="/directives/index-directive"}
+Generated indexes of a page's commands, config keys and deprecated entries.
+:::
+
+:::card[Related Links]{href="/directives/related"}
+Lists of links rendered as compact cards.
+:::
+
+:::card[Inline Roles]{href="/directives/inline-roles"}
+Key caps, version badges, links to entries and source-bound values inside sentences and cells.
+:::
+
+:::card[Usage]{href="/directives/usage"}
+Command-line synopses that wrap at group boundaries and link options to their rows.
+:::
+
+:::card[Exchange]{href="/directives/exchange"}
+A request and its responses side by side, with status and method badges.
 :::
 
 :::card[Layout]{href="/directives/layout"}

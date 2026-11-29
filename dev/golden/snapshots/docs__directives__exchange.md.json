@@ -1,0 +1,81 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 521,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 18,
+        "to": 521
+      },
+      {
+        "from": 1103,
+        "kind": "widget",
+        "label": "endexchange",
+        "line": 56,
+        "to": 1103
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 22,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "exchange",
+          "depth": 1,
+          "text": "Exchange"
+        },
+        {
+          "id": "basic-use",
+          "depth": 2,
+          "text": "Basic Use"
+        },
+        {
+          "id": "panes",
+          "depth": 2,
+          "text": "Panes"
+        },
+        {
+          "id": "badges",
+          "depth": 2,
+          "text": "Badges"
+        },
+        {
+          "id": "attributes",
+          "depth": 2,
+          "text": "Attributes"
+        },
+        {
+          "id": "output",
+          "depth": 2,
+          "text": "Output"
+        },
+        {
+          "id": "diagnostics",
+          "depth": 2,
+          "text": "Diagnostics"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/configuration/code-blocks#fence-meta"
+        }
+      ],
+      "text": "title: Exchange\nnavTitle: Exchange\ndescription: Pair a request with its responses using :::exchange, side by side when there is room, with status and method badges read from the block titles.\norder: 267\nstatus: published\ntags:\n\ndirectives\n\nreference\n\nexchange\n\nExchange\n\n:::exchange pairs the code blocks inside it: the first is a request, the others are its responses. They sit side by side when the container is wide and stack when it is narrow.\n\nOn this page\n\nBasic Use\n\n:::exchange[Create a remote]\n\n```text title=\"Request\"\nPOST /v1/remotes\n{ \"name\": \"origin\", \"url\": \"https://example.com/orbit.git\" }\n```\n\n```json title=\"201 Created\"\n{ \"name\": \"origin\", \"mode\": \"mirror\" }\n```\n\n```json title=\"409 Conflict\"\n{ \"error\": \"remote_exists\" }\n```\n\n:::\n\nCreate a remote\n\nPOST /v1/remotes\n{ \"name\": \"origin\", \"url\": \"https://example.com/orbit.git\" }\n\n{ \"name\": \"origin\", \"mode\": \"mirror\" }\n\n{ \"error\": \"remote_exists\" }\n\nTitles come from fence meta. An http fence highlights request lines once http is in code.langs; text works without it.\n\nPanes\n\nThe first code block directly inside the exchange is the request pane; every later one is a response pane, stacked in the second column.\n\nOther Markdown inside (a sentence, a callout) renders above the panes, in source order.\n\nA usage fence is a synopsis, not a pane. Code blocks inside a list or a nested directive are not panes either.\n\nWithout the stylesheet the exchange reads as its title, then the blocks in order.\n\nBadges\n\nBadges are read from the block titles:\n\nTitle starts with\tBadge\n\nA three-digit status (201 Created)\tA status badge coloured by range: 2xx, 3xx, 4xx, 5xx\n\nAn HTTP method (DELETE /v1/remotes/origin)\tA method badge\n\nAnything else, on the request block\tThe method of the block's first line, when it reads METHOD /path\n\nThe badge wraps the start of the caption, so the caption's text does not change; a method read from the first line is put in front of the title (POST Request). Untitled blocks get no badge.\n\nAttributes\n\nAttribute\tMeaning\n\n[Title] or title\tA label above the panes. It is not a heading: it never enters the table of contents or the heading ids\n\ntheme\tdefault, muted, glass or plain (no frame); themes are configured under themes.exchange\n\npalette\tA palette for the frame and the method badges\n\n#id\tAn anchor for the whole exchange, slugged like generated ids (invalid-id when the value had to change)\n\nOutput\n\n<div data-directive=\"exchange\" class=\"vl-md-exchange vl-md-exchange--theme-default\" data-panes=\"3\">\n  <div class=\"vl-md-exchange-title\">Create a remote</div>\n  <div class=\"vl-md-exchange-body\">…</div>\n  <div class=\"vl-md-exchange-panes\">\n    <div class=\"vl-md-exchange-pane vl-md-exchange-pane--request\" data-exchange-pane=\"request\">…</div>\n    <div class=\"vl-md-exchange-responses\">\n      <div class=\"vl-md-exchange-pane vl-md-exchange-pane--response\" data-exchange-pane=\"response\">…</div>\n    </div>\n  </div>\n</div>\n\nBadges are span.vl-md-exchange-status--2xx (…--5xx) and span.vl-md-exchange-method--post (and so on) inside the block's caption.\n\nDiagnostics\n\nCode\tWhen\n\nexchange-needs-pair\tFewer than two code blocks directly inside; the exchange still renders what it has\n\ninvalid-id\tAn #id that is not lowercase letters, digits and - starting with a letter (it is slugged), or has no letters or digits (it is dropped)",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/directives/exchange.md"
+}

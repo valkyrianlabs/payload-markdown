@@ -1,7 +1,7 @@
 import type { Element, ElementContent } from 'hast'
 import type { RootContent } from 'mdast'
 import type { ContainerDirective, LeafDirective } from 'mdast-util-directive'
-import type { Data } from 'unist'
+import type { Data, Position } from 'unist'
 
 import type { DiagnosticPlace } from '../core/diagnostics.js'
 import type { DocEntry } from '../core/renderData.js'
@@ -11,6 +11,7 @@ import type {
   MarkdownDocsConfig,
   MarkdownRenderConfig,
 } from '../types/core.js'
+import type { HeadingAnchor } from './headingAnchors.js'
 import type { directiveDefinitions } from './registry.js'
 import type { DirectiveThemeGroupName, ResolvedDirectiveTheme } from './themes.js'
 
@@ -113,6 +114,22 @@ export type LayoutDirectiveClassHelpers = {
   store: DirectiveRenderStore
 }
 
+/**
+ * What a definition's `finalizeHast` gets. It runs once every directive's
+ * `applyHast` has run, so the page's entries and element ids are final.
+ */
+export type DirectiveFinalizeHelpers = {
+  /** Every reference entry of the page, in document order (`RenderedMarkdown.entries`). */
+  entries: readonly DocEntry[]
+  /** Heading anchors of the page, in document order. */
+  headings: readonly HeadingAnchor[]
+  mergeClassNames: LayoutDirectiveClassHelpers['mergeClassNames']
+  /** Reports a diagnostic (source `directive`); `place` is the directive's own position when known. */
+  report: (report: DirectiveReport) => void
+  reserveIds: LayoutDirectiveClassHelpers['reserveIds']
+  store: DirectiveRenderStore
+}
+
 export type LayoutDirectiveEditorMetadata = {
   detail?: string
   label: string
@@ -158,9 +175,9 @@ export type DirectiveAttributeTypeDeclaration =
  */
 export type DirectiveSanitizeAllowlist = Readonly<Partial<Record<string, readonly string[]>>>
 
-/** Receives the diagnostics of a leaf builder. */
+/** Receives the diagnostics of a leaf builder (`code`: a stable diagnostic code). */
 export type DirectiveMessageSink = {
-  message: (reason: string) => unknown
+  message: (reason: string, options?: { code?: string }) => unknown
 }
 
 /** Options of the editor linter (`lintMarkdownDirectives`). */
@@ -169,6 +186,11 @@ export type LintMarkdownDirectivesOptions = {
   directives?: MarkdownDirectivesConfig
   /** Reference-table kinds (`docs.kinds`), as the renderer config gives them. */
   docs?: MarkdownDocsConfig
+  /**
+   * The host resolves references the page does not (`resolve.ref`): a
+   * `:ref` that names nothing on the page is not reported (unresolved-ref).
+   */
+  externalRefs?: boolean
   /**
    * Configured icon pack aliases. When provided, icon refs to other packs are
    * reported exactly like the renderer does ("Unknown icon pack").
@@ -216,9 +238,15 @@ export type DirectiveLeafBuilderForm = {
    * Builds the leaf directive node for a directive line the scanner found,
    * reporting problems to `sink`. `undefined` leaves the line as text.
    */
-  build: (line: string, sink: DirectiveMessageSink, config: MarkdownRenderConfig) => LeafDirective | undefined
-  /** Editor diagnostics for the same line; must cover what `build` reports. */
-  lint: (line: string, options: LintMarkdownDirectivesOptions) => string[]
+  build: (
+    line: string,
+    sink: DirectiveMessageSink,
+    config: MarkdownRenderConfig,
+    /** Where the directive is in the source (a builder may give the node this position). */
+    position?: Position,
+  ) => LeafDirective | undefined
+  /** Editor diagnostics for the same line; must cover what `build` reports (reports carry its codes). */
+  lint: (line: string, options: LintMarkdownDirectivesOptions) => DirectiveLintResult
   /**
    * Give the built element the layout marker (`data-vl-layout`), so the
    * definition's `applyHast` runs on it after sanitizing. Leave it off when
@@ -312,6 +340,16 @@ export type LayoutDirectiveDefinition<Name extends string = string, Kind extends
   defaultAttributes?: Record<string, string>
   description?: string
   editor: LayoutDirectiveEditorMetadata
+  /**
+   * Second pass over the directive's element, after every directive's
+   * `applyHast`: for output that depends on the whole page (links to
+   * entries, generated indexes). May be async (host resolvers).
+   */
+  finalizeHast?: (
+    node: Element,
+    config: MarkdownRenderConfig,
+    helpers: DirectiveFinalizeHelpers,
+  ) => Promise<void> | void
   getMdastRenderProperties?: (node: ContainerDirective) => Record<string, unknown>
   /** `grid`, `section` and `cell` drive layout compilation; other kinds are the name. */
   kind: Kind

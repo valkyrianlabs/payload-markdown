@@ -29,6 +29,7 @@ import {
   DEFAULT_DETAILS_THEMES,
   DEFAULT_DOCS_TABLE_THEMES,
   DEFAULT_ENTRY_THEMES,
+  DEFAULT_EXCHANGE_THEMES,
   DEFAULT_SECTION_THEMES,
   DEFAULT_STEPS_THEMES,
   DEFAULT_TAB_THEMES,
@@ -101,9 +102,9 @@ Directive spec (generated from the directive registry at build time; the same da
 import spec from 'payload-markdown/directive-spec.json' with { type: 'json' }
 ```
 
-The spec lists every directive (`kind`, open and close markers, `[label]` attribute; `forms` and `leaf` for a directive that also has a one-line form, `openAttributes` when any attribute is accepted), its attributes with a `type` (`url`, `enum`, `string`, `boolean` or `number`) and an optional `format` (`icon`, `palette`, `kind`), allowed values and theme group, the built-in theme names, badge types and targets, tab-value and heading-slug rules, parser constraints, and `docsTable` (reference-table kinds, row and id rules, the binding grammar and diagnostics). `specVersion` changes only when the JSON shape changes; readers must ignore keys, `format` values and optional fields they do not know (`notes` in the spec says so too).
+The spec lists every directive (`kind`, open and close markers, `[label]` attribute; `forms` and `leaf` for a directive that also has a one-line form, `openAttributes` when any attribute is accepted), its attributes with a `type` (`url`, `enum`, `string`, `boolean` or `number`) and an optional `format` (`icon`, `palette`, `kind`), allowed values and theme group, the built-in theme names, badge types and targets, tab-value and heading-slug rules, parser constraints, `docsTable` (reference-table kinds, row and id rules, the binding grammar and diagnostics), `inline` (the inline roles, their recognition rules, `:ref` matching and the `:fact` grammar), `codeFences` (the fence meta grammar and the terminal rules), `usage` (the synopsis grammar, option links and output), `exchange` (panes, badges and diagnostics), and `related`, `index` and `tabs.sync` (their rules and diagnostics). `specVersion` changes only when the JSON shape changes; readers must ignore keys, `format` values and optional fields they do not know (`notes` in the spec says so too).
 
-Reference-table vectors (Markdown inputs with the tables, rows, bindings, entries and diagnostics the renderer extracts; the native `pmdocs` tool and the skills' checker are tested against them):
+Reference-table vectors (Markdown inputs with the tables, rows, bindings, entries and diagnostics the renderer extracts, and `inlineFacts` for documents with `:fact` roles; the native `pmdocs` tool and the skills' checker are tested against them):
 
 ```ts
 import vectors from 'payload-markdown/docs-table-vectors.json' with { type: 'json' }
@@ -190,6 +191,8 @@ type DocEntry = {
   table?: { caption?: string; from?: string; id?: string; kind: string }
 }
 ```
+
+A `:since[…]` or `:deprecated[…]` inside an entry (its cells, detail or body) sets `fields` and `values` for `since` / `deprecated` when the entry does not state them; see [Inline Roles](/directives/inline-roles#since-and-deprecated).
 
 Diagnostics of reference tables have stable codes (listed in [Reference Tables](/directives/reference-tables#diagnostics)); `entry-unmatched` and `entry-attribute-typo` are `info`, which never fail a strict check.
 
@@ -285,8 +288,19 @@ type MarkdownRenderConfig = {
   directives?: { presets?: Record<string, MarkdownDirectivePreset> }
   docs?: MarkdownDocsConfig
   icons?: PayloadMarkdownIconsConfig
+  resolve?: MarkdownResolveConfig // host lookups, server only (below)
   themes?: MarkdownDirectiveThemes
 } & MarkdownConfig
+
+// Host lookups for what the page cannot answer itself. Each may be async and
+// returns undefined or null when the host does not know the target.
+type MarkdownResolveConfig = {
+  page?: (href: string) => MarkdownResolvedPage | null | undefined | Promise<MarkdownResolvedPage | null | undefined>
+  ref?: (target: string) => MarkdownResolvedRef | null | undefined | Promise<MarkdownResolvedRef | null | undefined>
+}
+
+type MarkdownResolvedRef = { href: string; title?: string }
+type MarkdownResolvedPage = { description?: string; title?: string }
 
 // A short directive name: `:::flags` reads as `:::docs-table{kind="options"}`.
 type MarkdownDirectivePreset = { attributes?: Record<string, boolean | string>; use: string }
@@ -316,6 +330,24 @@ type MarkdownDocsKindField = {
 ```
 
 `docs` and `directives` layer like `themes`: plugin, collection, then render config.
+
+### `resolve`
+
+```ts
+type MarkdownResolveConfig = {
+  page?: (href: string) => MarkdownResolvedPage | null | undefined | Promise<MarkdownResolvedPage | null | undefined>
+  ref?: (target: string) => MarkdownResolvedRef | null | undefined | Promise<MarkdownResolvedRef | null | undefined>
+}
+
+type MarkdownResolvedPage = { description?: string; title?: string }
+type MarkdownResolvedRef = { href: string; title?: string }
+```
+
+`resolve` holds lookups the renderer cannot answer from the page itself; every function is optional, may be async, and returns `null` or `undefined` when the host does not know the target. `page` is called by [`:::related`](/directives/related) with a card's URL as authored (the same value as in `links`), once per URL and render, only for cards that need it: its `title` replaces a link text that is empty or the URL itself, and its `description` is shown when the item has none. Without `page`, or when it returns nothing, a card shows what was authored. A lookup that throws is reported as `related-resolve-failed` (a warning) and leaves the card as authored.
+
+Pass `resolve` to `renderMarkdown()` or as a `MarkdownRenderer` prop. The functions stay on the server: `MarkdownRenderer` is a server component and hands its client component only an element id, so do not pass `resolve` from a client component. Plugin options do not take `resolve`; each layer of render config that sets a function replaces that function only.
+
+`resolve.ref(target)` is asked for a `:ref` that names no entry or heading on the page (`target` is the reference as plain text, `--mode` or `remote add`); return `{ href, title }` to link it, for example to another page of the docs set. Results are used only when `href` is a relative URL or uses an allowed protocol; within one render each target is asked once. Without a result the reference is `unresolved-ref` and renders as text; a resolver that throws or rejects is `ref-resolve-failed` (warning) and the render continues. `resolve` holds functions, so pass it to `renderMarkdown` or `MarkdownRenderer` on the server; it is never sent to a client component. In the editor linter, `lintMarkdownDirectives(markdown, { externalRefs: true })` leaves such references unreported.
 
 ## `ConfigOptions`
 
@@ -380,11 +412,23 @@ Static directives:
 - `card`
 - `tabs`
 - `tab`
+- `related`
 
 Reference directives:
 
 - `docs-table` (also `::docs-table` directly above a pipe table)
 - `entry`
+- `index`
+- `usage` (`::usage[synopsis]`, also a ```` ```usage ```` fence)
+- `exchange`
+
+Inline roles (`:name[label]{attributes}`, see [Inline Roles](/directives/inline-roles)):
+
+- `kbd`
+- `since`
+- `deprecated`
+- `ref` (`to`)
+- `fact` (`id`, `field`)
 
 Close markers:
 
@@ -405,6 +449,9 @@ type MarkdownDirectiveThemes = {
   details?: MarkdownDirectiveThemeGroup
   docsTable?: MarkdownDirectiveThemeGroup
   entry?: MarkdownDirectiveThemeGroup
+  exchange?: MarkdownDirectiveThemeGroup
+  index?: MarkdownDirectiveThemeGroup
+  related?: MarkdownDirectiveThemeGroup
   section?: MarkdownDirectiveThemeGroup
   steps?: MarkdownDirectiveThemeGroup
   tab?: MarkdownDirectiveThemeGroup
@@ -490,6 +537,18 @@ Entry:
 - `muted`
 - `glass`
 - `plain`
+
+Related:
+
+- `default`
+- `muted`
+- `plain`
+
+Index:
+
+- `default`
+- `panel`
+- `muted`
 
 TOC:
 

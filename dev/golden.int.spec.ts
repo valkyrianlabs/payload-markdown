@@ -13,6 +13,7 @@ import {
   getDirectiveAttributeCompletionOptions,
   getDirectiveCompletionOptions,
   getDirectiveThemeValueCompletionOptions,
+  getInlineRoleCompletionOptions,
 } from '../src/editor/directives/completions'
 import { renderMarkdown } from '../src/render/renderMarkdown'
 import { GOLDEN_EDITOR_CONFIG, GOLDEN_LINT_OPTIONS, GOLDEN_RENDER_CONFIG } from './golden/config'
@@ -151,6 +152,7 @@ function captureEditorTables() {
       names.map((name) => [name, getDirectiveAttributeCompletionOptions(name).map(describeCompletion)]),
     ),
     directives: getDirectiveCompletionOptions().map(describeCompletion),
+    inlineRoles: getInlineRoleCompletionOptions().map(describeCompletion),
     leafDirectiveNames: [...layoutDirectiveRegistry.leafDirectiveNames],
     values: Object.fromEntries(
       names.map((name) => [

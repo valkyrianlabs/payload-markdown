@@ -1,0 +1,61 @@
+{
+  "default": {
+    "closeLabels": [],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-push-format",
+          "fields": {
+            "default": ":fact[`table`]{id=\"cli:push --format\" field=\"default\"}"
+          },
+          "key": "--format",
+          "kind": "option",
+          "line": 7,
+          "name": "--format",
+          "path": [
+            "--format"
+          ],
+          "summary": "Output format.",
+          "values": {
+            "default": "table"
+          },
+          "table": {
+            "caption": "orbit push",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-push-parts",
+          "fields": {
+            "default": ":fact[`4`]{id=\"cli:push --parts\" field=\"default\"}"
+          },
+          "key": "--parts",
+          "kind": "option",
+          "line": 8,
+          "name": "--parts",
+          "path": [
+            "--parts"
+          ],
+          "summary": "Parallel uploads.",
+          "values": {
+            "default": "4"
+          },
+          "table": {
+            "caption": "orbit push",
+            "kind": "options"
+          }
+        }
+      ],
+      "errors": [],
+      "headings": [],
+      "links": [],
+      "text": "Press Ctrl+C to stop a sync. Pushing a single file works 2.4;\nsee --format for machine-readable output.\n\norbit push\n\nOption\tDefault\tSummary\n\n--format\ttable\tOutput format.\n\n--parts\t4\tParallel uploads.",
+      "warnings": []
+    }
+  },
+  "source": "MARKDOWN_GUIDE_EXAMPLES[10] Inline roles"
+}

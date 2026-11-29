@@ -4,10 +4,13 @@ import type { Plugin } from 'unified'
 import { visit } from 'unist-util-visit'
 
 import type { ResolvedDirectiveTheme } from '../../directives/themes.js'
+import type { DirectiveFinalizeHelpers } from '../../directives/types.js'
 import type { MarkdownRenderConfig } from '../../types/core.js'
 
+import { applyInlineRoles, resolveInlineRefs } from '../../directives/inline/hast.js'
 import { layoutDirectiveRegistry } from '../../directives/registry.js'
-import { getDirectiveRenderStore, recordRenderEntries } from '../renderData.js'
+import { type DiagnosticFile, reportDiagnostic } from '../diagnostics.js'
+import { getDirectiveRenderStore, getRenderData, getRenderEntries, recordRenderEntries } from '../renderData.js'
 
 function compactClassNames(...values: Array<string | undefined>): string[] {
   return values.flatMap((value) => value?.split(/\s+/).filter(Boolean) ?? [])
@@ -115,7 +118,7 @@ export function createIdRegistry(tree: Root, used: Set<string> = new Set<string>
 export const rehypeApplyLayoutClasses: Plugin<[MarkdownRenderConfig?], Root> = (
   config: MarkdownRenderConfig = {},
 ) => {
-  return (tree: Root, file) => {
+  return async (tree: Root, file) => {
     const reserveIds = createIdRegistry(tree)
     const store = getDirectiveRenderStore(file)
 
@@ -135,6 +138,52 @@ export const rehypeApplyLayoutClasses: Plugin<[MarkdownRenderConfig?], Root> = (
         reserveIds,
         store,
       })
+    })
+
+    // Inline roles: key caps and version badges, and `:since` / `:deprecated`
+    // copied into the entry they sit in, before any finalizer reads `entries`.
+    applyInlineRoles(tree, store, getRenderEntries(file))
+
+    // Second pass (`finalizeHast`): every directive has been applied, so the
+    // page's entries and ids are final. Elements are collected first, since a
+    // finalizer may replace its own children; they run in document order.
+    const pending: Array<{ definition: NonNullable<ReturnType<typeof layoutDirectiveRegistry.get>>; node: Element }> = []
+
+    visit(tree, 'element', (node) => {
+      const marker = node.properties?.dataVlLayout
+      if (typeof marker !== 'string') return
+
+      const definition = layoutDirectiveRegistry.get(marker)
+      if (definition?.finalizeHast) pending.push({ definition, node })
+    })
+
+    const report = ({ code, message, place, severity }: Parameters<DirectiveFinalizeHelpers['report']>[0]) =>
+      reportDiagnostic(file as DiagnosticFile, message, {
+        ...(code ? { code } : {}),
+        ...(place ? { place } : {}),
+        ...(severity ? { severity } : {}),
+        source: 'directive',
+      })
+
+    if (pending.length > 0) {
+      const helpers = {
+        entries: getRenderEntries(file),
+        headings: getRenderData(file).headings ?? [],
+        mergeClassNames,
+        report,
+        reserveIds,
+        store,
+      } satisfies DirectiveFinalizeHelpers
+
+      for (const { definition, node } of pending) await definition.finalizeHast?.(node, config, helpers)
+    }
+
+    // References last: whatever the finalizers produced is in place.
+    await resolveInlineRefs(tree, store, {
+      config,
+      entries: getRenderEntries(file),
+      headingIds: (getRenderData(file).headings ?? []).map((heading) => heading.id),
+      report,
     })
   }
 }

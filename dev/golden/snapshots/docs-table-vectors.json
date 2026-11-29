@@ -5,7 +5,8 @@
     "cells[field].raw is the field as authored (a cell's Markdown source, or an attribute value); value is its comparable value; blank means value is \"\"; empty also counts the kind's empty marks (for explicit null).",
     "A field missing from cells is absent (the row has no such column or attribute), which is not the same as blank.",
     "implicit is the id implicit binding gives a row without an explicit fact in a table with from (never a synthetic row); fact.id is the resolved explicit binding.",
-    "entries[] is RenderedMarkdown.entries; diagnostics[] are every renderer diagnostic with its code and line."
+    "entries[] is RenderedMarkdown.entries; diagnostics[] are every renderer diagnostic with its code and line.",
+    "inlineFacts[] (present only when the document has one) lists every :fact inline directive in source order, wherever it is (prose, headings, lists, blockquotes, cells): id (absent when the binding is invalid), field (default value), value (the label's comparable value, as for a cell), raw (the directive as written), blank, and the line and column of its \":\". The recognition rules are inline.recognition in directive-spec.json."
   ],
   "specVersion": 1,
   "vectors": [
@@ -5863,6 +5864,1258 @@
               "summary": {
                 "blank": false,
                 "raw": "Beta."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inline-fact-in-cells",
+      "description": ":fact in table cells: the cell compares as the label; field defaults to value; a code-span label; a blank fact; prose roles in cells.",
+      "diagnostics": [
+        {
+          "code": "blank-fact",
+          "line": 6,
+          "message": "\":fact\" \"config:sync.port\" is blank; pmdocs facts fill writes it."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "ports-device",
+          "fields": {},
+          "key": "device",
+          "kind": "field",
+          "name": "device",
+          "path": [
+            "device"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Ports",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "ports-device-port",
+          "fields": {
+            "default": ":fact[`36972`]{id=\"config:device.port\" field=\"default\"}",
+            "since": "1.4"
+          },
+          "key": "device.port",
+          "kind": "field",
+          "line": 4,
+          "name": "device.port",
+          "path": [
+            "device",
+            "port"
+          ],
+          "summary": "Device listener :since[1.4].",
+          "values": {
+            "default": "36972",
+            "since": "1.4"
+          },
+          "parent": "ports-device",
+          "table": {
+            "caption": "Ports",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "ports-http",
+          "fields": {},
+          "key": "http",
+          "kind": "field",
+          "name": "http",
+          "path": [
+            "http"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Ports",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "ports-http-port",
+          "fields": {
+            "default": ":fact[8080]{id=\"config:http.port\"}"
+          },
+          "key": "http.port",
+          "kind": "field",
+          "line": 5,
+          "name": "http.port",
+          "path": [
+            "http",
+            "port"
+          ],
+          "summary": "Press :kbd[Ctrl+C] to stop.",
+          "values": {
+            "default": "8080"
+          },
+          "parent": "ports-http",
+          "table": {
+            "caption": "Ports",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "ports-sync",
+          "fields": {},
+          "key": "sync",
+          "kind": "field",
+          "name": "sync",
+          "path": [
+            "sync"
+          ],
+          "synthetic": true,
+          "values": {},
+          "table": {
+            "caption": "Ports",
+            "kind": "fields"
+          }
+        },
+        {
+          "depth": 1,
+          "id": "ports-sync-port",
+          "fields": {
+            "default": ":fact[]{id=\"config:sync.port\" field=\"default\"}"
+          },
+          "key": "sync.port",
+          "kind": "field",
+          "line": 6,
+          "name": "sync.port",
+          "path": [
+            "sync",
+            "port"
+          ],
+          "summary": "See :ref[device.port].",
+          "values": {
+            "default": ""
+          },
+          "parent": "ports-sync",
+          "table": {
+            "caption": "Ports",
+            "kind": "fields"
+          }
+        }
+      ],
+      "inlineFacts": [
+        {
+          "blank": false,
+          "column": 17,
+          "field": "default",
+          "id": "config:device.port",
+          "line": 4,
+          "raw": ":fact[`36972`]{id=\"config:device.port\" field=\"default\"}",
+          "value": "36972"
+        },
+        {
+          "blank": false,
+          "column": 15,
+          "field": "value",
+          "id": "config:http.port",
+          "line": 5,
+          "raw": ":fact[8080]{id=\"config:http.port\"}",
+          "value": "8080"
+        },
+        {
+          "blank": true,
+          "column": 15,
+          "field": "default",
+          "id": "config:sync.port",
+          "line": 6,
+          "raw": ":fact[]{id=\"config:sync.port\" field=\"default\"}",
+          "value": ""
+        }
+      ],
+      "markdown": "::docs-table[Ports]{kind=\"fields\"}\n| Setting | Default | Summary |\n| --- | --- | --- |\n| device.port | :fact[`36972`]{id=\"config:device.port\" field=\"default\"} | Device listener :since[1.4]. |\n| http.port | :fact[8080]{id=\"config:http.port\"} | Press :kbd[Ctrl+C] to stop. |\n| sync.port | :fact[]{id=\"config:sync.port\" field=\"default\"} | See :ref[device.port]. |\n",
+      "tables": [
+        {
+          "caption": "Ports",
+          "columns": [
+            "name",
+            "default",
+            "summary"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Setting"
+            },
+            {
+              "field": "default",
+              "text": "Default"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            }
+          ],
+          "keep": [],
+          "kind": "fields",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "device",
+              "name": "device",
+              "path": [
+                "device"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": ":fact[`36972`]{id=\"config:device.port\" field=\"default\"}",
+                  "value": "36972"
+                }
+              },
+              "depth": 1,
+              "key": "device.port",
+              "line": 4,
+              "name": "device.port",
+              "parent": 0,
+              "path": [
+                "device",
+                "port"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Device listener :since[1.4]."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "http",
+              "name": "http",
+              "path": [
+                "http"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": ":fact[8080]{id=\"config:http.port\"}",
+                  "value": "8080"
+                }
+              },
+              "depth": 1,
+              "key": "http.port",
+              "line": 5,
+              "name": "http.port",
+              "parent": 2,
+              "path": [
+                "http",
+                "port"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Press :kbd[Ctrl+C] to stop."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "key": "sync",
+              "name": "sync",
+              "path": [
+                "sync"
+              ],
+              "source": "synthetic"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": true,
+                  "empty": true,
+                  "raw": ":fact[]{id=\"config:sync.port\" field=\"default\"}",
+                  "value": ""
+                }
+              },
+              "depth": 1,
+              "key": "sync.port",
+              "line": 6,
+              "name": "sync.port",
+              "parent": 4,
+              "path": [
+                "sync",
+                "port"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "See :ref[device.port]."
+              }
+            }
+          ],
+          "tree": "."
+        }
+      ]
+    },
+    {
+      "name": "inline-fact-not-directives",
+      "description": "Prose that is not an inline directive: an escaped colon, a code span, an unregistered name, a word before the colon. Nested brackets in a label balance.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "a",
+          "fields": {
+            "default": "\\:fact[1]{id=\"config:a\"}"
+          },
+          "key": "A",
+          "kind": "env",
+          "line": 4,
+          "name": "A",
+          "path": [
+            "A"
+          ],
+          "values": {
+            "default": ":fact[1]{id=\"config:a\"}"
+          },
+          "table": {
+            "kind": "env"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "b",
+          "fields": {
+            "default": "`:fact[2]{id=\"config:b\"}`"
+          },
+          "key": "B",
+          "kind": "env",
+          "line": 5,
+          "name": "B",
+          "path": [
+            "B"
+          ],
+          "values": {
+            "default": ":fact[2]{id=\"config:b\"}"
+          },
+          "table": {
+            "kind": "env"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "c",
+          "fields": {
+            "default": ":foo[3]{id=\"config:c\"}"
+          },
+          "key": "C",
+          "kind": "env",
+          "line": 6,
+          "name": "C",
+          "path": [
+            "C"
+          ],
+          "values": {
+            "default": ":foo[3]{id=\"config:c\"}"
+          },
+          "table": {
+            "kind": "env"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "d",
+          "fields": {
+            "default": "x:fact[4]{id=\"config:d\"}"
+          },
+          "key": "D",
+          "kind": "env",
+          "line": 7,
+          "name": "D",
+          "path": [
+            "D"
+          ],
+          "values": {
+            "default": "x:fact[4]{id=\"config:d\"}"
+          },
+          "table": {
+            "kind": "env"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "e",
+          "fields": {
+            "default": ":fact[a[5]b]{id=\"config:e\"}"
+          },
+          "key": "E",
+          "kind": "env",
+          "line": 8,
+          "name": "E",
+          "path": [
+            "E"
+          ],
+          "values": {
+            "default": "a[5]b"
+          },
+          "table": {
+            "kind": "env"
+          }
+        }
+      ],
+      "inlineFacts": [
+        {
+          "blank": false,
+          "column": 9,
+          "field": "value",
+          "id": "config:e",
+          "line": 8,
+          "raw": ":fact[a[5]b]{id=\"config:e\"}",
+          "value": "a[5]b"
+        }
+      ],
+      "markdown": "::docs-table{kind=\"env\"}\n| Variable | Default |\n| --- | --- |\n| `A` | \\:fact[1]{id=\"config:a\"} |\n| `B` | `:fact[2]{id=\"config:b\"}` |\n| `C` | :foo[3]{id=\"config:c\"} |\n| `D` | x:fact[4]{id=\"config:d\"} |\n| `E` | :fact[a[5]b]{id=\"config:e\"} |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "default"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Variable"
+            },
+            {
+              "field": "default",
+              "text": "Default"
+            }
+          ],
+          "keep": [],
+          "kind": "env",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "\\:fact[1]{id=\"config:a\"}",
+                  "value": ":fact[1]{id=\"config:a\"}"
+                }
+              },
+              "depth": 0,
+              "key": "A",
+              "line": 4,
+              "name": "A",
+              "path": [
+                "A"
+              ],
+              "source": "row"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "`:fact[2]{id=\"config:b\"}`",
+                  "value": ":fact[2]{id=\"config:b\"}"
+                }
+              },
+              "depth": 0,
+              "key": "B",
+              "line": 5,
+              "name": "B",
+              "path": [
+                "B"
+              ],
+              "source": "row"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": ":foo[3]{id=\"config:c\"}",
+                  "value": ":foo[3]{id=\"config:c\"}"
+                }
+              },
+              "depth": 0,
+              "key": "C",
+              "line": 6,
+              "name": "C",
+              "path": [
+                "C"
+              ],
+              "source": "row"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "x:fact[4]{id=\"config:d\"}",
+                  "value": "x:fact[4]{id=\"config:d\"}"
+                }
+              },
+              "depth": 0,
+              "key": "D",
+              "line": 7,
+              "name": "D",
+              "path": [
+                "D"
+              ],
+              "source": "row"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": ":fact[a[5]b]{id=\"config:e\"}",
+                  "value": "a[5]b"
+                }
+              },
+              "depth": 0,
+              "key": "E",
+              "line": 8,
+              "name": "E",
+              "path": [
+                "E"
+              ],
+              "source": "row"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inline-fact-invalid",
+      "description": "Malformed :fact bindings are invalid-binding: no id, a relative id, a bad field name; unknown attributes; an unclosed label in a cell.",
+      "diagnostics": [
+        {
+          "code": "invalid-binding",
+          "line": 4,
+          "message": "Invalid binding: \":fact\" needs id=\"<source>:<id>\"."
+        },
+        {
+          "code": "invalid-binding",
+          "line": 5,
+          "message": "Invalid binding: \":fact\" id \"relative\" must be a full fact id \"<source>:<id>\"."
+        },
+        {
+          "code": "invalid-binding",
+          "line": 6,
+          "message": "Invalid binding: \":fact\" field \"bad field\" must be a field name (a letter or digit, then letters, digits, \"_\", \".\" or \"-\")."
+        },
+        {
+          "code": "unknown-inline-attribute",
+          "line": 7,
+          "message": "Unknown attribute \"fild\" on \":fact\". Did you mean \"field\"?"
+        },
+        {
+          "code": "malformed-inline-directive",
+          "line": 8,
+          "message": "Inline directive \":fact[\" has no closing \"]\"; it is rendered as text."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "a",
+          "fields": {
+            "default": ":fact[1]"
+          },
+          "key": "A",
+          "kind": "env",
+          "line": 4,
+          "name": "A",
+          "path": [
+            "A"
+          ],
+          "values": {
+            "default": "1"
+          },
+          "table": {
+            "kind": "env"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "b",
+          "fields": {
+            "default": ":fact[2]{id=\"relative\"}"
+          },
+          "key": "B",
+          "kind": "env",
+          "line": 5,
+          "name": "B",
+          "path": [
+            "B"
+          ],
+          "values": {
+            "default": "2"
+          },
+          "table": {
+            "kind": "env"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "c",
+          "fields": {
+            "default": ":fact[3]{id=\"config:c\" field=\"bad field\"}"
+          },
+          "key": "C",
+          "kind": "env",
+          "line": 6,
+          "name": "C",
+          "path": [
+            "C"
+          ],
+          "values": {
+            "default": "3"
+          },
+          "table": {
+            "kind": "env"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "d",
+          "fields": {
+            "default": ":fact[4]{id=\"config:d\" fild=\"x\"}"
+          },
+          "key": "D",
+          "kind": "env",
+          "line": 7,
+          "name": "D",
+          "path": [
+            "D"
+          ],
+          "values": {
+            "default": "4"
+          },
+          "table": {
+            "kind": "env"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "e",
+          "fields": {
+            "default": ":fact[5"
+          },
+          "key": "E",
+          "kind": "env",
+          "line": 8,
+          "name": "E",
+          "path": [
+            "E"
+          ],
+          "values": {
+            "default": ":fact[5"
+          },
+          "table": {
+            "kind": "env"
+          }
+        }
+      ],
+      "inlineFacts": [
+        {
+          "blank": false,
+          "column": 9,
+          "field": "value",
+          "line": 4,
+          "raw": ":fact[1]",
+          "value": "1"
+        },
+        {
+          "blank": false,
+          "column": 9,
+          "field": "value",
+          "line": 5,
+          "raw": ":fact[2]{id=\"relative\"}",
+          "value": "2"
+        },
+        {
+          "blank": false,
+          "column": 9,
+          "field": "value",
+          "line": 6,
+          "raw": ":fact[3]{id=\"config:c\" field=\"bad field\"}",
+          "value": "3"
+        },
+        {
+          "blank": false,
+          "column": 9,
+          "field": "value",
+          "id": "config:d",
+          "line": 7,
+          "raw": ":fact[4]{id=\"config:d\" fild=\"x\"}",
+          "value": "4"
+        }
+      ],
+      "markdown": "::docs-table{kind=\"env\"}\n| Variable | Default |\n| --- | --- |\n| `A` | :fact[1] |\n| `B` | :fact[2]{id=\"relative\"} |\n| `C` | :fact[3]{id=\"config:c\" field=\"bad field\"} |\n| `D` | :fact[4]{id=\"config:d\" fild=\"x\"} |\n| `E` | :fact[5 |\n",
+      "tables": [
+        {
+          "columns": [
+            "name",
+            "default"
+          ],
+          "complete": false,
+          "form": "leaf",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Variable"
+            },
+            {
+              "field": "default",
+              "text": "Default"
+            }
+          ],
+          "keep": [],
+          "kind": "env",
+          "layout": "table",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": ":fact[1]",
+                  "value": "1"
+                }
+              },
+              "depth": 0,
+              "key": "A",
+              "line": 4,
+              "name": "A",
+              "path": [
+                "A"
+              ],
+              "source": "row"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": ":fact[2]{id=\"relative\"}",
+                  "value": "2"
+                }
+              },
+              "depth": 0,
+              "key": "B",
+              "line": 5,
+              "name": "B",
+              "path": [
+                "B"
+              ],
+              "source": "row"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": ":fact[3]{id=\"config:c\" field=\"bad field\"}",
+                  "value": "3"
+                }
+              },
+              "depth": 0,
+              "key": "C",
+              "line": 6,
+              "name": "C",
+              "path": [
+                "C"
+              ],
+              "source": "row"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": ":fact[4]{id=\"config:d\" fild=\"x\"}",
+                  "value": "4"
+                }
+              },
+              "depth": 0,
+              "key": "D",
+              "line": 7,
+              "name": "D",
+              "path": [
+                "D"
+              ],
+              "source": "row"
+            },
+            {
+              "cells": {
+                "default": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": ":fact[5",
+                  "value": ":fact[5"
+                }
+              },
+              "depth": 0,
+              "key": "E",
+              "line": 8,
+              "name": "E",
+              "path": [
+                "E"
+              ],
+              "source": "row"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inline-facts-in-prose",
+      "description": ":fact outside tables: a heading, a multi-line paragraph, list items, a blockquote; the C++ scanner reads raw lines.",
+      "diagnostics": [
+        {
+          "code": "blank-fact",
+          "line": 7,
+          "message": "\":fact\" \"config:transfer.retries\" is blank; pmdocs facts fill writes it."
+        }
+      ],
+      "entries": [],
+      "inlineFacts": [
+        {
+          "blank": false,
+          "column": 15,
+          "field": "value",
+          "id": "config:device.port",
+          "line": 1,
+          "raw": ":fact[36972]{id=\"config:device.port\"}",
+          "value": "36972"
+        },
+        {
+          "blank": false,
+          "column": 28,
+          "field": "value",
+          "id": "config:device.port",
+          "line": 3,
+          "raw": ":fact[`36972`]{id=\"config:device.port\"}",
+          "value": "36972"
+        },
+        {
+          "blank": false,
+          "column": 25,
+          "field": "default",
+          "id": "config:transfer.part_size",
+          "line": 4,
+          "raw": ":fact[64 MiB]{id=\"config:transfer.part_size\" field=\"default\"}",
+          "value": "64 MiB"
+        },
+        {
+          "blank": false,
+          "column": 12,
+          "field": "value",
+          "id": "config:transfer.workers",
+          "line": 6,
+          "raw": ":fact[4]{id=\"config:transfer.workers\"}",
+          "value": "4"
+        },
+        {
+          "blank": true,
+          "column": 12,
+          "field": "value",
+          "id": "config:transfer.retries",
+          "line": 7,
+          "raw": ":fact[]{id=\"config:transfer.retries\"}",
+          "value": ""
+        },
+        {
+          "blank": false,
+          "column": 11,
+          "field": "value",
+          "id": "config:tray.enabled",
+          "line": 9,
+          "raw": ":fact[*on*]{id=\"config:tray.enabled\"}",
+          "value": "on"
+        }
+      ],
+      "markdown": "# Listener on :fact[36972]{id=\"config:device.port\"}\n\nThe device listens on port :fact[`36972`]{id=\"config:device.port\"}\nand uploads in parts of :fact[64 MiB]{id=\"config:transfer.part_size\" field=\"default\"}.\n\n- Workers: :fact[4]{id=\"config:transfer.workers\"}\n- Retries: :fact[]{id=\"config:transfer.retries\"}\n\n> Quoted: :fact[*on*]{id=\"config:tray.enabled\"}\n",
+      "tables": []
+    },
+    {
+      "name": "inline-roles-in-entries",
+      "description": ":since and :deprecated inside entries set the entry's fields unless the entry states them; :ref links rows, before and after its table.",
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-prune-mode",
+          "fields": {
+            "type": "string",
+            "since": "1.2"
+          },
+          "key": "--mode",
+          "kind": "option",
+          "line": 5,
+          "name": "--mode",
+          "path": [
+            "--mode"
+          ],
+          "summary": "Prune mode. :since[1.2]",
+          "values": {
+            "type": "string",
+            "since": "1.2"
+          },
+          "table": {
+            "caption": "orbit prune",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-prune-keep",
+          "fields": {
+            "type": "n",
+            "since": "1.0",
+            "deprecated": "true"
+          },
+          "key": "--keep",
+          "kind": "option",
+          "line": 9,
+          "name": "--keep",
+          "path": [
+            "--keep"
+          ],
+          "summary": "Versions to keep. :since[1.5] :deprecated[]",
+          "values": {
+            "type": "n",
+            "since": "1.0",
+            "deprecated": "true"
+          },
+          "table": {
+            "caption": "orbit prune",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-home",
+          "fields": {
+            "deprecated": "2.0"
+          },
+          "key": "ORBIT_HOME",
+          "kind": "env",
+          "line": 15,
+          "name": "ORBIT_HOME",
+          "path": [
+            "ORBIT_HOME"
+          ],
+          "summary": "Data directory. :deprecated[2.0]",
+          "values": {
+            "deprecated": "2.0"
+          }
+        }
+      ],
+      "markdown": "Use :ref[--keep] or :ref[orbit prune --mode].\n\n:::docs-table[orbit prune]{kind=\"options\"}\n\n:::entry[--mode]{type=\"string\"}\nPrune mode. :since[1.2]\n:::\n\n:::entry[--keep]{type=\"n\" since=\"1.0\"}\nVersions to keep. :since[1.5] :deprecated[]\n:::\n\n:::\n\n:::entry[ORBIT_HOME]{kind=\"env\"}\nData directory. :deprecated[2.0]\n:::\n",
+      "tables": [
+        {
+          "caption": "orbit prune",
+          "columns": [
+            "name",
+            "type",
+            "summary"
+          ],
+          "complete": false,
+          "form": "container",
+          "headers": [],
+          "keep": [],
+          "kind": "options",
+          "layout": "table",
+          "line": 3,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "string",
+                  "value": "string"
+                }
+              },
+              "depth": 0,
+              "key": "--mode",
+              "line": 5,
+              "name": "--mode",
+              "path": [
+                "--mode"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Prune mode. :since[1.2]"
+              }
+            },
+            {
+              "cells": {
+                "type": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "n",
+                  "value": "n"
+                },
+                "since": {
+                  "blank": false,
+                  "empty": false,
+                  "raw": "1.0",
+                  "value": "1.0"
+                }
+              },
+              "depth": 0,
+              "key": "--keep",
+              "line": 9,
+              "name": "--keep",
+              "path": [
+                "--keep"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Versions to keep. :since[1.5] :deprecated[]"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unbound-marker",
+      "description": "A fact of \"-\" (a fact cell or the fact attribute) marks a row the author adds on purpose: no explicit id, no implicit id, never duplicate-key or invalid-binding.",
+      "diagnostics": [
+        {
+          "code": "entry-unmatched",
+          "line": 9,
+          "message": "Entry \"Notes\" matches no row of the table in \"docs-table\"; it is added as a new row. Check the name if it was meant to join a row."
+        }
+      ],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-remote-add-name",
+          "fields": {},
+          "key": "add",
+          "kind": "command",
+          "line": 5,
+          "name": "add <name>",
+          "path": [
+            "add <name>"
+          ],
+          "summary": "Add a remote.",
+          "values": {},
+          "table": {
+            "caption": "orbit remote",
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-remote-add-url",
+          "fields": {},
+          "key": "add",
+          "kind": "command",
+          "line": 6,
+          "name": "add <url>",
+          "path": [
+            "add <url>"
+          ],
+          "summary": "The same, from a URL.",
+          "values": {},
+          "table": {
+            "caption": "orbit remote",
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-remote-coming-soon",
+          "fields": {},
+          "key": "Coming soon",
+          "kind": "command",
+          "line": 7,
+          "name": "Coming soon",
+          "path": [
+            "Coming soon"
+          ],
+          "summary": "Planned commands.",
+          "values": {},
+          "table": {
+            "caption": "orbit remote",
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-remote-notes",
+          "fields": {},
+          "key": "Notes",
+          "kind": "command",
+          "line": 9,
+          "name": "Notes",
+          "path": [
+            "Notes"
+          ],
+          "summary": "Not a command.",
+          "values": {},
+          "table": {
+            "caption": "orbit remote",
+            "from": "cli:remote",
+            "kind": "commands"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-home",
+          "fields": {},
+          "key": "ORBIT_HOME",
+          "kind": "env",
+          "line": 15,
+          "name": "ORBIT_HOME",
+          "path": [
+            "ORBIT_HOME"
+          ],
+          "summary": "Data directory.",
+          "values": {}
+        }
+      ],
+      "markdown": ":::docs-table[orbit remote]{kind=\"commands\" from=\"cli:remote\" complete}\n\n| Command | Summary | fact |\n| --- | --- | --- |\n| `add <name>` | Add a remote. | |\n| `add <url>` | The same, from a URL. | - |\n| Coming soon | Planned commands. | `-` |\n\n:::entry[Notes]{fact=\"-\"}\nNot a command.\n:::\n\n:::\n\n:::entry[ORBIT_HOME]{kind=\"env\" fact=\"-\"}\nData directory.\n:::\n",
+      "tables": [
+        {
+          "caption": "orbit remote",
+          "columns": [
+            "name",
+            "summary"
+          ],
+          "complete": true,
+          "form": "container",
+          "from": "cli:remote",
+          "headers": [
+            {
+              "field": "name",
+              "text": "Command"
+            },
+            {
+              "field": "summary",
+              "text": "Summary"
+            },
+            {
+              "field": "fact",
+              "text": "fact"
+            }
+          ],
+          "keep": [],
+          "kind": "commands",
+          "layout": "tree",
+          "line": 1,
+          "omit": [],
+          "rows": [
+            {
+              "cells": {},
+              "depth": 0,
+              "implicit": "cli:remote add",
+              "key": "add",
+              "line": 5,
+              "name": "add <name>",
+              "path": [
+                "add <name>"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Add a remote."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "fact": {
+                "raw": "-",
+                "unbound": true
+              },
+              "key": "add",
+              "line": 6,
+              "name": "add <url>",
+              "path": [
+                "add <url>"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "The same, from a URL."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "fact": {
+                "raw": "`-`",
+                "unbound": true
+              },
+              "key": "Coming soon",
+              "line": 7,
+              "name": "Coming soon",
+              "path": [
+                "Coming soon"
+              ],
+              "source": "row",
+              "summary": {
+                "blank": false,
+                "raw": "Planned commands."
+              }
+            },
+            {
+              "cells": {},
+              "depth": 0,
+              "fact": {
+                "raw": "-",
+                "unbound": true
+              },
+              "key": "Notes",
+              "line": 9,
+              "name": "Notes",
+              "path": [
+                "Notes"
+              ],
+              "source": "entry",
+              "summary": {
+                "blank": false,
+                "raw": "Not a command."
               }
             }
           ]

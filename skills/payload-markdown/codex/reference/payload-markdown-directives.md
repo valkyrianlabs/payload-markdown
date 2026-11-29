@@ -45,6 +45,11 @@ Install, configure, ship.
 - `:::cell`
 - `:::docs-table` (and `::docs-table` above a pipe table)
 - `:::entry`
+- `:::index`
+- `:::related`
+- `::usage` (and the ```` ```usage ```` fence)
+- `:::exchange`
+- Inline roles: `:kbd[…]`, `:since[…]`, `:deprecated[…]`, `:ref[…]`, `:fact[…]{id="…"}`
 
 ## Colour Palettes
 
@@ -277,6 +282,7 @@ Use tabs for equivalent alternatives. Avoid tabs when the content is sequential.
 - `default`: selected tab value on first render
 - `theme`: tabs container theme
 - `tabTheme`: default panel theme
+- `sync`: a key shared by tab sets that offer the same choice (`sync="os"`); picking a tab in one switches every set on the page with that key to the tab with the same `value`, and the reader's choice is remembered. Use the same tab values in every set with the key. An empty `sync` is `invalid-tabs-sync`.
 
 `:::tab` attributes:
 
@@ -342,8 +348,101 @@ Files that exist only here are deleted on the next sync.
 - Kinds: `options`, `params`, `fields` (tree by `.`), `commands`, `returns`, `errors`, `exit-codes`, `env`, `paths` (tree by `/`), `matrix` (yes/no/partial marks), `problems` and `terms` (list layout), `generic`. `directive-spec.json` (`docsTable.kinds`) has their columns and header aliases, plus any site kinds and presets.
 - Attributes: `layout` (`table`, `tree`, `list`), `tree="."`, `expand` (`all`, `none`, a depth), `details` (`closed`, `open`), `filter`, `columns`, `dense`, `striped`, `stack="never"`, `#id`. On `entry`, any attribute other than `kind`, `fact`, `id`, `open`, `theme`, `palette` is a field: `type` (alternatives split on `|`), `default`, `required`, `since`, `deprecated`, `aliases`, `args`, `summary`, or your own.
 - `:::entry` on its own is a single reference block (one endpoint, one function).
-- Source bindings are optional: `from="cli:push"` on the table, a `fact` column, or `fact="…"` on an entry name the source fact a row documents, for `pmdocs facts check`. Bind only what the source knows; unbound rows and blank cells are fine, and the values stay written in the Markdown. When the docs are right and the source is wrong, fix the source.
+- Source bindings are optional: `from="cli:push"` on the table, a `fact` column, or `fact="…"` on an entry name the source fact a row documents, for `pmdocs facts check`. Bind only what the source knows; blank cells are fine, a row you add yourself in a `from` table takes a `fact` of `-` (never bound), and the values stay written in the Markdown. When the docs are right and the source is wrong, fix the source.
 - With collapsed rows, the page needs the package stylesheet and the client component (as for tabs); `details="open"` with the default `expand` is fully static.
+
+## Entry Index
+
+`:::index` lists the page's reference entries (docs-table rows and standalone `:::entry` blocks) as links with their summaries. Close it on the next line, like `:::toc`:
+
+```md
+:::index{kind="command"}
+:::
+
+:::index[Deprecated]{deprecated}
+:::
+```
+
+- `kind`: entry kinds, comma-separated (`command`, `option`, `field`, …; a table kind such as `fields` stands for its rows); omitted lists every entry.
+- `since="1.28"`: entries whose `since` field is that value; `deprecated`: entries with a `deprecated` field; `sort="name"` (default `source`).
+- `[Label]` or `title`: an optional label (not a heading); `theme`, `palette`, `#id`.
+- Matches from several tables are grouped under each table's caption. Nothing matched renders "No entries." (`index-empty`, info). Page scope only.
+
+## Related Links
+
+`:::related` renders a plain Markdown list of links as compact cards. One item per link; the first link is the card's title and target, the rest of the item its description:
+
+```md
+:::related
+- [Remotes](/guide/remotes) How replicas find each other.
+- [Sync settings](/reference/configuration#sync)
+:::
+```
+
+- The `[Label]` (default "Related") is a label, not a heading. Use it instead of a "Related" or "See also" heading followed by a list.
+- Keep the links ordinary inline links (not reference-style). Items without a link are `related-item-no-link`; a block with no linked item is `related-no-links`.
+- The host may fill in a missing title (empty link text or the bare URL) and a missing description through `resolve.page`.
+
+## Inline Roles
+
+Inline roles, `:name[label]{attributes}`, go inside sentences and table cells. Only these five names are roles; any other `:word[` stays text.
+
+```md
+Press :kbd[Ctrl+C] to stop a sync. Pushing a single file works :since[2.4]
+(the old form is :deprecated[3.0]); see :ref[orbit push --format].
+
+| Option | Default |
+| --- | --- |
+| `--parts` | :fact[`4`]{id="cli:push --parts" field="default"} |
+```
+
+- `:kbd[Ctrl+Shift+P]`: key caps, keys separated by `+`; `:kbd[Ctrl++]` is Ctrl and the plus key.
+- `:since[1.24]`, `:deprecated[1.30]`, `:deprecated[]`: version badges. Inside a reference entry (a row's cells, detail or `:::entry` body) they also fill the entry's `since` / `deprecated` field when the entry does not state it.
+- `:ref[orbit push --format]`: a link to a reference entry on the page, titled with its summary. The target is the label, or `to="…"` (`:ref[the format flag]{to="--format"}`); `#id` names an entry or heading id. Any trailing part of "table caption + entry path" that covers the entry's own name matches (`--format`, `push --format`); when two tables both have `--format`, write more of the path. Unmatched references are reported and render as text.
+- `:fact[value]{id="<source>:<id>" field="…"}`: a value bound to a fact for `pmdocs facts check`; `field` defaults to `value`. It renders as the label alone. Leave the label empty (`:fact[]{id="…"}`) only to have `pmdocs facts fill` write it.
+- Write `\:kbd[x]` for literal text. Roles are never read in code, raw HTML, URLs or directive marker lines, nor after a letter, digit, `_` or `:` (`a:kbd[x]`, `10:30[1]` stay text).
+- Plain text (heading ids, the TOC, entry names, cell values) uses the label: `## Copy with :kbd[Ctrl+C]` gets the id `copy-with-ctrl-c`.
+
+## Code Fences
+
+Fence meta follows the language: ```` ```yaml title="orbit.yaml" {3-4} ins={6} del={2} wrap nolines ````. `title` is a caption, `{…}` highlights lines, `ins`/`del` mark added and removed lines, `wrap` soft-wraps, `nolines` hides numbers. A fence needs a language to carry meta (`text` for plain blocks). Unknown tokens are `unknown-code-meta`, malformed ranges and unterminated quotes `invalid-code-meta`; both are info and never fail a check.
+
+Use `terminal` for shell sessions: `$ ` starts a command (a trailing `\` continues it), every other line is output. The copy button then copies only the commands.
+
+````md
+```bash terminal
+$ orbit sync --remote origin
+Synced 1 remote.
+```
+````
+
+## Usage Synopses
+
+Write a command synopsis with `::usage[…]` (or a ```` ```usage ```` fence for several lines; a blank line separates synopses) instead of aligning continuation lines by hand. Options link to the nearest `docs-table` row with the same name or alias.
+
+```md
+::usage[orbit remote add <name> <url> [--mode mirror|two-way|read-only] [--yes]]
+```
+
+`<name>` is a placeholder, `[…]` an optional group, `a|b` alternatives, `...` repetition. No attributes. Diagnostics: `usage-empty`, `usage-unbalanced`.
+
+## Request and Response
+
+`:::exchange[Title]` pairs code blocks: the first is the request, the others its responses (side by side when wide). Titles that start with a status (`201 Created`) or a method (`DELETE /v1/x`) get badges. Fewer than two code blocks is `exchange-needs-pair`.
+
+`````md
+:::exchange[Create a remote]
+
+```text title="POST /v1/remotes"
+{ "name": "origin" }
+```
+
+```json title="201 Created"
+{ "name": "origin", "mode": "mirror" }
+```
+
+:::
+`````
 
 ## Layout
 

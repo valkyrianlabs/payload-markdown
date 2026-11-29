@@ -12,7 +12,7 @@ import type {
   StaticDirectiveName,
 } from '../src/directives/types'
 
-import { createSanitizeSchema, sanitizeSchema } from '../src/core/sanitizeSchema'
+import { CODE_META_SANITIZE_ATTRIBUTES, createSanitizeSchema, sanitizeSchema } from '../src/core/sanitizeSchema'
 import { layoutDirectiveRegistry } from '../src/directives/registry'
 
 /**
@@ -53,9 +53,30 @@ function effectiveDefinitions(definitions: readonly AttributeDefinition[] | unde
   return Object.fromEntries([...byName].sort(([a], [b]) => a.localeCompare(b)))
 }
 
-/** Directives added after 1.8.1; their allowlists are the only difference from the frozen schema. */
-const ADDED_AFTER_1_8_1 = new Set(['docs-table', 'entry'])
-const schema181 = createSanitizeSchema(layoutDirectiveRegistry.all.filter((definition) => !ADDED_AFTER_1_8_1.has(definition.name)))
+/**
+ * Directives added after 1.8.1, and the pipeline properties code fence meta
+ * added (`CODE_META_SANITIZE_ATTRIBUTES`): their allowlists are the only
+ * difference from the frozen schema.
+ */
+const ADDED_AFTER_1_8_1 = new Set(['docs-table', 'entry', 'exchange', 'index', 'related', 'usage'])
+/** Properties 1.8.1 directives gained since (tabs `sync`); left out of the 1.8.1 comparison. */
+const PROPERTIES_ADDED_AFTER_1_8_1: Record<string, Record<string, readonly string[]>> = { tabs: { section: ['dataTabsSync'] } }
+const schema181 = createSanitizeSchema(
+  layoutDirectiveRegistry.all
+    .filter((definition) => !ADDED_AFTER_1_8_1.has(definition.name))
+    .map((definition) => {
+      const added = PROPERTIES_ADDED_AFTER_1_8_1[definition.name]
+      if (!added || !definition.sanitize) return definition
+
+      return {
+        ...definition,
+        sanitize: Object.fromEntries(
+          Object.entries(definition.sanitize).map(([tag, names]) => [tag, names?.filter((name) => !added[tag]?.includes(name))]),
+        ),
+      }
+    }),
+  [],
+)
 
 describe('derived sanitize schema', () => {
   it('keeps exactly the properties 1.8.1 kept, with the same first definitions', () => {
@@ -88,10 +109,26 @@ describe('derived sanitize schema', () => {
     }
 
     expect(added).toEqual({
-      div: ['dataVlDocsEntry', 'dataVlDocsField', 'dataVlDocsFields', 'dataVlDocsStandalone', 'dataVlDocsTable'],
+      a: ['dataVlRelatedLink'],
+      div: [
+        'dataExchangeId',
+        'dataVlDocsEntry',
+        'dataVlDocsField',
+        'dataVlDocsFields',
+        'dataVlDocsStandalone',
+        'dataVlDocsTable',
+      ],
+      li: ['dataVlRelatedItem'],
+      nav: ['dataVlIndex', 'dataVlRelated'],
+      ol: ['dataVlRelatedList'],
       p: ['dataVlDocsSummary'],
+      pre: [...CODE_META_SANITIZE_ATTRIBUTES.pre].sort(),
+      section: ['dataTabsSync'],
+      // The inline-role marker (src/directives/inline; raw HTML loses it at the trust boundary).
+      span: ['dataVlInline'],
       table: ['dataVlDocsSource'],
       tr: ['dataVlDocsHead', 'dataVlDocsRow'],
+      ul: ['dataVlRelatedList'],
     })
     expect(new Set(sanitizeSchema.tagNames)).toStrictEqual(new Set(schema181.tagNames))
   })
@@ -127,11 +164,15 @@ describe('directive definitions', () => {
       | 'details'
       | 'docs-table'
       | 'entry'
+      | 'exchange'
+      | 'index'
+      | 'related'
       | 'section'
       | 'steps'
       | 'tab'
       | 'tabs'
       | 'toc'
+      | 'usage'
     >()
     expectTypeOf<GridDirectiveName>().toEqualTypeOf<'2col' | '3col'>()
     expectTypeOf<LayoutDirectiveName>().toEqualTypeOf<'2col' | '3col' | 'cell' | 'section'>()
@@ -146,10 +187,14 @@ describe('directive definitions', () => {
       | 'details'
       | 'docs-table'
       | 'entry'
+      | 'exchange'
+      | 'index'
+      | 'related'
       | 'steps'
       | 'tab'
       | 'tabs'
       | 'toc'
+      | 'usage'
     >()
     expectTypeOf<LayoutDirectiveKind>().toEqualTypeOf<
       | 'badge'
@@ -163,12 +208,16 @@ describe('directive definitions', () => {
       | 'details'
       | 'docs-table'
       | 'entry'
+      | 'exchange'
       | 'grid'
+      | 'index'
+      | 'related'
       | 'section'
       | 'steps'
       | 'tab'
       | 'tabs'
       | 'toc'
+      | 'usage'
     >()
   })
 

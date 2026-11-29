@@ -1,7 +1,7 @@
 ---
 title: Code Blocks
 navTitle: Code Blocks
-description: Configure Shiki-powered fenced code rendering, languages, themes, line numbers, and full-bleed code.
+description: Configure Shiki-powered fenced code rendering, languages, themes, line numbers and full-bleed code, and use fence meta for titles, line marks and terminal sessions.
 order: 130
 status: published
 tags:
@@ -101,6 +101,84 @@ export function sum(a: number, b: number) {
 
 The language hint is passed to Shiki during Markdown compilation.
 
+## Fence Meta
+
+Words after the language on the opening fence line are the block's meta. They add a title, mark lines, and change how one block is shown:
+
+````md
+```yaml title="orbit.yaml" {3-4} ins={6}
+remote:
+  name: origin
+  url: https://example.com/orbit.git
+  mode: mirror
+sync:
+  interval: 15m
+```
+````
+
+| Token | Meaning |
+| --- | --- |
+| `title="…"` | A caption above the block. Single quotes and a bare word (`title=orbit.yaml`) work too. The title is text, never HTML |
+| `{3-4}`, `{1,3-5}` | Highlighted lines: 1-based, ranges inclusive |
+| `ins={6}`, `del={2-3}` | Inserted and removed lines, marked with `+` and `−` in the gutter as well as a tint |
+| `wrap` | Long lines wrap under the line number instead of scrolling |
+| `nolines` | No line numbers for this block |
+| `terminal` | A terminal session: commands and their output (see below) |
+
+Tokens are separated by whitespace; a quoted title or a `{…}` group may hold spaces. Groups of the same kind merge (`{1} {3}` is `{1,3}`), the last title wins, and lines past the end of the block are ignored.
+
+A fence needs a language to carry meta: the first word is always the language. Use `text` for a block that should not be highlighted:
+
+````md
+```text title="Output" nolines
+Synced 3 remotes.
+```
+````
+
+A titled block renders as a figure, so the caption stays attached to the code:
+
+```html
+<figure data-code-figure class="md-code-figure">
+  <figcaption class="md-code-title">orbit.yaml</figcaption>
+  <pre class="shiki …">…</pre>
+</figure>
+```
+
+Untitled blocks keep rendering as a bare `<pre>`. Line marks are classes on the line spans (`md-line-highlight`, `md-line-ins`, `md-line-del`) and `wrap` adds `md-code-wrap` to the `<pre>`. The tints are translucent, so they read on light and dark code themes; override them with `--pmd-code-highlight`, `--pmd-code-ins` and `--pmd-code-del`, and the caption with `--pmd-code-title-bg` and `--pmd-code-title-color`.
+
+### Terminal Sessions
+
+`terminal` separates what a reader types from what the program prints:
+
+````md
+```bash terminal
+$ orbit remote add origin https://example.com/orbit.git \
+    --mode mirror
+Added remote "origin".
+$ orbit sync
+Synced 1 remote.
+```
+````
+
+- A line starting with `$ ` is a command. The prompt is its own span, which cannot be selected.
+- A command line ending in `\` continues on the next line.
+- Every other line is output: plain text, never highlighted as shell.
+
+The copy button copies only the commands, without prompts, one per line (continuation lines kept), so the copied text runs as is. A terminal block with no command lines copies everything. The `<pre>` carries `data-terminal`.
+
+### With Enhanced Rendering Off
+
+With `code.enhanced: false` the title, line marks, `wrap` and the terminal structure are still rendered and styled; `nolines` has nothing to remove, since that mode shows no line numbers.
+
+### Meta Diagnostics
+
+- An unknown token is ignored and reported once as `unknown-code-meta`. It is information only and never fails a strict check, so meta written for other tools (`copy`, `filename=…`) does no harm.
+- A malformed range (`{a-b}`, `{5-2}`, `{0}`) or an unterminated quoted title (`title="a b`) is ignored and reported as `invalid-code-meta`, also information only.
+
+Neither ever fails a strict check: content written before fence meta was read (```` ```jsx {props} ````) keeps validating.
+
+The editor linter and the skills' checker report the same two diagnostics.
+
 ## Enhanced Rendering
 
 Enhanced rendering provides:
@@ -109,7 +187,7 @@ Enhanced rendering provides:
 - normalized spacing and layout
 - optional line numbers
 - empty-line normalization
-- copy button behavior from the renderer client helper
+- copy button behavior from the renderer client helper (commands only for `terminal` blocks)
 - server-rendered HTML output
 
 Disable it when you want output closer to raw Shiki:

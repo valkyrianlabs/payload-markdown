@@ -38,5 +38,8 @@ export { PMD_COLOR_SCHEME_CLASS_NAMES } from '../styles/directiveSurface.js'
 export type {
   MarkdownColorScheme,
   MarkdownRenderConfig,
+  MarkdownResolveConfig,
+  MarkdownResolvedPage,
+  MarkdownResolvedRef,
   RenderMarkdownResult,
 } from '../types/core.js'

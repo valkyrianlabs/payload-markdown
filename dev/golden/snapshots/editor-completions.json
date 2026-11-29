@@ -443,6 +443,11 @@
         "type": "property",
         "detail": ":::tabs attribute",
         "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::tabs attribute",
+        "label": "sync"
       }
     ],
     "tab": [
@@ -630,6 +635,93 @@
         "detail": ":::entry attribute",
         "label": "shipped"
       }
+    ],
+    "related": [
+      {
+        "type": "property",
+        "detail": ":::related attribute",
+        "label": "title"
+      },
+      {
+        "type": "property",
+        "detail": ":::related attribute",
+        "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::related attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": ":::related attribute",
+        "label": "id"
+      }
+    ],
+    "index": [
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "kind"
+      },
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "since"
+      },
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "deprecated"
+      },
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "sort"
+      },
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "title"
+      },
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": ":::index attribute",
+        "label": "id"
+      }
+    ],
+    "usage": [],
+    "exchange": [
+      {
+        "type": "property",
+        "detail": ":::exchange attribute",
+        "label": "id"
+      },
+      {
+        "type": "property",
+        "detail": ":::exchange attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": ":::exchange attribute",
+        "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::exchange attribute",
+        "label": "title"
+      }
     ]
   },
   "directives": [
@@ -772,12 +864,81 @@
       "detail": "Reference entry",
       "info": "One documented thing (a command, option, config key, endpoint, …): a row inside :::docs-table (nested entries are child rows), or a reference block of its own. Attributes other than kind, fact, id, open, theme and palette are fields.",
       "label": ":::entry"
+    },
+    {
+      "type": "keyword",
+      "detail": "Related links as cards",
+      "info": "A list of links rendered as compact cards: each list item is one card, its first link the title and target, the rest of the item the description. The [Title] is a label (default \"Related\"), not a heading.",
+      "label": ":::related"
+    },
+    {
+      "type": "keyword",
+      "detail": "Index of reference entries",
+      "info": "Generated index of the reference entries on this page (docs-table rows and :::entry blocks), filtered by kind, since and deprecated: links to the entries with their summaries. Closed immediately, like :::toc.",
+      "label": ":::index"
+    },
+    {
+      "type": "keyword",
+      "detail": "Everything deprecated on this page",
+      "info": "Generated index of the reference entries on this page (docs-table rows and :::entry blocks), filtered by kind, since and deprecated: links to the entries with their summaries. Closed immediately, like :::toc.",
+      "label": ":::index (deprecated)"
+    },
+    {
+      "type": "keyword",
+      "detail": "CLI synopsis leaf directive",
+      "info": "CLI synopsis that wraps at group boundaries with a hanging indent; options link to their reference-table rows. A ```usage fence is the multi-line form.",
+      "label": "::usage"
+    },
+    {
+      "type": "keyword",
+      "detail": "CLI synopses over several lines (blank lines separate synopses)",
+      "info": "CLI synopsis that wraps at group boundaries with a hanging indent; options link to their reference-table rows. A ```usage fence is the multi-line form.",
+      "label": "```usage"
+    },
+    {
+      "type": "keyword",
+      "detail": "Request and response pair",
+      "info": "Request and response(s): the first code block is the request, the others its responses; side by side when wide, stacked when narrow, with status and method badges read from the block titles.",
+      "label": ":::exchange"
+    }
+  ],
+  "inlineRoles": [
+    {
+      "type": "keyword",
+      "detail": "Keyboard keys",
+      "info": "Key caps: one key per +-separated part of the label.",
+      "label": ":kbd"
+    },
+    {
+      "type": "keyword",
+      "detail": "Version it was added in",
+      "info": "Version badge: \"Since <version>\". Inside an entry it also sets the entry's since field.",
+      "label": ":since"
+    },
+    {
+      "type": "keyword",
+      "detail": "Deprecation badge",
+      "info": "Deprecation badge: \"Deprecated in <version>\", or \"Deprecated\" with an empty label. Inside an entry it also sets the entry's deprecated field.",
+      "label": ":deprecated"
+    },
+    {
+      "type": "keyword",
+      "detail": "Link to a reference entry",
+      "info": "A link to a reference entry (docs-table row or :::entry) or heading, with the entry's summary as its title.",
+      "label": ":ref"
+    },
+    {
+      "type": "keyword",
+      "detail": "Value bound to a fact",
+      "info": "A value bound to a fact: the label renders exactly as written (no element, no id in the HTML); pmdocs facts check compares it with the source.",
+      "label": ":fact"
     }
   ],
   "leafDirectiveNames": [
     "button",
     "badge",
-    "docs-table"
+    "docs-table",
+    "usage"
   ],
   "values": {
     "section": {
@@ -3191,6 +3352,10 @@
             "label": "glass"
           }
         ]
+      },
+      "sync": {
+        "configured": [],
+        "default": []
       }
     },
     "tab": {
@@ -4072,6 +4237,378 @@
         "default": []
       },
       "shipped": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "related": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "related theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "related theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "related theme",
+            "label": "plain"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "related theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "related theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "related theme",
+            "label": "plain"
+          }
+        ]
+      },
+      "title": {
+        "configured": [],
+        "default": []
+      },
+      "id": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "index": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "index theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "index theme",
+            "label": "panel"
+          },
+          {
+            "type": "constant",
+            "detail": "index theme",
+            "label": "muted"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "index theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "index theme",
+            "label": "panel"
+          },
+          {
+            "type": "constant",
+            "detail": "index theme",
+            "label": "muted"
+          }
+        ]
+      },
+      "kind": {
+        "configured": [],
+        "default": []
+      },
+      "since": {
+        "configured": [],
+        "default": []
+      },
+      "deprecated": {
+        "configured": [],
+        "default": []
+      },
+      "sort": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": ":::index sort",
+            "label": "source"
+          },
+          {
+            "type": "constant",
+            "detail": ":::index sort",
+            "label": "name"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": ":::index sort",
+            "label": "source"
+          },
+          {
+            "type": "constant",
+            "detail": ":::index sort",
+            "label": "name"
+          }
+        ]
+      },
+      "title": {
+        "configured": [],
+        "default": []
+      },
+      "id": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "usage": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "exchange": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "plain"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "plain"
+          }
+        ]
+      },
+      "id": {
+        "configured": [],
+        "default": []
+      },
+      "title": {
         "configured": [],
         "default": []
       }

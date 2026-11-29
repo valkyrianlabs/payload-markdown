@@ -1,0 +1,123 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 1523,
+        "kind": "widget",
+        "label": "endexchange",
+        "line": 62,
+        "to": 1523
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-remote-add-mode",
+          "fields": {
+            "type": "`mirror\\|two-way\\|read-only`",
+            "default": "`mirror`"
+          },
+          "key": "--mode",
+          "kind": "option",
+          "line": 41,
+          "name": "--mode",
+          "path": [
+            "--mode"
+          ],
+          "summary": "How the remote is kept in step.",
+          "values": {
+            "type": "mirror|two-way|read-only",
+            "default": "mirror"
+          },
+          "table": {
+            "caption": "orbit remote add",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-remote-add-interval",
+          "fields": {
+            "type": "`duration`",
+            "default": "`15m`"
+          },
+          "key": "--interval",
+          "kind": "option",
+          "line": 42,
+          "name": "--interval",
+          "path": [
+            "--interval"
+          ],
+          "summary": "Time between syncs.",
+          "values": {
+            "type": "duration",
+            "default": "15m"
+          },
+          "table": {
+            "caption": "orbit remote add",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-remote-add-yes-y",
+          "fields": {
+            "type": "`flag`",
+            "default": ""
+          },
+          "key": "--yes, -y",
+          "kind": "option",
+          "line": 43,
+          "name": "--yes, -y",
+          "path": [
+            "--yes, -y"
+          ],
+          "summary": "Skip the confirmation.",
+          "values": {
+            "type": "flag",
+            "default": ""
+          },
+          "table": {
+            "caption": "orbit remote add",
+            "kind": "options"
+          }
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "code-blocks-synopses-and-exchanges",
+          "depth": 1,
+          "text": "Code blocks, synopses and exchanges"
+        },
+        {
+          "id": "fence-meta",
+          "depth": 2,
+          "text": "Fence meta"
+        },
+        {
+          "id": "terminal",
+          "depth": 2,
+          "text": "Terminal"
+        },
+        {
+          "id": "usage",
+          "depth": 2,
+          "text": "Usage"
+        },
+        {
+          "id": "exchange",
+          "depth": 2,
+          "text": "Exchange"
+        }
+      ],
+      "links": [],
+      "text": "Code blocks, synopses and exchanges\n\nFence meta, ::usage and :::exchange on one page. The e2e suite (dev/e2e.spec.ts) drives /code-blocks, which renders this file.\n\nFence meta\n\nremote:\n  name: origin\n  url: https://example.com/orbit.git\n  mode: mirror\n  interval: 5m\n  interval: 15m\n\norbit: the remote \"origin\" could not be reached over https://example.com/orbit.git; the next attempt is in 15 minutes, and the replica keeps serving the last synced index until then.\n\nTerminal\n\n$ orbit remote add origin https://example.com/orbit.git \\\n    --mode mirror\nAdded remote \"origin\".\n$ orbit sync\nSynced 1 remote (it's up to date).\n\nNothing but output here.\n\nUsage\n\norbit remote add <name> <url> [--mode mirror|two-way|read-only] [--interval <duration>] [--yes]\n\norbit remote add\n\nOption\tType\tDefault\tSummary\n\n--mode\tmirror|two-way|read-only\tmirror\tHow the remote is kept in step.\n\n--interval\tduration\t15m\tTime between syncs.\n\n--yes, -y\tflag\t\tSkip the confirmation.\n\nExchange\n\nCreate a remote\n\nPOST /v1/remotes\n{ \"name\": \"origin\", \"url\": \"https://example.com/orbit.git\" }\n\n{ \"name\": \"origin\", \"mode\": \"mirror\" }\n\n{ \"error\": \"remote_exists\" }",
+      "warnings": []
+    }
+  },
+  "source": "dev/demos/code-blocks.md"
+}

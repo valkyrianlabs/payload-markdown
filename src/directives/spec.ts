@@ -1,13 +1,21 @@
 import type { MarkdownDirectivesConfig, MarkdownDocsConfig } from '../types/core.js'
 import type { DocsBindingSpec } from './docs/binding.js'
+import type { DirectiveSpecInline } from './inline/spec.js'
 import type { DirectiveThemeGroupName } from './themes.js'
 import type { LayoutDirectiveDefinition } from './types.js'
 
+import { CODE_META_CODES, CODE_META_FLAGS, CODE_META_MAX_LINE, CODE_META_RANGE_KEYS } from '../core/codeMeta.js'
+import { EXCHANGE_NEEDS_PAIR_CODE, HTTP_METHODS } from './definitions/exchange.js'
+import { INDEX_DIAGNOSTIC_CODES, INDEX_SORTS, INDEX_SPEC_RULES } from './definitions/pageIndex.js'
+import { RELATED_DIAGNOSTIC_CODES, RELATED_SPEC_RULES } from './definitions/related.js'
 import { slugTabValue } from './definitions/tab.js'
+import { INVALID_TABS_SYNC_CODE, TABS_SYNC_SPEC_RULES } from './definitions/tabs.js'
+import { USAGE_FENCE_LANG } from './definitions/usage.js'
 import { BINDING_SPEC } from './docs/binding.js'
 import { describeDocsKinds, DOCS_FIELD_RENDERS, GENERIC_DOCS_KIND } from './docs/kinds.js'
 import { DOCS_DIAGNOSTIC_CODES, ENTRY_RESERVED_ATTRIBUTES } from './docs/model.js'
 import { slugifyHeading } from './headingAnchors.js'
+import { describeInlineDirectives } from './inline/spec.js'
 import { resolveDirectivePresets } from './presets.js'
 import { layoutDirectiveRegistry } from './registry.js'
 import {
@@ -17,6 +25,7 @@ import {
   SHIELDS_BADGE_TARGETS,
 } from './shields.js'
 import { DEFAULT_DIRECTIVE_THEMES, getDirectiveFallbackThemeName } from './themes.js'
+import { USAGE_DIAGNOSTIC_CODES } from './usageSynopsis.js'
 
 /**
  * Version of the spec's JSON shape. Bump it on incompatible shape changes;
@@ -109,6 +118,34 @@ export type DirectiveSpecDocsTable = {
   rows: string[]
 }
 
+/** Code fence meta: the info string after the language. */
+export type DirectiveSpecCodeFences = {
+  diagnostics: string[]
+  /** Bare tokens. */
+  flags: string[]
+  meta: string[]
+  /** `key={lines}` tokens. */
+  rangeKeys: string[]
+  terminal: string[]
+}
+
+/** `::usage` / ```` ```usage ```` synopses. */
+export type DirectiveSpecUsage = {
+  diagnostics: string[]
+  fence: string
+  grammar: string[]
+  links: string[]
+  output: string[]
+}
+
+/** `:::exchange` request and response panes. */
+export type DirectiveSpecExchange = {
+  badges: string[]
+  diagnostics: string[]
+  methods: string[]
+  panes: string[]
+}
+
 export type DirectiveSpec = {
   badges: {
     intervals: string[]
@@ -120,18 +157,32 @@ export type DirectiveSpec = {
     types: string[]
   }
   closeMarkers: Array<{ closes: 'grid' | 'innermost' | 'section'; marker: string }>
+  codeFences: DirectiveSpecCodeFences
   constraints: string[]
   directives: DirectiveSpecDirective[]
   docsTable: DirectiveSpecDocsTable
+  exchange: DirectiveSpecExchange
   headings: { examples: Array<[string, string]>; slug: string[] }
+  /** Page-scope `:::index`: how entries are selected, sorted, grouped and rendered. */
+  index: { diagnostics: string[]; rules: string[]; sorts: string[] }
+  /** The inline form `:name[label]{attributes}`: roles, recognition rules, `:ref` matching, `:fact`. */
+  inline: DirectiveSpecInline
   /** How to read this file across versions (readers must ignore what they do not know). */
   notes: string[]
   package: string
   /** Short directive names (`directives.presets`); empty in the published file. */
   presets: Record<string, { attributes: Record<string, string>; use: string }>
+  /** `:::related`: how a list of links becomes cards, and the `resolve.page` lookup. */
+  related: { diagnostics: string[]; rules: string[] }
   specVersion: number
-  tabs: { examples: Array<{ index: number; raw: string; value: string }>; value: string[] }
+  tabs: {
+    examples: Array<{ index: number; raw: string; value: string }>
+    /** `sync="key"`: tab sets that switch together. */
+    sync: { diagnostics: string[]; rules: string[] }
+    value: string[]
+  }
   themes: Record<string, { builtIn: string[]; fallback: string }>
+  usage: DirectiveSpecUsage
 }
 
 function isBooleanValues(values: readonly string[] | undefined): boolean {
@@ -230,6 +281,62 @@ const DOCS_OUTPUT = [
   'renderMarkdownDocument returns entries: tables in the order they start in the source, each table\'s rows in tree order; standalone entries at their marker.',
   'Each entry: id, name, path, depth, kind, key, fields (as authored; blank is "", absent fields are left out), values (comparable values of fields), summary (as authored), fact (explicit binding, resolved against from), parent, line, synthetic, table { caption, id, kind, from }.',
 ]
+
+const CODE_FENCES: DirectiveSpecCodeFences = {
+  diagnostics: [...CODE_META_CODES],
+  flags: [...CODE_META_FLAGS],
+  meta: [
+    'The info string after a fence\'s language is its meta: whitespace-separated tokens (a quoted value or a {…} group may hold spaces). A fence needs a language to carry meta; use text for a plain block. A usage fence takes no meta.',
+    'title="…" (double or single quotes, or a bare word): a caption above the block. The block renders as <figure data-code-figure class="md-code-figure"><figcaption class="md-code-title">Title</figcaption><pre>…</pre></figure>; the title is text, never HTML. The last title wins; an empty one is no title.',
+    '{3-4}, {1,3-5}: highlighted lines; ins={6}, del={2-3}: inserted and removed lines. Lines are 1-based, ranges inclusive, repeated groups merge; lines past the end of the block are ignored. Marks are classes on the line spans (md-line-highlight, md-line-ins, md-line-del).',
+    'wrap: long lines wrap instead of scrolling (md-code-wrap on the pre). nolines: no line numbers for this block. terminal: a terminal session (see terminal).',
+    'Unknown tokens are ignored and reported as unknown-code-meta; an unknown key=value is reported by its key. A malformed range group ({a-b}, reversed, zero, empty, or past line ' + String(CODE_META_MAX_LINE) + ') or a title with an unterminated quote (title="a b) is ignored as a whole and reported as invalid-code-meta. Both are info: fence meta never fails a strict check. Each distinct message is reported once per document, at its first fence.',
+    'A block without meta (or with an empty one) renders exactly as before. With enhanced code blocks off, the title, line marks, wrap and terminal structure are still emitted; nolines is moot (there are no numbers).',
+  ],
+  rangeKeys: [...CODE_META_RANGE_KEYS],
+  terminal: [
+    'A line starting with "$ " is a command; a command line ending in "\\" continues on the next line (which may continue again); every other line is output.',
+    'The pre carries data-terminal. Commands are highlighted in the fence language without their prompt, which is its own unselectable span (md-terminal-prompt); output lines are plain text (md-terminal-output). Line spans carry md-terminal-command, md-terminal-continuation or md-terminal-output.',
+    'The copy button copies only the commands, without prompts, one per line, continuation lines kept; a terminal block with no command lines copies everything.',
+  ],
+}
+
+const USAGE: DirectiveSpecUsage = {
+  diagnostics: [...USAGE_DIAGNOSTIC_CODES],
+  fence: USAGE_FENCE_LANG,
+  grammar: [
+    '::usage[synopsis] is a leaf (no attributes). The label is read as written: <name> is a placeholder, not HTML; backslash escapes make a character literal. Nested [ ] balance inside the label.',
+    'A fence with language usage is the multi-line form: newlines inside one synopsis are whitespace, a blank line separates synopses. It renders exactly like the leaf, anywhere a fence may stand.',
+    'Tokens: the command path (the leading bare words); options --flag and -f (--flag=value splits at =); an option value (the word, <placeholder> or a|b|c chain right after an option, after one space or its =); positionals <name> elsewhere; other bare words are literal arguments; optional groups [ … ] (nestable); a standalone | between alternatives; repetition ... (attached, <file>..., or alone). - and -- are arguments.',
+    'Whitespace runs collapse to one space. A [, ] or < that does not balance makes the synopsis unbalanced: usage-unbalanced, and it renders as plain code. No synopsis at all is usage-empty (an empty block renders).',
+  ],
+  links: [
+    'Each option links to the row of the nearest docs-table that documents it: among rows whose name, a comma- or space-separated token of the name (text after = dropped), or a token of the aliases field equals the flag, the table nearest to the usage block by source line (a table spans from its marker to its last row; one holding the block is at distance 0; ties go to the table that follows); its first such row. Standalone entries are not tables.',
+    'A link is <a class="vl-md-usage-link" href="#row-id" title="summary as plain text">. An option with no matching row stays plain text and reports nothing.',
+  ],
+  output: [
+    '<div data-directive="usage" class="vl-md-usage"> holding one <code> per synopsis; the code\'s text content is exactly the normalised synopsis.',
+    'Spans per token: vl-md-usage-command, vl-md-usage-arg, vl-md-usage-option, vl-md-usage-value, vl-md-usage-group (brackets included), vl-md-usage-sep, vl-md-usage-repeat. Lines wrap between items with a hanging indent; a group only breaks inside when it is wider than the line.',
+    'The render result\'s text has the synopses, one per line.',
+    'Synopses are never generated from commands entries.',
+  ],
+}
+
+const EXCHANGE: DirectiveSpecExchange = {
+  badges: [
+    'A block title (fence title="…") starting with a three-digit HTTP status gets a status badge classed by range: vl-md-exchange-status--1xx … --5xx.',
+    'A title starting with an HTTP method gets a method badge (vl-md-exchange-method--post, …). A request block whose title starts with neither gets the method of its first line when that line reads METHOD /path (or a URL, or *).',
+    'Badges wrap the start of the caption, so its text is unchanged; a method read from the first line is put in front of the title. Untitled blocks get no badge.',
+  ],
+  diagnostics: [EXCHANGE_NEEDS_PAIR_CODE],
+  methods: [...HTTP_METHODS],
+  panes: [
+    ':::exchange[Title]{#id theme palette} pairs the code blocks directly inside it: the first is the request pane, the others its response panes. A usage fence is not a pane. Other Markdown renders above the panes, in source order.',
+    'The [Title] (or title attribute) is a label, not a heading: it never enters the TOC or the heading ids.',
+    'Output: <div data-directive="exchange" class="vl-md-exchange" data-panes="N">, then div.vl-md-exchange-title, div.vl-md-exchange-body, div.vl-md-exchange-panes holding div.vl-md-exchange-pane--request and div.vl-md-exchange-responses of div.vl-md-exchange-pane--response. Side by side when the container is wide, stacked when it is narrow; without CSS: the title, then the blocks in order.',
+    'Fewer than two code blocks directly inside is exchange-needs-pair; it still renders what it has.',
+  ],
+}
 
 function describePresets(directives: MarkdownDirectivesConfig | undefined): DirectiveSpec['presets'] {
   const resolved = resolveDirectivePresets(directives, layoutDirectiveRegistry.isSupportedDirectiveName)
@@ -346,9 +453,11 @@ export function getDirectiveSpec(options: DirectiveSpecOptions = {}): DirectiveS
       closes: CLOSES[action as keyof typeof CLOSES],
       marker,
     })),
+    codeFences: CODE_FENCES,
     constraints: CONSTRAINTS,
     directives: layoutDirectiveRegistry.all.map((definition) => describeDirective(definition)),
     docsTable: describeDocsTable(options.docs),
+    exchange: EXCHANGE,
     headings: {
       slug: [
         'Lowercase; remove quotes; replace every run of characters other than a-z and 0-9 with "-"; trim "-"; an empty result becomes "section".',
@@ -357,12 +466,16 @@ export function getDirectiveSpec(options: DirectiveSpecOptions = {}): DirectiveS
       ],
       examples: HEADING_EXAMPLES.map((text) => [text, slugifyHeading(text)]),
     },
+    index: { diagnostics: [...INDEX_DIAGNOSTIC_CODES], rules: INDEX_SPEC_RULES, sorts: [...INDEX_SORTS] },
+    inline: describeInlineDirectives(),
     notes: SPEC_NOTES,
     package: '@valkyrianlabs/payload-markdown',
     presets: describePresets(options.directives),
+    related: { diagnostics: [...RELATED_DIAGNOSTIC_CODES], rules: RELATED_SPEC_RULES },
     specVersion: DIRECTIVE_SPEC_VERSION,
     tabs: {
       examples: TAB_EXAMPLES.map(([raw, index]) => ({ index, raw, value: slugTabValue(raw, index) })),
+      sync: { diagnostics: [INVALID_TABS_SYNC_CODE], rules: TABS_SYNC_SPEC_RULES },
       value: [
         'A tab value comes from the value attribute, else the [label], else the label attribute, else tab-N (N is the 1-based tab position).',
         'It is slugged: split camelCase with "-", lowercase, replace runs of characters other than a-z and 0-9 with "-", trim "-". An empty slug becomes tab-N.',
@@ -371,5 +484,6 @@ export function getDirectiveSpec(options: DirectiveSpecOptions = {}): DirectiveS
       ],
     },
     themes,
+    usage: USAGE,
   }
 }

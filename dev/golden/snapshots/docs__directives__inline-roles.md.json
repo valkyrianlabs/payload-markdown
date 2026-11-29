@@ -1,0 +1,94 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 842,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 25,
+        "to": 842
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 17,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "inline-roles",
+          "depth": 1,
+          "text": "Inline Roles"
+        },
+        {
+          "id": "syntax",
+          "depth": 2,
+          "text": "Syntax"
+        },
+        {
+          "id": "the-roles",
+          "depth": 2,
+          "text": "The Roles"
+        },
+        {
+          "id": "kbd",
+          "depth": 3,
+          "text": ":kbd"
+        },
+        {
+          "id": "since-and-deprecated",
+          "depth": 3,
+          "text": ":since and :deprecated"
+        },
+        {
+          "id": "ref",
+          "depth": 3,
+          "text": ":ref"
+        },
+        {
+          "id": "fact",
+          "depth": 3,
+          "text": ":fact"
+        },
+        {
+          "id": "matching-references",
+          "depth": 2,
+          "text": "Matching References"
+        },
+        {
+          "id": "escapes-and-what-does-not-match",
+          "depth": 2,
+          "text": "Escapes and What Does Not Match"
+        },
+        {
+          "id": "plain-text",
+          "depth": 2,
+          "text": "Plain Text"
+        },
+        {
+          "id": "diagnostics",
+          "depth": 2,
+          "text": "Diagnostics"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/reference/api"
+        }
+      ],
+      "text": "title: Inline Roles\nnavTitle: Inline Roles\ndescription: Key caps, version badges, links to reference entries and source-bound values inside sentences and table cells, with :kbd, :since, :deprecated, :ref and :fact.\norder: 267\nstatus: published\ntags:\n\ndirectives\n\nreference\n\ninline\n\nInline Roles\n\nInline roles are the third directive form, :name[label]{attributes}, for things that live inside a sentence or a table cell: keys to press, the version a feature arrived in, a link to an option documented elsewhere on the page, a value that must match the code.\n\nPress :kbd[Ctrl+C] to stop the sync. `--keep` is available :since[1.24];\nsee :ref[orbit prune --mode] for the other settings.\n\nPress Ctrl+C to stop the sync. The flag is available 1.24.\n\nOn this page\n\nSyntax\n\n: and a role name, then the label in […], then optionally attributes in {…} directly after the ].\n\nOnly the five role names below are recognised. Any other :word[ is ordinary text and is never reported.\n\nThe label may hold inline Markdown (code spans, emphasis, a placeholder such as <vault>) and nested brackets that balance.\n\nAttributes use the same grammar as block directives (key=\"value\", bare keys) and must close on the same line.\n\nThe text before the : must not be a letter, digit, _ or another :, so a:kbd[x], 10:30[1] and C::ns[x] stay text.\n\nThe Roles\n\nRole\tExample\tRenders\n\n:kbd\t:kbd[Ctrl+Shift+P]\tKey caps: one <kbd> per key inside <kbd class=\"vl-md-kbd\">, with + between them\n\n:since\t:since[1.24]\tA badge reading \"Since 1.24\" (data-since=\"1.24\")\n\n:deprecated\t:deprecated[1.30], :deprecated[]\tA badge reading \"Deprecated in 1.30\", or \"Deprecated\"\n\n:ref\t:ref[orbit prune --mode]\tA link to that entry, with its summary as the title\n\n:fact\t:fact[`36972`]{id=\"config:device.port\"}\tThe label exactly as written, bound to a fact\n\n:kbd\n\nKeys are separated by +; whitespace around a key is ignored. A + where a key is expected (at the start of the label or right after a separator) is the plus key itself:\n\n:kbd[Ctrl+C]        Ctrl, C\n:kbd[Ctrl + Alt]    Ctrl, Alt\n:kbd[Ctrl++]        Ctrl, +\n:kbd[+]             +\n\nAn empty :kbd[] is reported (empty-inline-label) and stays as text.\n\n:since and :deprecated\n\nThe label is the version, as plain text. :since[] is reported; :deprecated[] is allowed and reads \"Deprecated\".\n\nInside a reference entry (a docs-table row's cells, its detail, or an :::entry body) the role also fills that entry's since or deprecated field in the render result's entries, unless the entry already states the field. :deprecated[] gives \"true\", like a bare deprecated attribute.\n\n::docs-table[orbit prune]{kind=\"options\"}\n| Option | Summary |\n| --- | --- |\n| `--keep` | Versions to keep per file. :since[1.5] |\n\nThe row's entry then has fields.since and values.since set to 1.5, so an index or a search over entries can read it.\n\n:ref\n\n:ref links to a reference entry or a heading of the same page. The target is the label, or to=\"…\" when the label should read differently:\n\nSet the mode with :ref[orbit prune --mode], or skip the prompt\nwith :ref[the confirmation flag]{to=\"--yes\"}. See :ref[#retention].\n\nA label that is plain text and names the target itself is shown as code (<code>orbit prune --mode</code>); a label with its own Markdown, or one used with to, renders as written. The link's title is the entry's summary as plain text.\n\n:fact\n\n:fact binds one value in a sentence or a cell to a fact from the code, so pmdocs facts check keeps it true:\n\nThe device listens on port :fact[`36972`]{id=\"config:device.port\"}.\n\n| Setting | Default |\n| --- | --- |\n| Part size | :fact[64 MiB]{id=\"config:transfer.part_size\" field=\"default\"} |\n\nid is required and is a full fact id (<source>:<id>); field is optional and defaults to value. Anything else is invalid-binding.\n\nThe label is the value. It renders exactly as written: no element, no class, and no trace of the id in the HTML.\n\nInside a docs-table cell the cell compares as the label, so :fact[`36972`]{…} and `36972` are the same value.\n\nAn empty label, :fact[]{id=\"…\"}, is a blank to be filled: blank-fact (info). pmdocs facts fill writes the value.\n\nThe values are pinned in the Markdown. The renderer never reads facts and never fetches anything at render time; it only checks the binding syntax. pmdocs facts check extracts the facts from the current source in CI and reports a :fact whose label no longer matches.\n\nMatching References\n\n:ref resolves in this order:\n\nA target that starts with # names an id: an entry id or a heading id of the page, exactly.\n\nAny other target is compared with every entry of the page (synthetic tree parents excepted). Positionals (<vault>) are removed and whitespace collapsed; comparison is case-sensitive. An entry matches when the target is its explicit fact id, its key, or the last words of the table caption followed by the entry's path, covering at least the entry's own name. With a table captioned orbit prune, --mode, prune --mode and orbit prune --mode all name the --mode row; mode does not.\n\nThe entry whose caption and path the target covers most completely wins. When several match equally well the first on the page is used and ambiguous-ref (info) is reported: write more of the path or the caption to choose.\n\nNothing on the page: the host is asked through resolve.ref(target) (see the API reference), for links to other pages.\n\nStill nothing: unresolved-ref (warning), and the label renders as plain text.\n\nA reference may come before the table it names. Inside a link, :ref renders its label without an anchor of its own.\n\nEscapes and What Does Not Match\n\nWrite \\: to keep a role as text: \\:kbd[x] renders :kbd[x]. A role is never recognised in:\n\ncode spans and code blocks (fenced or indented),\n\nraw HTML, autolinks and bare URLs, link destinations and titles, image alt text,\n\ndirective marker lines (:::name[…], ::name[…]) and their labels,\n\na : written as a character reference (&#58;) or followed by \\[.\n\nA label whose brackets never close is malformed-inline-directive and stays as text, as does a label that closes inside other inline Markdown (:kbd[*x]*]) or a {…} block that does not close on its line. :ref[x](/url) is a Markdown link, not a role.\n\nPlain Text\n\nWherever plain text is derived from Markdown, a role contributes its label: heading text and heading ids (## Copy with :kbd[Ctrl+C] gets the id copy-with-ctrl-c), the table of contents, entry names and comparable cell values, and the render result's text. The fields of an entry as authored keep the role as written.\n\nDiagnostics\n\nCode\tSeverity\tWhen\n\nmalformed-inline-directive\twarning\tThe label or the {…} block does not close\n\nunknown-inline-attribute\twarning\tAn attribute the role does not declare\n\nempty-inline-label\twarning\t:kbd[], :since[] or :ref[]\n\ninvalid-binding\twarning\tA :fact without a full id, or with an invalid field\n\nblank-fact\tinfo\t:fact[]{id=\"…\"}: a value still to be filled\n\nunresolved-ref\twarning\tA :ref that matches nothing on the page or in the host\n\nambiguous-ref\tinfo\tA :ref that matches several entries equally well\n\nref-resolve-failed\twarning\tThe host's resolve.ref threw or rejected; the label renders as plain text\n\nThe editor linter reports the same codes, except ref-resolve-failed, which happens at render time only. It matches references against the page's entries too; pass externalRefs: true to lintMarkdownDirectives when the host resolves references to other pages. The skills' checker reports what one line shows (labels, attributes, :fact syntax).",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/directives/inline-roles.md"
+}

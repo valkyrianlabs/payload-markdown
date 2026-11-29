@@ -230,7 +230,7 @@ The accent follows `--pmd-accent`, like links.
 
 ## Source Bindings
 
-`from`, `keep`, `omit` and `complete` on `docs-table`, a column headed `fact`, and `fact` on an entry are optional source bindings: they name the facts in your code (a CLI registry, a config struct) a row documents. The renderer only validates their syntax (`invalid-binding`), hides the `fact` column and passes the ids on in `entries`; the page content stays exactly what you wrote. The `pmdocs facts` tool (coming in a later pmdocs release) checks bound rows against a fresh extraction from the source.
+`from`, `keep`, `omit` and `complete` on `docs-table`, a column headed `fact`, and `fact` on an entry are optional source bindings: they name the facts in your code (a CLI registry, a config struct) a row documents. The renderer only validates their syntax (`invalid-binding`), hides the `fact` column and passes the ids on in `entries`; the page content stays exactly what you wrote. The native `pmdocs facts` commands check bound rows against a fresh extraction from the source.
 
 ```md
 ::docs-table[orbit push]{kind="options" from="cli:push"}
@@ -239,7 +239,7 @@ The accent follows `--pmd-accent`, like links.
 | `--parallel` | `integer` | `4` | Concurrent uploads. |
 ```
 
-Write the table where it belongs in the page and bind only what the source knows: unbound rows and blank cells are fine. Rows without a `fact` that share a key are `duplicate-key`; give one an explicit `fact`.
+Write the table where it belongs in the page and bind only what the source knows: unbound rows and blank cells are fine. In a table with `from`, every row binds to `from` plus its key unless it has a `fact` of its own, so a row the source does not have is reported by `pmdocs facts check`. Mark a row you add on purpose with a `fact` of `-` (a `fact` cell, or `fact="-"` on an entry): it is never bound. Rows without a `fact` that share a key are `duplicate-key`; give one an explicit `fact`.
 
 ## Diagnostics
 

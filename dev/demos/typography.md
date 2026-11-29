@@ -334,13 +334,13 @@ const second = 2
 const afterTwoBlankLines = 3
 ```
 
-## Code: Fence Meta Is Ignored
+## Code: Fence Meta
 
-The renderer does not read fence meta (titles, highlighted lines), so this block should look identical to a plain `ts` fence.
+The fence carries a title and highlights its second line.
 
 ```ts title="payload.config.ts" {2}
-const highlighted = false
-const titleShown = false
+const titleShown = true
+const highlighted = true
 ```
 
 ## Code: Very Long Line (Horizontal Scroll)

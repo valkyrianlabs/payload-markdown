@@ -1,0 +1,168 @@
+<hr>
+<p>title: Inline Roles
+navTitle: Inline Roles
+description: Key caps, version badges, links to reference entries and source-bound values inside sentences and table cells, with :kbd, :since, :deprecated, :ref and :fact.
+order: 267
+status: published
+tags:</p>
+<ul>
+<li>directives</li>
+<li>reference</li>
+<li>inline</li>
+</ul>
+<hr>
+<h1 id="inline-roles" data-heading-anchor="inline-roles">Inline Roles</h1>
+<p>Inline roles are the third directive form, <code>:name[label]{attributes}</code>, for things that live inside a sentence or a table cell: keys to press, the version a feature arrived in, a link to an option documented elsewhere on the page, a value that must match the code.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>Press :kbd[Ctrl+C] to stop the sync. `--keep` is available :since[1.24];</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>see :ref[orbit prune --mode] for the other settings.</span></span></code></pre>
+<p>Press <kbd class="vl-md-kbd"><kbd>Ctrl</kbd>+<kbd>C</kbd></kbd> to stop the sync. The flag is available <span class="vl-md-version vl-md-since" data-since="1.24">Since 1.24</span>.</p>
+<nav data-vl-layout="toc" aria-label="On this page" data-directive="toc" data-theme="compact" data-title="On this page" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-compact my-4 rounded-lg border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-3 py-2 text-sm"><p>On this page</p><ol>
+<li data-toc-level="0"><a href="#inline-roles">Inline Roles</a></li>
+<li data-toc-level="1"><a href="#syntax">Syntax</a></li>
+<li data-toc-level="1"><a href="#the-roles">The Roles</a></li>
+<li data-toc-level="1"><a href="#matching-references">Matching References</a></li>
+<li data-toc-level="1"><a href="#escapes-and-what-does-not-match">Escapes and What Does Not Match</a></li>
+<li data-toc-level="1"><a href="#plain-text">Plain Text</a></li>
+<li data-toc-level="1"><a href="#diagnostics">Diagnostics</a></li>
+</ol></nav>
+<h2 id="syntax" data-heading-anchor="syntax">Syntax</h2>
+<ul>
+<li><code>:</code> and a role name, then the label in <code>[…]</code>, then optionally attributes in <code>{…}</code> directly after the <code>]</code>.</li>
+<li>Only the five role names below are recognised. Any other <code>:word[</code> is ordinary text and is never reported.</li>
+<li>The label may hold inline Markdown (code spans, emphasis, a placeholder such as <code>&#x3C;vault></code>) and nested brackets that balance.</li>
+<li>Attributes use the same grammar as block directives (<code>key="value"</code>, bare keys) and must close on the same line.</li>
+<li>The text before the <code>:</code> must not be a letter, digit, <code>_</code> or another <code>:</code>, so <code>a:kbd[x]</code>, <code>10:30[1]</code> and <code>C::ns[x]</code> stay text.</li>
+</ul>
+<h2 id="the-roles" data-heading-anchor="the-roles">The Roles</h2>
+<div class="pmd-table overflow-x-auto"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Example</th>
+<th>Renders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:kbd</code></td>
+<td><code>:kbd[Ctrl+Shift+P]</code></td>
+<td>Key caps: one <code>&#x3C;kbd></code> per key inside <code>&#x3C;kbd class="vl-md-kbd"></code>, with <code>+</code> between them</td>
+</tr>
+<tr>
+<td><code>:since</code></td>
+<td><code>:since[1.24]</code></td>
+<td>A badge reading "Since 1.24" (<code>data-since="1.24"</code>)</td>
+</tr>
+<tr>
+<td><code>:deprecated</code></td>
+<td><code>:deprecated[1.30]</code>, <code>:deprecated[]</code></td>
+<td>A badge reading "Deprecated in 1.30", or "Deprecated"</td>
+</tr>
+<tr>
+<td><code>:ref</code></td>
+<td><code>:ref[orbit prune --mode]</code></td>
+<td>A link to that entry, with its summary as the title</td>
+</tr>
+<tr>
+<td><code>:fact</code></td>
+<td><code>:fact[`36972`]{id="config:device.port"}</code></td>
+<td>The label exactly as written, bound to a fact</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="kbd" data-heading-anchor="kbd"><code>:kbd</code></h3>
+<p>Keys are separated by <code>+</code>; whitespace around a key is ignored. A <code>+</code> where a key is expected (at the start of the label or right after a separator) is the plus key itself:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>:kbd[Ctrl+C]        Ctrl, C</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>:kbd[Ctrl + Alt]    Ctrl, Alt</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>:kbd[Ctrl++]        Ctrl, +</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>:kbd[+]             +</span></span></code></pre>
+<p>An empty <code>:kbd[]</code> is reported (<code>empty-inline-label</code>) and stays as text.</p>
+<h3 id="since-and-deprecated" data-heading-anchor="since-and-deprecated"><code>:since</code> and <code>:deprecated</code></h3>
+<p>The label is the version, as plain text. <code>:since[]</code> is reported; <code>:deprecated[]</code> is allowed and reads "Deprecated".</p>
+<p>Inside a reference entry (a <code>docs-table</code> row's cells, its detail, or an <code>:::entry</code> body) the role also fills that entry's <code>since</code> or <code>deprecated</code> field in the render result's <code>entries</code>, unless the entry already states the field. <code>:deprecated[]</code> gives <code>"true"</code>, like a bare <code>deprecated</code> attribute.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>::docs-table[orbit prune]{kind="options"}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>| Option | Summary |</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>| --- | --- |</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>| `--keep` | Versions to keep per file. :since[1.5] |</span></span></code></pre>
+<p>The row's entry then has <code>fields.since</code> and <code>values.since</code> set to <code>1.5</code>, so an index or a search over <code>entries</code> can read it.</p>
+<h3 id="ref" data-heading-anchor="ref"><code>:ref</code></h3>
+<p><code>:ref</code> links to a reference entry or a heading of the same page. The target is the label, or <code>to="…"</code> when the label should read differently:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>Set the mode with :ref[orbit prune --mode], or skip the prompt</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>with :ref[the confirmation flag]{to="--yes"}. See :ref[#retention].</span></span></code></pre>
+<p>A label that is plain text and names the target itself is shown as code (<code>&#x3C;code>orbit prune --mode&#x3C;/code></code>); a label with its own Markdown, or one used with <code>to</code>, renders as written. The link's title is the entry's summary as plain text.</p>
+<h3 id="fact" data-heading-anchor="fact"><code>:fact</code></h3>
+<p><code>:fact</code> binds one value in a sentence or a cell to a fact from the code, so <code>pmdocs facts check</code> keeps it true:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>The device listens on port :fact[`36972`]{id="config:device.port"}.</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>| Setting | Default |</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>| --- | --- |</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>| Part size | :fact[64 MiB]{id="config:transfer.part_size" field="default"} |</span></span></code></pre>
+<ul>
+<li><code>id</code> is required and is a full fact id (<code>&#x3C;source>:&#x3C;id></code>); <code>field</code> is optional and defaults to <code>value</code>. Anything else is <code>invalid-binding</code>.</li>
+<li>The label is the value. It renders exactly as written: no element, no class, and no trace of the id in the HTML.</li>
+<li>Inside a <code>docs-table</code> cell the cell compares as the label, so <code>:fact[`36972`]{…}</code> and <code>`36972`</code> are the same value.</li>
+<li>An empty label, <code>:fact[]{id="…"}</code>, is a blank to be filled: <code>blank-fact</code> (info). <code>pmdocs facts fill</code> writes the value.</li>
+</ul>
+<p>The values are pinned in the Markdown. The renderer never reads facts and never fetches anything at render time; it only checks the binding syntax. <code>pmdocs facts check</code> extracts the facts from the current source in CI and reports a <code>:fact</code> whose label no longer matches.</p>
+<h2 id="matching-references" data-heading-anchor="matching-references">Matching References</h2>
+<p><code>:ref</code> resolves in this order:</p>
+<ol>
+<li>A target that starts with <code>#</code> names an id: an entry id or a heading id of the page, exactly.</li>
+<li>Any other target is compared with every entry of the page (synthetic tree parents excepted). Positionals (<code>&#x3C;vault></code>) are removed and whitespace collapsed; comparison is case-sensitive. An entry matches when the target is its explicit <code>fact</code> id, its key, or the last words of the table caption followed by the entry's path, covering at least the entry's own name. With a table captioned <code>orbit prune</code>, <code>--mode</code>, <code>prune --mode</code> and <code>orbit prune --mode</code> all name the <code>--mode</code> row; <code>mode</code> does not.</li>
+<li>The entry whose caption and path the target covers most completely wins. When several match equally well the first on the page is used and <code>ambiguous-ref</code> (info) is reported: write more of the path or the caption to choose.</li>
+<li>Nothing on the page: the host is asked through <code>resolve.ref(target)</code> (see the <a href="/reference/api">API reference</a>), for links to other pages.</li>
+<li>Still nothing: <code>unresolved-ref</code> (warning), and the label renders as plain text.</li>
+</ol>
+<p>A reference may come before the table it names. Inside a link, <code>:ref</code> renders its label without an anchor of its own.</p>
+<h2 id="escapes-and-what-does-not-match" data-heading-anchor="escapes-and-what-does-not-match">Escapes and What Does Not Match</h2>
+<p>Write <code>\:</code> to keep a role as text: <code>\:kbd[x]</code> renders <code>:kbd[x]</code>. A role is never recognised in:</p>
+<ul>
+<li>code spans and code blocks (fenced or indented),</li>
+<li>raw HTML, autolinks and bare URLs, link destinations and titles, image alt text,</li>
+<li>directive marker lines (<code>:::name[…]</code>, <code>::name[…]</code>) and their labels,</li>
+<li>a <code>:</code> written as a character reference (<code>&#x26;#58;</code>) or followed by <code>\[</code>.</li>
+</ul>
+<p>A label whose brackets never close is <code>malformed-inline-directive</code> and stays as text, as does a label that closes inside other inline Markdown (<code>:kbd[*x]*]</code>) or a <code>{…}</code> block that does not close on its line. <code>:ref[x](/url)</code> is a Markdown link, not a role.</p>
+<h2 id="plain-text" data-heading-anchor="plain-text">Plain Text</h2>
+<p>Wherever plain text is derived from Markdown, a role contributes its label: heading text and heading ids (<code>## Copy with :kbd[Ctrl+C]</code> gets the id <code>copy-with-ctrl-c</code>), the table of contents, entry names and comparable cell values, and the render result's <code>text</code>. The fields of an entry as authored keep the role as written.</p>
+<h2 id="diagnostics" data-heading-anchor="diagnostics">Diagnostics</h2>
+<div class="pmd-table overflow-x-auto"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Severity</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>malformed-inline-directive</code></td>
+<td>warning</td>
+<td>The label or the <code>{…}</code> block does not close</td>
+</tr>
+<tr>
+<td><code>unknown-inline-attribute</code></td>
+<td>warning</td>
+<td>An attribute the role does not declare</td>
+</tr>
+<tr>
+<td><code>empty-inline-label</code></td>
+<td>warning</td>
+<td><code>:kbd[]</code>, <code>:since[]</code> or <code>:ref[]</code></td>
+</tr>
+<tr>
+<td><code>invalid-binding</code></td>
+<td>warning</td>
+<td>A <code>:fact</code> without a full <code>id</code>, or with an invalid <code>field</code></td>
+</tr>
+<tr>
+<td><code>blank-fact</code></td>
+<td>info</td>
+<td><code>:fact[]{id="…"}</code>: a value still to be filled</td>
+</tr>
+<tr>
+<td><code>unresolved-ref</code></td>
+<td>warning</td>
+<td>A <code>:ref</code> that matches nothing on the page or in the host</td>
+</tr>
+<tr>
+<td><code>ambiguous-ref</code></td>
+<td>info</td>
+<td>A <code>:ref</code> that matches several entries equally well</td>
+</tr>
+<tr>
+<td><code>ref-resolve-failed</code></td>
+<td>warning</td>
+<td>The host's <code>resolve.ref</code> threw or rejected; the label renders as plain text</td>
+</tr>
+</tbody>
+</table></div>
+<p>The editor linter reports the same codes, except <code>ref-resolve-failed</code>, which happens at render time only. It matches references against the page's entries too; pass <code>externalRefs: true</code> to <code>lintMarkdownDirectives</code> when the host resolves references to other pages. The skills' checker reports what one line shows (labels, attributes, <code>:fact</code> syntax).</p>

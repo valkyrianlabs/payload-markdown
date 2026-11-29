@@ -1,0 +1,69 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 36,
+        "kind": "widget",
+        "label": "endindex",
+        "line": 2,
+        "to": 36
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-pull-rebase",
+          "fields": {
+            "type": "`flag`"
+          },
+          "key": "--rebase",
+          "kind": "option",
+          "line": 7,
+          "name": "--rebase",
+          "path": [
+            "--rebase"
+          ],
+          "summary": "Rebase local changes.",
+          "values": {
+            "type": "flag"
+          },
+          "table": {
+            "caption": "orbit pull",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-pull-depth",
+          "fields": {
+            "type": "`integer`"
+          },
+          "key": "--depth",
+          "kind": "option",
+          "line": 8,
+          "name": "--depth",
+          "path": [
+            "--depth"
+          ],
+          "summary": "Fetch only the latest commits.",
+          "values": {
+            "type": "integer"
+          },
+          "table": {
+            "caption": "orbit pull",
+            "kind": "options"
+          }
+        }
+      ],
+      "errors": [],
+      "headings": [],
+      "links": [],
+      "text": "Options\n\norbit pull\n\nOption\tType\tSummary\n\n--rebase\tflag\tRebase local changes.\n\n--depth\tinteger\tFetch only the latest commits.",
+      "warnings": []
+    }
+  },
+  "source": "MARKDOWN_GUIDE_EXAMPLES[9] Entry index"
+}

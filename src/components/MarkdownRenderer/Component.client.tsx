@@ -3,11 +3,29 @@
 import { useEffect } from 'react'
 
 import { setupDocsTables } from './docsTables.client.js'
+import { restoreSyncedTabs, syncTabs } from './tabsSync.client.js'
 
 export type MarkdownRendererClientProps = {
   containerId: string
 }
 
+/** Text of one rendered line, without the parts that are not code (gutter, prompt, placeholders). */
+function getLineText(line: HTMLElement): string {
+  const clone = line.cloneNode(true) as HTMLElement
+
+  clone.querySelectorAll('.md-line-number, .md-empty-line, .md-terminal-prompt').forEach((node) => node.remove())
+
+  return clone.textContent ?? ''
+}
+
+const TERMINAL_COMMAND_SELECTOR = '.md-terminal-command, .md-terminal-continuation'
+
+/**
+ * What the copy button copies. A `terminal` block (`pre[data-terminal]`)
+ * copies only its commands, without prompts, one per line (continuation
+ * lines kept, so a `\`-continued command stays runnable); with no command
+ * lines it copies everything.
+ */
 function extractCodeText(pre: HTMLElement): string {
   const code = pre.querySelector('code')
   if (!code) return ''
@@ -15,16 +33,11 @@ function extractCodeText(pre: HTMLElement): string {
   const lines = Array.from(code.querySelectorAll<HTMLElement>('.line'))
   if (lines.length === 0) return code.textContent ?? ''
 
-  return lines
-    .map((line) => {
-      const clone = line.cloneNode(true) as HTMLElement
+  const commands = pre.hasAttribute('data-terminal')
+    ? lines.filter((line) => line.matches(TERMINAL_COMMAND_SELECTOR))
+    : []
 
-      clone.querySelectorAll('.md-line-number').forEach((node) => node.remove())
-      clone.querySelectorAll('.md-empty-line').forEach((node) => node.remove())
-
-      return clone.textContent ?? ''
-    })
-    .join('\n')
+  return (commands.length > 0 ? commands : lines).map(getLineText).join('\n')
 }
 
 function getTabsContainer(element: HTMLElement | null): HTMLElement | null {
@@ -143,6 +156,7 @@ export function MarkdownRendererClient({ containerId }: MarkdownRendererClientPr
       if (!tabs || !value) return
 
       setActiveTab(tabs, value)
+      syncTabs(tabs, value, trigger, setActiveTab)
       trigger.focus()
     }
 
@@ -189,11 +203,15 @@ export function MarkdownRendererClient({ containerId }: MarkdownRendererClientPr
 
       event.preventDefault()
       setActiveTab(tabs, value)
+      syncTabs(tabs, value, trigger, setActiveTab)
     }
 
     root.addEventListener('click', handleClick)
     root.addEventListener('click', handleTabsClick)
     root.addEventListener('keydown', handleTabsKeydown)
+
+    // Synced tab sets (`sync="…"`): the reader's stored choice.
+    restoreSyncedTabs(root, setActiveTab)
 
     // Reference tables: disclosure, expand/collapse all, filter, deep links.
     const cleanupDocsTables = setupDocsTables(root, timeoutIds)

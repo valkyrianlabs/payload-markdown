@@ -1,0 +1,61 @@
+{
+  "default": {
+    "closeLabels": [],
+    "lint": [],
+    "render": {
+      "diagnostics": [],
+      "entries": [
+        {
+          "depth": 0,
+          "id": "orbit-remote-add-mode",
+          "fields": {
+            "type": "`mirror\\|two-way`"
+          },
+          "key": "--mode",
+          "kind": "option",
+          "line": 6,
+          "name": "--mode",
+          "path": [
+            "--mode"
+          ],
+          "summary": "How the remote is kept in step.",
+          "values": {
+            "type": "mirror|two-way"
+          },
+          "table": {
+            "caption": "orbit remote add",
+            "kind": "options"
+          }
+        },
+        {
+          "depth": 0,
+          "id": "orbit-remote-add-yes-y",
+          "fields": {
+            "type": "`flag`"
+          },
+          "key": "--yes, -y",
+          "kind": "option",
+          "line": 7,
+          "name": "--yes, -y",
+          "path": [
+            "--yes, -y"
+          ],
+          "summary": "Skip the confirmation.",
+          "values": {
+            "type": "flag"
+          },
+          "table": {
+            "caption": "orbit remote add",
+            "kind": "options"
+          }
+        }
+      ],
+      "errors": [],
+      "headings": [],
+      "links": [],
+      "text": "orbit remote add <name> <url> [--mode mirror|two-way] [--yes]\n\norbit remote add\n\nOption\tType\tSummary\n\n--mode\tmirror|two-way\tHow the remote is kept in step.\n\n--yes, -y\tflag\tSkip the confirmation.",
+      "warnings": []
+    }
+  },
+  "source": "MARKDOWN_GUIDE_EXAMPLES[12] Usage synopsis"
+}
