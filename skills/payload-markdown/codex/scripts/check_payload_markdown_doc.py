@@ -36,7 +36,15 @@ tables:
   raw HTML and marker lines, with the renderer's boundary and escape rules;
   unknown attributes, ``:fact`` id/field problems, blank facts (info) and
   empty labels. A label that does not close on its line is skipped (it may
-  continue on the next line) unless the paragraph or table cell ends there.
+  continue on the next line) unless the paragraph or table cell ends there;
+- code fences: the meta after the language (``title="…"``, ``{3-4}``,
+  ``ins={…}``, ``del={…}``, ``wrap``, ``nolines``, ``terminal``); unknown
+  tokens are ``unknown-code-meta`` (info: printed, never a failure) and
+  malformed ranges ``invalid-code-meta``, each message once per file;
+- ``::usage[…]`` and ```` ```usage ```` fences: ``usage-empty`` and
+  ``usage-unbalanced`` (a ``[``, ``]`` or ``<`` that does not balance);
+- ``:::exchange`` holding fewer than two code fences directly inside it
+  (``exchange-needs-pair``).
 
 Row-level checks of reference tables (duplicates, joins, columns, keys) and
 ``:ref`` targets need the table model: validate with the renderer
@@ -76,8 +84,9 @@ FALLBACK_CONTAINER_DIRECTIVES = {
     "cell",
     "docs-table",
     "entry",
+    "exchange",
 }
-FALLBACK_LEAF_DIRECTIVES = {"button", "badge"}
+FALLBACK_LEAF_DIRECTIVES = {"button", "badge", "usage"}
 FALLBACK_WRAPPER_LEAVES = {"docs-table"}
 FALLBACK_OPEN_ATTRIBUTES = {"entry"}
 FALLBACK_BADGE_TYPES = {"static", "npm", "github", "debian", "apt"}
@@ -222,23 +231,183 @@ def strip_frontmatter(text: str) -> str:
     return text[end + 5 :]
 
 
-def iter_content_lines(text: str):
-    in_fence = False
-    fence_marker = ""
+FENCE_OPEN_RE = re.compile(r"^(`{3,}|~{3,})(.*)$")
+
+
+def iter_content_lines(text: str, fences: list[dict] | None = None):
+    """Lines with whether they are code (fence lines included).
+
+    A fence closes on a line of the same character, at least as long as the
+    opening run and with nothing after it (as in CommonMark), so a ````md
+    fence can show ``` fences. Each fence is recorded in ``fences`` (its first
+    line, language, meta and body) when a list is given.
+    """
+    fence: dict | None = None
     for index, line in enumerate(text.splitlines(), start=1):
         stripped = line.strip()
-        fence = re.match(r"^(```+|~~~+)", stripped)
-        if fence:
-            marker = fence.group(1)
-            if not in_fence:
-                in_fence = True
-                fence_marker = marker[:3]
-            elif marker.startswith(fence_marker):
-                in_fence = False
-                fence_marker = ""
+        if fence is not None:
+            run = re.match(r"^(`+|~+)\s*$", stripped)
+            if run and run.group(1)[0] == fence["char"] and len(run.group(1)) >= fence["length"]:
+                fence = None
+            elif fence is not None:
+                fence["body"].append(line)
             yield index, line, True
             continue
-        yield index, line, in_fence
+        opening = FENCE_OPEN_RE.match(stripped)
+        if opening and not (opening.group(1)[0] == "`" and "`" in opening.group(2)):
+            info = opening.group(2).strip()
+            lang, _, meta = info.partition(" ")
+            fence = {
+                "char": opening.group(1)[0],
+                "length": len(opening.group(1)),
+                "line": index,
+                "indent": len(line) - len(line.lstrip(" ")),
+                "lang": lang,
+                "meta": meta.strip(),
+                "body": [],
+            }
+            if fences is not None:
+                fences.append(fence)
+            yield index, line, True
+            continue
+        yield index, line, False
+
+
+# Code fence meta (src/core/codeMeta.ts): the same tokens and messages as the renderer.
+CODE_META_TOKEN_RE = re.compile(r"""\{[^}]*\}?|[^\s=]+=(?:"[^"]*"?|'[^']*'?|\{[^}]*\}?|\S*)|\S+""")
+CODE_META_FLAGS = {"nolines", "terminal", "wrap"}
+CODE_META_MAX_LINE = 10_000
+
+
+def unknown_code_meta_message(token: str) -> str:
+    return (
+        f'Unknown code fence meta "{token}"; it is ignored. Known: title="…", {{lines}}, '
+        "ins={lines}, del={lines}, wrap, nolines, terminal."
+    )
+
+
+def invalid_code_meta_message(token: str) -> str:
+    return (
+        f'Invalid line range "{token}" in code fence meta; write 1-based lines and ranges '
+        "such as {3}, {1,3-5} or ins={6}. It is ignored."
+    )
+
+
+def code_meta_range_ok(value: str) -> bool:
+    match = re.fullmatch(r"\{([^}]*)\}", value)
+    if not match:
+        return False
+    items = [item.strip() for item in match.group(1).split(",")]
+    if not items or any(not item for item in items):
+        return False
+    for item in items:
+        bounds = re.fullmatch(r"(\d+)(?:\s*-\s*(\d+))?", item)
+        if not bounds:
+            return False
+        start = int(bounds.group(1))
+        end = int(bounds.group(2)) if bounds.group(2) is not None else start
+        if start < 1 or end < start or end > CODE_META_MAX_LINE:
+            return False
+    return True
+
+
+def code_meta_reports(meta: str) -> list[tuple[str, str, str]]:
+    """(code, message, severity) for each offending token of a fence's meta, in order."""
+    reports: list[tuple[str, str, str]] = []
+    for token in CODE_META_TOKEN_RE.findall(meta):
+        if token.startswith("{"):
+            if not code_meta_range_ok(token):
+                reports.append(("invalid-code-meta", invalid_code_meta_message(token), "warning"))
+            continue
+        key, equals, value = token.partition("=")
+        if not equals:
+            if token not in CODE_META_FLAGS:
+                reports.append(("unknown-code-meta", unknown_code_meta_message(token), "info"))
+            continue
+        if key == "title":
+            continue
+        if key in {"ins", "del"}:
+            if not code_meta_range_ok(value):
+                reports.append(("invalid-code-meta", invalid_code_meta_message(token), "warning"))
+            continue
+        reports.append(("unknown-code-meta", unknown_code_meta_message(key or token), "info"))
+    return reports
+
+
+# Usage synopses (src/directives/usageSynopsis.ts).
+USAGE_EMPTY_MESSAGE = (
+    "Usage block has no synopsis. Write it as ::usage[command <arg> [--option <value>]] or in a usage fence."
+)
+USAGE_UNBALANCED_MESSAGE = 'Usage synopsis has an unbalanced "[", "]" or "<"; it renders as plain code.'
+ASCII_PUNCTUATION = set("!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~")
+
+
+def usage_balanced(source: str, escapes: bool) -> bool:
+    text = re.sub(r"\s+", " ", source).strip()
+    depth = 0
+    index = 0
+    while index < len(text):
+        char = text[index]
+        if escapes and char == "\\" and index + 1 < len(text) and text[index + 1] in ASCII_PUNCTUATION:
+            index += 2
+            continue
+        if char == "[":
+            depth += 1
+        elif char == "]":
+            if depth == 0:
+                return False
+            depth -= 1
+        elif char == "<":
+            end = text.find(">", index + 1)
+            if end < 0:
+                return False
+            index = end
+        index += 1
+    return depth == 0
+
+
+def usage_report(synopses: list[str], escapes: bool) -> tuple[str, str] | None:
+    """The usage block's diagnostic (code, message), if any."""
+    if not synopses:
+        return "usage-empty", USAGE_EMPTY_MESSAGE
+    if any(not usage_balanced(synopsis, escapes) for synopsis in synopses):
+        return "usage-unbalanced", USAGE_UNBALANCED_MESSAGE
+    return None
+
+
+def usage_fence_synopses(body: list[str]) -> list[str]:
+    """Synopses of a usage fence: blank lines separate them, newlines inside one are spaces."""
+    synopses: list[str] = []
+    current: list[str] = []
+    for line in body + [""]:
+        if line.strip():
+            current.append(line)
+        elif current:
+            synopses.append(re.sub(r"\s+", " ", " ".join(current)).strip())
+            current = []
+    return [synopsis for synopsis in synopses if synopsis]
+
+
+def read_label(rest: str) -> tuple[str | None, str] | None:
+    """A leading balanced [label] as written, and the text after it; None when it never closes."""
+    text = rest.lstrip()
+    if not text.startswith("["):
+        return None, text
+    depth = 0
+    index = 0
+    while index < len(text):
+        char = text[index]
+        if char == "\\":
+            index += 2
+            continue
+        if char == "[":
+            depth += 1
+        elif char == "]":
+            depth -= 1
+            if depth == 0:
+                return text[1:index], text[index + 1 :]
+        index += 1
+    return None
 
 
 def parse_attrs(rest: str) -> dict[str, str]:
@@ -354,6 +523,12 @@ def check_attributes(
             warnings.append(f"{where}: unsupported {attr} value for {name}: {value}")
 
 
+EXCHANGE_NEEDS_PAIR_MESSAGE = (
+    "Directive \"exchange\" pairs a request with its responses: it needs at least two code blocks "
+    "directly inside it (it renders the ones it has)."
+)
+
+
 def close_frames(stack: list[dict], marker: str, spec: Spec) -> list[dict]:
     """Pops the frames the marker closes (innermost last); empty when it closes nothing."""
     closes = spec.close_markers.get(marker)
@@ -374,7 +549,7 @@ class Finding:
         self.line = line
         self.message = message
         self.code = code
-        # "info" findings (blank-fact) are hints: they never fail the check.
+        # `info` findings are hints: printed, but they never make the check fail.
         self.severity = severity
 
     def __str__(self) -> str:
@@ -382,7 +557,13 @@ class Finding:
         return f"{self.path}:{self.line}: {message}" if self.line else f"{self.path}: {message}"
 
     def to_json(self) -> dict:
-        return {"path": str(self.path), "line": self.line, "code": self.code, "message": self.message, "severity": self.severity}
+        return {
+            "path": str(self.path),
+            "line": self.line,
+            "code": self.code,
+            "message": self.message,
+            "severity": self.severity,
+        }
 
 
 def expand_preset(spec: Spec, name: str, attrs: dict[str, str]) -> tuple[str, dict[str, str]]:
@@ -775,7 +956,9 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
     text = path.read_text(encoding="utf-8")
     body = strip_frontmatter(text)
     offset = len(text[: len(text) - len(body)].splitlines()) if body is not text else 0
-    lines = list(iter_content_lines(body))
+    fences: list[dict] = []
+    lines = list(iter_content_lines(body, fences))
+    fence_starts = {fence["line"]: fence for fence in fences}
     findings: list[Finding] = []
     h1_count = 0
     # (name, line, attributes, state)
@@ -789,8 +972,8 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
     entries_with_children: set[int] = set()
     skip_until = -1
 
-    def report(line_no: int | None, message: str, code: str | None = None) -> None:
-        findings.append(Finding(path, line_no + offset if line_no else None, message, code))
+    def report(line_no: int | None, message: str, code: str | None = None, severity: str = "warning") -> None:
+        findings.append(Finding(path, line_no + offset if line_no else None, message, code, severity))
 
     def finish_frame(frame: dict) -> None:
         """Checks of a container that closes (explicitly, by a parent closing, or at the end)."""
@@ -877,6 +1060,7 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
         }
 
     pending_leaf: dict | None = None
+    closed_frames: list[dict] = []
 
     for index, (line_no, line, in_fence) in enumerate(lines):
         if index <= skip_until:
@@ -890,6 +1074,10 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
             top["content"] = True
 
         if in_fence:
+            fence = fence_starts.get(line_no)
+            # A code fence directly inside :::exchange is one of its panes (a usage fence is not code).
+            if fence and stack and stack[-1]["name"] == "exchange" and fence["lang"] != "usage" and not list_open and fence["indent"] <= 3:
+                stack[-1]["fences"] = stack[-1].get("fences", 0) + 1
             in_table = False
             previous_blank = blank
             continue
@@ -993,6 +1181,7 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
         if closer:
             marker = closer.group("marker")
             closed = close_frames(stack, marker, spec)
+            closed_frames.extend(closed)
             if not closed:
                 report(line_no, f"closing marker {marker} has no open directive to close", "stray-directive-close")
             for frame in reversed(closed):
@@ -1067,6 +1256,12 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
                 for required in ("label", "message", "color"):
                     if required not in attrs:
                         report(line_no, f"static badge should include {required}")
+        if name == "usage" and not is_container:
+            label = read_label(rest)
+            synopsis = (label[0] or "").strip() if label else ""
+            found = usage_report([synopsis] if synopsis else [], True)
+            if found:
+                report(line_no, found[1], found[0])
         if name == "tab" and "value" not in attrs:
             report(line_no, "tab directive should include a stable value")
         if name == "tabs" and "sync" in attrs and attrs["sync"].strip() in {"", "true"}:
@@ -1114,6 +1309,7 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
                 sections = [i for i, frame_name in enumerate(names) if frame_name == "section"]
                 grids = [i for i, frame_name in enumerate(names) if frame_name in spec.grids]
                 if sections and grids and grids[-1] > sections[-1]:
+                    closed_frames.extend(stack[grids[-1] :])
                     for frame in reversed(stack[grids[-1] :]):
                         finish_frame(frame)
                     del stack[grids[-1] :]
@@ -1123,6 +1319,23 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
         finish_frame(frame)
     for frame in stack:
         report(frame["line"], f"unclosed directive :::{frame['name']} (closed automatically at the end)", "unclosed-directive")
+    for frame in [frame for frame in closed_frames + stack if frame["name"] == "exchange"]:
+        if frame.get("fences", 0) < 2:
+            report(frame["line"], EXCHANGE_NEEDS_PAIR_MESSAGE, "exchange-needs-pair")
+
+    # Code fences: usage blocks, and meta (each distinct message once per file, at its first fence).
+    seen_meta: set[str] = set()
+    for fence in fences:
+        if fence["lang"] == "usage":
+            found = usage_report(usage_fence_synopses(fence["body"]), False)
+            if found:
+                report(fence["line"], found[1], found[0])
+            continue
+        for code, message, severity in code_meta_reports(fence["meta"]):
+            if message in seen_meta:
+                continue
+            seen_meta.add(message)
+            report(fence["line"], message, code, severity)
 
     if h1_count != 1 and not fragment:
         report(None, f"expected exactly one H1, found {h1_count}")

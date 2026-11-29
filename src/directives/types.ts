@@ -1,7 +1,7 @@
 import type { Element, ElementContent } from 'hast'
 import type { RootContent } from 'mdast'
 import type { ContainerDirective, LeafDirective } from 'mdast-util-directive'
-import type { Data } from 'unist'
+import type { Data, Position } from 'unist'
 
 import type { DiagnosticPlace } from '../core/diagnostics.js'
 import type { DocEntry } from '../core/renderData.js'
@@ -175,9 +175,9 @@ export type DirectiveAttributeTypeDeclaration =
  */
 export type DirectiveSanitizeAllowlist = Readonly<Partial<Record<string, readonly string[]>>>
 
-/** Receives the diagnostics of a leaf builder. */
+/** Receives the diagnostics of a leaf builder (`code`: a stable diagnostic code). */
 export type DirectiveMessageSink = {
-  message: (reason: string) => unknown
+  message: (reason: string, options?: { code?: string }) => unknown
 }
 
 /** Options of the editor linter (`lintMarkdownDirectives`). */
@@ -238,9 +238,15 @@ export type DirectiveLeafBuilderForm = {
    * Builds the leaf directive node for a directive line the scanner found,
    * reporting problems to `sink`. `undefined` leaves the line as text.
    */
-  build: (line: string, sink: DirectiveMessageSink, config: MarkdownRenderConfig) => LeafDirective | undefined
-  /** Editor diagnostics for the same line; must cover what `build` reports. */
-  lint: (line: string, options: LintMarkdownDirectivesOptions) => string[]
+  build: (
+    line: string,
+    sink: DirectiveMessageSink,
+    config: MarkdownRenderConfig,
+    /** Where the directive is in the source (a builder may give the node this position). */
+    position?: Position,
+  ) => LeafDirective | undefined
+  /** Editor diagnostics for the same line; must cover what `build` reports (reports carry its codes). */
+  lint: (line: string, options: LintMarkdownDirectivesOptions) => DirectiveLintResult
   /**
    * Give the built element the layout marker (`data-vl-layout`), so the
    * definition's `applyHast` runs on it after sanitizing. Leave it off when

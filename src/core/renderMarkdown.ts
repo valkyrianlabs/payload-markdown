@@ -18,9 +18,11 @@ import type { DocEntry, MarkdownLink } from './renderData.js'
 
 import { inlineDirectiveHandlers } from '../directives/inline/hast.js'
 import { resolveRenderMarkdownOptions } from './codeConfig.js'
+import { CODE_META_PROPERTY, parseCodeMeta } from './codeMeta.js'
 import { highlightCode } from './codeToHtml.js'
 import { reportDiagnostic, toRenderDiagnostic } from './diagnostics.js'
 import { rehypeApplyLayoutClasses } from './plugins/rehypeApplyLayoutClasses.js'
+import { rehypeCodeFigures } from './plugins/rehypeCodeFigures.js'
 import { rehypeContentLayout } from './plugins/rehypeContentLayout.js'
 import { rehypeResolveIcons } from './plugins/rehypeResolveIcons.js'
 import { rehypeStripAuthoredInlineStyles } from './plugins/rehypeStripAuthoredInlineStyles.js'
@@ -29,6 +31,7 @@ import {
   rehypeMarkPipelineElements,
   rehypeTrustBoundary,
 } from './plugins/rehypeTrustBoundary.js'
+import { remarkCodeFences } from './plugins/remarkCodeFences.js'
 import { remarkCollectRenderData } from './plugins/remarkCollectRenderData.js'
 import { remarkCompileLayouts } from './plugins/remarkCompileLayouts.js'
 import { remarkDirectiveLines } from './plugins/remarkDirectiveLines.js'
@@ -79,6 +82,7 @@ function parseHtmlFragment(html: string): RootContent[] {
 }
 
 type CodeDiagnostic = {
+  code?: string
   place?: DiagnosticPlace
   reason: string
   severity: 'info' | 'warning'
@@ -98,24 +102,40 @@ function rehypeShikiCodeBlocks(options: RenderMarkdownOptions = {}) {
       const lang = extractCodeLanguage(codeNode.properties?.className)
       const start = node.position?.start
       const place = start ? { column: start.column, line: start.line } : undefined
+      // Fence meta, set on the code element at the mdast stage (remarkCodeFences). Raw
+      // HTML cannot carry it: rehypeTrustBoundary strips reserved data-* properties.
+      const rawMeta = codeNode.properties?.[CODE_META_PROPERTY]
+      const parsedMeta = typeof rawMeta === 'string' ? parseCodeMeta(rawMeta) : undefined
 
       work.push(
         (async () => {
-          const highlighted = await highlightCode(code, {
-            ...options,
-            lang
-          })
+          const highlighted = await highlightCode(
+            code,
+            {
+              ...options,
+              lang
+            },
+            parsedMeta?.meta,
+          )
 
           const replacementNodes = parseHtmlFragment(highlighted.html)
           parent.children.splice(index, 1, ...replacementNodes)
 
           const info = new Set(highlighted.info ?? [])
 
-          return highlighted.warnings.map((reason) => ({
-            place,
-            reason,
-            severity: info.has(reason) ? ('info' as const) : ('warning' as const),
-          }))
+          return [
+            ...highlighted.warnings.map((reason) => ({
+              place,
+              reason,
+              severity: info.has(reason) ? ('info' as const) : ('warning' as const),
+            })),
+            ...(parsedMeta?.reports ?? []).map((report) => ({
+              code: report.code,
+              place,
+              reason: report.message,
+              severity: report.severity ?? ('warning' as const),
+            })),
+          ]
         })(),
       )
     })
@@ -129,6 +149,7 @@ function rehypeShikiCodeBlocks(options: RenderMarkdownOptions = {}) {
       seen.add(diagnostic.reason)
 
       reportDiagnostic(file, diagnostic.reason, {
+        ...(diagnostic.code ? { code: diagnostic.code } : {}),
         place: diagnostic.place,
         severity: diagnostic.severity,
         source: 'code',
@@ -181,6 +202,7 @@ export async function renderMarkdownDocument(
       .use(remarkGfm)
       .use(remarkDirectiveLines, config)
       .use(remarkCompileLayouts)
+      .use(remarkCodeFences, config)
       .use(remarkInlineDirectives)
       .use(remarkLayoutDirectives, config)
       .use(remarkValidateDirectiveThemes, config)
@@ -194,6 +216,7 @@ export async function renderMarkdownDocument(
       .use(rehypeStripAuthoredInlineStyles)
       .use(rehypeShikiCodeBlocks, resolveRenderMarkdownOptions(config))
       .use(rehypeSanitize, sanitizeSchema)
+      .use(rehypeCodeFigures)
       .use(rehypeApplyLayoutClasses, config)
       .use(rehypeResolveIcons, config)
       .use(rehypeContentLayout)

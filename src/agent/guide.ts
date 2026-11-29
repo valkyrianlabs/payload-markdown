@@ -185,7 +185,57 @@ export const MARKDOWN_GUIDE_EXAMPLES: Array<{ markdown: string; title: string }>
     ].join('\n'),
     title: 'Inline roles (:kbd keys, :since/:deprecated versions, :ref links to an entry on the page, :fact values bound for pmdocs facts check)',
   },
+  {
+    markdown: [
+      '```yaml title="orbit.yaml" {2} ins={3}',
+      'remote:',
+      '  url: https://example.com/orbit.git',
+      '  mode: mirror',
+      '```',
+      '',
+      '```bash terminal',
+      '$ orbit sync --remote origin',
+      'Synced 1 remote.',
+      '```',
+    ].join('\n'),
+    title: 'Code fence meta (title="…", {lines} highlighted, ins={…}/del={…}, wrap, nolines; terminal: "$ " lines are commands, the rest output, and copy takes only the commands)',
+  },
+  {
+    markdown: [
+      '::usage[orbit remote add <name> <url> [--mode mirror|two-way] [--yes]]',
+      '',
+      '::docs-table[orbit remote add]{kind="options"}',
+      '| Option | Type | Summary |',
+      '| --- | --- | --- |',
+      '| `--mode` | `mirror\\|two-way` | How the remote is kept in step. |',
+      '| `--yes, -y` | `flag` | Skip the confirmation. |',
+    ].join('\n'),
+    title: 'Usage synopsis (options link to the nearest docs-table row; a ```usage fence is the multi-line form)',
+  },
+  {
+    markdown: [
+      ':::exchange[Create a remote]',
+      '',
+      '```text title="POST /v1/remotes"',
+      '{ "name": "origin" }',
+      '```',
+      '',
+      '```json title="201 Created"',
+      '{ "name": "origin", "mode": "mirror" }',
+      '```',
+      '',
+      ':::',
+    ].join('\n'),
+    title: 'Request and response (first code block is the request; titles starting with a status or method get badges)',
+  },
 ]
+
+/** A fence longer than any backtick run in `markdown`, so an example holding fences stays one block. */
+function exampleFence(markdown: string): string {
+  const longest = Math.max(0, ...[...markdown.matchAll(/`+/g)].map((match) => match[0].length))
+
+  return '`'.repeat(Math.max(3, longest + 1))
+}
 
 const WORKFLOW = `## Workflow
 
@@ -431,6 +481,10 @@ export function getMarkdownGuide(options: MarkdownGuideOptions): string {
     '',
     '## Examples',
     '',
-    ...MARKDOWN_GUIDE_EXAMPLES.flatMap((example) => [`${example.title}:`, '', '```md', example.markdown, '```', '']),
+    ...MARKDOWN_GUIDE_EXAMPLES.flatMap((example) => {
+      const fence = exampleFence(example.markdown)
+
+      return [`${example.title}:`, '', `${fence}md`, example.markdown, fence, '']
+    }),
   ].join('\n')
 }

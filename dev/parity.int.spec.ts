@@ -5,6 +5,7 @@ import { lintMarkdownDirectives } from '../src/directives/diagnostics'
 import { DOCS_DIAGNOSTIC_CODES } from '../src/directives/docs/model'
 import { DOCS_TABLE_VECTOR_INPUTS } from '../src/directives/docs/vectorInputs'
 import { BLOCKS_PARITY_CODES, BLOCKS_PARITY_VECTORS } from './blocks-vectors'
+import { CODE_COMPANION_CODES, CODE_COMPANION_VECTORS } from './helpers/codeCompanionVectors'
 
 /**
  * Editor/renderer parity (CORE-9).
@@ -27,6 +28,12 @@ import { BLOCKS_PARITY_CODES, BLOCKS_PARITY_VECTORS } from './blocks-vectors'
  *
  * Message mapping: the renderer's "Auto-closing unclosed layout block: X" is
  * the editor's "Unclosed directive "X"." at the opening marker.
+ *
+ * Code fence meta (`unknown-code-meta`, `invalid-code-meta`) is a code
+ * diagnostic the editor does report: each distinct message once per
+ * document, at its first fence, as the renderer does. The renderer reports
+ * it from the highlighter, after the directive diagnostics, so only the set
+ * (not the order) is compared.
  */
 function isCodeDiagnostic(warning: string): boolean {
   return /^(?:Code block language|Unknown Shiki|Failed to load the configured Shiki)/.test(warning)
@@ -95,6 +102,8 @@ export const PARITY_VECTORS: Record<string, string> = {
   entryStandaloneWithChildren: ':::entry[parent]{fact="relative"}\nBody.\n\n:::entry[child]\nc\n:::\n\n:::',
   // tabs sync, related, index (dev/blocks-vectors.ts).
   ...BLOCKS_PARITY_VECTORS,
+  // Code fences, usage synopses and exchanges (stable codes: CODE_COMPANION_CODES).
+  ...CODE_COMPANION_VECTORS,
   // Inline directives (`:name[label]{…}`; more in dev/inline-roles.int.spec.ts).
   inlineBindings: 'Port :fact[1] and :fact[2]{id="relative" fild="x"} and :fact[]{id="config:x"}.',
   inlineMalformed: 'A :kbd[*x]* b, an :kbd[] and :since[1.0]{bogus}.\n\n| A |\n| - |\n| :kbd[x |',
@@ -119,6 +128,29 @@ describe('tabs sync, related and index: editor and renderer agree on codes and l
     const seen = new Set(Object.values(BLOCKS_PARITY_VECTORS).flatMap((markdown) => lintMarkdownDirectives(markdown).map((diagnostic) => diagnostic.code)))
 
     for (const code of BLOCKS_PARITY_CODES) expect(seen, code).toContain(code)
+  })
+})
+
+describe('code fences, usage and exchange: editor and renderer agree on codes and lines', () => {
+  const pick = (diagnostics: Array<{ code?: string; line?: number; message: string; severity: string }>) =>
+    diagnostics
+      .filter((diagnostic) => diagnostic.code && (CODE_COMPANION_CODES as readonly string[]).includes(diagnostic.code))
+      .map((diagnostic) => `${diagnostic.line}:${diagnostic.code}:${diagnostic.severity}:${diagnostic.message}`)
+      .sort()
+  const vectors = Object.entries(CODE_COMPANION_VECTORS)
+
+  for (const [name, markdown] of vectors)
+    it(`agrees on ${name}`, async () => {
+      const rendered = await renderMarkdownDocument(markdown)
+
+      expect(pick(lintMarkdownDirectives(markdown))).toEqual(pick(rendered.diagnostics))
+      expect(pick(rendered.diagnostics).length, name).toBeGreaterThan(0)
+    })
+
+  it('reports every stable code somewhere in the vectors', () => {
+    const seen = new Set(vectors.flatMap(([, markdown]) => lintMarkdownDirectives(markdown).map((entry) => entry.code)))
+
+    for (const code of CODE_COMPANION_CODES) expect(seen, code).toContain(code)
   })
 })
 

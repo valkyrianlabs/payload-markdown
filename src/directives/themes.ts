@@ -196,6 +196,15 @@ export const DEFAULT_INDEX_THEMES: MarkdownDirectiveTheme[] = [
   { name: 'muted', classes: `my-6 rounded-xl ${DIRECTIVE_SURFACE_MUTED_PANEL_CLASS} px-4 py-3` },
 ]
 
+/** `:::exchange` wrappers (request and response panes). */
+export const DEFAULT_EXCHANGE_THEMES: MarkdownDirectiveTheme[] = [
+  { name: 'default', classes: `my-6 rounded-xl ${DIRECTIVE_SURFACE_PANEL_CLASS} p-4` },
+  { name: 'muted', classes: `my-6 rounded-xl ${DIRECTIVE_SURFACE_MUTED_PANEL_CLASS} p-4` },
+  { name: 'glass', classes: `my-6 rounded-xl ${DIRECTIVE_SURFACE_GLASS_PANEL_CLASS} p-4` },
+  // No frame: just the title and the panes.
+  { name: 'plain', classes: 'my-6' },
+]
+
 export const DEFAULT_DIRECTIVE_THEMES: Record<DirectiveThemeGroupName, MarkdownDirectiveTheme[]> = {
   callout: DEFAULT_CALLOUT_THEMES,
   card: DEFAULT_CARD_THEMES,
@@ -205,6 +214,7 @@ export const DEFAULT_DIRECTIVE_THEMES: Record<DirectiveThemeGroupName, MarkdownD
   details: DEFAULT_DETAILS_THEMES,
   docsTable: DEFAULT_DOCS_TABLE_THEMES,
   entry: DEFAULT_ENTRY_THEMES,
+  exchange: DEFAULT_EXCHANGE_THEMES,
   index: DEFAULT_INDEX_THEMES,
   related: DEFAULT_RELATED_THEMES,
   section: DEFAULT_SECTION_THEMES,

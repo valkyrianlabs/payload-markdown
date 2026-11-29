@@ -29,6 +29,7 @@ import {
   DEFAULT_DETAILS_THEMES,
   DEFAULT_DOCS_TABLE_THEMES,
   DEFAULT_ENTRY_THEMES,
+  DEFAULT_EXCHANGE_THEMES,
   DEFAULT_SECTION_THEMES,
   DEFAULT_STEPS_THEMES,
   DEFAULT_TAB_THEMES,
@@ -101,7 +102,7 @@ Directive spec (generated from the directive registry at build time; the same da
 import spec from 'payload-markdown/directive-spec.json' with { type: 'json' }
 ```
 
-The spec lists every directive (`kind`, open and close markers, `[label]` attribute; `forms` and `leaf` for a directive that also has a one-line form, `openAttributes` when any attribute is accepted), its attributes with a `type` (`url`, `enum`, `string`, `boolean` or `number`) and an optional `format` (`icon`, `palette`, `kind`), allowed values and theme group, the built-in theme names, badge types and targets, tab-value and heading-slug rules, parser constraints, `docsTable` (reference-table kinds, row and id rules, the binding grammar and diagnostics), and `inline` (the inline roles, their recognition rules, `:ref` matching and the `:fact` grammar). `specVersion` changes only when the JSON shape changes; readers must ignore keys, `format` values and optional fields they do not know (`notes` in the spec says so too).
+The spec lists every directive (`kind`, open and close markers, `[label]` attribute; `forms` and `leaf` for a directive that also has a one-line form, `openAttributes` when any attribute is accepted), its attributes with a `type` (`url`, `enum`, `string`, `boolean` or `number`) and an optional `format` (`icon`, `palette`, `kind`), allowed values and theme group, the built-in theme names, badge types and targets, tab-value and heading-slug rules, parser constraints, `docsTable` (reference-table kinds, row and id rules, the binding grammar and diagnostics), `inline` (the inline roles, their recognition rules, `:ref` matching and the `:fact` grammar), `codeFences` (the fence meta grammar and the terminal rules), `usage` (the synopsis grammar, option links and output), `exchange` (panes, badges and diagnostics), and `related`, `index` and `tabs.sync` (their rules and diagnostics). `specVersion` changes only when the JSON shape changes; readers must ignore keys, `format` values and optional fields they do not know (`notes` in the spec says so too).
 
 Reference-table vectors (Markdown inputs with the tables, rows, bindings, entries and diagnostics the renderer extracts, and `inlineFacts` for documents with `:fact` roles; the native `pmdocs` tool and the skills' checker are tested against them):
 
@@ -418,6 +419,8 @@ Reference directives:
 - `docs-table` (also `::docs-table` directly above a pipe table)
 - `entry`
 - `index`
+- `usage` (`::usage[synopsis]`, also a ```` ```usage ```` fence)
+- `exchange`
 
 Inline roles (`:name[label]{attributes}`, see [Inline Roles](/directives/inline-roles)):
 
@@ -446,6 +449,7 @@ type MarkdownDirectiveThemes = {
   details?: MarkdownDirectiveThemeGroup
   docsTable?: MarkdownDirectiveThemeGroup
   entry?: MarkdownDirectiveThemeGroup
+  exchange?: MarkdownDirectiveThemeGroup
   index?: MarkdownDirectiveThemeGroup
   related?: MarkdownDirectiveThemeGroup
   section?: MarkdownDirectiveThemeGroup

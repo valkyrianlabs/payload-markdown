@@ -1,0 +1,74 @@
+{
+  "default": {
+    "closeLabels": [
+      {
+        "from": 594,
+        "kind": "widget",
+        "label": "endtoc",
+        "line": 18,
+        "to": 594
+      }
+    ],
+    "lint": [],
+    "render": {
+      "diagnostics": [
+        {
+          "message": "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it.",
+          "severity": "info",
+          "source": "code",
+          "line": 22,
+          "column": 1
+        }
+      ],
+      "errors": [],
+      "headings": [
+        {
+          "id": "usage-synopses",
+          "depth": 1,
+          "text": "Usage Synopses"
+        },
+        {
+          "id": "one-line",
+          "depth": 2,
+          "text": "One Line"
+        },
+        {
+          "id": "several-lines-the-usage-fence",
+          "depth": 2,
+          "text": "Several Lines: the Usage Fence"
+        },
+        {
+          "id": "how-a-synopsis-is-read",
+          "depth": 2,
+          "text": "How a Synopsis Is Read"
+        },
+        {
+          "id": "links-to-reference-rows",
+          "depth": 2,
+          "text": "Links to Reference Rows"
+        },
+        {
+          "id": "output",
+          "depth": 2,
+          "text": "Output"
+        },
+        {
+          "id": "diagnostics",
+          "depth": 2,
+          "text": "Diagnostics"
+        }
+      ],
+      "links": [
+        {
+          "kind": "link",
+          "url": "/directives/reference-tables"
+        }
+      ],
+      "text": "title: Usage Synopses\nnavTitle: Usage\ndescription: Write a command-line synopsis once with ::usage or a usage fence; it wraps at group boundaries and links each option to its reference row.\norder: 266\nstatus: published\ntags:\n\ndirectives\n\nreference\n\nusage\n\nUsage Synopses\n\n::usage renders a command-line synopsis. It wraps between items with a hanging indent instead of relying on hand-aligned continuation lines, keeps optional groups together, and links every option to the row of the reference table that documents it.\n\nOn this page\n\nOne Line\n\n::usage[orbit remote add <name> <url> [--mode mirror|two-way|read-only] [--interval <duration>] [--yes]]\n\norbit remote add <name> <url> [--mode mirror|two-way|read-only] [--interval <duration>] [--yes]\n\nThe label is read as written: <name> is a placeholder, not HTML, and nested […] groups balance inside the label. A backslash makes a character literal (\\[).\n\nSeveral Lines: the Usage Fence\n\nA fence with the language usage is the same block, for synopses that are easier to write over several lines. Newlines inside one synopsis are spaces; a blank line starts another synopsis:\n\n```usage\norbit push <remote>\n  [--force]\n  [--tags]\n\norbit pull [<remote>] [--rebase | --merge]\n```\n\norbit push <remote> [--force] [--tags]\norbit pull [<remote>] [--rebase | --merge]\n\nBoth forms render identically, so pick whichever reads better in the source.\n\nHow a Synopsis Is Read\n\nToken\tExample\tRead as\n\nCommand path\torbit remote add\tThe leading bare words\n\nPositional\t<name>\tA placeholder anywhere but after an option\n\nOption\t--mode, -y\t--flag=value splits at the =\n\nOption value\t<duration>, mirror|two-way\tThe word, placeholder or a|b|c chain right after an option\n\nOptional group\t[--yes]\tNestable: [-n [--width <w>]]\n\nAlternatives\t[--rebase | --merge]\tA standalone | between items\n\nRepetition\t<file>...\tAttached or on its own\n\nOther bare words after the command path are literal arguments; - and -- are arguments too. Whitespace runs collapse to one space.\n\nA word right after an option is read as its value. When a flag takes no value and a positional follows it, put the flag in its own group: [--force] <remote>.\n\nLinks to Reference Rows\n\nEach option links to the row that documents it in the nearest reference table. A row matches when its name, one of the comma- or space-separated tokens of its name (--yes, -y), or its aliases field equals the flag. When several tables document the flag, the one closest to the synopsis in the source wins; a synopsis inside an entry's body is inside that table, and a tie goes to the table that follows.\n\n::usage[orbit push <remote> [--force] [--tags]]\n\n::docs-table[orbit push]{kind=\"options\"}\n| Option | Type | Summary |\n| --- | --- | --- |\n| `--force` | `flag` | Push even when the remote has commits this replica lacks. |\n| `--tags, -t` | `flag` | Push tags as well as branches. |\n\nThe link's title is the row's summary. An option that no table documents stays plain text and reports nothing. Standalone :::entry blocks are not tables, so they are never link targets.\n\nSynopses are written, never generated: a commands table does not produce one.\n\nOutput\n\n<div data-directive=\"usage\" class=\"vl-md-usage\">\n  <code>\n    <span class=\"vl-md-usage-command\">orbit push</span>\n    <span class=\"vl-md-usage-arg\">&lt;remote&gt;</span>\n    <span class=\"vl-md-usage-group\">[<span class=\"vl-md-usage-option\"><a class=\"vl-md-usage-link\" href=\"#orbit-push-force\" title=\"…\">--force</a></span>]</span>\n  </code>\n</div>\n\nThere is one <code> per synopsis, and its text is exactly the synopsis, so the block reads correctly and copies cleanly without the stylesheet. Spans carry vl-md-usage-command, -arg, -option, -value, -group, -sep (a standalone |) and -repeat. The render result's text includes the synopses.\n\nDiagnostics\n\nCode\tWhen\n\nusage-empty\t::usage[], ::usage or a usage fence with no synopsis\n\nusage-unbalanced\tA [, ] or < that does not balance; the synopsis renders as plain code\n\n::usage takes no attributes. In the one-line form a [ that never closes ends the label early, so the line is reported as a malformed directive and stays text.",
+      "warnings": [
+        "Code block language \"md\" is not loaded, so it is rendered as plain text. Add it to code.langs to highlight it."
+      ]
+    }
+  },
+  "source": "docs/directives/usage.md"
+}

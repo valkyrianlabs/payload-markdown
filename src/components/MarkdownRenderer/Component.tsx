@@ -196,6 +196,8 @@ function buildMarkdownClassName({
     mutedHeadings && 'prose-headings:text-(--tw-prose-headings)/90',
     fullBleedCode &&
       'lg:[&_pre]:mx-[-2rem] lg:[&_pre]:rounded-[1.25rem]',
+    // A titled block bleeds as a whole (its caption with it).
+    fullBleedCode && 'lg:[&_.md-code-figure]:mx-[-2rem] lg:[&_.md-code-figure>pre]:mx-0',
     className,
   )
 }

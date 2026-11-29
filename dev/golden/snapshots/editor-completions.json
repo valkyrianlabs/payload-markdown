@@ -699,6 +699,29 @@
         "detail": ":::index attribute",
         "label": "id"
       }
+    ],
+    "usage": [],
+    "exchange": [
+      {
+        "type": "property",
+        "detail": ":::exchange attribute",
+        "label": "id"
+      },
+      {
+        "type": "property",
+        "detail": ":::exchange attribute",
+        "label": "palette"
+      },
+      {
+        "type": "property",
+        "detail": ":::exchange attribute",
+        "label": "theme"
+      },
+      {
+        "type": "property",
+        "detail": ":::exchange attribute",
+        "label": "title"
+      }
     ]
   },
   "directives": [
@@ -859,6 +882,24 @@
       "detail": "Everything deprecated on this page",
       "info": "Generated index of the reference entries on this page (docs-table rows and :::entry blocks), filtered by kind, since and deprecated: links to the entries with their summaries. Closed immediately, like :::toc.",
       "label": ":::index (deprecated)"
+    },
+    {
+      "type": "keyword",
+      "detail": "CLI synopsis leaf directive",
+      "info": "CLI synopsis that wraps at group boundaries with a hanging indent; options link to their reference-table rows. A ```usage fence is the multi-line form.",
+      "label": "::usage"
+    },
+    {
+      "type": "keyword",
+      "detail": "CLI synopses over several lines (blank lines separate synopses)",
+      "info": "CLI synopsis that wraps at group boundaries with a hanging indent; options link to their reference-table rows. A ```usage fence is the multi-line form.",
+      "label": "```usage"
+    },
+    {
+      "type": "keyword",
+      "detail": "Request and response pair",
+      "info": "Request and response(s): the first code block is the request, the others its responses; side by side when wide, stacked when narrow, with status and method badges read from the block titles.",
+      "label": ":::exchange"
     }
   ],
   "inlineRoles": [
@@ -896,7 +937,8 @@
   "leafDirectiveNames": [
     "button",
     "badge",
-    "docs-table"
+    "docs-table",
+    "usage"
   ],
   "values": {
     "section": {
@@ -4415,6 +4457,158 @@
         "default": []
       },
       "id": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "usage": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "exchange": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "plain"
+          }
+        ],
+        "default": [
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "default"
+          },
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "muted"
+          },
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "glass"
+          },
+          {
+            "type": "constant",
+            "detail": "exchange theme",
+            "label": "plain"
+          }
+        ]
+      },
+      "id": {
+        "configured": [],
+        "default": []
+      },
+      "title": {
         "configured": [],
         "default": []
       }

@@ -1,0 +1,110 @@
+<hr>
+<p>title: Usage Synopses
+navTitle: Usage
+description: Write a command-line synopsis once with ::usage or a usage fence; it wraps at group boundaries and links each option to its reference row.
+order: 266
+status: published
+tags:</p>
+<ul>
+<li>directives</li>
+<li>reference</li>
+<li>usage</li>
+</ul>
+<hr>
+<h1 id="usage-synopses" data-heading-anchor="usage-synopses">Usage Synopses</h1>
+<p><code>::usage</code> renders a command-line synopsis. It wraps between items with a hanging indent instead of relying on hand-aligned continuation lines, keeps optional groups together, and links every option to the row of the reference table that documents it.</p>
+<nav data-vl-layout="toc" aria-label="On this page" data-directive="toc" data-theme="compact" data-title="On this page" class="not-prose [&#x26;>p:first-child]:mb-2 [&#x26;>p:first-child]:text-xs [&#x26;>p:first-child]:font-semibold [&#x26;>p:first-child]:uppercase [&#x26;>p:first-child]:tracking-[0.18em] [&#x26;>p:first-child]:text-(--tw-prose-body)/80 [&#x26;_ol]:mt-0 [&#x26;_ol]:mb-2 [&#x26;_ol]:list-none [&#x26;_ol]:p-0 [&#x26;_li+li]:mt-1 [&#x26;_li[data-toc-level=&#x27;1&#x27;]]:pl-4 [&#x26;_li[data-toc-level=&#x27;2&#x27;]]:pl-8 [&#x26;_li[data-toc-level=&#x27;3&#x27;]]:pl-12 [&#x26;_li[data-toc-level=&#x27;4&#x27;]]:pl-16 [&#x26;_li[data-toc-level=&#x27;5&#x27;]]:pl-20 [&#x26;_a]:text-(--tw-prose-body) [&#x26;_a]:transition-colors [&#x26;_a:hover]:text-[color:var(--pmd-accent-hover,color-mix(in_oklab,#67e8f9_calc(var(--pmd-scheme-dark,1)*100%),#155e75))] vl-md-toc vl-md-toc--theme-compact my-4 rounded-lg border border-[color:var(--pmd-border,var(--color-border,color-mix(in_oklab,rgb(255_255_255/0.06)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.08))))] bg-[color:var(--pmd-surface-muted,color-mix(in_oklab,rgb(24_25_28/0.8)_calc(var(--pmd-scheme-dark,1)*100%),#fafafa))] shadow-[0_2px_12px_color-mix(in_oklab,rgb(0_0_0/0.28)_calc(var(--pmd-scheme-dark,1)*100%),rgb(0_0_0/0.05))] px-3 py-2 text-sm"><p>On this page</p><ol>
+<li data-toc-level="0"><a href="#usage-synopses">Usage Synopses</a></li>
+<li data-toc-level="1"><a href="#one-line">One Line</a></li>
+<li data-toc-level="1"><a href="#several-lines-the-usage-fence">Several Lines: the Usage Fence</a></li>
+<li data-toc-level="1"><a href="#how-a-synopsis-is-read">How a Synopsis Is Read</a></li>
+<li data-toc-level="1"><a href="#links-to-reference-rows">Links to Reference Rows</a></li>
+<li data-toc-level="1"><a href="#output">Output</a></li>
+<li data-toc-level="1"><a href="#diagnostics">Diagnostics</a></li>
+</ol></nav>
+<h2 id="one-line" data-heading-anchor="one-line">One Line</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>::usage[orbit remote add &#x3C;name> &#x3C;url> [--mode mirror|two-way|read-only] [--interval &#x3C;duration>] [--yes]]</span></span></code></pre>
+<div data-vl-layout="usage" class="vl-md-usage not-prose" data-directive="usage"><code><span class="vl-md-usage-command">orbit remote add</span> <span class="vl-md-usage-arg">&#x3C;name></span> <span class="vl-md-usage-arg">&#x3C;url></span> <span class="vl-md-usage-group">[<span class="vl-md-usage-option">--mode</span> <span class="vl-md-usage-value">mirror|two-way|read-only</span>]</span> <span class="vl-md-usage-group">[<span class="vl-md-usage-option">--interval</span> <span class="vl-md-usage-value">&#x3C;duration></span>]</span> <span class="vl-md-usage-group">[<span class="vl-md-usage-option">--yes</span>]</span></code></div>
+<p>The label is read as written: <code>&#x3C;name></code> is a placeholder, not HTML, and nested <code>[…]</code> groups balance inside the label. A backslash makes a character literal (<code>\[</code>).</p>
+<h2 id="several-lines-the-usage-fence" data-heading-anchor="several-lines-the-usage-fence">Several Lines: the Usage Fence</h2>
+<p>A fence with the language <code>usage</code> is the same block, for synopses that are easier to write over several lines. Newlines inside one synopsis are spaces; a blank line starts another synopsis:</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>```usage</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span>orbit push &#x3C;remote></span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>  [--force]</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>  [--tags]</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>orbit pull [&#x3C;remote>] [--rebase | --merge]</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span>```</span></span></code></pre>
+<div data-vl-layout="usage" class="vl-md-usage not-prose" data-directive="usage"><code><span class="vl-md-usage-command">orbit push</span> <span class="vl-md-usage-arg">&#x3C;remote></span> <span class="vl-md-usage-group">[<span class="vl-md-usage-option">--force</span>]</span> <span class="vl-md-usage-group">[<span class="vl-md-usage-option">--tags</span>]</span></code><code><span class="vl-md-usage-command">orbit pull</span> <span class="vl-md-usage-group">[<span class="vl-md-usage-arg">&#x3C;remote></span>]</span> <span class="vl-md-usage-group">[<span class="vl-md-usage-option">--rebase</span> <span class="vl-md-usage-sep">|</span> <span class="vl-md-usage-option">--merge</span>]</span></code></div>
+<p>Both forms render identically, so pick whichever reads better in the source.</p>
+<h2 id="how-a-synopsis-is-read" data-heading-anchor="how-a-synopsis-is-read">How a Synopsis Is Read</h2>
+<div class="pmd-table overflow-x-auto"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Example</th>
+<th>Read as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Command path</td>
+<td><code>orbit remote add</code></td>
+<td>The leading bare words</td>
+</tr>
+<tr>
+<td>Positional</td>
+<td><code>&#x3C;name></code></td>
+<td>A placeholder anywhere but after an option</td>
+</tr>
+<tr>
+<td>Option</td>
+<td><code>--mode</code>, <code>-y</code></td>
+<td><code>--flag=value</code> splits at the <code>=</code></td>
+</tr>
+<tr>
+<td>Option value</td>
+<td><code>&#x3C;duration></code>, <code>mirror|two-way</code></td>
+<td>The word, placeholder or <code>a|b|c</code> chain right after an option</td>
+</tr>
+<tr>
+<td>Optional group</td>
+<td><code>[--yes]</code></td>
+<td>Nestable: <code>[-n [--width &#x3C;w>]]</code></td>
+</tr>
+<tr>
+<td>Alternatives</td>
+<td><code>[--rebase | --merge]</code></td>
+<td>A standalone <code>|</code> between items</td>
+</tr>
+<tr>
+<td>Repetition</td>
+<td><code>&#x3C;file>...</code></td>
+<td>Attached or on its own</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other bare words after the command path are literal arguments; <code>-</code> and <code>--</code> are arguments too. Whitespace runs collapse to one space.</p>
+<p>A word right after an option is read as its value. When a flag takes no value and a positional follows it, put the flag in its own group: <code>[--force] &#x3C;remote></code>.</p>
+<h2 id="links-to-reference-rows" data-heading-anchor="links-to-reference-rows">Links to Reference Rows</h2>
+<p>Each option links to the row that documents it in the nearest <a href="/directives/reference-tables">reference table</a>. A row matches when its name, one of the comma- or space-separated tokens of its name (<code>--yes, -y</code>), or its <code>aliases</code> field equals the flag. When several tables document the flag, the one closest to the synopsis in the source wins; a synopsis inside an entry's body is inside that table, and a tie goes to the table that follows.</p>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span>::usage[orbit push &#x3C;remote> [--force] [--tags]]</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span class="md-empty-line"> </span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span>::docs-table[orbit push]{kind="options"}</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span>| Option | Type | Summary |</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span>| --- | --- | --- |</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span>| `--force` | `flag` | Push even when the remote has commits this replica lacks. |</span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span>| `--tags, -t` | `flag` | Push tags as well as branches. |</span></span></code></pre>
+<p>The link's title is the row's summary. An option that no table documents stays plain text and reports nothing. Standalone <code>:::entry</code> blocks are not tables, so they are never link targets.</p>
+<p>Synopses are written, never generated: a <code>commands</code> table does not produce one.</p>
+<h2 id="output" data-heading-anchor="output">Output</h2>
+<pre class="md-code-enhanced shiki github-dark"><code tabindex="0"><span class="md-line md-line-digits-1 line"><span class="md-line-number">1</span><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">div</span><span style="color:#B392F0"> data-directive</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"usage"</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"vl-md-usage"</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">2</span><span style="color:#E1E4E8">  &#x3C;</span><span style="color:#85E89D">code</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">3</span><span style="color:#E1E4E8">    &#x3C;</span><span style="color:#85E89D">span</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"vl-md-usage-command"</span><span style="color:#E1E4E8">>orbit push&#x3C;/</span><span style="color:#85E89D">span</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">4</span><span style="color:#E1E4E8">    &#x3C;</span><span style="color:#85E89D">span</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"vl-md-usage-arg"</span><span style="color:#E1E4E8">></span><span style="color:#79B8FF">&#x26;lt;</span><span style="color:#E1E4E8">remote</span><span style="color:#79B8FF">&#x26;gt;</span><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">span</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">5</span><span style="color:#E1E4E8">    &#x3C;</span><span style="color:#85E89D">span</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"vl-md-usage-group"</span><span style="color:#E1E4E8">>[&#x3C;</span><span style="color:#85E89D">span</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"vl-md-usage-option"</span><span style="color:#E1E4E8">>&#x3C;</span><span style="color:#85E89D">a</span><span style="color:#B392F0"> class</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"vl-md-usage-link"</span><span style="color:#B392F0"> href</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"#orbit-push-force"</span><span style="color:#B392F0"> title</span><span style="color:#E1E4E8">=</span><span style="color:#9ECBFF">"…"</span><span style="color:#E1E4E8">>--force&#x3C;/</span><span style="color:#85E89D">a</span><span style="color:#E1E4E8">>&#x3C;/</span><span style="color:#85E89D">span</span><span style="color:#E1E4E8">>]&#x3C;/</span><span style="color:#85E89D">span</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">6</span><span style="color:#E1E4E8">  &#x3C;/</span><span style="color:#85E89D">code</span><span style="color:#E1E4E8">></span></span><span class="md-line md-line-digits-1 line"><span class="md-line-number">7</span><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">div</span><span style="color:#E1E4E8">></span></span></code></pre>
+<p>There is one <code>&#x3C;code></code> per synopsis, and its text is exactly the synopsis, so the block reads correctly and copies cleanly without the stylesheet. Spans carry <code>vl-md-usage-command</code>, <code>-arg</code>, <code>-option</code>, <code>-value</code>, <code>-group</code>, <code>-sep</code> (a standalone <code>|</code>) and <code>-repeat</code>. The render result's <code>text</code> includes the synopses.</p>
+<h2 id="diagnostics" data-heading-anchor="diagnostics">Diagnostics</h2>
+<div class="pmd-table overflow-x-auto"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>usage-empty</code></td>
+<td><code>::usage[]</code>, <code>::usage</code> or a usage fence with no synopsis</td>
+</tr>
+<tr>
+<td><code>usage-unbalanced</code></td>
+<td>A <code>[</code>, <code>]</code> or <code>&#x3C;</code> that does not balance; the synopsis renders as plain code</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>::usage</code> takes no attributes. In the one-line form a <code>[</code> that never closes ends the label early, so the line is reported as a malformed directive and stays text.</p>

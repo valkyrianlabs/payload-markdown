@@ -12,7 +12,7 @@ import type {
   StaticDirectiveName,
 } from '../src/directives/types'
 
-import { createSanitizeSchema, sanitizeSchema } from '../src/core/sanitizeSchema'
+import { CODE_META_SANITIZE_ATTRIBUTES, createSanitizeSchema, sanitizeSchema } from '../src/core/sanitizeSchema'
 import { layoutDirectiveRegistry } from '../src/directives/registry'
 
 /**
@@ -53,8 +53,12 @@ function effectiveDefinitions(definitions: readonly AttributeDefinition[] | unde
   return Object.fromEntries([...byName].sort(([a], [b]) => a.localeCompare(b)))
 }
 
-/** Directives added after 1.8.1; their allowlists are the only difference from the frozen schema. */
-const ADDED_AFTER_1_8_1 = new Set(['docs-table', 'entry', 'index', 'related'])
+/**
+ * Directives added after 1.8.1, and the pipeline properties code fence meta
+ * added (`CODE_META_SANITIZE_ATTRIBUTES`): their allowlists are the only
+ * difference from the frozen schema.
+ */
+const ADDED_AFTER_1_8_1 = new Set(['docs-table', 'entry', 'exchange', 'index', 'related', 'usage'])
 /** Properties 1.8.1 directives gained since (tabs `sync`); left out of the 1.8.1 comparison. */
 const PROPERTIES_ADDED_AFTER_1_8_1: Record<string, Record<string, readonly string[]>> = { tabs: { section: ['dataTabsSync'] } }
 const schema181 = createSanitizeSchema(
@@ -71,6 +75,7 @@ const schema181 = createSanitizeSchema(
         ),
       }
     }),
+  [],
 )
 
 describe('derived sanitize schema', () => {
@@ -105,11 +110,19 @@ describe('derived sanitize schema', () => {
 
     expect(added).toEqual({
       a: ['dataVlRelatedLink'],
-      div: ['dataVlDocsEntry', 'dataVlDocsField', 'dataVlDocsFields', 'dataVlDocsStandalone', 'dataVlDocsTable'],
+      div: [
+        'dataExchangeId',
+        'dataVlDocsEntry',
+        'dataVlDocsField',
+        'dataVlDocsFields',
+        'dataVlDocsStandalone',
+        'dataVlDocsTable',
+      ],
       li: ['dataVlRelatedItem'],
       nav: ['dataVlIndex', 'dataVlRelated'],
       ol: ['dataVlRelatedList'],
       p: ['dataVlDocsSummary'],
+      pre: [...CODE_META_SANITIZE_ATTRIBUTES.pre].sort(),
       section: ['dataTabsSync'],
       // The inline-role marker (src/directives/inline; raw HTML loses it at the trust boundary).
       span: ['dataVlInline'],
@@ -151,6 +164,7 @@ describe('directive definitions', () => {
       | 'details'
       | 'docs-table'
       | 'entry'
+      | 'exchange'
       | 'index'
       | 'related'
       | 'section'
@@ -158,6 +172,7 @@ describe('directive definitions', () => {
       | 'tab'
       | 'tabs'
       | 'toc'
+      | 'usage'
     >()
     expectTypeOf<GridDirectiveName>().toEqualTypeOf<'2col' | '3col'>()
     expectTypeOf<LayoutDirectiveName>().toEqualTypeOf<'2col' | '3col' | 'cell' | 'section'>()
@@ -172,12 +187,14 @@ describe('directive definitions', () => {
       | 'details'
       | 'docs-table'
       | 'entry'
+      | 'exchange'
       | 'index'
       | 'related'
       | 'steps'
       | 'tab'
       | 'tabs'
       | 'toc'
+      | 'usage'
     >()
     expectTypeOf<LayoutDirectiveKind>().toEqualTypeOf<
       | 'badge'
@@ -191,6 +208,7 @@ describe('directive definitions', () => {
       | 'details'
       | 'docs-table'
       | 'entry'
+      | 'exchange'
       | 'grid'
       | 'index'
       | 'related'
@@ -199,6 +217,7 @@ describe('directive definitions', () => {
       | 'tab'
       | 'tabs'
       | 'toc'
+      | 'usage'
     >()
   })
 
