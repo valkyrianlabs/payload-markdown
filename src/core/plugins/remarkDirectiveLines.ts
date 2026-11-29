@@ -1,5 +1,6 @@
 import type { Paragraph, Root, RootContent } from 'mdast'
 import type { Plugin } from 'unified'
+import type { Position } from 'unist'
 
 import type { PhrasingLine, ScannedDirectiveLine, SourceIndex } from '../../directives/lineScanner.js'
 import type { MarkdownRenderConfig } from '../../types/core.js'
@@ -44,14 +45,25 @@ function createWarningBuckets(): WarningBuckets {
 
 function makeSink(target: PlacedWarning[], place: DiagnosticPlace | undefined) {
   return {
-    message(reason: string) {
-      target.push({ place, reason })
+    message(reason: string, options?: { code?: string }) {
+      target.push({ ...(options?.code ? { code: options.code } : {}), place, reason })
     },
   }
 }
 
 function getScannedPlace(scanned: ScannedDirectiveLine, index: SourceIndex): DiagnosticPlace {
   return placeAt(scanned.startLine, index.lineStarts[scanned.startLine] ?? 0, scanned.from)
+}
+
+/** The directive's source span (from its marker to the end of its last line). */
+function getScannedPosition(scanned: ScannedDirectiveLine, index: SourceIndex): Position {
+  const endStart = index.lineStarts[scanned.endLine] ?? 0
+  const endOffset = endStart + (index.lines[scanned.endLine]?.length ?? 0)
+
+  return {
+    end: { column: endOffset - endStart + 1, line: scanned.endLine, offset: endOffset },
+    start: { ...getScannedPlace(scanned, index), offset: scanned.from },
+  }
 }
 
 type SplitContext = {
@@ -180,7 +192,7 @@ function splitParagraph(node: Paragraph, context: SplitContext): SplitResult {
       continue
     }
 
-    const directive = leaf.build(text, makeSink(bucket, place), config)
+    const directive = leaf.build(text, makeSink(bucket, place), config, getScannedPosition(scanned, index))
 
     if (directive) lineIndex = emit(directive as RootContent, scanned.phrasingEnd)
     else pending.push(lines[lineIndex])

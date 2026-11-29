@@ -630,7 +630,8 @@
         "detail": ":::entry attribute",
         "label": "shipped"
       }
-    ]
+    ],
+    "usage": []
   },
   "directives": [
     {
@@ -772,12 +773,25 @@
       "detail": "Reference entry",
       "info": "One documented thing (a command, option, config key, endpoint, …): a row inside :::docs-table (nested entries are child rows), or a reference block of its own. Attributes other than kind, fact, id, open, theme and palette are fields.",
       "label": ":::entry"
+    },
+    {
+      "type": "keyword",
+      "detail": "CLI synopsis leaf directive",
+      "info": "CLI synopsis that wraps at group boundaries with a hanging indent; options link to their reference-table rows. A ```usage fence is the multi-line form.",
+      "label": "::usage"
+    },
+    {
+      "type": "keyword",
+      "detail": "CLI synopses over several lines (blank lines separate synopses)",
+      "info": "CLI synopsis that wraps at group boundaries with a hanging indent; options link to their reference-table rows. A ```usage fence is the multi-line form.",
+      "label": "```usage"
     }
   ],
   "leafDirectiveNames": [
     "button",
     "badge",
-    "docs-table"
+    "docs-table",
+    "usage"
   ],
   "values": {
     "section": {
@@ -4072,6 +4086,57 @@
         "default": []
       },
       "shipped": {
+        "configured": [],
+        "default": []
+      }
+    },
+    "usage": {
+      "icon": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@fa-duotone/"
+          },
+          {
+            "type": "constant",
+            "detail": "icon pack",
+            "label": "@brand/"
+          }
+        ],
+        "default": []
+      },
+      "iconPalette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "palette": {
+        "configured": [
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "ocean"
+          },
+          {
+            "type": "constant",
+            "detail": "palette",
+            "label": "forest"
+          }
+        ],
+        "default": []
+      },
+      "theme": {
         "configured": [],
         "default": []
       }

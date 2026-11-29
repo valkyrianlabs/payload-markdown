@@ -126,6 +126,8 @@ export type MarkdownDirectiveThemes = {
   docsTable?: MarkdownDirectiveThemeGroup
   /** Standalone `:::entry` blocks and the entries of `layout="list"` tables. */
   entry?: MarkdownDirectiveThemeGroup
+  /** `:::exchange` wrappers (request and response panes). */
+  exchange?: MarkdownDirectiveThemeGroup
   section?: MarkdownDirectiveThemeGroup
   steps?: MarkdownDirectiveThemeGroup
   tab?: MarkdownDirectiveThemeGroup

@@ -23,11 +23,13 @@ import { columnDirectives } from './definitions/columns.js'
 import { detailsDirective } from './definitions/details.js'
 import { docsTableDirective } from './definitions/docsTable.js'
 import { entryDirective } from './definitions/entry.js'
+import { exchangeDirective } from './definitions/exchange.js'
 import { sectionDirective } from './definitions/section.js'
 import { stepsDirective } from './definitions/steps.js'
 import { tabDirective } from './definitions/tab.js'
 import { tabsDirective } from './definitions/tabs.js'
 import { tocDirective } from './definitions/toc.js'
+import { usageDirective } from './definitions/usage.js'
 
 /**
  * Every directive, in registry order (the order of the spec, the editor
@@ -53,6 +55,8 @@ export const directiveDefinitions = [
   tabDirective,
   docsTableDirective,
   entryDirective,
+  usageDirective,
+  exchangeDirective,
 ] as const satisfies readonly LayoutDirectiveDefinition[]
 
 const definitionsByName = new Map<string, LayoutDirectiveDefinition>(

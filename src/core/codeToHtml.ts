@@ -9,6 +9,9 @@ import {
 } from 'shiki'
 
 import type { CodeBlockOptions } from '../types/core.js'
+import type { CodeMeta, TerminalLineKind } from './codeMeta.js'
+
+import { classifyTerminalLines, TERMINAL_PROMPT } from './codeMeta.js'
 
 /**
  * Per-line tokenization budget passed to Shiki. Shiki's default (500 ms) is meant for
@@ -155,13 +158,15 @@ function countLines(code: string): number {
 
 function resolveCodeBlockOptions(
   options: CodeBlockOptions,
+  meta?: CodeMeta,
 ): CodeBlockOptions & Required<Pick<CodeBlockOptions, 'enhancedCodeBlocks' | 'lineNumbers'>> {
   const enhancedCodeBlocks = options.enhancedCodeBlocks ?? true
 
   return {
     ...options,
     enhancedCodeBlocks,
-    lineNumbers: enhancedCodeBlocks ? (options.lineNumbers ?? true) : false,
+    // `nolines` turns the numbers off for one block.
+    lineNumbers: enhancedCodeBlocks && !meta?.nolines ? (options.lineNumbers ?? true) : false,
   }
 }
 
@@ -226,6 +231,88 @@ function makeClassElement(className: string, text: string): Element {
   }
 }
 
+/** What fence meta asks of one block, resolved against its lines (see codeMeta.ts). */
+type BlockMeta = {
+  /** Line number to the mark classes of that line. */
+  marks: Map<number, string[]>
+  /** `terminal` blocks: each line's kind and its source text (prompt included). */
+  terminal?: { kinds: TerminalLineKind[]; lines: string[] }
+  title?: string
+  wrap: boolean
+}
+
+const LINE_MARK_CLASSES = [
+  ['highlight', 'md-line-highlight'],
+  ['ins', 'md-line-ins'],
+  ['del', 'md-line-del'],
+] as const
+
+const TERMINAL_LINE_CLASSES: Record<TerminalLineKind, string> = {
+  command: 'md-terminal-command',
+  continuation: 'md-terminal-continuation',
+  output: 'md-terminal-output',
+}
+
+function resolveBlockMeta(meta: CodeMeta | undefined, lines: string[]): BlockMeta | undefined {
+  if (!meta) return undefined
+
+  const marks = new Map<number, string[]>()
+
+  for (const [key, className] of LINE_MARK_CLASSES)
+    // Lines past the end of the block are ignored (the parser cannot know the length).
+    for (const line of meta[key]) if (line <= lines.length) marks.set(line, [...(marks.get(line) ?? []), className])
+
+  return {
+    marks,
+    ...(meta.terminal ? { terminal: { kinds: classifyTerminalLines(lines), lines } } : {}),
+    ...(meta.title ? { title: meta.title } : {}),
+    wrap: meta.wrap,
+  }
+}
+
+/**
+ * The text Shiki tokenizes for a `terminal` block: commands without their
+ * prompt and continuations as written; output lines are left empty, so
+ * output is never coloured as shell and cannot disturb the grammar's state
+ * (an apostrophe in a log line, say). The line transformer puts the prompt
+ * and the output back.
+ */
+function getTerminalSource(terminal: NonNullable<BlockMeta['terminal']>): string {
+  return terminal.lines
+    .map((line, index) => {
+      const kind = terminal.kinds[index]
+
+      if (kind === 'command') return line.slice(TERMINAL_PROMPT.length)
+      return kind === 'continuation' ? line : ''
+    })
+    .join('\n')
+}
+
+function makeStyledSpan(className: string, text: string, color: string | undefined): Element {
+  const span = makeClassElement(className, text)
+
+  if (color) span.properties.style = `color:${color}`
+
+  return span
+}
+
+/** Line marks and terminal structure, applied whatever the enhancement settings. */
+function applyLineMeta(node: Element, line: number, meta: BlockMeta, foreground: string | undefined) {
+  const marks = meta.marks.get(line)
+  const kind = meta.terminal?.kinds[line - 1]
+
+  if (marks) setMergedClassNames(node, marks)
+  if (!kind || !meta.terminal) return
+
+  setMergedClassNames(node, [TERMINAL_LINE_CLASSES[kind]])
+
+  const source = meta.terminal.lines[line - 1] ?? ''
+
+  // The prompt is its own span: CSS makes it unselectable and the copy button skips it.
+  if (kind === 'command') node.children.unshift(makeStyledSpan('md-terminal-prompt', TERMINAL_PROMPT, foreground))
+  else if (kind === 'output' && source) node.children = [makeStyledSpan('md-terminal-output-text', source, foreground)]
+}
+
 /**
  * Builds the Shiki transformer pipeline used to normalize and enhance
  * rendered fenced code blocks.
@@ -236,6 +323,8 @@ function buildTransformers(
     lineNumbers,
   }: Required<Pick<CodeBlockOptions, 'enhancedCodeBlocks' | 'lineNumbers'>>,
   totalLines: number,
+  meta?: BlockMeta,
+  foreground?: string,
 ): ShikiTransformer[] {
   const transformers: ShikiTransformer[] = []
   const useEnhanced = enhancedCodeBlocks
@@ -243,6 +332,11 @@ function buildTransformers(
 
   transformers.push({
     pre(node) {
+      if (meta?.wrap) setMergedClassNames(node, ['md-code-wrap'])
+      if (meta?.terminal) node.properties.dataTerminal = ''
+      // Read after sanitizing (rehypeCodeFigures), which wraps the block in a <figure>.
+      if (meta?.title) node.properties.dataCodeTitle = meta.title
+
       if (!useEnhanced) return
       setMergedClassNames(node, ['md-code-enhanced'])
       // The code element is the scroll container (so the copy button and line
@@ -267,6 +361,8 @@ function buildTransformers(
     },
 
     line(node, line) {
+      if (meta) applyLineMeta(node, line, meta, foreground)
+
       if (!useEnhanced && !lineNumbers) return
 
       const isEmptyLine = isVisuallyEmptyLine(node)
@@ -329,19 +425,23 @@ async function loadHighlighter(
 export async function highlightCode(
   code: string,
   options: CodeBlockOptions = {},
+  meta?: CodeMeta,
 ): Promise<HighlightCodeResult> {
-  const resolvedOptions = resolveCodeBlockOptions(options)
+  const resolvedOptions = resolveCodeBlockOptions(options, meta)
   const { highlighter, theme, warnings } = await loadHighlighter(resolvedOptions)
   const fence = resolveFenceLanguage(resolvedOptions.lang, new Set(highlighter.getLoadedLanguages()))
   const normalizedCode = code.replace(/\n+$/, '')
   const totalLines = countLines(normalizedCode)
-  const transformers = buildTransformers(resolvedOptions, totalLines)
+  const blockMeta = resolveBlockMeta(meta, normalizedCode.split('\n'))
+  // Output lines and prompts are plain text in the theme's foreground colour.
+  const foreground = blockMeta?.terminal ? highlighter.getTheme(theme).fg : undefined
+  const transformers = buildTransformers(resolvedOptions, totalLines, blockMeta, foreground)
 
   if (fence.warning) warnings.push(fence.warning)
 
   return {
     ...(fence.warning ? { info: [fence.warning] } : {}),
-    html: highlighter.codeToHtml(normalizedCode, {
+    html: highlighter.codeToHtml(blockMeta?.terminal ? getTerminalSource(blockMeta.terminal) : normalizedCode, {
       lang: fence.lang,
       theme,
       tokenizeTimeLimit: SHIKI_TOKENIZE_TIME_LIMIT_MS,

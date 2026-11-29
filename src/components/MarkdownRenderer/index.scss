@@ -126,6 +126,159 @@ pre.shiki.md-code-enhanced {
   }
 }
 
+/* Code fence meta (title, line marks, wrap, nolines, terminal).
+   Tokens (all optional): --pmd-code-title-bg, --pmd-code-title-color,
+   --pmd-code-highlight, --pmd-code-ins, --pmd-code-del. Line marks are
+   translucent, so they read on a light or a dark code surface, and inserted
+   and removed lines also carry a +/− mark (not colour alone) that copying
+   never picks up: it is generated content. */
+.md-code-figure {
+  margin-block: 1.5rem;
+  margin-inline: 0;
+
+  > pre {
+    margin-block: 0 !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+  }
+}
+
+.md-code-title {
+  margin: 0;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 0;
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: var(--pmd-code-title-bg, color-mix(in oklab, var(--pmd-code-bg, var(--pmd-code-bg-nested, #18191c)) 88%, #ffffff));
+  color: var(--pmd-code-title-color, #c9d1d9);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+// A tab panel holding only a titled code block shows just the block (as a bare one does).
+.vl-md-tabs-panel:has(> .md-code-figure:only-child) {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+
+pre.shiki .line {
+  &.md-line-highlight,
+  &.md-line-ins,
+  &.md-line-del {
+    // Without enhanced code blocks the line spans are inline: stretch the marked ones.
+    display: inline-block;
+    min-width: 100%;
+  }
+
+  &.md-line-highlight {
+    background: var(--pmd-code-highlight, rgb(148 163 184 / 0.16));
+    box-shadow: inset 2px 0 0 var(--pmd-accent, rgb(103 232 249 / 0.7));
+  }
+
+  &.md-line-ins {
+    background: var(--pmd-code-ins, rgb(34 197 94 / 0.16));
+    box-shadow: inset 2px 0 0 rgb(74 222 128 / 0.8);
+  }
+
+  &.md-line-del {
+    background: var(--pmd-code-del, rgb(239 68 68 / 0.16));
+    box-shadow: inset 2px 0 0 rgb(248 113 113 / 0.8);
+  }
+}
+
+pre.shiki.md-code-enhanced code span.md-line {
+  &.md-line-highlight,
+  &.md-line-ins,
+  &.md-line-del {
+    display: block;
+  }
+
+  // The +/− sits in the gutter: after the line number, or in the left padding without numbers.
+  &.md-line-ins > .md-line-number::after,
+  &.md-line-del > .md-line-number::after,
+  &.md-line-no-numbers.md-line-ins::before,
+  &.md-line-no-numbers.md-line-del::before {
+    position: absolute;
+    width: 0.75rem;
+    text-align: center;
+    font-weight: 600;
+    user-select: none;
+  }
+
+  &.md-line-ins > .md-line-number::after,
+  &.md-line-del > .md-line-number::after {
+    right: -0.75rem;
+  }
+
+  &.md-line-no-numbers.md-line-ins::before,
+  &.md-line-no-numbers.md-line-del::before {
+    left: 0;
+  }
+
+  &.md-line-ins > .md-line-number::after,
+  &.md-line-no-numbers.md-line-ins::before {
+    content: "+";
+    color: rgb(74 222 128);
+  }
+
+  &.md-line-del > .md-line-number::after,
+  &.md-line-no-numbers.md-line-del::before {
+    content: "−";
+    color: rgb(248 113 113);
+  }
+}
+
+// `wrap`: long lines wrap under a hanging gutter instead of scrolling.
+pre.shiki.md-code-wrap code span.md-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  .md-line-number {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  &.md-line-digits-1 {
+    padding-left: 2rem;
+  }
+
+  &.md-line-digits-2 {
+    padding-left: 2.5rem;
+  }
+
+  &.md-line-digits-3 {
+    padding-left: 3rem;
+  }
+
+  &.md-line-digits-4 {
+    padding-left: 3.5rem;
+  }
+
+  &.md-line-digits-5 {
+    padding-left: 4rem;
+  }
+}
+
+pre.shiki.md-code-wrap:not(.md-code-enhanced) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+// `terminal`: the prompt is not selectable (and the copy button copies commands only).
+pre.shiki .md-terminal-prompt {
+  user-select: none;
+  opacity: 0.6;
+}
+
+pre.shiki .md-terminal-output-text {
+  opacity: 0.82;
+}
+
 .pmd-button {
   // cyan-700 keeps white labels at AA contrast (5.4:1); hover darkens.
   --pmd-button-bg: rgb(14 116 144);
@@ -364,6 +517,153 @@ pre.shiki.md-code-enhanced {
   height: auto;
   margin-top: 0;
   margin-bottom: 0;
+}
+
+/* ::usage synopses. Each synopsis is one <code> whose text is the synopsis
+   itself: it wraps between items with a hanging indent, and an optional
+   group only breaks inside when it is wider than the line. */
+.vl-md-usage {
+  margin-block: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #{scheme(rgb(255 255 255 / 0.08), rgb(0 0 0 / 0.1))};
+  border-radius: 0.75rem;
+  background: #{scheme(rgb(255 255 255 / 0.03), rgb(0 0 0 / 0.025))};
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+
+  > code {
+    display: block;
+    padding-left: 2em;
+    text-indent: -2em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    background: none;
+    font: inherit;
+    color: inherit;
+  }
+
+  > code + code {
+    margin-top: 0.375rem;
+  }
+}
+
+.vl-md-usage-group {
+  display: inline-block;
+  max-width: 100%;
+  text-indent: 0;
+  color: #{scheme(rgb(212 212 216), rgb(63 63 70))};
+}
+
+.vl-md-usage-command {
+  font-weight: 600;
+}
+
+.vl-md-usage-option {
+  color: var(--pmd-accent, #{scheme(rgb(103 232 249), rgb(14 116 144))});
+}
+
+.vl-md-usage-arg,
+.vl-md-usage-value {
+  font-style: italic;
+  color: #{scheme(rgb(196 181 253), rgb(109 40 217))};
+}
+
+.vl-md-usage-sep,
+.vl-md-usage-repeat {
+  color: #{scheme(rgb(161 161 170), rgb(113 113 122))};
+}
+
+.vl-md-usage-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  text-underline-offset: 0.2em;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* :::exchange: a request and its responses, side by side when the container
+   is wide and stacked when it is narrow (without CSS: title, then blocks). */
+.vl-md-exchange {
+  container-type: inline-size;
+  --pmd-code-bg-nested: #121316;
+}
+
+.vl-md-exchange-title {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.vl-md-exchange-body {
+  margin-bottom: 0.75rem;
+}
+
+.vl-md-exchange-panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.vl-md-exchange-responses {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.vl-md-exchange-pane > :is(pre, figure) {
+  margin: 0 !important;
+}
+
+@container (min-width: 44rem) {
+  .vl-md-exchange:not([data-panes="1"]) .vl-md-exchange-panes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.vl-md-exchange-status,
+.vl-md-exchange-method {
+  display: inline-block;
+  margin-right: 0.25rem;
+  padding: 0 0.375rem;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  background: rgb(148 163 184 / 0.18);
+  color: #e2e8f0;
+}
+
+.vl-md-exchange-status--2xx {
+  background: rgb(34 197 94 / 0.2);
+  color: rgb(134 239 172);
+}
+
+.vl-md-exchange-status--3xx {
+  background: rgb(56 189 248 / 0.2);
+  color: rgb(125 211 252);
+}
+
+.vl-md-exchange-status--4xx {
+  background: rgb(245 158 11 / 0.22);
+  color: rgb(252 211 77);
+}
+
+.vl-md-exchange-status--5xx {
+  background: rgb(239 68 68 / 0.22);
+  color: rgb(252 165 165);
+}
+
+.vl-md-exchange-method {
+  background: var(--pmd-accent-soft, rgb(103 232 249 / 0.16));
+  color: var(--pmd-accent, rgb(103 232 249));
 }
 
 /* Reference tables (docs-table) and entries.

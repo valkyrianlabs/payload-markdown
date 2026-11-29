@@ -4,6 +4,10 @@ import type { ScannedDirectiveLine, SourceIndex } from './lineScanner.js'
 import type { ResolvedDirectivePresets } from './presets.js'
 import type { DirectiveLintFrame, DirectiveLintResult, LintMarkdownDirectivesOptions } from './types.js'
 
+import { visit } from 'unist-util-visit'
+
+import { parseCodeMeta } from '../core/codeMeta.js'
+import { lintUsageFence, USAGE_FENCE_LANG } from './definitions/usage.js'
 import { getLeafDirectiveName, getLeafDirectiveProblem } from './leafSyntax.js'
 import {
   createSourceIndex,
@@ -257,7 +261,7 @@ function lintLeafLine(
     return
   }
 
-  for (const message of leaf.lint(text, state.options)) report(message)
+  state.report(leaf.lint(text, state.options), { from: scanned.from, line: scanned.startLine, to: scanned.to })
 }
 
 function lintParagraph(
@@ -401,5 +405,35 @@ export function lintMarkdownDirectives(
     push(`Unclosed directive "${frame.name}".`, at.from, at.to, at.line)
   }
 
+  lintCodeFences(tree, index, push)
+
   return diagnostics
+}
+
+/**
+ * Code fences anywhere in the document, as the renderer reads them: a
+ * `usage` fence is a synopsis block (remarkCodeFences); any other fence's
+ * meta is parsed like the highlighter does, each distinct message reported
+ * once per document at its first fence (the renderer dedupes code
+ * diagnostics the same way).
+ */
+function lintCodeFences(tree: Root, index: SourceIndex, push: DiagnosticSink) {
+  const seen = new Set<string>()
+
+  visit(tree, 'code', (node) => {
+    const line = node.position?.start.line ?? 1
+    const from = index.lineStarts[line] ?? 0
+    const to = from + (getSourceLine(index, line)?.length ?? 0)
+
+    if (node.lang === USAGE_FENCE_LANG) {
+      for (const report of lintUsageFence(node.value)) push(report.message, from, to, line, report.code)
+      return
+    }
+
+    for (const report of parseCodeMeta(node.meta).reports) {
+      if (seen.has(report.message)) continue
+      seen.add(report.message)
+      push(report.message, from, to, line, report.code, report.severity)
+    }
+  })
 }

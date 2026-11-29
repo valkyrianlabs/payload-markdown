@@ -70,6 +70,16 @@ const BASE_ATTRIBUTES: Readonly<Record<string, readonly string[]>> = {
   summary: ['className'],
 }
 
+/**
+ * What code fence meta (src/core/codeMeta.ts, added after 1.8.1) leaves on
+ * Shiki's `<pre>` for the stages after sanitizing: the `title` (wrapped into
+ * a `<figure>` by rehypeCodeFigures) and the `terminal` marker the copy
+ * button reads. Raw HTML cannot set either (rehypeTrustBoundary).
+ */
+export const CODE_META_SANITIZE_ATTRIBUTES: Readonly<Record<string, readonly string[]>> = {
+  pre: ['dataCodeTitle', 'dataTerminal'],
+}
+
 /** Tag names allowed beyond the defaults that no definition brings in. */
 const BASE_TAG_NAMES: readonly string[] = ['br', 'button', 'span', 'summary']
 
@@ -91,11 +101,16 @@ function addAll(target: Map<string, string[]>, tagName: string, names: readonly 
  * first definition of a property wins (`['className', 'data-footnote-backref']`
  * on `a` keeps restricting link classes).
  */
-export function createSanitizeSchema(definitions: readonly LayoutDirectiveDefinition[]): Schema {
+export function createSanitizeSchema(
+  definitions: readonly LayoutDirectiveDefinition[],
+  pipelineAttributes: ReadonlyArray<Readonly<Record<string, readonly string[]>>> = [CODE_META_SANITIZE_ATTRIBUTES],
+): Schema {
   const extra = new Map<string, string[]>()
   const tagNames: string[] = [...BASE_TAG_NAMES]
 
   for (const [tagName, names] of Object.entries(BASE_ATTRIBUTES)) addAll(extra, tagName, names)
+  for (const attributes of pipelineAttributes)
+    for (const [tagName, names] of Object.entries(attributes)) addAll(extra, tagName, names)
 
   for (const definition of definitions) {
     if (

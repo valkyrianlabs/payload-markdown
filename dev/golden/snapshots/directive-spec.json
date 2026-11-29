@@ -1060,6 +1060,15 @@
       "open": ":::entry",
       "openAttributes": true,
       "supportsAttributes": true
+    },
+    {
+      "name": "usage",
+      "attributes": [],
+      "closeMarkers": [],
+      "description": "CLI synopsis that wraps at group boundaries with a hanging indent; options link to their reference-table rows. A ```usage fence is the multi-line form.",
+      "kind": "leaf",
+      "open": "::usage",
+      "supportsAttributes": false
     }
   ],
   "docsTable": {

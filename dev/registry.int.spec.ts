@@ -12,7 +12,7 @@ import type {
   StaticDirectiveName,
 } from '../src/directives/types'
 
-import { createSanitizeSchema, sanitizeSchema } from '../src/core/sanitizeSchema'
+import { CODE_META_SANITIZE_ATTRIBUTES, createSanitizeSchema, sanitizeSchema } from '../src/core/sanitizeSchema'
 import { layoutDirectiveRegistry } from '../src/directives/registry'
 
 /**
@@ -53,9 +53,16 @@ function effectiveDefinitions(definitions: readonly AttributeDefinition[] | unde
   return Object.fromEntries([...byName].sort(([a], [b]) => a.localeCompare(b)))
 }
 
-/** Directives added after 1.8.1; their allowlists are the only difference from the frozen schema. */
-const ADDED_AFTER_1_8_1 = new Set(['docs-table', 'entry'])
-const schema181 = createSanitizeSchema(layoutDirectiveRegistry.all.filter((definition) => !ADDED_AFTER_1_8_1.has(definition.name)))
+/**
+ * Directives added after 1.8.1, and the pipeline properties code fence meta
+ * added (`CODE_META_SANITIZE_ATTRIBUTES`): their allowlists are the only
+ * difference from the frozen schema.
+ */
+const ADDED_AFTER_1_8_1 = new Set(['docs-table', 'entry', 'exchange', 'usage'])
+const schema181 = createSanitizeSchema(
+  layoutDirectiveRegistry.all.filter((definition) => !ADDED_AFTER_1_8_1.has(definition.name)),
+  [],
+)
 
 describe('derived sanitize schema', () => {
   it('keeps exactly the properties 1.8.1 kept, with the same first definitions', () => {
@@ -88,8 +95,16 @@ describe('derived sanitize schema', () => {
     }
 
     expect(added).toEqual({
-      div: ['dataVlDocsEntry', 'dataVlDocsField', 'dataVlDocsFields', 'dataVlDocsStandalone', 'dataVlDocsTable'],
+      div: [
+        'dataExchangeId',
+        'dataVlDocsEntry',
+        'dataVlDocsField',
+        'dataVlDocsFields',
+        'dataVlDocsStandalone',
+        'dataVlDocsTable',
+      ],
       p: ['dataVlDocsSummary'],
+      pre: [...CODE_META_SANITIZE_ATTRIBUTES.pre!].sort(),
       table: ['dataVlDocsSource'],
       tr: ['dataVlDocsHead', 'dataVlDocsRow'],
     })
@@ -127,11 +142,13 @@ describe('directive definitions', () => {
       | 'details'
       | 'docs-table'
       | 'entry'
+      | 'exchange'
       | 'section'
       | 'steps'
       | 'tab'
       | 'tabs'
       | 'toc'
+      | 'usage'
     >()
     expectTypeOf<GridDirectiveName>().toEqualTypeOf<'2col' | '3col'>()
     expectTypeOf<LayoutDirectiveName>().toEqualTypeOf<'2col' | '3col' | 'cell' | 'section'>()
@@ -146,10 +163,12 @@ describe('directive definitions', () => {
       | 'details'
       | 'docs-table'
       | 'entry'
+      | 'exchange'
       | 'steps'
       | 'tab'
       | 'tabs'
       | 'toc'
+      | 'usage'
     >()
     expectTypeOf<LayoutDirectiveKind>().toEqualTypeOf<
       | 'badge'
@@ -163,12 +182,14 @@ describe('directive definitions', () => {
       | 'details'
       | 'docs-table'
       | 'entry'
+      | 'exchange'
       | 'grid'
       | 'section'
       | 'steps'
       | 'tab'
       | 'tabs'
       | 'toc'
+      | 'usage'
     >()
   })
 
