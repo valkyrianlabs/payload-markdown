@@ -4,6 +4,7 @@ import type { ScannedDirectiveLine, SourceIndex } from './lineScanner.js'
 import type { ResolvedDirectivePresets } from './presets.js'
 import type { DirectiveLintFrame, DirectiveLintResult, LintMarkdownDirectivesOptions } from './types.js'
 
+import { lintInlineDirectives } from './inline/lint.js'
 import { getLeafDirectiveName, getLeafDirectiveProblem } from './leafSyntax.js'
 import {
   createSourceIndex,
@@ -13,7 +14,6 @@ import {
   scanDirectiveLineAt,
   splitParagraphIntoLines,
 } from './lineScanner.js'
-import { lintInlineDirectives } from './inline/lint.js'
 import { getIconLintDiagnostics, getPaletteLintDiagnostics } from './lint.js'
 import { expandDirectivePresetLine, resolveDirectivePresets } from './presets.js'
 import { layoutDirectiveRegistry } from './registry.js'
