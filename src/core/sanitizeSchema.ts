@@ -66,7 +66,8 @@ const BASE_ATTRIBUTES: Readonly<Record<string, readonly string[]>> = {
   p: ['className', 'dataDirectiveEyebrow'],
   pre: ['className', 'tabindex'],
   section: ['dataCellTheme', 'dataStack', 'dataTabValue', 'dataVlCellHeadingDepth', 'role'],
-  span: ['className', 'dataStepNumber', 'style'],
+  // dataVlInline: the inline-role marker (rebuilt after sanitizing; raw HTML loses it at the trust boundary).
+  span: ['className', 'dataStepNumber', 'dataVlInline', 'style'],
   summary: ['className'],
 }
 

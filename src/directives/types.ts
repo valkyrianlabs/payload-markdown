@@ -187,6 +187,11 @@ export type LintMarkdownDirectivesOptions = {
   /** Reference-table kinds (`docs.kinds`), as the renderer config gives them. */
   docs?: MarkdownDocsConfig
   /**
+   * The host resolves references the page does not (`resolve.ref`): a
+   * `:ref` that names nothing on the page is not reported (unresolved-ref).
+   */
+  externalRefs?: boolean
+  /**
    * Configured icon pack aliases. When provided, icon refs to other packs are
    * reported exactly like the renderer does ("Unknown icon pack").
    */

@@ -13,6 +13,7 @@ import {
   scanDirectiveLineAt,
   splitParagraphIntoLines,
 } from './lineScanner.js'
+import { lintInlineDirectives } from './inline/lint.js'
 import { getIconLintDiagnostics, getPaletteLintDiagnostics } from './lint.js'
 import { expandDirectivePresetLine, resolveDirectivePresets } from './presets.js'
 import { layoutDirectiveRegistry } from './registry.js'
@@ -36,6 +37,8 @@ export type DirectiveDiagnostic = {
 type LintState = {
   currentHeadingDepth?: number
   index: SourceIndex
+  /** Source lines a directive marker spans beyond its first (multi-line attribute blocks). */
+  markerLines: Set<number>
   options: LintMarkdownDirectivesOptions
   presets: ResolvedDirectivePresets
   /** Reports hook results that carry their own line. */
@@ -280,6 +283,8 @@ function lintParagraph(
 
     const text = expandDirectivePresetLine(scanned.text, state.presets).text
 
+    for (let line = scanned.startLine + 1; line <= scanned.endLine; ++line) state.markerLines.add(line)
+
     if (scanned.kind === 'container') lintContainerLine(state, scanned, text, push)
     else lintLeafLine(state, scanned, text, scanned.phrasingEnd === lines.length - 1, push, next)
 
@@ -337,6 +342,7 @@ export function lintMarkdownDirectives(
   const lineEnd = (line: number) => (index.lineStarts[line] ?? 0) + (getSourceLine(index, line)?.length ?? 0)
   const state: LintState = {
     index,
+    markerLines: new Set(),
     options,
     presets,
     report(result, fallback) {
@@ -400,6 +406,10 @@ export function lintMarkdownDirectives(
     state.report(finalizeFrame(frame, options), at)
     push(`Unclosed directive "${frame.name}".`, at.from, at.to, at.line)
   }
+
+  // Inline directives (`:name[label]{…}`): the renderer's scanner, on a copy of the parse.
+  for (const { code, from, line, message, severity, to } of lintInlineDirectives(markdown, tree, options, state.markerLines))
+    push(message, from, to, line, code, severity === 'info' ? 'info' : undefined)
 
   return diagnostics
 }

@@ -1,5 +1,6 @@
 import type { MarkdownDirectivesConfig, MarkdownDocsConfig } from '../types/core.js'
 import type { DocsBindingSpec } from './docs/binding.js'
+import type { DirectiveSpecInline } from './inline/spec.js'
 import type { DirectiveThemeGroupName } from './themes.js'
 import type { LayoutDirectiveDefinition } from './types.js'
 
@@ -8,6 +9,7 @@ import { BINDING_SPEC } from './docs/binding.js'
 import { describeDocsKinds, DOCS_FIELD_RENDERS, GENERIC_DOCS_KIND } from './docs/kinds.js'
 import { DOCS_DIAGNOSTIC_CODES, ENTRY_RESERVED_ATTRIBUTES } from './docs/model.js'
 import { slugifyHeading } from './headingAnchors.js'
+import { describeInlineDirectives } from './inline/spec.js'
 import { resolveDirectivePresets } from './presets.js'
 import { layoutDirectiveRegistry } from './registry.js'
 import {
@@ -124,6 +126,8 @@ export type DirectiveSpec = {
   directives: DirectiveSpecDirective[]
   docsTable: DirectiveSpecDocsTable
   headings: { examples: Array<[string, string]>; slug: string[] }
+  /** The inline form `:name[label]{attributes}`: roles, recognition rules, `:ref` matching, `:fact`. */
+  inline: DirectiveSpecInline
   /** How to read this file across versions (readers must ignore what they do not know). */
   notes: string[]
   package: string
@@ -357,6 +361,7 @@ export function getDirectiveSpec(options: DirectiveSpecOptions = {}): DirectiveS
       ],
       examples: HEADING_EXAMPLES.map((text) => [text, slugifyHeading(text)]),
     },
+    inline: describeInlineDirectives(),
     notes: SPEC_NOTES,
     package: '@valkyrianlabs/payload-markdown',
     presets: describePresets(options.directives),

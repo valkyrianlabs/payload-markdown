@@ -329,6 +329,24 @@ export function mergeMarkdownConfigs(
   return merged
 }
 
+/**
+ * Host lookups (`resolve`): per function, the last config that sets one
+ * wins. Functions stay on the server; they are never part of the props a
+ * client component receives.
+ */
+export function mergeMarkdownResolveConfigs(
+  ...configs: Array<MarkdownRenderConfig['resolve'] | undefined>
+): MarkdownRenderConfig['resolve'] | undefined {
+  const merged: NonNullable<MarkdownRenderConfig['resolve']> = {}
+
+  for (const config of configs) {
+    if (typeof config?.page === 'function') merged.page = config.page
+    if (typeof config?.ref === 'function') merged.ref = config.ref
+  }
+
+  return merged.page || merged.ref ? merged : undefined
+}
+
 export function mergeMarkdownRenderConfigs(
   ...configs: Array<MarkdownRenderConfig | undefined>
 ): MarkdownRenderConfig | undefined {
@@ -343,7 +361,9 @@ export function mergeMarkdownRenderConfigs(
   for (const config of configs)
     if (config?.icons !== undefined) icons = config.icons
 
-  if (!merged && !code && !icons && !themes && !palettes && !docs && !directives) return undefined
+  const resolve = mergeMarkdownResolveConfigs(...configs.map((config) => config?.resolve))
+
+  if (!merged && !code && !icons && !themes && !palettes && !docs && !directives && !resolve) return undefined
 
   return {
     ...(merged ?? {}),
@@ -352,6 +372,7 @@ export function mergeMarkdownRenderConfigs(
     ...(docs ? { docs } : {}),
     ...(icons ? { icons } : {}),
     ...(palettes ? { palettes } : {}),
+    ...(resolve ? { resolve } : {}),
     ...(themes ? { themes } : {}),
   }
 }

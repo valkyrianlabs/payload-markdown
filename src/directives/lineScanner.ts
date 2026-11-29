@@ -72,6 +72,27 @@ function makeText(value: string): Text {
 }
 
 /**
+ * Text pieces `splitParagraphIntoLines` cuts out of a positioned text node
+ * have no position of their own; the inline scanner maps them back to the
+ * source through the node and value offset they came from.
+ */
+const splitTextOrigins = new WeakMap<Text, { node: Text; offset: number }>()
+
+export function getSplitTextOrigin(node: Text): { node: Text; offset: number } | undefined {
+  return splitTextOrigins.get(node)
+}
+
+/** Start offset of each `\r?\n`-separated part of `value`. */
+function getPartOffsets(value: string): number[] {
+  const offsets = [0]
+  const pattern = /\r?\n/g
+
+  for (let match = pattern.exec(value); match; match = pattern.exec(value)) offsets.push(match.index + match[0].length)
+
+  return offsets
+}
+
+/**
  * Splits a paragraph into lines at newlines inside top-level text nodes (the
  * same split the original lift/button/badge scanners used) and annotates each
  * line with the source line range it covers.
@@ -93,6 +114,7 @@ export function splitParagraphIntoLines(paragraph: Paragraph): PhrasingLine[] {
     }
 
     const parts = child.value.split(/\r?\n/)
+    const partOffsets = getPartOffsets(child.value)
     const start = child.position?.start.line
     const end = child.position?.end.line
     // Character references such as `&#10;` put newlines into the value that do
@@ -109,7 +131,11 @@ export function splitParagraphIntoLines(paragraph: Paragraph): PhrasingLine[] {
 
       if (line.children.length === 0) line.leadingText = parts[index]
       noteLines(line, sourceLine, sourceLine)
-      line.children.push(makeText(parts[index]))
+
+      const piece = makeText(parts[index])
+
+      splitTextOrigins.set(piece, { node: child, offset: partOffsets[index] })
+      line.children.push(piece)
     }
   }
 

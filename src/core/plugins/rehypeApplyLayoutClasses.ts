@@ -7,6 +7,7 @@ import type { ResolvedDirectiveTheme } from '../../directives/themes.js'
 import type { DirectiveFinalizeHelpers } from '../../directives/types.js'
 import type { MarkdownRenderConfig } from '../../types/core.js'
 
+import { applyInlineRoles, resolveInlineRefs } from '../../directives/inline/hast.js'
 import { layoutDirectiveRegistry } from '../../directives/registry.js'
 import { type DiagnosticFile, reportDiagnostic } from '../diagnostics.js'
 import { getDirectiveRenderStore, getRenderData, getRenderEntries, recordRenderEntries } from '../renderData.js'
@@ -139,6 +140,10 @@ export const rehypeApplyLayoutClasses: Plugin<[MarkdownRenderConfig?], Root> = (
       })
     })
 
+    // Inline roles: key caps and version badges, and `:since` / `:deprecated`
+    // copied into the entry they sit in, before any finalizer reads `entries`.
+    applyInlineRoles(tree, store, getRenderEntries(file))
+
     // Second pass (`finalizeHast`): every directive has been applied, so the
     // page's entries and ids are final. Elements are collected first, since a
     // finalizer may replace its own children; they run in document order.
@@ -152,23 +157,33 @@ export const rehypeApplyLayoutClasses: Plugin<[MarkdownRenderConfig?], Root> = (
       if (definition?.finalizeHast) pending.push({ definition, node })
     })
 
-    if (pending.length === 0) return
+    const report = ({ code, message, place, severity }: Parameters<DirectiveFinalizeHelpers['report']>[0]) =>
+      reportDiagnostic(file as DiagnosticFile, message, {
+        ...(code ? { code } : {}),
+        ...(place ? { place } : {}),
+        ...(severity ? { severity } : {}),
+        source: 'directive',
+      })
 
-    const helpers = {
+    if (pending.length > 0) {
+      const helpers = {
+        entries: getRenderEntries(file),
+        headings: getRenderData(file).headings ?? [],
+        mergeClassNames,
+        report,
+        reserveIds,
+        store,
+      } satisfies DirectiveFinalizeHelpers
+
+      for (const { definition, node } of pending) await definition.finalizeHast?.(node, config, helpers)
+    }
+
+    // References last: whatever the finalizers produced is in place.
+    await resolveInlineRefs(tree, store, {
+      config,
       entries: getRenderEntries(file),
-      headings: getRenderData(file).headings ?? [],
-      mergeClassNames,
-      report: ({ code, message, place, severity }: Parameters<DirectiveFinalizeHelpers['report']>[0]) =>
-        reportDiagnostic(file as DiagnosticFile, message, {
-          ...(code ? { code } : {}),
-          ...(place ? { place } : {}),
-          ...(severity ? { severity } : {}),
-          source: 'directive',
-        }),
-      reserveIds,
-      store,
-    } satisfies DirectiveFinalizeHelpers
-
-    for (const { definition, node } of pending) await definition.finalizeHast?.(node, config, helpers)
+      headingIds: (getRenderData(file).headings ?? []).map((heading) => heading.id),
+      report,
+    })
   }
 }
