@@ -82,8 +82,9 @@ export function syncTabs(tabs: HTMLElement, value: string, trigger: HTMLElement,
 
   if (!switchSets(key, value, tabs, setActiveTab)) return
 
+  // Instant, so a host's `scroll-behavior: smooth` does not animate the correction.
   const shift = trigger.getBoundingClientRect().top - before
-  if (shift !== 0) window.scrollBy(0, shift)
+  if (shift !== 0) window.scrollBy({ behavior: 'instant', top: shift })
 }
 
 /** On mount: applies stored choices to the synced sets of `root` that have that value. */

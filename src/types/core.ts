@@ -126,10 +126,10 @@ export type MarkdownDirectiveThemes = {
   docsTable?: MarkdownDirectiveThemeGroup
   /** Standalone `:::entry` blocks and the entries of `layout="list"` tables. */
   entry?: MarkdownDirectiveThemeGroup
-  /** `:::related` link cards. */
-  related?: MarkdownDirectiveThemeGroup
   /** `:::index` lists of reference entries. */
   index?: MarkdownDirectiveThemeGroup
+  /** `:::related` link cards. */
+  related?: MarkdownDirectiveThemeGroup
   section?: MarkdownDirectiveThemeGroup
   steps?: MarkdownDirectiveThemeGroup
   tab?: MarkdownDirectiveThemeGroup

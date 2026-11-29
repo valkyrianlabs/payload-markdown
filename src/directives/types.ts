@@ -5,13 +5,13 @@ import type { Data } from 'unist'
 
 import type { DiagnosticPlace } from '../core/diagnostics.js'
 import type { DocEntry } from '../core/renderData.js'
-import type { HeadingAnchor } from './headingAnchors.js'
 import type {
   MarkdownDirectivesConfig,
   MarkdownDirectiveThemes,
   MarkdownDocsConfig,
   MarkdownRenderConfig,
 } from '../types/core.js'
+import type { HeadingAnchor } from './headingAnchors.js'
 import type { directiveDefinitions } from './registry.js'
 import type { DirectiveThemeGroupName, ResolvedDirectiveTheme } from './themes.js'
 
@@ -329,7 +329,6 @@ export type LayoutDirectiveDefinition<Name extends string = string, Kind extends
   defaultAttributes?: Record<string, string>
   description?: string
   editor: LayoutDirectiveEditorMetadata
-  getMdastRenderProperties?: (node: ContainerDirective) => Record<string, unknown>
   /**
    * Second pass over the directive's element, after every directive's
    * `applyHast`: for output that depends on the whole page (links to
@@ -340,6 +339,7 @@ export type LayoutDirectiveDefinition<Name extends string = string, Kind extends
     config: MarkdownRenderConfig,
     helpers: DirectiveFinalizeHelpers,
   ) => Promise<void> | void
+  getMdastRenderProperties?: (node: ContainerDirective) => Record<string, unknown>
   /** `grid`, `section` and `cell` drive layout compilation; other kinds are the name. */
   kind: Kind
   /** The leaf form. */

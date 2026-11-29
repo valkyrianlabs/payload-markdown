@@ -124,7 +124,7 @@ describe('index: selection', () => {
     expect((await renderIndex(':::index{kind="option, field" sort="name"}\n:::')).groups.map((group) => group.items.length)).toEqual([1, 1])
     expect(
       selectIndexEntries(
-        ['b', 'a10', 'a9', 'A1'].map((name) => ({ depth: 0, fields: {}, id: name, key: name, kind: 'option', name, path: [name], values: {} })),
+        ['b', 'a10', 'a9', 'A1'].map((name) => ({ id: name, name, depth: 0, fields: {}, key: name, kind: 'option', path: [name], values: {} })),
         { deprecated: false, sort: 'name' },
       ).map((entry) => entry.name),
     ).toEqual(['A1', 'a9', 'a10', 'b'])
@@ -132,12 +132,12 @@ describe('index: selection', () => {
 
   it('reads since and deprecated from entries[].fields / values (as the inline roles fill them)', () => {
     const entry = (name: string, fields: Record<string, string>): DocEntry => ({
+      id: name,
+      name,
       depth: 0,
       fields,
-      id: name,
       key: name,
       kind: 'option',
-      name,
       path: [name],
       values: fields,
     })

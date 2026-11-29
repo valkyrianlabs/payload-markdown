@@ -30,6 +30,14 @@ export const INDEX_SORTS = ['source', 'name'] as const
 
 export const INDEX_DIAGNOSTIC_CODES = ['index-empty', 'index-has-content'] as const
 
+/** How `:::index` selects and renders entries (the spec's `index.rules`). */
+export const INDEX_SPEC_RULES = [
+  ':::index lists the reference entries of the page (docs-table rows and standalone :::entry blocks, in document order; synthetic tree parents are left out) as links to their row ids, the name as code and the summary as plain text. It is closed right after its marker; authored content inside renders after the list (index-has-content).',
+  'kind="a, b" keeps entries whose kind is one of the values; a table kind name stands for its row kind (commands = command). since="x" keeps entries whose since field equals x. deprecated keeps entries whose deprecated field is set (not blank, not the kind\'s empty mark, not false). Filters combine.',
+  'sort="source" (default) keeps document order; sort="name" sorts by name. When the matches come from more than one table, they are grouped under each table\'s caption (standalone entries form one group without a caption), sorted within each group.',
+  'No match renders a "No entries." line and reports index-empty (info). Page scope only: entries of other pages are not listed.',
+]
+
 const INDEX_STORE_KEY = 'index'
 const INDEX_EMPTY_TEXT = 'No entries.'
 const DEFAULT_INDEX_LABEL = 'Index'

@@ -88,7 +88,7 @@ describe('related: output', () => {
   })
 
   it('drops a leading separator and keeps inline Markdown and further blocks in the description', async () => {
-    const { tree, html } = await render(
+    const { html, tree } = await render(
       [':::related', '- **[Remotes](/guide/remotes)**: how `orbit` finds [replicas](/guide/replicas).', '', '  More detail.', ':::'].join('\n'),
     )
 
@@ -198,7 +198,7 @@ describe('related: resolve.page', () => {
 
   it('accepts an async resolver and leaves the item as authored when it knows nothing', async () => {
     const { diagnostics, tree } = await render(':::related\n- [](/unknown)\n- [Remotes](/guide/remotes)\n:::', {
-      resolve: { page: async (href) => (href === '/guide/remotes' ? pages[href] : null) },
+      resolve: { page: (href) => Promise.resolve(href === '/guide/remotes' ? pages[href] : null) },
     })
 
     expect(diagnostics).toEqual([])

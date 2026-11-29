@@ -55,7 +55,7 @@ describe.skipIf(!python)('Python checker: tabs sync, related, index', () => {
       }
     })
 
-  it('flags each checked code in some vector', async () => {
+  it('flags each checked code in some vector', () => {
     const seen = new Set<string>()
 
     for (const [name, markdown] of Object.entries(BLOCKS_PARITY_VECTORS)) {

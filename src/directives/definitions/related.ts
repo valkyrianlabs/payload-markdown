@@ -4,9 +4,8 @@ import type { ContainerDirective } from 'mdast-util-directive'
 
 import type { DiagnosticPlace } from '../../core/diagnostics.js'
 import type { MarkdownRenderConfig } from '../../types/core.js'
-import type { DirectiveFinalizeHelpers, DirectiveLintReport, DirectiveRenderStore, DirectiveReport } from '../types.js'
-
 import type { DocsReport } from '../docs/model.js'
+import type { DirectiveFinalizeHelpers, DirectiveLintReport, DirectiveRenderStore, DirectiveReport } from '../types.js'
 
 import { readIdOverride } from '../docs/model.js'
 import { phrasingToComparable } from '../docs/text.js'
@@ -30,6 +29,14 @@ import { defineDirective } from '../types.js'
 export const DEFAULT_RELATED_TITLE = 'Related'
 
 export const RELATED_DIAGNOSTIC_CODES = ['related-no-links', 'related-item-no-link'] as const
+
+/** How `:::related` reads its content (the spec's `related.rules`). */
+export const RELATED_SPEC_RULES = [
+  'Each item of a list directly inside :::related is one card. The first link of the item\'s first paragraph is the card\'s title and target; the rest of the item (its first paragraph without the link, a leading "—", "–", "-" or ":" dropped, and any further blocks) is the description. Reference-style links count as text.',
+  'The [Title] (or title="…") is a label, default "Related": it is not a heading and never enters the TOC or heading ids.',
+  'An item without a link renders as a plain item (related-item-no-link). A block whose lists have no link at all renders its content as is (related-no-links). Other Markdown in the block renders in place.',
+  'The links stay ordinary Markdown links (they are in the render result\'s links). resolve.page(href) in the render config, given the URL as authored, supplies the title when the link text is empty or the URL itself, and the description when the item has none; without it, or when it returns nothing, the card shows what was authored.',
+]
 
 const RELATED_STORE_KEY = 'related'
 const RELATED_ELEMENTS_STORE_KEY = 'related-elements'

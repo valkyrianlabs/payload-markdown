@@ -210,10 +210,16 @@ export function getTabsSyncKey(value: unknown): string | undefined {
 
 export const INVALID_TABS_SYNC_CODE = 'invalid-tabs-sync'
 
+/** The spec's `tabs.sync`. */
+export const TABS_SYNC_SPEC_RULES = [
+  'sync="key" marks a tabs block with data-tabs-sync="key" (trimmed, as written). With the client component, activating a tab switches every other tabs block on the page with the same key to the tab with the same value, when it has one that is not disabled, and stores the value in localStorage under "payload-markdown:tabs-sync:<key>"; stored values are applied on load. Without scripting each block shows its default.',
+  'An empty or bare sync is invalid-tabs-sync and ignored.',
+]
+
 const INVALID_TABS_SYNC_MESSAGE = 'Tabs sync needs a non-empty key, for example sync="os"; the attribute is ignored.'
 
 /** `invalid-tabs-sync` for a `sync` without a key (mdast and lint-token attributes alike). */
-function getInvalidTabsSync(attributes: Record<string, unknown> | null | undefined) {
+function getInvalidTabsSync(attributes: null | Record<string, unknown> | undefined) {
   const value = attributes?.sync
   if (value === undefined || value === null) return []
 
