@@ -111,6 +111,8 @@ describe('derived sanitize schema', () => {
       ol: ['dataVlRelatedList'],
       p: ['dataVlDocsSummary'],
       section: ['dataTabsSync'],
+      // The inline-role marker (src/directives/inline; raw HTML loses it at the trust boundary).
+      span: ['dataVlInline'],
       table: ['dataVlDocsSource'],
       tr: ['dataVlDocsHead', 'dataVlDocsRow'],
       ul: ['dataVlRelatedList'],

@@ -47,6 +47,7 @@ Install, configure, ship.
 - `:::entry`
 - `:::index`
 - `:::related`
+- Inline roles: `:kbd[…]`, `:since[…]`, `:deprecated[…]`, `:ref[…]`, `:fact[…]{id="…"}`
 
 ## Colour Palettes
 
@@ -379,6 +380,26 @@ Files that exist only here are deleted on the next sync.
 - The `[Label]` (default "Related") is a label, not a heading. Use it instead of a "Related" or "See also" heading followed by a list.
 - Keep the links ordinary inline links (not reference-style). Items without a link are `related-item-no-link`; a block with no linked item is `related-no-links`.
 - The host may fill in a missing title (empty link text or the bare URL) and a missing description through `resolve.page`.
+
+## Inline Roles
+
+Inline roles, `:name[label]{attributes}`, go inside sentences and table cells. Only these five names are roles; any other `:word[` stays text.
+
+```md
+Press :kbd[Ctrl+C] to stop a sync. Pushing a single file works :since[2.4]
+(the old form is :deprecated[3.0]); see :ref[orbit push --format].
+
+| Option | Default |
+| --- | --- |
+| `--parts` | :fact[`4`]{id="cli:push --parts" field="default"} |
+```
+
+- `:kbd[Ctrl+Shift+P]`: key caps, keys separated by `+`; `:kbd[Ctrl++]` is Ctrl and the plus key.
+- `:since[1.24]`, `:deprecated[1.30]`, `:deprecated[]`: version badges. Inside a reference entry (a row's cells, detail or `:::entry` body) they also fill the entry's `since` / `deprecated` field when the entry does not state it.
+- `:ref[orbit push --format]`: a link to a reference entry on the page, titled with its summary. The target is the label, or `to="…"` (`:ref[the format flag]{to="--format"}`); `#id` names an entry or heading id. Any trailing part of "table caption + entry path" that covers the entry's own name matches (`--format`, `push --format`); when two tables both have `--format`, write more of the path. Unmatched references are reported and render as text.
+- `:fact[value]{id="<source>:<id>" field="…"}`: a value bound to a fact for `pmdocs facts check`; `field` defaults to `value`. It renders as the label alone. Leave the label empty (`:fact[]{id="…"}`) only to have `pmdocs facts fill` write it.
+- Write `\:kbd[x]` for literal text. Roles are never read in code, raw HTML, URLs or directive marker lines, nor after a letter, digit, `_` or `:` (`a:kbd[x]`, `10:30[1]` stay text).
+- Plain text (heading ids, the TOC, entry names, cell values) uses the label: `## Copy with :kbd[Ctrl+C]` gets the id `copy-with-ctrl-c`.
 
 ## Layout
 

@@ -31,10 +31,18 @@ tables:
 - ``tabs sync`` needs a key; ``related`` needs a list item that starts
   with a link; ``index`` is closed right after its marker.
 
-Row-level checks of reference tables (duplicates, joins, columns, keys) need
-the table model: validate with the renderer (``markdownValidate``) for those.
-So do ``related-item-no-link`` (it needs the inline parse of each item) and
-``index-empty`` (it needs every entry of the page).
+- inline directives (``:kbd[…]``, ``:since[…]``, ``:deprecated[…]``, ``:ref[…]``,
+  ``:fact[…]{id="…"}``; roles from the spec's ``inline`` key): outside code,
+  raw HTML and marker lines, with the renderer's boundary and escape rules;
+  unknown attributes, ``:fact`` id/field problems, blank facts (info) and
+  empty labels. A label that does not close on its line is skipped (it may
+  continue on the next line) unless the paragraph or table cell ends there.
+
+Row-level checks of reference tables (duplicates, joins, columns, keys) and
+``:ref`` targets need the table model: validate with the renderer
+(``markdownValidate``) for those. So do ``related-item-no-link`` (it needs
+the inline parse of each item) and ``index-empty`` (it needs every entry of
+the page).
 
 Findings carry the renderer's stable diagnostic code where one exists
 (``--json`` prints them); ``dist/docs-table-vectors.json`` is the parity
@@ -79,6 +87,15 @@ FALLBACK_BADGE_TARGETS = {
     "debian": {"version"},
     "apt": {"version"},
 }
+# Inline roles: name -> (attributes, empty label: required | optional | blank).
+FALLBACK_INLINE_ROLES = {
+    "kbd": ((), "required"),
+    "since": ((), "required"),
+    "deprecated": ((), "optional"),
+    "ref": (("to",), "required"),
+    "fact": (("id", "field"), "blank"),
+}
+FALLBACK_FACT_FIELD = r"^[A-Za-z0-9][A-Za-z0-9_.-]*$"
 FALLBACK_CLOSE_MARKERS = {
     ":::": "innermost",
     ":::end": "section",
@@ -103,6 +120,8 @@ class Spec:
             self.presets: dict[str, dict] = {}
             self.kinds: set[str] | None = None
             self.full_fact_id = FULL_FACT_ID_RE
+            self.inline_roles = dict(FALLBACK_INLINE_ROLES)
+            self.fact_field = re.compile(FALLBACK_FACT_FIELD)
             return
 
         directives = data.get("directives", [])
@@ -141,6 +160,20 @@ class Spec:
             self.full_fact_id = re.compile(full) if isinstance(full, str) else FULL_FACT_ID_RE
         except re.error:
             self.full_fact_id = FULL_FACT_ID_RE
+        inline = data.get("inline")
+        if isinstance(inline, dict) and isinstance(inline.get("roles"), list):
+            self.inline_roles = {
+                role["name"]: (tuple(role.get("attributes") or ()), role.get("emptyLabel", "required"))
+                for role in inline["roles"]
+                if isinstance(role, dict) and isinstance(role.get("name"), str)
+            }
+        else:
+            self.inline_roles = dict(FALLBACK_INLINE_ROLES)
+        field = ((inline or {}).get("fact") or {}).get("field") if isinstance(inline, dict) else None
+        try:
+            self.fact_field = re.compile(field if isinstance(field, str) else FALLBACK_FACT_FIELD)
+        except re.error:
+            self.fact_field = re.compile(FALLBACK_FACT_FIELD)
 
     @property
     def all_directives(self) -> set[str]:
@@ -336,17 +369,20 @@ def close_frames(stack: list[dict], marker: str, spec: Spec) -> list[dict]:
 
 
 class Finding:
-    def __init__(self, path: Path, line: int | None, message: str, code: str | None = None):
+    def __init__(self, path: Path, line: int | None, message: str, code: str | None = None, severity: str = "warning"):
         self.path = path
         self.line = line
         self.message = message
         self.code = code
+        # "info" findings (blank-fact) are hints: they never fail the check.
+        self.severity = severity
 
     def __str__(self) -> str:
-        return f"{self.path}:{self.line}: {self.message}" if self.line else f"{self.path}: {self.message}"
+        message = f"info: {self.message}" if self.severity == "info" else self.message
+        return f"{self.path}:{self.line}: {message}" if self.line else f"{self.path}: {message}"
 
     def to_json(self) -> dict:
-        return {"path": str(self.path), "line": self.line, "code": self.code, "message": self.message}
+        return {"path": str(self.path), "line": self.line, "code": self.code, "message": self.message, "severity": self.severity}
 
 
 def expand_preset(spec: Spec, name: str, attrs: dict[str, str]) -> tuple[str, dict[str, str]]:
@@ -382,6 +418,356 @@ def is_table_start(lines: list[tuple[int, str, bool]], index: int) -> bool:
         and bool(TABLE_DELIMITER_RE.match(following))
         and "-" in following
     )
+
+
+# Inline directives (`:name[label]{attributes}`): the rules are the spec's
+# inline.recognition, applied to raw source lines.
+ASCII_PUNCTUATION = set("!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~")
+INLINE_BOUNDARY_RE = re.compile(r"[A-Za-z0-9_:]")
+# List and blockquote prefixes before a line's content: a marker there is still a marker line.
+CONTAINER_PREFIX_RE = re.compile(r"^(?:\s*(?:>|[-+*]|\d{1,9}[.)])(?=\s|$))*\s*")
+HTML_TAG_RE = re.compile(
+    r"<(?:[A-Za-z][A-Za-z0-9-]*(?:\s+[A-Za-z_:][\w.:-]*(?:\s*=\s*(?:[^\s\"'=<>`]+|'[^']*'|\"[^\"]*\"))?)*\s*/?"
+    r"|/[A-Za-z][A-Za-z0-9-]*\s*|!--.*?--|\?.*?\?|![A-Za-z][^>]*|!\[CDATA\[.*?\]\])>"
+)
+AUTOLINK_RE = re.compile(r"<[A-Za-z][A-Za-z0-9+.-]{1,31}:[^\s<>]*>|<[\w.!#$%&'*+/=?^`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*>")
+BARE_URL_RE = re.compile(r"(?:https?://|www\.)[^\s<]*", re.IGNORECASE)
+LINK_DEFINITION_RE = re.compile(r"^ {0,3}\[(?!\^)((?:[^\]\\]|\\.)+)\]:")
+FOOTNOTE_DEFINITION_RE = re.compile(r"^ {0,3}\[\^([^\]]+)\]:")
+HTML_BLOCK_STARTS = [
+    (re.compile(r"^ {0,3}<(?:script|pre|style|textarea)(?:\s|>|$)", re.IGNORECASE), re.compile(r"</(?:script|pre|style|textarea)>", re.IGNORECASE)),
+    (re.compile(r"^ {0,3}<!--"), re.compile(r"-->")),
+    (re.compile(r"^ {0,3}<\?"), re.compile(r"\?>")),
+    (re.compile(r"^ {0,3}<![A-Za-z]"), re.compile(r">")),
+    (re.compile(r"^ {0,3}<!\[CDATA\["), re.compile(r"\]\]>")),
+]
+HTML_BLOCK_NAMES = (
+    "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|"
+    "fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|"
+    "main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|"
+    "title|tr|track|ul"
+)
+HTML_BLOCK_6_RE = re.compile(rf"^ {{0,3}}</?(?:{HTML_BLOCK_NAMES})(?:\s|/?>|$)", re.IGNORECASE)
+HTML_BLOCK_7_RE = re.compile(
+    r"^ {0,3}(?:<[A-Za-z][A-Za-z0-9-]*(?:\s+[A-Za-z_:][\w.:-]*(?:\s*=\s*(?:[^\s\"'=<>`]+|'[^']*'|\"[^\"]*\"))?)*\s*/?>"
+    r"|</[A-Za-z][A-Za-z0-9-]*\s*>)\s*$"
+)
+
+
+def normalize_label(value: str) -> str:
+    return re.sub(r"\s+", " ", value.strip()).lower()
+
+
+def image_end(segment: str, start: int) -> int:
+    """End of an image `![alt](destination)` starting at `start` (balanced alt brackets), or -1."""
+    depth = 0
+    index = start + 1
+    while index < len(segment):
+        char = segment[index]
+        if char == "\\":
+            index += 2
+            continue
+        if char == "[":
+            depth += 1
+        elif char == "]":
+            depth -= 1
+            if depth == 0:
+                break
+        index += 1
+    if depth != 0 or not segment.startswith("(", index + 1):
+        return -1
+    close = segment.find(")", index + 2)
+    return close + 1 if close > 0 else -1
+
+
+def inline_mask(segment: str) -> list[bool]:
+    """Characters that are not prose: code spans, raw HTML tags and comments, autolinks, bare URLs."""
+    mask = [False] * len(segment)
+    index = 0
+    while index < len(segment):
+        char = segment[index]
+        if char == "\\" and index + 1 < len(segment) and segment[index + 1] in ASCII_PUNCTUATION:
+            index += 2
+            continue
+        if char == "`":
+            run = 1
+            while index + run < len(segment) and segment[index + run] == "`":
+                run += 1
+            closer = re.compile(rf"(?<!`)`{{{run}}}(?!`)")
+            match = closer.search(segment, index + run)
+            if match:
+                for position in range(index, match.end()):
+                    mask[position] = True
+                index = match.end()
+            else:
+                index += run
+            continue
+        if char == "<":
+            match = AUTOLINK_RE.match(segment, index) or HTML_TAG_RE.match(segment, index)
+            if match:
+                for position in range(index, match.end()):
+                    mask[position] = True
+                index = match.end()
+                continue
+        if char == "!" and segment.startswith("![", index):
+            end = image_end(segment, index)
+            if end > 0:
+                # Image alt text is not prose (the renderer keeps it as an attribute).
+                for position in range(index, end):
+                    mask[position] = True
+                index = end
+                continue
+        if char in "hHwW" and (index == 0 or segment[index - 1] in " \t*_~(\"'"):
+            match = BARE_URL_RE.match(segment, index)
+            if match:
+                for position in range(index, match.end()):
+                    mask[position] = True
+                index = match.end()
+                continue
+        index += 1
+    return mask
+
+
+def find_attribute_block_end(text: str, start: int) -> int:
+    """Index of the `}` closing the `{` at `start` (quotes group, backslashes escape inside quotes), or -1."""
+    depth = 0
+    escaped = False
+    quote = None
+    for index in range(start, len(text)):
+        char = text[index]
+        if escaped:
+            escaped = False
+            continue
+        if char == "\\" and quote:
+            escaped = True
+            continue
+        if char in "\"'" and quote is None:
+            quote = char
+            continue
+        if char == quote:
+            quote = None
+            continue
+        if quote:
+            continue
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return index
+    return -1
+
+
+def parse_inline_attrs(block: str) -> dict[str, str]:
+    """Attributes of a `{…}` block (its content): key=value, bare keys, #id, .class."""
+    attrs = parse_attrs(block)
+    without_values = re.sub(r"""=(?:"[^"]*"|'[^']*'|[^\s}]+)""", "=", block)
+    for token in without_values.split():
+        if token.startswith("#") and len(token) > 1:
+            attrs.setdefault("id", token[1:])
+        elif token.startswith(".") and len(token) > 1:
+            attrs.setdefault("class", token[1:])
+        elif re.fullmatch(r"[A-Za-z_][\w-]*", token):
+            attrs.setdefault(token, "true")
+    return attrs
+
+
+def inline_label_text(label: str) -> str:
+    """Roughly the label's plain text: code marks, escapes and emphasis markers removed."""
+    text = re.sub(r"\\(.)", r"\1", label)
+    return re.sub(r"\s+", " ", re.sub(r"[`*_~]", "", re.sub(r"<[^>]*>", "", text))).strip()
+
+
+def scan_inline_segment(
+    spec: Spec,
+    line: str,
+    start: int,
+    end: int,
+    can_continue: bool,
+    definitions: set[str],
+    report,
+) -> None:
+    """Checks the inline directives of `line[start:end]` (a line of prose, or one table cell)."""
+    segment = line[start:end]
+    mask = inline_mask(segment)
+    names = "|".join(re.escape(name) for name in sorted(spec.inline_roles, key=len, reverse=True))
+    if not names:
+        return
+    role_re = re.compile(rf":({names})\[")
+    consumed = -1
+    for match in role_re.finditer(segment):
+        at = match.start()
+        if at < consumed or any(mask[at : match.end()]):
+            continue
+        absolute = start + at
+        backslashes = 0
+        while absolute - backslashes - 1 >= 0 and line[absolute - backslashes - 1] == "\\":
+            backslashes += 1
+        if backslashes % 2 == 1:
+            continue
+        if absolute > 0 and INLINE_BOUNDARY_RE.match(line[absolute - 1]):
+            continue
+        role = match.group(1)
+        depth = 1
+        index = match.end()
+        close = -1
+        while index < len(segment):
+            if mask[index]:
+                index += 1
+                continue
+            char = segment[index]
+            if char == "\\" and index + 1 < len(segment) and segment[index + 1] in ASCII_PUNCTUATION:
+                index += 2
+                continue
+            if char == "[":
+                depth += 1
+            elif char == "]":
+                depth -= 1
+                if depth == 0:
+                    close = index
+                    break
+            index += 1
+        if close < 0:
+            if not can_continue:
+                report(f"inline directive :{role}[ has no closing ]; it renders as text", "malformed-inline-directive")
+            continue
+        label = segment[match.end() : close]
+        after = segment[close + 1 :]
+        # `[label](url)` and `[label]` naming a link definition are links, not directives.
+        if after.startswith("(") and ")" in after:
+            continue
+        if not after.startswith("{") and normalize_label(label) in definitions:
+            continue
+        attrs: dict[str, str] = {}
+        if after.startswith("{") and not mask[close + 1]:
+            block_end = find_attribute_block_end(segment, close + 1)
+            if block_end < 0:
+                report(f"inline directive :{role} has a {{…}} block that does not close on its line; it renders as text", "malformed-inline-directive")
+                continue
+            attrs = parse_inline_attrs(segment[close + 2 : block_end])
+            consumed = block_end + 1
+        allowed, empty = spec.inline_roles[role]
+        text = inline_label_text(label)
+        if not text and empty == "required":
+            report(f"inline directive :{role}[] needs a label; it renders as text", "empty-inline-label")
+            continue
+        for attr in attrs:
+            if attr not in allowed:
+                report(f"unknown attribute on :{role}: {attr}", "unknown-inline-attribute")
+        if role == "fact":
+            fact_id = attrs.get("id", "").strip()
+            field = attrs.get("field")
+            valid = True
+            if not fact_id:
+                valid = False
+                report('invalid binding: :fact needs id="<source>:<id>"', "invalid-binding")
+            elif not spec.full_fact_id.match(fact_id):
+                valid = False
+                report(f'invalid binding: :fact id "{fact_id}" must be a full fact id "<source>:<id>"', "invalid-binding")
+            if field is not None and not spec.fact_field.match(field.strip()):
+                valid = False
+                report(f'invalid binding: :fact field "{field}" must be a field name', "invalid-binding")
+            if valid and not text:
+                report(f'blank :fact "{fact_id}" (pmdocs facts fill writes it)', "blank-fact", "info")
+
+
+def check_inline_directives(lines: list[tuple[int, str, bool]], spec: Spec, report) -> None:
+    """Inline directives on every prose line (see inline.recognition in the spec)."""
+    if not any(":" in line and "[" in line for _, line, _ in lines):
+        return
+    definitions = {normalize_label(match.group(1)) for _, line, in_fence in lines if not in_fence for match in [LINK_DEFINITION_RE.match(line)] if match}
+    # `[^note]` naming a footnote definition is a footnote reference, not a label.
+    definitions |= {f"^{normalize_label(match.group(1))}" for _, line, in_fence in lines if not in_fence for match in [FOOTNOTE_DEFINITION_RE.match(line)] if match}
+    html_end: re.Pattern | None = None
+    html_until_blank = False
+    in_table = False
+    in_list = False
+    skip_attr_lines = False
+    previous_blank = True
+
+    for index, (line_no, line, in_fence) in enumerate(lines):
+        blank = not line.strip()
+        following = lines[index + 1] if index + 1 < len(lines) else None
+        paragraph_ends = following is None or not following[1].strip() or following[2] or following[1].lstrip().startswith("::")
+
+        def emit(message: str, code: str, severity: str = "warning") -> None:
+            report(line_no, message, code, severity)
+
+        if in_fence:
+            in_table = False
+            previous_blank = blank
+            continue
+        if skip_attr_lines:
+            skip_attr_lines = "}" not in line
+            previous_blank = False
+            continue
+        if html_end is not None:
+            if html_end.search(line):
+                html_end = None
+            previous_blank = blank
+            continue
+        if html_until_blank:
+            html_until_blank = not blank
+            previous_blank = blank
+            continue
+        if blank:
+            in_table = False
+            previous_blank = True
+            continue
+
+        stripped = line.lstrip()
+        if CONTAINER_PREFIX_RE.sub("", line, count=1).startswith("::"):
+            # A directive marker line; a multi-line {…} block continues it.
+            skip_attr_lines = "{" in line and "}" not in line
+            in_table = False
+            previous_blank = False
+            continue
+
+        started = next((end for begin, end in HTML_BLOCK_STARTS if begin.match(line)), None)
+        if started is not None:
+            html_end = None if started.search(line, line.find("<") + 1) else started
+            previous_blank = False
+            continue
+        if HTML_BLOCK_6_RE.match(line) or (previous_blank and HTML_BLOCK_7_RE.match(line)):
+            html_until_blank = True
+            previous_blank = False
+            continue
+
+        if LIST_ITEM_RE.match(line):
+            in_list = True
+        elif previous_blank and not line.startswith((" ", "\t")):
+            in_list = False
+        if previous_blank and not in_list and (line.startswith("    ") or line.startswith("\t")):
+            previous_blank = False
+            continue  # an indented code block
+        if LINK_DEFINITION_RE.match(line):
+            previous_blank = False
+            continue
+
+        if not in_table and is_table_start(lines, index):
+            in_table = True
+        elif in_table and TABLE_DELIMITER_RE.match(line) and "-" in line:
+            previous_blank = False
+            continue
+        elif in_table and BLOCK_START_RE.match(line) and not stripped.startswith("|"):
+            in_table = False
+
+        if in_table:
+            # Cells split at unescaped "|"; each one is scanned on its own.
+            bounds = [match.start() for match in re.finditer(r"(?<!\\)\|", line)]
+            edges = [-1, *bounds, len(line)]
+            for left, right in zip(edges, edges[1:]):
+                if right - left > 1:
+                    scan_inline_segment(spec, line, left + 1, right, False, definitions, emit)
+            previous_blank = False
+            continue
+
+        start = 0
+        footnote = FOOTNOTE_DEFINITION_RE.match(line)
+        if footnote:
+            start = footnote.end()
+        scan_inline_segment(spec, line, start, len(line), not paragraph_ends, definitions, emit)
+        previous_blank = False
 
 
 def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> list[Finding]:
@@ -741,6 +1127,11 @@ def check_file(path: Path, spec: Spec | None = None, fragment: bool = False) -> 
     if h1_count != 1 and not fragment:
         report(None, f"expected exactly one H1, found {h1_count}")
 
+    def report_inline(line_no: int, message: str, code: str, severity: str) -> None:
+        findings.append(Finding(path, line_no + offset, message, code, severity))
+
+    check_inline_directives(lines, spec, report_inline)
+
     return findings
 
 
@@ -780,7 +1171,7 @@ def main(argv: list[str]) -> int:
         for finding in findings:
             print(finding)
 
-    return 1 if findings else 0
+    return 1 if any(finding.severity != "info" for finding in findings) else 0
 
 
 if __name__ == "__main__":

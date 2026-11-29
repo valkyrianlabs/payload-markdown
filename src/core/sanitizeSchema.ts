@@ -130,4 +130,18 @@ export function createSanitizeSchema(definitions: readonly LayoutDirectiveDefini
   }
 }
 
-export const sanitizeSchema: Schema = createSanitizeSchema(layoutDirectiveRegistry.all)
+/**
+ * Inline roles (`:kbd[…]` …) reach the sanitizer as `span[data-vl-inline]`
+ * and are rebuilt after it; raw HTML loses the marker at the trust boundary.
+ * They have their own registry, so their allowlist is added here.
+ */
+function withInlineRoles(schema: Schema): Schema {
+  const attributes = { ...(schema.attributes ?? {}) }
+
+  attributes.span = [...(attributes.span ?? []), 'dataVlInline']
+
+  // span is a base tag name already.
+  return { ...schema, attributes }
+}
+
+export const sanitizeSchema: Schema = withInlineRoles(createSanitizeSchema(layoutDirectiveRegistry.all))

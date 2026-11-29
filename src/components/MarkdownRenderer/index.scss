@@ -1329,4 +1329,50 @@ pre.shiki.md-code-enhanced {
   margin: 0;
   color: color-mix(in oklab, var(--tw-prose-body, currentColor) 62%, transparent);
   font-style: italic;
+
+/* Inline roles (:kbd, :since, :deprecated, :ref). Without this stylesheet they
+   read as plain text: "Ctrl+C", "Since 1.24", a link. */
+.vl-md-kbd {
+  font: inherit;
+  white-space: nowrap;
+
+  > kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    margin: 0 0.125em;
+    padding: 0 0.375em;
+    border: 1px solid #{scheme(rgb(255 255 255 / 0.18), rgb(0 0 0 / 0.18))};
+    border-bottom-width: 2px;
+    border-radius: 0.3125rem;
+    background: #{scheme(rgb(255 255 255 / 0.06), rgb(0 0 0 / 0.03))};
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8125em;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+  }
+}
+
+.vl-md-version {
+  display: inline-block;
+  border: 1px solid color-mix(in oklab, var(--pmd-accent, #{scheme(rgb(34 211 238), rgb(14 116 144))}) 30%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--pmd-accent, #{scheme(rgb(34 211 238), rgb(14 116 144))}) 8%, transparent);
+  color: #{scheme(rgb(165 243 252), rgb(21 94 117))};
+  padding: 0 0.5em;
+  font-size: 0.75em;
+  font-weight: 500;
+  line-height: 1.6;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+}
+.vl-md-deprecated {
+  border-color: #{scheme(rgb(251 191 36 / 0.35), rgb(217 119 6 / 0.35))};
+  background: #{scheme(rgb(251 191 36 / 0.1), rgb(217 119 6 / 0.08))};
+  color: #{scheme(rgb(252 211 77), rgb(161 98 7))};
+}
+
+.vl-md-ref {
+  text-decoration-style: dotted;
+  text-underline-offset: 0.2em;
 }

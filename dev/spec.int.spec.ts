@@ -264,14 +264,19 @@ describe.skipIf(!python)('Python doc checker', () => {
    * model and are left to the renderer.
    */
   const CHECKER_CODES = new Set([
+    // Inline directives (line-decidable; a label that continues on the next line is skipped).
+    'blank-fact',
     'docs-table-multiple-tables',
     'docs-table-no-table',
+    'empty-inline-label',
     'entry-outside-table-with-children',
     'invalid-binding',
     'invalid-id',
+    'malformed-inline-directive',
     'nested-directive-marker',
     'stray-directive-close',
     'unclosed-directive',
+    'unknown-inline-attribute',
     'unknown-kind',
   ])
 

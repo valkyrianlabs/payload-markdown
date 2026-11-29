@@ -54,7 +54,7 @@ The label is not a heading: it does not enter the table of contents or take a he
 
 ## Titles and Descriptions From the Host
 
-A host that knows its pages can complete the cards through `resolve.page` in the render config (see [`resolve.page`](/reference/api#resolve-page)):
+A host that knows its pages can complete the cards through `resolve.page` in the render config (see [`resolve`](/reference/api#resolve)):
 
 ```ts
 await renderMarkdown(markdown, {

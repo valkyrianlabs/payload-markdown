@@ -330,20 +330,21 @@ export function mergeMarkdownConfigs(
 }
 
 /**
- * Host lookups (`resolve`), function by function: a later layer that sets
- * `page` keeps an earlier layer's `ref`. They are passed by reference and
- * stay on the server (the renderer hands its client component only an id).
+ * Host lookups (`resolve`): per function, the last config that sets one
+ * wins. Functions stay on the server; they are never part of the props a
+ * client component receives.
  */
-function mergeResolveConfigs(
-  ...configs: Array<MarkdownRenderConfig | undefined>
+export function mergeMarkdownResolveConfigs(
+  ...configs: Array<MarkdownRenderConfig['resolve'] | undefined>
 ): MarkdownRenderConfig['resolve'] | undefined {
-  let merged: MarkdownRenderConfig['resolve'] | undefined
+  const merged: NonNullable<MarkdownRenderConfig['resolve']> = {}
 
-  for (const config of configs)
-    for (const [name, lookup] of Object.entries(config?.resolve ?? {}))
-      if (typeof lookup === 'function') merged = { ...(merged ?? {}), [name]: lookup }
+  for (const config of configs) {
+    if (typeof config?.page === 'function') merged.page = config.page
+    if (typeof config?.ref === 'function') merged.ref = config.ref
+  }
 
-  return merged
+  return merged.page || merged.ref ? merged : undefined
 }
 
 export function mergeMarkdownRenderConfigs(
@@ -356,10 +357,11 @@ export function mergeMarkdownRenderConfigs(
   const palettes = mergeMarkdownPalettes(...configs.map((config) => config?.palettes))
   const docs = mergeMarkdownDocsConfigs(...configs.map((config) => config?.docs))
   const directives = mergeMarkdownDirectivesConfigs(...configs.map((config) => config?.directives))
-  const resolve = mergeResolveConfigs(...configs)
 
   for (const config of configs)
     if (config?.icons !== undefined) icons = config.icons
+
+  const resolve = mergeMarkdownResolveConfigs(...configs.map((config) => config?.resolve))
 
   if (!merged && !code && !icons && !themes && !palettes && !docs && !directives && !resolve) return undefined
 

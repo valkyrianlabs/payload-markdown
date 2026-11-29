@@ -16,6 +16,7 @@ import type { MarkdownRenderConfig, RenderMarkdownOptions, RenderMarkdownResult 
 import type { DiagnosticFile, DiagnosticPlace, RenderDiagnostic } from './diagnostics.js'
 import type { DocEntry, MarkdownLink } from './renderData.js'
 
+import { inlineDirectiveHandlers } from '../directives/inline/hast.js'
 import { resolveRenderMarkdownOptions } from './codeConfig.js'
 import { highlightCode } from './codeToHtml.js'
 import { reportDiagnostic, toRenderDiagnostic } from './diagnostics.js'
@@ -32,6 +33,7 @@ import { remarkCollectRenderData } from './plugins/remarkCollectRenderData.js'
 import { remarkCompileLayouts } from './plugins/remarkCompileLayouts.js'
 import { remarkDirectiveLines } from './plugins/remarkDirectiveLines.js'
 import { remarkHeadingAnchorsAndToc } from './plugins/remarkHeadingAnchorsAndToc.js'
+import { remarkInlineDirectives } from './plugins/remarkInlineDirectives.js'
 import { remarkLayoutDirectives } from './plugins/remarkLayoutDirectives.js'
 import { remarkValidateDirectiveThemes } from './plugins/remarkValidateDirectiveThemes.js'
 import { remarkValidatePalettes } from './plugins/remarkValidatePalettes.js'
@@ -179,12 +181,13 @@ export async function renderMarkdownDocument(
       .use(remarkGfm)
       .use(remarkDirectiveLines, config)
       .use(remarkCompileLayouts)
+      .use(remarkInlineDirectives)
       .use(remarkLayoutDirectives, config)
       .use(remarkValidateDirectiveThemes, config)
       .use(remarkValidatePalettes, config)
       .use(remarkCollectRenderData)
       .use(remarkHeadingAnchorsAndToc)
-      .use(remarkRehype, { allowDangerousHtml: true })
+      .use(remarkRehype, { allowDangerousHtml: true, handlers: inlineDirectiveHandlers })
       .use(rehypeMarkPipelineElements, pipelineNonce)
       .use(rehypeRaw)
       .use(rehypeTrustBoundary, pipelineNonce)

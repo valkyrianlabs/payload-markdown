@@ -5,6 +5,7 @@ import { autocompletion, snippetCompletion } from '@codemirror/autocomplete'
 import type { MarkdownEditorDirectiveConfig } from '../directiveConfig.js'
 
 import { getDocsKindDefinitions, getDocsKindNames } from '../../directives/docs/kinds.js'
+import { INLINE_ROLE_DEFINITIONS } from '../../directives/inline/roles.js'
 import { resolveDirectivePresets } from '../../directives/presets.js'
 import { layoutDirectiveRegistry } from '../../directives/registry.js'
 import { getDirectiveThemeNames } from '../../directives/themes.js'
@@ -274,6 +275,39 @@ function findOpenDirectiveAttributeBlock(
   return null
 }
 
+/** Snippets for the inline roles (`:kbd[…]`, `:ref[…]`, …). */
+export function getInlineRoleCompletionOptions(): Completion[] {
+  return INLINE_ROLE_DEFINITIONS.map((role) =>
+    snippetCompletion(role.editor.snippet, {
+      type: 'keyword',
+      detail: role.editor.detail,
+      info: role.description,
+      label: `:${role.name}`,
+    }),
+  )
+}
+
+/**
+ * `:name` inside prose: after a boundary (not a word character or another
+ * `:`, as the inline scanner requires), with at least one letter typed so a
+ * colon in a sentence does not open the list.
+ */
+function inlineRoleCompletionSource(context: CompletionContext) {
+  const match = context.matchBefore(/(?:^|[^\w:]):[a-z]*$/)
+  if (!match) return null
+
+  const colon = match.text.startsWith(':') ? match.from : match.from + 1
+  const typed = context.state.sliceDoc(colon, context.pos)
+
+  if (typed.length < 2 && !context.explicit) return null
+
+  // `::` / `:::` at the start of a line are block directives.
+  const line = context.state.doc.lineAt(context.pos)
+  if (!line.text.slice(0, colon - line.from).trim() && typed.length < 2) return null
+
+  return { from: colon, options: getInlineRoleCompletionOptions() }
+}
+
 function directiveCompletionSource(
   context: CompletionContext,
   config: MarkdownEditorDirectiveConfig = {},
@@ -300,7 +334,7 @@ function directiveCompletionSource(
 
   const match = context.matchBefore(/:::[\w-]*/)
 
-  if (!match) return null
+  if (!match) return inlineRoleCompletionSource(context)
   if (match.from === match.to && !context.explicit) return null
 
   return {
