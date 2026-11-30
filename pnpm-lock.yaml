@@ -331,10 +331,10 @@ importers:
         specifier: latest
         version: 3.94.2(@types/react@19.3.3)(monaco-editor@0.58.0)(next@16.4.6(@playwright/test@1.65.1)(@types/node@24.19.4)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.94.2(graphql@16.15.0)(supports-color@7.2.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@6.0.3)
       '@playwright/test':
-        specifier: 1.65.1
+        specifier: ^1.65.1
         version: 1.65.1
       '@swc/cli':
-        specifier: 0.8.2
+        specifier: ^0.8.2
         version: 0.8.2(@swc/core@1.16.22(@swc/helpers@0.5.23))(supports-color@7.2.0)
       '@tailwindcss/postcss':
         specifier: ^4.3.5
@@ -349,19 +349,19 @@ importers:
         specifier: ^4.0.4
         version: 4.0.4
       '@types/node':
-        specifier: 24.19.4
+        specifier: ^24.19.4
         version: 24.19.4
       '@types/react':
-        specifier: 19.3.3
+        specifier: ^19.3.3
         version: 19.3.3
       '@types/react-dom':
-        specifier: 19.3.0
+        specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
       '@types/unist':
         specifier: ^3.0.3
         version: 3.0.3
       copyfiles:
-        specifier: 2.4.1
+        specifier: ^2.4.1
         version: 2.4.1
       cross-env:
         specifier: ^10.1.0
@@ -385,28 +385,28 @@ importers:
         specifier: ^3.10.1
         version: 3.10.1
       react:
-        specifier: 19.3.1
+        specifier: ^19.3.1
         version: 19.3.1
       react-dom:
-        specifier: 19.3.1
+        specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       rimraf:
-        specifier: 6.1.4
+        specifier: ^6.1.4
         version: 6.1.4
       sharp:
-        specifier: 0.35.5
+        specifier: ^0.35.5
         version: 0.35.5(@types/node@24.19.4)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
       typescript:
-        specifier: 6.0.3
+        specifier: ^6.0.3
         version: 6.0.3
       vite-tsconfig-paths:
-        specifier: 6.1.1
+        specifier: ^6.1.1
         version: 6.1.1(supports-color@7.2.0)(typescript@6.0.3)(vite@8.4.0(@types/node@24.19.4)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.15))
       vitest:
-        specifier: 5.1.2
+        specifier: ^5.1.2
         version: 5.1.2(@types/node@24.19.4)(happy-dom@20.14.6)(vite@8.4.0(@types/node@24.19.4)(jiti@2.7.0)(sass@1.77.4)(tsx@4.23.15))
 
 packages:
